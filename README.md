@@ -55,17 +55,22 @@ from the next start.
 
 Tested by the maintainer on:
 
-| Device | iOS |
-|---|---|
-| iPhone 16 Pro Max (iPhone17,2) | 27.2.1 |
-| iPhone 17 Pro Max (iPhone18,2) | 27.0.1 |
-| iPad Air 5 | iPadOS 27.0.1 |
-| iPhone 14 Pro (iPhone15,2) | 26.7.1 |
+| Device | iOS | Route |
+|---|---|---|
+| iPhone 17 Pro Max (iPhone18,2) | 27.0.1 | worse_query |
+| iPad Air 5 (iPad13,17) | iPadOS 27.0.1 | worse_query and hotd0g |
+| iPhone 16 Pro Max (iPhone17,2) | 27.2.1 | worse_query |
+| iPhone 14 Pro (iPhone15,2) | 26.7.1 | worse_query |
+| iPhone 16 Pro Max (iPhone17,2) | 18.5 | hotd0g |
+| iPhone 15 Pro Max (iPhone16,2) | 17.3.1 | hotd0g |
+| iPhone 11 Pro (iPhone12,3) | 16.4.1 | hotd0g |
+| iPad Air 2 (iPad5,3) | iPadOS 15.8.8 | hotd0g |
 
-Through hotd0g it was also tested on iOS 15.8.8 (iPad5,3), 16, 17 and 18,
-signed with a free certificate. Users have also reported it working on iOS 26.5, 26.7.3, 27.2 and
-27.3 beta 1. On iOS 27.3 beta 2 or later, and on iOS 15 to 18, hotd0g is used instead; see
-[Access routes](#access-routes) for its signing requirements.
+hotd0g was tested with a free certificate. Users have also reported WQ Files
+working on iOS 26.5, 26.7.3, 27.2 and 27.3 beta 1. On iOS 27.3 beta 2 or later,
+and on iOS 15 to 18, hotd0g is used; see [Access routes](#access-routes) for
+its signing requirements.
+
 Works on a device or iOS version not listed here? Open an issue with the Log
 (Settings → Log → Share).
 
