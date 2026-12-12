@@ -170,6 +170,7 @@ else
     printf '\niOS syntax/link checks explicitly skipped (WQ_SKIP_IOS_CHECK=1).\n'
 fi
 plutil -lint Info.plist entitlements.plist | tee "$OUT/plist-lint.log"
-bash -n build.sh tests/run_all_tests.sh tests/run_tests.sh tests/run_apps_tests.sh \
-    tests/run_access_safety_tests.sh tests/run_hex_helpers_tests.sh tests/run_plist_tests.sh tests/run_launchservices_tests.sh tests/run_localization_tests.sh tests/run_scan_ui_tests.sh
+for script in build.sh tests/*.sh; do
+    bash -n "$script"
+done
 printf '\nAll requested regression suites passed. Logs retained in: %s\n' "$OUT"
