@@ -78,7 +78,7 @@ static void WQCacheSelectionCategories(NSArray<WQCacheItem *> *items,
     for (WQCacheItem *item in items) {
         if (item.crashLogs) {
             crashLogs = YES;
-        } else {
+        } else if (!item.customRelative) {
             apps = YES;
             count++;
         }
@@ -121,6 +121,18 @@ static NSString *WQCacheFooterScope(NSArray<WQCacheItem *> *items)
     }
     if (hasCrashLogs) return WQLocalized(@"Deletes selected Crash Logs. This cannot be undone. No backup is kept.");
     return WQLocalized(@"Select app caches or Crash Logs to see the deletion scope. No backup is kept.");
+}
+
+// Keep app identity alongside the relative path when several apps have
+// identically named custom targets.
+static NSString *WQCacheCustomPaths(NSArray<WQCacheItem *> *items)
+{
+    NSMutableArray *paths = [NSMutableArray new];
+    for (WQCacheItem *item in items) {
+        if (item.customRelative)
+            [paths addObject:[NSString stringWithFormat:@"%@ · %@", item.bundleID, item.customRelative]];
+    }
+    return [paths componentsJoinedByString:@"\n"];
 }
 
 typedef NS_ENUM(NSInteger, WQCacheMeasurementState) {
@@ -1212,7 +1224,10 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     if (!_items.count) return nil;
     NSArray<WQCacheItem *> *selected = [_items filteredArrayUsingPredicate:
         [NSPredicate predicateWithFormat:@"selected == YES"]];
-    return [WQCacheFooterScope(selected) stringByAppendingString:WQLocalized(@" Close running apps first.")];
+    NSString *paths = WQCacheCustomPaths(selected);
+    NSString *scope = paths.length ? [NSString stringWithFormat:@"%@\n%@", WQCacheConfirmationScope(selected), paths]
+                                   : WQCacheFooterScope(selected);
+    return [scope stringByAppendingString:WQLocalized(@" Close running apps first.")];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -1271,8 +1286,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     }
     item.selected = !item.selected;
     [self noteSelectionByHand:item];
-    [tableView reloadRowsAtIndexPaths:@[indexPath, [NSIndexPath indexPathForRow:0 inSection:0]]
-                     withRowAnimation:UITableViewRowAnimationNone];
+    [tableView reloadData];   // The footer also describes the current selection.
     [self updateButtons];
 }
 
@@ -1412,6 +1426,8 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
         return;
     }
     NSString *msg = WQLocalizedFormat(@"%@, about %@? This cannot be undone. Close the selected apps first; you can stop between items.", WQCacheConfirmationScope(selected), wq_size_text(sel));
+    NSString *paths = WQCacheCustomPaths(selected);
+    if (paths.length) msg = WQVerbatim([msg stringByAppendingFormat:@"\n\n%@", paths]);
     UIAlertController *alert = wq_alert_controller(@"Clean caches?", msg, UIAlertControllerStyleAlert);
     [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
     [alert addAction:wq_alert_action(@"Clean", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
