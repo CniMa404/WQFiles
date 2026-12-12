@@ -29,6 +29,9 @@
 
 #import "WQHotdog.h"
 #import "WQAccess.h"           // wq_log
+#import "WQAccessSafety.h"     // WQSiriClientBundleID
+#import "WQLocalization.h"
+#import <objc/message.h>
 #import <TargetConditionals.h>
 #import <dlfcn.h>
 #import <dirent.h>
@@ -90,6 +93,9 @@ static BOOL gHDConnected;
 // launches: it then refuses everything until it is restarted (a device
 // restart does that); a fresh WQ Files launch doesn't help.
 static BOOL gHDServiceRefused;
+// Why siriactionsd refuses WQ Files, when the signature is the reason (see
+// wq_hd_identity_check); nil when it isn't, or not checked yet.
+static NSString *gHDIdentityProblem;
 static BOOL gHDCarrierSearched;
 static NSData *gCarrierBM;
 static NSString *gCarrierBlob;
@@ -784,6 +790,7 @@ void wq_hotdog_reset(void)
     [lock lock];
     gHDConnected = NO;
     gHDServiceRefused = NO;
+    gHDIdentityProblem = nil;
     gHDLastConnectFailure = 0;
     gHDLastCarrierAttempt = 0;
     gCarrierBM = nil;
@@ -818,6 +825,76 @@ BOOL wq_hotdog_entitled(void)
 {
     return wq_hd_bool_entitlement(CFSTR("com.apple.developer.siri")) ||
            wq_hd_bool_entitlement(CFSTR("get-task-allow"));
+}
+
+extern CFStringRef SecTaskCopySigningIdentifier(WQHDTaskRef task, CFErrorRef *error);
+
+// Whether LaunchServices has a record of WQ Files under this bundle ID, as
+// siriactionsd asks it (+[LSBundleRecord bundleRecordWithBundleIdentifier:
+// allowPlaceholder:error:]): 1 yes, 0 no, -1 couldn't ask. WQ Files' sandbox
+// refuses lookups by ID, even its own (-10814, -54 on iPadOS 27.0.1), so it
+// asks for the current process's record and compares the ID.
+static int wq_hd_ls_record_exists(NSString *bundleID)
+{
+    Class bundleRecord = NSClassFromString(@"LSBundleRecord");
+    SEL current = NSSelectorFromString(@"bundleRecordForCurrentProcess");
+    if ([bundleRecord respondsToSelector:current]) {
+        id record = ((id (*)(id, SEL))objc_msgSend)(bundleRecord, current);
+        if (!record) return 0;
+        SEL identifier = NSSelectorFromString(@"bundleIdentifier");
+        if (![record respondsToSelector:identifier]) return -1;
+        NSString *recorded = ((id (*)(id, SEL))objc_msgSend)(record, identifier);
+        return [recorded isKindOfClass:NSString.class] && [recorded isEqualToString:bundleID] ? 1 : 0;
+    }
+    // iOS 15/16 may not have it: the older proxy answers for its own app.
+    Class proxyClass = NSClassFromString(@"LSApplicationProxy");
+    SEL forIdentifier = NSSelectorFromString(@"applicationProxyForIdentifier:");
+    SEL installed = NSSelectorFromString(@"isInstalled");
+    if ([proxyClass respondsToSelector:forIdentifier]) {
+        id proxy = ((id (*)(id, SEL, NSString *))objc_msgSend)(proxyClass, forIdentifier, bundleID);
+        if (![proxy respondsToSelector:installed]) return -1;
+        return ((BOOL (*)(id, SEL))objc_msgSend)(proxy, installed) ? 1 : 0;
+    }
+    return -1;
+}
+
+// siriactionsd only lets a third-party app connect when LaunchServices has a
+// record under the bundle ID in its signature (WQSiriClientBundleID); a
+// private com.apple.shortcuts.* entitlement is the only other way in, and
+// com.apple.developer.siri isn't one. So a signer that writes another ID (or
+// a wildcard) into application-identifier than the one the app is installed
+// under, or an app iOS hasn't registered yet, gets the connection cut off:
+// XPC interrupted, then 4097. Logs what the service sees and returns the
+// reason for the user, or nil when the signature fits.
+static NSString *wq_hd_identity_check(void)
+{
+    NSString *appID = nil, *signing = nil;
+    WQHDTaskRef task = SecTaskCreateFromSelf(kCFAllocatorDefault);
+    if (task) {
+        CFTypeRef value = SecTaskCopyValueForEntitlement(task, CFSTR("application-identifier"), NULL);
+        if (value && CFGetTypeID(value) == CFStringGetTypeID()) appID = CFBridgingRelease(value);
+        else if (value) CFRelease(value);
+        CFStringRef identifier = SecTaskCopySigningIdentifier(task, NULL);
+        if (identifier) signing = CFBridgingRelease(identifier);
+        CFRelease(task);
+    }
+    NSString *seen = WQSiriClientBundleID(appID, signing);
+    NSString *installed = NSBundle.mainBundle.bundleIdentifier ?: @"";
+    // Only WQ Files' own record can be asked for; another ID is a mismatch
+    // whatever LaunchServices says about it.
+    int record = seen.length && [seen isEqualToString:installed] ? wq_hd_ls_record_exists(seen) : -1;
+    wq_log(@"hotdog: the Siri Shortcuts service identifies WQ Files as \"%@\" (from %@), installed as \"%@\"; LaunchServices record: %@",
+           seen ?: @"(nothing)",
+           appID.length ? [NSString stringWithFormat:@"application-identifier %@", appID]
+                        : signing.length ? @"the signing identifier" : @"neither application-identifier nor signing identifier",
+           installed, record == 1 ? @"yes" : record == 0 ? @"no" : @"unknown");
+    if (!seen.length)
+        return WQLocalized(@"The Siri Shortcuts service, which hotd0g goes through, only answers apps it can identify, and WQ Files' signature has neither an application-identifier nor a signing identifier. Sign WQ Files again with another tool.");
+    if (installed.length && ![seen isEqualToString:installed])
+        return WQLocalizedFormat(@"The Siri Shortcuts service, which hotd0g goes through, only answers installed apps. It identifies WQ Files by its signature as \"%@\", but WQ Files is installed as \"%@\". Sign WQ Files again so that the application-identifier matches the bundle ID (some signers change one but not the other).", seen, installed);
+    if (record == 0)
+        return WQLocalizedFormat(@"The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too.", seen);
+    return nil;
 }
 
 static void wq_hd_load_frameworks(void)
@@ -989,11 +1066,13 @@ static BOOL wq_hd_connect(NSString **outError)
         BOOL hasSiri = wq_hd_bool_entitlement(CFSTR("com.apple.developer.siri"));
         BOOL hasDev = wq_hd_bool_entitlement(CFSTR("get-task-allow"));
         BOOL hasProto = NSProtocolFromString(@"VCVoiceShortcutManagerXPCInterface") != nil;
-        // 4097: the connection was cut off. The service isn't running or
-        // died; it isn't about the signature (iOS 16.4.1 connected with no
-        // entitlements at all, iOS 16.5 got 4097 with the same kind).
-        NSString *hint = code == 4097
-            ? @"; the Siri Shortcuts service isn't answering (not about the signature: unsigned-entitlement builds connect on iOS 16 and 27)" : @"";
+        // 4097: the connection was cut off. siriactionsd does that to an app
+        // whose signature names no app iOS knows (wq_hd_identity_check;
+        // reproduced on iPadOS 27.0.1 with a mismatched application-identifier),
+        // and a stuck service does it too. Siri and get-task-allow play no part.
+        NSString *identity = code == 4097 ? wq_hd_identity_check() : nil;
+        NSString *hint = identity ? @"; the Siri Shortcuts service doesn't recognize this app's signature (see the line above)"
+            : code == 4097 ? @"; the Siri Shortcuts service isn't answering (the signature names an installed app, so a restart is the next step)" : @"";
         NSString *detail = [NSString stringWithFormat:@"%@ [siri=%d dev=%d proto=%d sb=%d%@]",
                             error ?: @"VoiceShortcuts XPC failed", hasSiri ? 1 : 0, hasDev ? 1 : 0,
                             hasProto ? 1 : 0, mach, hint];
@@ -1003,13 +1082,14 @@ static BOOL wq_hd_connect(NSString **outError)
         // isn't working, and restarting the device restarts it.
         BOOL refused = ([error hasPrefix:@"NSPOSIXErrorDomain"] && code == EPERM) ||
                        ([error hasPrefix:@"NSCocoaErrorDomain"] && code == 4097);
-        if (refused) wq_log(@"hotdog: the Siri Shortcuts service isn't working; restarting the device (or, jailbroken, killing siriactionsd) restarts it");
+        if (refused && !identity) wq_log(@"hotdog: the Siri Shortcuts service isn't working; restarting the device (or, jailbroken, killing siriactionsd) restarts it");
         wq_hd_set_status([@"connection failed: " stringByAppendingString:detail]);
         if (outError) *outError = detail;
         [lock lock];
         gHDLastConnectFailure = CFAbsoluteTimeGetCurrent();
         gHDConnected = NO;
         gHDServiceRefused = refused;
+        gHDIdentityProblem = identity;
         [lock unlock];
         return NO;
     }
@@ -1018,10 +1098,14 @@ static BOOL wq_hd_connect(NSString **outError)
     gConnection = conn;
     gProxy = proxy;
     gHDServiceRefused = NO;
+    gHDIdentityProblem = nil;
     gHDConnected = YES;
     gHDLastConnectFailure = 0;
     [lock unlock];
     wq_log(@"hotdog: connected to VoiceShortcuts");
+    // Once, for comparison with Logs where the service cuts WQ Files off.
+    static dispatch_once_t identityLogged;
+    dispatch_once(&identityLogged, ^{ (void)wq_hd_identity_check(); });
     return YES;
 }
 
@@ -1329,6 +1413,15 @@ static int64_t wq_hd_try_plain(NSString *canonical, NSString **outError)
     return handle;
 }
 
+NSString *wq_hotdog_identity_problem(void)
+{
+    NSRecursiveLock *lock = wq_hd_lock();
+    [lock lock];
+    NSString *problem = gHDIdentityProblem;
+    [lock unlock];
+    return problem;
+}
+
 BOOL wq_hotdog_service_refused(void)
 {
     NSRecursiveLock *lock = wq_hd_lock();
@@ -1472,6 +1565,7 @@ BOOL wq_hotdog_entitled(void) { return NO; }
 
 BOOL wq_hotdog_available(void) { return NO; }
 BOOL wq_hotdog_service_refused(void) { return gHDServiceRefused; }
+NSString *wq_hotdog_identity_problem(void) { return gHDIdentityProblem; }
 WQHotdogServiceState wq_hotdog_probe_service(NSTimeInterval *seconds, NSString **detail)
 {
     if (seconds) *seconds = 0;

@@ -65,6 +65,11 @@ NSString *wq_hotdog_status(void);
 // stuck and needs a device restart. Cleared by the next connection that works.
 BOOL wq_hotdog_service_refused(void);
 
+// When the Siri Shortcuts service cut the connection off because WQ Files'
+// signature names no app iOS knows (another ID than the installed one, or an
+// app not registered yet): the reason, for the user. nil otherwise.
+NSString *wq_hotdog_identity_problem(void);
+
 // The folder's children as full paths (like wq_enumerate), listed after
 // hotd0g granted the folder (nil when hotd0g can't reach it). This is what
 // replaces the multi-hour inode scan on iOS 18: the container parents become

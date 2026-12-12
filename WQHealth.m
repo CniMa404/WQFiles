@@ -131,6 +131,8 @@ NSArray<WQHealthCheck *> *wq_health_run(void (^stage)(NSString *))
     NSArray<NSString *> *sample = wq_health_sample(containers ?: @[], home, 8);
     WQHealthCheck *folders;
     if (!canAccess) folders = wq_check(@"Other apps' folders", WQHealthSkipped, WQLocalized(@"Needs the App Group."));
+    else if (!containers && !wq_worse_query_available() && wq_hotdog_identity_problem())
+        folders = wq_check(@"Other apps' folders", WQHealthFailed, wq_hotdog_identity_problem());
     else if (!containers && !wq_worse_query_available() && wq_hotdog_service_refused())
         folders = wq_check(@"Other apps' folders", WQHealthFailed,
             WQLocalized(@"The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection."));

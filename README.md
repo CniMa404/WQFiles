@@ -662,19 +662,32 @@ and only change what you understand.
   no apps. With hotd0g (iOS 15 to 18, no App Group, or patched iOS 27.3+) no scan
   is attempted: the Log says `enumerate …: worse_query is unavailable and
   hotd0g can't list it` and the Apps screen points to **hotd0g Local Setup**.
-- **hotd0g can't connect** (`hotdog: VoiceShortcuts XPC … 4097` or
-  `NSPOSIXErrorDomain (1)`, then `the Siri Shortcuts service isn't working`
-  in the Log, and the startup check says to restart): the Siri Shortcuts
-  service isn't running or is stuck, for example after many folders were
-  opened, or a jailbreak or tweaks left it that way. Restart the device;
-  reopening WQ Files doesn't help. On a jailbroken device, killing
-  `siriactionsd` (for example with CocoaTop) works too: launchd starts it
-  again on the next connection. If it keeps coming back while jailbroken, a
-  tweak injected into `siriactionsd` may be the cause: turn off tweak
-  injection for it with [Choicy](https://github.com/opa334/Choicy) (Daemons →
-  siriactionsd), then kill it once more. If it still fails after a restart, please
-  open an issue with the Log line, your iOS version and the tool you signed
-  with.
+- **hotd0g can't connect** (`hotdog: VoiceShortcuts XPC interrupted` three
+  times, then `… 4097`): the Siri Shortcuts service only answers apps it can
+  match to an installed app. It identifies WQ Files by the bundle ID in its
+  signature's `application-identifier` (`TEAMID.bundle.id`), or by the
+  signing identifier when there is none, and cuts off the connection when
+  iOS has no app installed under that ID. `com.apple.developer.siri` plays no
+  part in this. The line before the 4097 says what the service sees:
+  - `identifies WQ Files as "X" … installed as "Y"` with X ≠ Y (or X = `*`):
+    the signer wrote another bundle ID (or a wildcard) into
+    `application-identifier` than the one it installed WQ Files under. Sign it
+    again with a tool that keeps the two the same.
+  - `LaunchServices record: no`: iOS hasn't registered WQ Files yet, for
+    example right after a TrollStore install or a jailbreak. Restart the
+    device; on a jailbroken device `uicache` registers it too.
+  - X = Y and `record: yes`: the service is stuck (seen as
+    `NSPOSIXErrorDomain (1)` on iOS 15 after many folders were opened).
+    Restart the device; reopening WQ Files doesn't help. On a jailbroken
+    device, killing `siriactionsd` (for example with CocoaTop) works too:
+    launchd starts it again on the next connection. If it keeps coming back
+    while jailbroken, a tweak injected into `siriactionsd` may be the cause:
+    turn off tweak injection for it with
+    [Choicy](https://github.com/opa334/Choicy) (Daemons → siriactionsd), then
+    kill it once more.
+
+  If it still fails, please open an issue with the Log, your iOS version and
+  the tool you signed with.
 - **Crash Logs only partly deleted**: iOS keeps crash logs in
   `/private/var/mobile/Library/Logs/CrashReporter` (what **Analytics Data** in
   iOS Settings mostly shows) and in the osanalytics system group. Since 0.9.62
