@@ -664,7 +664,10 @@ and only change what you understand.
   opened, or a jailbreak or tweaks left it that way. Restart the device;
   reopening WQ Files doesn't help. On a jailbroken device, killing
   `siriactionsd` (for example with CocoaTop) works too: launchd starts it
-  again on the next connection. If it still fails after a restart, please
+  again on the next connection. If it keeps coming back while jailbroken, a
+  tweak injected into `siriactionsd` may be the cause: turn off tweak
+  injection for it with [Choicy](https://github.com/opa334/Choicy) (Daemons →
+  siriactionsd), then kill it once more. If it still fails after a restart, please
   open an issue with the Log line, your iOS version and the tool you signed
   with.
 - **Crash Logs only partly deleted**: iOS keeps crash logs in
