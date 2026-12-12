@@ -117,7 +117,7 @@ NSArray<WQHealthCheck *> *wq_health_run(void (^stage)(NSString *))
     if (!canAccess) folders = wq_check(@"Other apps' folders", WQHealthSkipped, WQLocalized(@"Needs the App Group."));
     else if (!containers && !wq_worse_query_available() && wq_hotdog_service_refused())
         folders = wq_check(@"Other apps' folders", WQHealthFailed,
-            WQLocalized(@"The Siri Shortcuts service, which hotd0g goes through, stopped answering. This can happen after many folders were opened. Restart the device, then open WQ Files again."));
+            WQLocalized(@"The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again."));
     else if (!containers && !wq_worse_query_available())
         folders = wq_check(@"Other apps' folders", WQHealthFailed,
             WQLocalizedFormat(@"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log.", wq_hotdog_status()));

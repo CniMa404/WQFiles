@@ -3336,7 +3336,7 @@ static NSString *wq_sqlite_set_key(NSString *path)
                 : (error.length ? error
                    : !wq_app_group() && wq_worse_query_supported_os() ? WQLocalized(@"WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README).")
                    : wq_full_scan_was_declined() ? WQLocalized(@"Not listed yet: this needs a scan of all files. Pull down to start it.")
-                   : wq_hotdog_service_refused() ? WQLocalized(@"The Siri Shortcuts service, which hotd0g goes through, stopped answering. Restart the device, then open WQ Files again.")
+                   : wq_hotdog_service_refused() ? WQLocalized(@"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again.")
                    : WQLocalized(@"Cannot list this folder. Container enumeration failed; see Log."));
             self->_scanStatus = nil;
             self->_lastReloadFinished = NSDate.date.timeIntervalSinceReferenceDate;

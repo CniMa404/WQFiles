@@ -980,14 +980,21 @@ static BOOL wq_hd_connect(NSString **outError)
         BOOL hasSiri = wq_hd_bool_entitlement(CFSTR("com.apple.developer.siri"));
         BOOL hasDev = wq_hd_bool_entitlement(CFSTR("get-task-allow"));
         BOOL hasProto = NSProtocolFromString(@"VCVoiceShortcutManagerXPCInterface") != nil;
-        NSString *hint = (code == 4097 && !hasSiri && !hasDev)
-            ? @"; the Siri Shortcuts service refused this app (signatures with and without com.apple.developer.siri worked on iPadOS 27.0.1)" : @"";
+        // 4097: the connection was cut off. The service isn't running or
+        // died; it isn't about the signature (iOS 16.4.1 connected with no
+        // entitlements at all, iOS 16.5 got 4097 with the same kind).
+        NSString *hint = code == 4097
+            ? @"; the Siri Shortcuts service isn't answering (not about the signature: unsigned-entitlement builds connect on iOS 16 and 27)" : @"";
         NSString *detail = [NSString stringWithFormat:@"%@ [siri=%d dev=%d proto=%d sb=%d%@]",
                             error ?: @"VoiceShortcuts XPC failed", hasSiri ? 1 : 0, hasDev ? 1 : 0,
                             hasProto ? 1 : 0, mach, hint];
         wq_log(@"hotdog: VoiceShortcuts XPC %@", detail);
-        BOOL refused = [error hasPrefix:@"NSPOSIXErrorDomain"] && code == EPERM;
-        if (refused) wq_log(@"hotdog: the Siri Shortcuts service refuses even WQ Files' own folder; restarting the device restarts it");
+        // EPERM on WQ Files' own folder (seen on iOS 15.8.8 after many grants)
+        // or 4097, the connection cut off (iOS 16.5): either way the service
+        // isn't working, and restarting the device restarts it.
+        BOOL refused = ([error hasPrefix:@"NSPOSIXErrorDomain"] && code == EPERM) ||
+                       ([error hasPrefix:@"NSCocoaErrorDomain"] && code == 4097);
+        if (refused) wq_log(@"hotdog: the Siri Shortcuts service isn't working; restarting the device restarts it");
         wq_hd_set_status([@"connection failed: " stringByAppendingString:detail]);
         if (outError) *outError = detail;
         [lock lock];

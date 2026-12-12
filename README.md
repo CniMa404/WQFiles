@@ -130,14 +130,14 @@ every signature tried so far: a build with neither the Siri entitlement nor an
 App Group listed every app when signed with a free Apple ID certificate (iOS
 15.8.8, 16, 17, 18 and iPadOS 27.0.1), a paid development profile and an Ad Hoc
 distribution profile (iPadOS 27.0.1); adding `com.apple.developer.siri`
-changed nothing. If the connection is ever
-refused, the Log shows `hotdog: VoiceShortcuts XPC …` with error 4097 and the
-signature's `siri=` and `dev=` flags.
+changed nothing; on iOS 16.4.1 a build with no entitlements at all connected.
 
-The service can also stop answering after many folders were opened (seen on
-iOS 15.8.8 after several launches): it then refuses everything, even WQ
-Files' own folder, until it restarts. The startup check and the container
-lists then say to restart the device.
+The service itself can stop working: it isn't running (error 4097, seen on
+iOS 16.5), or it got stuck after many folders were opened and refuses even
+WQ Files' own folder (EPERM, seen on iOS 15.8.8 after several launches). The
+Log then says `hotdog: the Siri Shortcuts service isn't working`, and the
+startup check and the container lists say to restart the device, which
+restarts the service.
 
 ### What hotd0g reaches
 
@@ -655,16 +655,13 @@ and only change what you understand.
   no apps. With hotd0g (iOS 15 to 18, no App Group, or patched iOS 27.3+) no scan
   is attempted: the Log says `enumerate …: worse_query is unavailable and
   hotd0g can't list it` and the Apps screen points to **hotd0g Local Setup**.
-- **hotd0g can't connect** (`hotdog: VoiceShortcuts XPC … 4097` in the Log):
-  the Siri Shortcuts service refused the connection. This hasn't been seen
-  with any signature on iPadOS 27.0.1. Please open an issue with the Log line,
-  your iOS version and the tool you signed with; adding
-  `com.apple.developer.siri` (see [Signing: hotd0g](#signing-hotd0g-ios-161718))
-  is worth a try, but it made no difference where it was tested.
-- **hotd0g stopped working after many folders** (`hotdog: the Siri Shortcuts
-  service refuses even WQ Files' own folder` in the Log, and the startup check
-  says to restart): the Siri Shortcuts service is stuck. Restarting the device
-  restarts it; reopening WQ Files doesn't.
+- **hotd0g can't connect** (`hotdog: VoiceShortcuts XPC … 4097` or
+  `NSPOSIXErrorDomain (1)`, then `the Siri Shortcuts service isn't working`
+  in the Log, and the startup check says to restart): the Siri Shortcuts
+  service isn't running or is stuck, for example after many folders were
+  opened. Restart the device; reopening WQ Files doesn't help. If it still
+  fails after a restart, please open an issue with the Log line, your iOS
+  version and the tool you signed with.
 - **Crash Logs only partly deleted**: iOS keeps crash logs in
   `/private/var/mobile/Library/Logs/CrashReporter` (what **Analytics Data** in
   iOS Settings mostly shows) and in the osanalytics system group. Since 0.9.62
@@ -764,9 +761,9 @@ hotd0g needs no special entitlement. A build with neither
 | Ad Hoc distribution profile | 0 | yes | iPadOS 27.0.1 | works |
 
 iOS 27.3 beta 2+ hasn't been tested this way yet. Only if the
-Log shows `hotdog: VoiceShortcuts XPC … 4097` is it worth trying the Siri
-entitlement; it has to be in **both** the app signature and the provisioning
-profile:
+Log still shows `hotdog: VoiceShortcuts XPC … 4097` after restarting the
+device is it worth trying the Siri entitlement; it has to be in **both** the
+app signature and the provisioning profile:
 
 1. Check the profile:
    `security cms -D -i certificate.mobileprovision | grep -A2 com.apple.developer.siri`
