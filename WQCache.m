@@ -1025,7 +1025,15 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
             struct stat cst;
             if (lstat(candidate.fileSystemRepresentation, &cst) != 0 && (errno == EPERM || errno == EACCES)) wq_grant(candidate);
             if (lstat(candidate.fileSystemRepresentation, &cst) != 0) {
-                if (errno != ENOENT && errno != ENOTDIR) crashBlocked = YES;
+                int err = errno;
+                // Said in the Log either way: "only one folder cleaned" must
+                // tell a folder this iOS doesn't have from one it refused.
+                if (err == ENOENT || err == ENOTDIR) {
+                    wq_log(@"cache scan: Crash Logs: %@ isn't on this device", candidate);
+                } else {
+                    crashBlocked = YES;
+                    wq_log(@"cache scan: Crash Logs: %@ was refused (%s, errno %d)", candidate, strerror(err), err);
+                }
                 continue;
             }
             // The path check reads every ancestor, which can need the
