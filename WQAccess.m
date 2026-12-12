@@ -578,8 +578,20 @@ static NSString *wq_access_route_label(WQAccessRoute route)
 
 void wq_set_access_route(WQAccessRoute route)
 {
+    BOOL changed = route != wq_access_route();
     [NSUserDefaults.standardUserDefaults setInteger:route forKey:kWQAccessRoutePref];
     wq_log(@"grant: access route set to %@", wq_access_route_label(route));
+    if (!changed) return;
+    // What the other route granted or listed must not answer for this one:
+    // folders opened before kept working through the old route's handles, so
+    // a comparison of the two routes was wrong until the app was restarted.
+    [gGrantLock lock];
+    for (NSNumber *handle in gGrants.allValues) wq_release_handle(handle.longLongValue);
+    [gGrants removeAllObjects];
+    [gGrantOrder removeAllObjects];
+    [gGrantLock unlock];
+    wq_enumerate_invalidate();
+    wq_hotdog_reset();
 }
 
 // A consumed hotd0g token, kept only when it really opens the target.

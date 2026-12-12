@@ -100,6 +100,10 @@ static NSMutableDictionary<NSString *, NSNumber *> *gHDFailedPaths;
 // per scan while the signature or carrier is broken.
 static const NSTimeInterval kWQHDFailureRetry __attribute__((unused)) = 6.0;
 static const NSTimeInterval kWQHDConnectRetry __attribute__((unused)) = 5.0;
+// The automatic carrier search (bookmarks of several folders and one XPC
+// call) finds nothing on a device without iCloud Drive, however often it is
+// asked. The folder retry above made it run every few seconds of activity.
+static const NSTimeInterval kWQHDCarrierSearchRetry __attribute__((unused)) = 300.0;
 
 #if TARGET_OS_IPHONE && !TARGET_OS_SIMULATOR
 static void wq_hd_set_status(NSString *status)
@@ -651,7 +655,9 @@ static BOOL wq_hd_find_automatic_carrier(NSData **outBM, NSString **outBlob)
         NSData *scope = nil;
         NSString *error = nil;
         if (wq_hd_resolve_bookmark(docsBM, NULL, &scope, 4.0, &error) && scope.length) {
-            (void)wq_hd_consume_scope(scope);
+            // Held like the other extra extensions, so the oldest are
+            // released: consumed and dropped, each search leaked one.
+            wq_hd_hold_extra(wq_hd_consume_scope(scope), @"Mobile Documents bootstrap");
             wq_log(@"hotdog: Mobile Documents bootstrap granted");
         } else {
             wq_log(@"hotdog: Mobile Documents bootstrap failed (%@)", error ?: @"no token");
@@ -700,7 +706,7 @@ static BOOL wq_hd_carrier(NSData **outBM, NSString **outBlob)
         return YES;
     }
     CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
-    if (gHDCarrierSearched && now - gHDLastCarrierAttempt < kWQHDFailureRetry) {
+    if (gHDCarrierSearched && now - gHDLastCarrierAttempt < kWQHDCarrierSearchRetry) {
         [lock unlock];
         return NO;
     }
@@ -777,6 +783,7 @@ void wq_hotdog_reset(void)
     NSRecursiveLock *lock = wq_hd_lock();
     [lock lock];
     gHDConnected = NO;
+    gHDServiceRefused = NO;
     gHDLastConnectFailure = 0;
     gHDLastCarrierAttempt = 0;
     gCarrierBM = nil;
@@ -880,15 +887,17 @@ static BOOL wq_hd_probe_connection(BOOL useLocalProtocol, NSData *selfBM,
         }
     }
     conn.remoteObjectInterface = (NSXPCInterface *)iface;
-    __weak id weakConn = (id)conn;
+    // Compared by address only: a weak reference is already nil when a
+    // connection that lost the race to become the current one is released,
+    // and "nil" was then taken to mean the current one.
+    const void *identity = (__bridge const void *)(id)conn;
     [conn setInterruptionHandler:^{
         wq_log(@"hotdog: VoiceShortcuts XPC interrupted");
     }];
     [conn setInvalidationHandler:^{
-        id strong = weakConn;
         NSRecursiveLock *lock = wq_hd_lock();
         [lock lock];
-        if (!strong || gConnection == strong) {
+        if ((__bridge const void *)gConnection == identity) {
             gProxy = nil;
             gConnection = nil;
             gHDConnected = NO;
@@ -1030,9 +1039,9 @@ static BOOL wq_hd_resolve_bookmark(NSData *bm, NSString **outPath, NSData **outS
     if (!wq_hd_connect(outError)) return NO;
     NSRecursiveLock *lock = wq_hd_lock();
     [lock lock];
-    id<WQHDVoiceShortcuts> proxy = gProxy;
+    id<WQHDXPCConnection> connection = gConnection;
     [lock unlock];
-    if (!proxy) {
+    if (!connection) {
         if (outError) *outError = @"no VoiceShortcuts proxy";
         return NO;
     }
@@ -1043,24 +1052,61 @@ static BOOL wq_hd_resolve_bookmark(NSData *bm, NSString **outPath, NSData **outS
     __block NSError *resolveError = nil;
     __block NSString *kvcError = nil;
     dispatch_semaphore_t sem = dispatch_semaphore_create(0);
-    [proxy resolveBookmarkData:bm completion:^(FPSandboxingURLWrapper *wrapper, NSData *__unused reply, NSError *error) {
-        id w = (id)wrapper;
-        if (w) {
-            @try {
-                scope = [w valueForKey:@"scope"];
-                path = [[w valueForKey:@"url"] path];
-                promiseScope = [w valueForKey:@"promiseScope"];
-                originalScope = [[w valueForKey:@"originalDocumentURLWrapper"] valueForKey:@"scope"];
-            } @catch (NSException *ex) {
-                kvcError = ex.reason;
-            }
-        }
-        if (error) resolveError = error;
+    // A proxy of its own: NSXPC calls either the reply or the proxy's error
+    // handler. The shared proxy's handler belonged to the connection probe,
+    // so a service that died during this call was only noticed by timeout.
+    __block NSError *connectionError = nil;
+    id<WQHDVoiceShortcuts> proxy = [connection remoteObjectProxyWithErrorHandler:^(NSError *error) {
+        connectionError = error;
         dispatch_semaphore_signal(sem);
     }];
-    if (dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(timeout * NSEC_PER_SEC))) != 0) {
-        if (outError) *outError = @"resolveBookmarkData got no reply";
-        wq_log(@"hotdog: resolveBookmarkData got no reply within %.0fs", timeout);
+    @try {
+        [proxy resolveBookmarkData:bm completion:^(FPSandboxingURLWrapper *wrapper, NSData *__unused reply, NSError *error) {
+            id w = (id)wrapper;
+            if (w) {
+                @try {
+                    // Types are checked: the reply comes from another process.
+                    id s = [w valueForKey:@"scope"], u = [w valueForKey:@"url"], p = [w valueForKey:@"promiseScope"];
+                    id o = [[w valueForKey:@"originalDocumentURLWrapper"] valueForKey:@"scope"];
+                    if ([s isKindOfClass:NSData.class]) scope = s;
+                    if ([u isKindOfClass:NSURL.class]) path = [u path];
+                    if ([p isKindOfClass:NSData.class]) promiseScope = p;
+                    if ([o isKindOfClass:NSData.class]) originalScope = o;
+                } @catch (NSException *ex) {
+                    kvcError = ex.reason;
+                }
+            }
+            if (error) resolveError = error;
+            dispatch_semaphore_signal(sem);
+        }];
+    } @catch (NSException *ex) {
+        if (outError) *outError = [NSString stringWithFormat:@"resolveBookmarkData raised: %@", ex.reason ?: ex.name];
+        return NO;
+    }
+    BOOL timedOut = dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(timeout * NSEC_PER_SEC))) != 0;
+    if (timedOut || connectionError) {
+        // The service is gone or not answering. Without this, every folder
+        // waited out the full timeout for each of its three attempts while
+        // the route still counted as working. Drop the connection and let
+        // the connect retry delay make the following grants fail at once.
+        NSString *reason = timedOut ? [NSString stringWithFormat:@"no reply within %.0f s", timeout]
+            : [NSString stringWithFormat:@"%@ %ld", connectionError.domain, (long)connectionError.code];
+        wq_log(@"hotdog: resolveBookmarkData failed (%@); dropping the connection", reason);
+        [lock lock];
+        if ((id)gConnection == (id)connection) {
+            gProxy = nil;
+            gConnection = nil;
+        }
+        gHDConnected = NO;
+        gHDLastConnectFailure = CFAbsoluteTimeGetCurrent();
+        // 4097: the connection was cut off, i.e. the service isn't running.
+        // A timeout alone doesn't say that; the next connection test decides.
+        if ([connectionError.domain isEqualToString:NSCocoaErrorDomain] && connectionError.code == 4097)
+            gHDServiceRefused = YES;
+        [lock unlock];
+        [connection invalidate];
+        wq_hd_set_status([@"connection lost: " stringByAppendingString:reason]);
+        if (outError) *outError = timedOut ? @"resolveBookmarkData got no reply" : reason;
         return NO;
     }
     // The wrapper can carry two more extensions (a promised file, the original
@@ -1292,6 +1338,36 @@ BOOL wq_hotdog_service_refused(void)
     return refused;
 }
 
+WQHotdogServiceState wq_hotdog_probe_service(NSTimeInterval *seconds, NSString **detail)
+{
+    if (seconds) *seconds = 0;
+    if (detail) *detail = nil;
+    wq_hd_load_frameworks();
+    NSData *selfBM = nil;
+    if (!wq_hd_bookmark_for(NSTemporaryDirectory() ?: NSHomeDirectory(), &selfBM, NULL) || !selfBM.length) {
+        if (detail) *detail = @"could not bookmark the app's own folder";
+        return WQHotdogServiceUnknown;
+    }
+    CFAbsoluteTime start = CFAbsoluteTimeGetCurrent();
+    id connection = nil;
+    NSString *error = nil;
+    NSInteger code = 0;
+    // A connection of its own, closed again: the one grants use is untouched.
+    BOOL ok = wq_hd_probe_connection(NO, selfBM, &connection, NULL, &error, &code);
+    // Not after a timeout: a second three-second wait says nothing new.
+    if (!ok && code != -1001) ok = wq_hd_probe_connection(YES, selfBM, &connection, NULL, &error, &code);
+    if (seconds) *seconds = CFAbsoluteTimeGetCurrent() - start;
+    if (ok) {
+        [(id<WQHDXPCConnection>)connection invalidate];
+        return WQHotdogServiceAnswering;
+    }
+    if (detail) *detail = error;
+    if (code == -1001) return WQHotdogServiceNotAnswering;
+    if ([error hasPrefix:@"NSCocoaErrorDomain"] && (code == 4097 || code == 4099)) return WQHotdogServiceNotRunning;
+    if ([error hasPrefix:@"NSPOSIXErrorDomain"] && code == EPERM) return WQHotdogServiceRefusing;
+    return WQHotdogServiceUnknown;
+}
+
 BOOL wq_hotdog_available(void)
 {
     NSRecursiveLock *lock = wq_hd_lock();
@@ -1396,6 +1472,12 @@ BOOL wq_hotdog_entitled(void) { return NO; }
 
 BOOL wq_hotdog_available(void) { return NO; }
 BOOL wq_hotdog_service_refused(void) { return gHDServiceRefused; }
+WQHotdogServiceState wq_hotdog_probe_service(NSTimeInterval *seconds, NSString **detail)
+{
+    if (seconds) *seconds = 0;
+    if (detail) *detail = @"not on a device";
+    return WQHotdogServiceUnknown;
+}
 
 int64_t wq_hotdog_token(NSString *path) { (void)path; return -2; }
 

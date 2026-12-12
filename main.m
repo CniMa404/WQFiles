@@ -3344,7 +3344,9 @@ static NSString *wq_sqlite_set_key(NSString *path)
                 : (error.length ? error
                    : !wq_app_group() && wq_worse_query_supported_os() ? WQLocalized(@"WQ Files has no App Group, so it can't open other apps' folders. Re-sign it with a tool that keeps the App Group (see Signing in the README).")
                    : wq_full_scan_was_declined() ? WQLocalized(@"Not listed yet: this needs a scan of all files. Pull down to start it.")
-                   : wq_hotdog_service_refused() ? WQLocalized(@"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again.")
+                   // Only where hotd0g is the route in use: one failed fallback
+                   // attempt elsewhere must not blame it for a worse_query reason.
+                   : !wq_worse_query_available() && wq_hotdog_service_refused() ? WQLocalized(@"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again.")
                    : WQLocalized(@"Cannot list this folder. Container enumeration failed; see Log."));
             self->_scanStatus = nil;
             self->_lastReloadFinished = NSDate.date.timeIntervalSinceReferenceDate;
@@ -6013,12 +6015,20 @@ static void wq_check_for_update(void (^show)(NSString *version))
     NSDate *last = [defaults objectForKey:kWQUpdateCheckedPref];
     NSString *known = [defaults stringForKey:@"WQUpdateAvailable"];
     NSString *mine = NSBundle.mainBundle.infoDictionary[@"CFBundleShortVersionString"] ?: @"0";
-    if (WQVersionIsNewer(known, mine)) show(known);
-    if ([last isKindOfClass:NSDate.class] && -last.timeIntervalSinceNow < 12 * 3600) return;
+    BOOL knownNewer = WQVersionIsNewer(known, mine);
+    if (knownNewer) show(known);
+    // The banner names a version. While it is up, ask again each time the
+    // start screen loads (five minutes apart at most, which is how long
+    // GitHub's own cache holds the file): a newer release may be out, and
+    // the banner would go on naming the one found last time.
+    NSTimeInterval interval = knownNewer ? 5 * 60 : 12 * 3600;
+    if ([last isKindOfClass:NSDate.class] && -last.timeIntervalSinceNow < interval) return;
     NSURLSessionConfiguration *config = NSURLSessionConfiguration.ephemeralSessionConfiguration;
     config.timeoutIntervalForRequest = 15;
     config.HTTPCookieStorage = nil;
     NSURL *url = [NSURL URLWithString:@"https://raw.githubusercontent.com/kolbicz/WQFiles/main/source.json"];
+    config.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData;   // never an answer kept from before
+    config.URLCache = nil;
     NSURLSession *session = [NSURLSession sessionWithConfiguration:config];
     [[session dataTaskWithURL:url completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
         NSInteger status = [response isKindOfClass:NSHTTPURLResponse.class] ? ((NSHTTPURLResponse *)response).statusCode : 0;

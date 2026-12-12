@@ -87,6 +87,22 @@ for name, text in (("main.m", main), ("WQApps.m", apps)):
         raise AssertionError(f"{name} sets a table background view directly; use wq_set_table_empty_state")
 require(main, "BOOL ownBack = left.count == 1 && left.firstObject.tag == kWQBackActionItemTag;",
         "iOS 15: Home is added next to an editor's own Back button")
+hotdog = (ROOT / "WQHotdog.m").read_text()
+launch_services = (ROOT / "WQLaunchServices.m").read_text()
+# The update banner names a version: with one known, the check runs again
+# after minutes, not half a day, and never from a cached answer.
+require(main, "NSTimeInterval interval = knownNewer ? 5 * 60 : 12 * 3600;", "a shown update banner is refreshed soon")
+require(main, "config.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData;", "the update check bypasses caches")
+# hotd0g: a lost or silent service ends the connection instead of costing a
+# timeout per folder, and a stale connection cannot clear the current one.
+require(hotdog, "id<WQHDVoiceShortcuts> proxy = [connection remoteObjectProxyWithErrorHandler:", "each resolve has its own error handler")
+require(hotdog, "gHDLastConnectFailure = CFAbsoluteTimeGetCurrent();\n        // 4097", "a failed resolve drops the connection")
+require(hotdog, "if ((__bridge const void *)gConnection == identity) {", "invalidation only clears its own connection")
+require(hotdog, "wq_hd_hold_extra(wq_hd_consume_scope(scope), @\"Mobile Documents bootstrap\");", "the bootstrap extension is not leaked")
+require(hotdog, "now - gHDLastCarrierAttempt < kWQHDCarrierSearchRetry", "the automatic carrier search is not repeated every few seconds")
+require(access, "for (NSNumber *handle in gGrants.allValues) wq_release_handle(handle.longLongValue);", "changing the route drops cached grants")
+require(main, ": !wq_worse_query_available() && wq_hotdog_service_refused() ? WQLocalized(", "the restart hint only shows where hotd0g is in use")
+require(launch_services, "if (searched) *searched = bestPath != nil || searchedDaemons;", "a store search that found nothing is not repeated at once")
 require(main, "shouldSelectViewController:(UIViewController *)viewController",
         "re-tapping a tab asks before leaving an editor with unsaved changes")
 require(main, "self.delegate = self;\n    self.tabBar.tintColor", "the tab controller is its own delegate")

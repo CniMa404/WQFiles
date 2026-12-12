@@ -200,10 +200,11 @@ static NSString *wq_find_ls_store(BOOL *searched)
     // folders directly (no full id scan). lsd rewrites the store on installs
     // and updates; looking at its Caches folder now gives names on the first
     // launch instead of after a multi-hour scan.
+    BOOL searchedDaemons = NO;
     if (!wq_ls_test_daemon_search && !wq_worse_query_available()) {
         NSArray<NSString *> *daemons = wq_enumerate(@"/private/var/mobile/Containers/Data/InternalDaemon", 0, nil, nil);
         if (daemons) {
-            if (searched) *searched = YES;
+            searchedDaemons = YES;
             for (NSString *container in daemons) {
                 NSString *caches = [container stringByAppendingPathComponent:@"Library/Caches"];
                 NSArray<NSString *> *items = wq_list(caches, NULL);
@@ -219,7 +220,10 @@ static NSString *wq_find_ls_store(BOOL *searched)
     // first); the database is found by the container scan among the newest
     // ids and remembered, so names only use the remembered location.
     if (!wq_ls_test_daemon_search) {
-        if (searched) *searched = bestPath != nil;
+        // A search that ran and found nothing counts as searched: reporting
+        // it as "not searched" repeated the whole search every 32 seconds on
+        // a device that has no readable store (iOS 15).
+        if (searched) *searched = bestPath != nil || searchedDaemons;
         return bestPath;
     }
     NSArray *daemons = wq_enumerate(@"/private/var/mobile/Containers/Data/InternalDaemon", 0, nil, nil);

@@ -83,8 +83,23 @@ BOOL wq_hotdog_set_carrier_url(NSURL *url);
 BOOL wq_hotdog_has_carrier(void);
 
 // Forget the connection/carrier caches: the next call connects and looks for
-// a carrier again. Used by the Settings diagnostics and after a picker result.
+// a carrier again. Called when the Access Route changes.
 void wq_hotdog_reset(void);
+
+// Whether the Siri Shortcuts service (siriactionsd), which hotd0g goes
+// through, answers right now. An app can't list processes on iOS, so "is it
+// running" is asked the only way there is: one harmless request (resolving a
+// bookmark of WQ Files' own temporary folder) on a connection of its own.
+typedef NS_ENUM(NSInteger, WQHotdogServiceState) {
+    WQHotdogServiceAnswering,      // replied
+    WQHotdogServiceNotRunning,     // the connection was cut off or is invalid (4097, 4099)
+    WQHotdogServiceNotAnswering,   // no reply in time: running or not, it is stuck
+    WQHotdogServiceRefusing,       // replied with a refusal (EPERM): stuck until the device restarts
+    WQHotdogServiceUnknown,        // anything else; see *detail
+};
+// Blocks for up to a few seconds: never on the main thread. *seconds gets how
+// long the answer took, *detail the error text when it is not Answering.
+WQHotdogServiceState wq_hotdog_probe_service(NSTimeInterval *_Nullable seconds, NSString *_Nullable *_Nullable detail);
 
 NS_ASSUME_NONNULL_END
 

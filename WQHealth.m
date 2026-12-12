@@ -108,6 +108,22 @@ NSArray<WQHealthCheck *> *wq_health_run(void (^stage)(NSString *))
                : hotdogInstead ? WQLocalized(@"Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group.")
                              : WQLocalized(@"Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group.")) ];
 
+    // Where hotd0g is the route in use, say in the Log whether its service
+    // answers: "not running", "stuck" and "refusing" need different advice,
+    // and a Log someone sends in should tell them apart.
+    if (hotdogInstead || !worseQueryOS) {
+        NSTimeInterval took = 0;
+        NSString *why = nil;
+        WQHotdogServiceState service = wq_hotdog_probe_service(&took, &why);
+        NSString *state = service == WQHotdogServiceAnswering ? [NSString stringWithFormat:@"answering (%.2f s)", took]
+            : service == WQHotdogServiceNotRunning ? @"not running (the connection was cut off)"
+            : service == WQHotdogServiceNotAnswering ? [NSString stringWithFormat:@"not answering (no reply in %.0f s)", took]
+            : service == WQHotdogServiceRefusing ? @"refusing requests (stuck until the device restarts)"
+            : @"state unknown";
+        wq_log(@"health: Siri Shortcuts service (siriactionsd): %@%@", state,
+               why.length && service != WQHotdogServiceAnswering ? [NSString stringWithFormat:@" [%@]", why] : @"");
+    }
+
     // 2. Other apps' folders.
     if (stage) stage(WQLocalized(@"Finding other apps' folders…"));
     NSString *home = [NSHomeDirectory() stringByResolvingSymlinksInPath];
