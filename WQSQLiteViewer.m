@@ -31,6 +31,7 @@ static long long wq_sqlite_total_changes(sqlite3 *db)
     return sqlite3_total_changes(db);
 }
 
+static const NSUInteger kWQSQLiteResultBudget = 8 * 1024 * 1024;
 static const NSUInteger kWQSQLitePage = 100;
 static const NSUInteger kWQSQLiteQueryLimit = 1000;
 
@@ -469,7 +470,8 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     BOOL _deletesAreLocal;          // no triggers or foreign keys: deleting affects only its own row
     NSUInteger _generation;
     NSUInteger _loadEpoch;            // bumps when the shown rows are thrown away
-    BOOL _loading, _done;
+    BOOL _loading, _done, _budgetReached;
+    NSUInteger _resultCost;
     NSString *_error;
     NSMutableArray<NSString *> *_exportDirs;
     BOOL _exporting;
@@ -510,6 +512,8 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     [_types removeAllObjects];
     [_rowids removeAllObjects];
     _done = NO;
+    _resultCost = 0;
+    _budgetReached = NO;
     _error = nil;
     _columns = nil;
     [self.tableView reloadData];
@@ -548,6 +552,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     if (_loading || _done) return;
     _loading = YES;
     NSUInteger offset = _rows.count;
+    NSUInteger previousCost = _resultCost;
     NSUInteger page = _limit ? _limit : kWQSQLitePage;
     WQSQLiteSnapshot *snapshot = _snapshot;
     NSString *table = _table, *knownAlias = _alias;
@@ -576,6 +581,8 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
         // tables page with LIMIT/OFFSET; a query (which may be a PRAGMA or
         // EXPLAIN, and can't be wrapped) runs as typed and stops after
         // `limit` rows.
+        NSUInteger resultCost = previousCost;
+        BOOL budgetReached = NO;
         NSString *after = offset && lastRowid ? [NSString stringWithFormat:@" WHERE %@ > %lld", alias, lastRowid.longLongValue] : @"";
         NSString *sql = limit ? baseSQL
             : alias && (!offset || lastRowid)
@@ -598,6 +605,20 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
             for (int i = first; i < count; i++) [columns addObject:WQSQLiteString(sqlite3_column_name(stmt, i))];
             int rc = SQLITE_DONE;
             while (rows.count < page && (rc = sqlite3_step(stmt)) == SQLITE_ROW) {
+                // Results without a rowid keep full values for detail. Reserve
+                // space before decoding, across pages, and admit whole rows.
+                if (!alias) {
+                    NSUInteger remaining = kWQSQLiteResultBudget - resultCost;
+                    NSUInteger cost = 64;
+                    for (int i = first; i < count && cost <= remaining; i++) {
+                        int type = sqlite3_column_type(stmt, i);
+                        NSUInteger bytes = (NSUInteger)sqlite3_column_bytes(stmt, i);
+                        // UTF-16 text, bounded blob hex, plus per-cell bookkeeping.
+                        cost += 128 + (type == SQLITE_BLOB ? 6 * MIN(bytes, (NSUInteger)512) : 2 * bytes);
+                    }
+                    if (cost > remaining) { budgetReached = YES; break; }
+                    resultCost += cost;
+                }
                 NSMutableArray *values = [NSMutableArray arrayWithCapacity:(NSUInteger)count];
                 NSMutableArray *kinds = [NSMutableArray arrayWithCapacity:(NSUInteger)count];
                 for (int i = first; i < count; i++) {
@@ -612,7 +633,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
                 [types addObject:kinds];
                 if (alias) [rowids addObject:@(sqlite3_column_int64(stmt, 0))];
             }
-            if (rows.count < page && rc != SQLITE_DONE) error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
+            if (!budgetReached && rows.count < page && rc != SQLITE_DONE) error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
         }
         sqlite3_finalize(stmt);
         dispatch_async(dispatch_get_main_queue(), ^{
@@ -625,6 +646,8 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
             self->_alias = alias;
             self->_aliasResolved = YES;
             if (error) { self->_error = error; self->_done = YES; [self.tableView reloadData]; return; }
+            self->_resultCost = resultCost;
+            self->_budgetReached = budgetReached;
             if (!self->_columns) self->_columns = columns;
             [self->_rows addObjectsFromArray:rows];
             [self->_types addObjectsFromArray:types];
@@ -644,7 +667,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
 {
     if (_error || !_columns) return nil;
     NSString *more = _done ? @"" : @"+";
-    if (_limit && _rows.count >= _limit) more = WQLocalizedFormat(@" (first %lu)", (unsigned long)_limit);
+    if (_budgetReached || (_limit && _rows.count >= _limit)) more = WQLocalizedFormat(@" (first %lu)", (unsigned long)_limit);
     return WQLocalizedFormat(@"%lu%@ rows · %lu columns", (unsigned long)_rows.count, more, (unsigned long)_columns.count);
 }
 
@@ -654,7 +677,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
         ?: [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"row"];
     UIListContentConfiguration *c = cell.defaultContentConfiguration;
     if (_error || !_rows.count) {
-        c.text = _error ?: WQLocalized(@"No rows");
+        c.text = _error ?: (_budgetReached ? WQLocalized(@"Value too large") : WQLocalized(@"No rows"));
         c.textProperties.color = _error ? UIColor.systemRedColor : UIColor.secondaryLabelColor;
         c.textProperties.numberOfLines = 0;
         cell.contentConfiguration = c;
