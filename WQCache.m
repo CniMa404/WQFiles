@@ -779,7 +779,34 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     UIBarButtonItem *select = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Select")
                                                                 menu:[UIMenu menuWithChildren:@[all, invert, none, large]]];
     select.enabled = visible.count > 0 || n > 0;
-    self.navigationItem.rightBarButtonItems = @[clean, select];
+    NSMutableArray<UIBarButtonItem *> *bar = [NSMutableArray arrayWithObjects:clean, select, nil];
+    // ⋯ → Delete Crash Logs, on their own and without touching the selection.
+    // Only when the row is fully readable and holds something: a limited row
+    // (a folder that didn't open) has nothing this could delete for sure.
+    WQCacheItem *crash = self.cleanableCrashLogs;
+    if (crash && !_cleanRequiresRescan) {
+        UIAction *deleteLogs = [UIAction actionWithTitle:WQLocalizedNullable(@"Delete Crash Logs") image:[UIImage systemImageNamed:@"trash"]
+                                              identifier:nil handler:^(UIAction *__unused a) { [weakSelf confirmCleanItems:@[crash]]; }];
+        deleteLogs.subtitle = wq_size_text(crash.bytes);
+        deleteLogs.attributes = UIMenuElementAttributesDestructive;
+        NSString *root = crash.targets.firstObject;
+        UIAction *show = [UIAction actionWithTitle:WQLocalizedNullable(@"Show Crash Logs in File Browser") image:[UIImage systemImageNamed:@"folder"]
+                                        identifier:nil handler:^(UIAction *__unused a) { [weakSelf openFolder:root title:WQLocalizedNullable(@"Crash Logs")]; }];
+        UIBarButtonItem *more = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"ellipsis.circle"]
+                                                                  menu:[UIMenu menuWithChildren:@[deleteLogs, show]]];
+        more.accessibilityLabel = WQLocalized(@"More");
+        [bar addObject:more];
+    }
+    self.navigationItem.rightBarButtonItems = bar;
+}
+
+// The Crash Logs row, when it can be cleaned on its own: every folder opened
+// and measured, and there is something in them.
+- (WQCacheItem *)cleanableCrashLogs
+{
+    for (WQCacheItem *item in _items)
+        if (item.crashLogs && !item.limited && item.cacheKnown && item.bytes > 0 && item.targets.count) return item;
+    return nil;
 }
 
 // Pull to refresh: rescan the containers instead of reusing the shared scan,
@@ -1364,26 +1391,44 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
 {
     if (wq_refuse_if_deleting_off(self)) return;
     NSMutableArray<WQCacheItem *> *selected = [NSMutableArray new];
+    for (WQCacheItem *item in _items) if (item.selected) [selected addObject:item];
+    [self confirmCleanItems:selected];
+}
+
+- (void)confirmCleanItems:(NSArray<WQCacheItem *> *)selected
+{
+    if (wq_refuse_if_deleting_off(self) || !selected.count || _scanning || _cleaning) return;
     unsigned long long sel = 0;
-    for (WQCacheItem *item in _items) {
-        if (!item.selected) continue;
-        [selected addObject:item];
-        sel += item.bytes;
+    for (WQCacheItem *item in selected) sel += item.bytes;
+    if (selected.count == 1 && selected.firstObject.crashLogs) {
+        UIAlertController *alert = wq_alert_controller(@"Delete Crash Logs",
+            WQVerbatim([NSString stringWithFormat:@"%@\n\n%@", wq_size_text(sel), WQLocalized(@"Deletes selected Crash Logs. This cannot be undone. No backup is kept.")]),
+            UIAlertControllerStyleAlert);
+        [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
+        [alert addAction:wq_alert_action(@"Delete", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
+            [self cleanItems:selected];
+        })];
+        [self presentViewController:alert animated:YES completion:nil];
+        return;
     }
-    if (!selected.count) return;
     NSString *msg = WQLocalizedFormat(@"%@, about %@? This cannot be undone. Close the selected apps first; you can stop between items.", WQCacheConfirmationScope(selected), wq_size_text(sel));
     UIAlertController *alert = wq_alert_controller(@"Clean caches?", msg, UIAlertControllerStyleAlert);
     [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
     [alert addAction:wq_alert_action(@"Clean", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
-        [self clean];
+        [self cleanItems:selected];
     })];
     [self presentViewController:alert animated:YES completion:nil];
 }
 
 - (void)clean
 {
-    if (_scanning || _cleaning) return;
-    NSArray<WQCacheItem *> *selected = [_items filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"selected == YES"]];
+    [self cleanItems:[_items filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"selected == YES"]]];
+}
+
+// Cleans exactly these rows (the selection, or Crash Logs from the ⋯ menu).
+- (void)cleanItems:(NSArray<WQCacheItem *> *)selected
+{
+    if (_scanning || _cleaning || !selected.count) return;
     WQScanCancellation *cancellation = [WQScanCancellation new];
     _cleanCancellation = cancellation;
     _cleaning = YES;
