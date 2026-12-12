@@ -2048,6 +2048,9 @@ static void wq_open_custom_inspector(UIViewController *host, NSString *path, UIV
 @implementation WQDirViewController {
     NSString *_path;
     NSArray<WQItem *> *_all;     // everything in the folder
+    NSArray<WQItem *> *_sortedAll;   // _all in display order; nil when the order has to be worked out again
+    NSInteger _sortedBy;             // the sort settings _sortedAll was made with
+    BOOL _countingForDelete;     // a folder is being counted for the Delete question
     // Per listing, not per tap, cell or keystroke: both read the disk.
     NSArray<NSString *> *_backupUnitPaths;   // deletable backup units among _items
     NSArray<WQItem *> *_backupUnitsFor;      // the _items they were computed for
@@ -2443,7 +2446,17 @@ static void wq_dismiss_hud(UIAlertController *hud, void (^finish)(void))
 
 - (void)applyFilter
 {
-    NSArray<WQItem *> *shown = _all ?: @[];
+    // Sorted once per listing or sort change, then only filtered: filtering
+    // keeps the order, so typing in the search field no longer sorts a
+    // folder of tens of thousands of items on every keystroke.
+    // The sort settings are shared by every folder screen: one that is still
+    // open underneath has to notice a change made in another.
+    NSInteger sortedBy = (NSInteger)wq_sort_key() * 4 + (wq_sort_ascending() ? 2 : 0) + (wq_folders_first() ? 1 : 0);
+    if (!_sortedAll || sortedBy != _sortedBy) {
+        _sortedAll = wq_sorted_items(_all ?: @[], wq_is_app_backup_folder(_path));
+        _sortedBy = sortedBy;
+    }
+    NSArray<WQItem *> *shown = _sortedAll;
     NSInteger filter = self.containerFilter;
     if (filter) {
         NSSet *backedUp = _backedUpIDs;
@@ -2473,7 +2486,7 @@ static void wq_dismiss_hud(UIAlertController *hud, void (^finish)(void))
             return NO;
         }]];
     }
-    _items = wq_sorted_items(shown, wq_is_app_backup_folder(_path));
+    _items = shown;
     // Alphabet sidebar: only for longer lists sorted by name.
     NSMutableArray *titles = [NSMutableArray new];
     NSMutableDictionary *rows = [NSMutableDictionary new];
@@ -2553,6 +2566,7 @@ static void wq_dismiss_hud(UIAlertController *hud, void (^finish)(void))
 
 - (void)resortAfterChange
 {
+    _sortedAll = nil;   // the order changed (sort setting, or folder sizes arrived)
     [self applyFilter];
     [self.tableView reloadData];
     [self.tableView reloadSectionIndexTitles];
@@ -2698,15 +2712,20 @@ static void wq_dismiss_hud(UIAlertController *hud, void (^finish)(void))
     UIBarButtonItem *flex = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
     if (_selectingFiles) {
         BOOL any = _selectedFiles.count > 0;
-        UIBarButtonItem *move = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Move") style:UIBarButtonItemStylePlain
-                                                                target:self action:@selector(moveSelectedFiles)];
-        UIBarButtonItem *zip = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Compress") style:UIBarButtonItemStylePlain
-                                                               target:self action:@selector(compressSelectedFiles)];
-        UIBarButtonItem *del = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Delete") style:UIBarButtonItemStylePlain
-                                                               target:self action:@selector(deleteSelectedFiles)];
+        // Icons, as in the Files app: with text, long translations (Spanish
+        // "Mover · Renombrar · Comprimir") pushed Delete off the screen. The
+        // titles stay as VoiceOver labels.
+        UIBarButtonItem *(^tool)(NSString *, NSString *, SEL) = ^UIBarButtonItem *(NSString *symbol, NSString *title, SEL action) {
+            UIBarButtonItem *item = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:symbol]
+                                                                     style:UIBarButtonItemStylePlain target:self action:action];
+            item.accessibilityLabel = title;
+            return item;
+        };
+        UIBarButtonItem *move = tool(@"folder", WQLocalizedNullable(@"Move"), @selector(moveSelectedFiles));
+        UIBarButtonItem *zip = tool(@"doc.zipper", WQLocalizedNullable(@"Compress"), @selector(compressSelectedFiles));
+        UIBarButtonItem *del = tool(@"trash", WQLocalizedNullable(@"Delete"), @selector(deleteSelectedFiles));
         del.tintColor = UIColor.systemRedColor;
-        UIBarButtonItem *rename = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Rename") style:UIBarButtonItemStylePlain
-                                                                  target:self action:@selector(renameSelectedFile)];
+        UIBarButtonItem *rename = tool(@"pencil", WQLocalizedNullable(@"Rename"), @selector(renameSelectedFile));
         move.enabled = zip.enabled = del.enabled = any;
         rename.enabled = _selectedFiles.count == 1;   // issue #41
         self.toolbarItems = wq_deleting_allowed() ? @[move, flex, rename, flex, zip, flex, del] : @[move, flex, rename, flex, zip];
@@ -3337,6 +3356,7 @@ static NSString *wq_sqlite_set_key(NSString *path)
                 return;
             }
             self->_all = items;
+            self->_sortedAll = nil;
             self->_backedUpIDs = nil;   // read again with the new listing
             self->_allEnumerated = haveFullPaths;
             [self applyFilter];
@@ -3968,7 +3988,17 @@ static NSString *wq_sqlite_set_key(NSString *path)
             return;
         }
     }
-    dispatch_async(wq_io(), ^{
+    // Counting only reads. On the shared I/O queue a large folder held up
+    // every file open and tap until it was counted, with nothing to see, and
+    // a second Delete queued a second count.
+    if (_countingForDelete) return;
+    _countingForDelete = YES;
+    static dispatch_queue_t countQueue;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        countQueue = dispatch_queue_create("wqfiles.delete-count", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INITIATED, 0));
+    });
+    dispatch_async(countQueue, ^{
         static const NSUInteger kLimit = 1000000;
         WQTreeCount total = { 0, 0, 0, WQTreeCountExact };
         for (NSString *path in paths) {
@@ -3978,6 +4008,14 @@ static NSString *wq_sqlite_set_key(NSString *path)
             total.state = MAX(total.state, count.state);   // Unreadable outranks Limited
         }
         dispatch_async(dispatch_get_main_queue(), ^{
+            self->_countingForDelete = NO;
+            // The question belongs to the folder it was asked in: not shown
+            // once the user has moved on (it would be refused anyway).
+            if (!self.view.window || self.presentedViewController ||
+                (self.navigationController && self.navigationController.topViewController != self)) {
+                wq_log(@"delete: the question for %lu item(s) was not asked; the folder is no longer in front", (unsigned long)paths.count);
+                return;
+            }
             NSString *title = paths.count == 1 ? WQLocalizedFormat(@"Delete “%@”?", paths.firstObject.lastPathComponent)
                                                : WQLocalizedFormat(@"Delete %lu items?", (unsigned long)paths.count);
             NSMutableString *message = [WQLocalizedFormat(@"%lu files (%@) in total, including everything in the folders. Each file is copied to Backups first and can be restored from Recently Deleted.",

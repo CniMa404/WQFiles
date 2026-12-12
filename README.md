@@ -436,7 +436,7 @@ builds a shortcut that cleans the apps you choose, by tap or every night.
 | Clean All App Caches | nothing (every app and extension) | bytes freed |
 | Back Up App Data | bundle ID of an app | the backup folder |
 | Back Up App Group | identifier of an App Group | the backup folder |
-| List App Backups | bundle ID of an app, or identifier of an App Group | the backup folders, newest first |
+| List App Backups | bundle ID of an app, or identifier of an App Group | the backup folders that Restore App Backup takes, newest first |
 | Restore App Backup | a backup folder | the data folder |
 
 - **Paths** are full paths, as **Copy Path** in the file browser gives them.

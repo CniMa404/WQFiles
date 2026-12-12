@@ -6,6 +6,7 @@
 #import "WQSQLiteSave.h"
 #import "WQSQLiteSupport.h"
 #import "WQAccess.h"
+#import "WQAccessSafety.h"
 #import "WQLocalization.h"
 #include <sys/stat.h>
 #include <unistd.h>
@@ -96,6 +97,10 @@ static BOOL wq_sqlite_fail(NSString **error, NSString *text)
 // the original database when the target app opens it.
 static BOOL wq_sqlite_install(sqlite3 *source, NSString *original, NSString **error)
 {
+    // "/var/…" is a link to "/private/var/…", and SQLITE_OPEN_NOFOLLOW refuses
+    // any link in the path: a database reached through the short form (Go to
+    // Path strips "/private") could be edited but never saved.
+    original = WQCanonicalVarPath(original);
     // SQLite may need to create or open its journal and sidecars itself.
     wq_grant(original.stringByDeletingLastPathComponent);
     sqlite3 *destination = NULL;
@@ -191,6 +196,9 @@ BOOL wq_sqlite_save(sqlite3 *copyDB, NSString *original, NSDictionary *state,
     NSString *writeError = nil;
     if (![wq_sqlite_source_state(original) isEqualToDictionary:state]) {
         [fm removeItemAtPath:dir error:nil];
+        // Nothing was written, so the copy just made of the previous
+        // database is not needed: every refused Save left one in Backups.
+        if (unit) wq_delete_backup(unit, NULL);
         return wq_sqlite_fail(error, WQLocalized(@"The app changed the database since it was opened here. Saving would overwrite those changes: discard yours, close the app and open the database again."));
     }
     BOOL installed = wq_sqlite_install(copyDB, original, &writeError);

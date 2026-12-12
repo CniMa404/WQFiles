@@ -122,6 +122,29 @@ require((ROOT / "WQInspector.m").read_text(), "wq_inspector_plain(plist, 0, &bud
 require(ui, "wq_alert_not_shown(title, message,", "a message that cannot be shown goes to the Log")
 require(main, "- (void)placeFavorites", "Favorites can be placed at the top of the start screen")
 require(main, "CGFloat bottom = wq_content_bottom_inset(self);", "the bottom inset follows the tab bar")
+# Second batch of review fixes.
+require(access, "wq_grants_make_room();\n            gGrants[key] = @(handle);", "a grant is only evicted when a new one is stored")
+if access.count("wq_grants_make_room();") < 2:
+    raise AssertionError("every stored grant makes room first")
+require(access, "if (!ok && wq_error_is_refusal(copyError) && wq_grant(src) &&", "a failed copy is retried only after a refusal")
+require(access, "if (count.regular + count.other + folders >= limit) { limited = YES; break; }", "folders count toward the tree count limit")
+require(access, "if (fchflags(parent, parentStat.st_flags) != 0)", "a folder's lock flags are put back after a purge")
+require(access, "rc = fchmod(item, wanted);", "permissions are changed through the checked descriptor")
+require(access, "NSMutableData *scratch = [NSMutableData dataWithLength:kWQMeasureBufferSize];", "one measure buffer per walk")
+require(apps, "else [self refreshBackups];", "a backup-only action does not rescan every container")
+require(apps, "if ([backup[@\"reason\"] isEqual:kBackupReasonBeforeRestore]) continue;", "List App Backups leaves out before-restore copies")
+if "wq_backup_listing(backup);\n    BOOL group" in apps:
+    raise AssertionError("Compare must read the backup's files, not its recorded list")
+require(main, "if (!_sortedAll || sortedBy != _sortedBy) {", "a folder is sorted once, not per search keystroke")
+require(main, "dispatch_async(countQueue, ^{", "the Delete count does not run on the shared I/O queue")
+syntax = (ROOT / "WQSyntax.m").read_text()
+if "^\\\\s*" in syntax:
+    raise AssertionError("WQSyntax.m: a line-start rule with \\s* runs over line breaks (quadratic on blank lines)")
+require(syntax, "options:NSMatchingReportProgress", "highlighting can be cancelled between matches")
+sqlite_save = (ROOT / "WQSQLiteSave.m").read_text()
+require(sqlite_save, "original = WQCanonicalVarPath(original);", "a database reached through /var can be saved")
+require(webserver, "[_addresses countForObject:address] >= kWQWebMaxPerAddress", "one address cannot take every connection")
+require(webserver, "gone = WQWebClientGone(fd);", "a ZIP stops when the browser has left")
 require(main, "shouldSelectViewController:(UIViewController *)viewController",
         "re-tapping a tab asks before leaving an editor with unsaved changes")
 require(main, "self.delegate = self;\n    self.tabBar.tintColor", "the tab controller is its own delegate")
