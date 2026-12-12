@@ -4,6 +4,7 @@
 //
 
 #import "WQSQLiteSave.h"
+#import "WQSQLiteSupport.h"
 #import "WQAccess.h"
 #import "WQLocalization.h"
 #include <sys/stat.h>
@@ -41,13 +42,13 @@ static BOOL wq_sqlite_pragma_ints(sqlite3 *db, const char *sql, long long *value
 static NSString *wq_sqlite_quick_check(sqlite3 *db)
 {
     sqlite3_stmt *stmt = NULL;
-    if (sqlite3_prepare_v2(db, "PRAGMA quick_check", -1, &stmt, NULL) != SQLITE_OK) return @(sqlite3_errmsg(db));
+    if (sqlite3_prepare_v2(db, "PRAGMA quick_check", -1, &stmt, NULL) != SQLITE_OK) return WQSQLiteString(sqlite3_errmsg(db));
     NSString *result = nil;
     if (sqlite3_step(stmt) == SQLITE_ROW) {
         const unsigned char *text = sqlite3_column_text(stmt, 0);
-        result = text ? @((const char *)text) : @"?";
+        result = text ? WQSQLiteString((const char *)text) : @"?";
     } else {
-        result = @(sqlite3_errmsg(db));
+        result = WQSQLiteString(sqlite3_errmsg(db));
     }
     sqlite3_finalize(stmt);
     return [result isEqualToString:@"ok"] ? nil : result;
@@ -71,7 +72,7 @@ static BOOL wq_sqlite_logical_copy(NSString *main, NSString *wal, NSString *dest
     NSString *problem = nil;
     if (ok && wal && (!wq_sqlite_pragma_ints(db, "PRAGMA wal_checkpoint(TRUNCATE)", ckpt, 3) || ckpt[0] != 0)) ok = NO;
     if (ok && (problem = wq_sqlite_quick_check(db))) ok = NO;
-    if (!ok) *error = problem ?: (db ? @(sqlite3_errmsg(db)) : @"?");
+    if (!ok) *error = problem ?: (db ? WQSQLiteString(sqlite3_errmsg(db)) : @"?");
     if (sqlite3_close(db) != SQLITE_OK && ok) { ok = NO; *error = @"close"; }
     // The checkpoint emptied the -wal; the main file now holds every row.
     if (ok && wal && (wq_sqlite_side_exists(destWAL, &(struct stat){0}) &&
@@ -124,7 +125,7 @@ static BOOL wq_sqlite_install(sqlite3 *source, NSString *original, NSString **er
         }
     }
     if (rc != SQLITE_OK && error)
-        *error = destination ? @(sqlite3_errmsg(destination)) : @(sqlite3_errstr(rc));
+        *error = destination ? WQSQLiteString(sqlite3_errmsg(destination)) : WQSQLiteString(sqlite3_errstr(rc));
     sqlite3_close(destination);
     return rc == SQLITE_OK;
 }
@@ -148,7 +149,7 @@ BOOL wq_sqlite_save(sqlite3 *copyDB, NSString *original, NSDictionary *state,
     // Everything into the copy's main file, then make sure it's sound.
     long long ckpt[3] = {0, 0, 0};
     if (!wq_sqlite_pragma_ints(copyDB, "PRAGMA wal_checkpoint(TRUNCATE)", ckpt, 3) || ckpt[0] != 0)
-        return wq_sqlite_fail(error, WQLocalizedFormat(@"The copy could not be prepared for saving (%@).", @(sqlite3_errmsg(copyDB))));
+        return wq_sqlite_fail(error, WQLocalizedFormat(@"The copy could not be prepared for saving (%@).", WQSQLiteString(sqlite3_errmsg(copyDB))));
     NSString *problem = wq_sqlite_quick_check(copyDB);
     if (problem)
         return wq_sqlite_fail(error, WQLocalizedFormat(@"The edited copy failed SQLite's integrity check, so nothing was saved: %@", problem));

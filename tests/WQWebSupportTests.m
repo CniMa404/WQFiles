@@ -14,6 +14,9 @@ int main(void)
 {
     @autoreleasepool {
         // Paths.
+        check(WQWebAuthLockout(0) == 0 && WQWebAuthLockout(7) == 0, @"the first wrong passwords cost nothing more");
+        check(WQWebAuthLockout(8) == 15 && WQWebAuthLockout(9) == 30 && WQWebAuthLockout(12) == 240, @"then the wait doubles");
+        check(WQWebAuthLockout(14) == 600 && WQWebAuthLockout(100000) == 600, @"and stops at ten minutes");
         check([WQWebPathComponents(@"Documents/a%20b.txt") isEqualToArray:(@[@"Documents", @"a b.txt"])], @"percent-encoding is decoded");
         check([WQWebPathComponents(@"") isEqualToArray:@[]] && [WQWebPathComponents(@"//a///b/") isEqualToArray:(@[@"a", @"b"])],
               @"empty parts are dropped");

@@ -49,6 +49,11 @@ UIView *wq_empty_state_view(NSString *_Nullable symbol, NSString *_Nullable titl
 // iOS 15 has no backAction: wq_set_back_action puts its own Back button on
 // the left, marked with this tag so the Home button can be added next to it.
 static const NSInteger kWQBackActionItemTag = 0x4241434b;   // "BACK"
+// How much a scrolling screen has to leave free at its bottom so the last
+// item clears the tab bar: the part of the bar that the safe area doesn't
+// already account for, plus a little air. A bar at the top (iPad) or no bar
+// (classic design) needs only the air; a fixed inset left a wide empty band.
+CGFloat wq_content_bottom_inset(UIViewController *vc);
 void wq_set_table_empty_state(UITableView *table, NSString *_Nullable symbol, NSString *_Nullable title, NSString *_Nullable subtitle);
 UIAlertAction *wq_alert_action(NSString *title, UIAlertActionStyle style, void (^_Nullable handler)(UIAlertAction *));
 NSString *wq_size_text(unsigned long long size);

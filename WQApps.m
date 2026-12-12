@@ -519,6 +519,7 @@ static const NSUInteger kWQCompareShown = 300;
     NSDictionary *_shownScanResult;
     BOOL _resumeScan;
     BOOL _refreshingBackups;
+    BOOL _mutating;   // busy with something other than the scan; see setBusy
     NSString *_listNote;   // what the navigation prompt would say, where the tab bar covers it
 
     NSArray<WQAppItem *> *_apps;
@@ -1601,7 +1602,7 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
     }
     _scanning = _scanTask.running;
     _fraction = _scanning && !_scanTask.paused ? _scanTask.fraction : -1;
-    _status = _scanning ? (_scanTask.paused ? WQLocalized(@"Scan paused") :
+    if (!_mutating) _status = _scanning ? (_scanTask.paused ? WQLocalized(@"Scan paused") :
         (_scanTask.status.length ? WQLocalized(_scanTask.status) : WQLocalized(@"Scan queued; previous results kept"))) :
         (_scanTask.status.length ? WQLocalized(_scanTask.status) : ([result[@"note"] isKindOfClass:NSString.class] ? result[@"note"] : nil));
     NSString *prompt = nil;
@@ -1609,7 +1610,7 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
         NSString *date = [NSDateFormatter localizedStringFromDate:_scanTask.finishedAt dateStyle:NSDateFormatterShortStyle timeStyle:NSDateFormatterShortStyle];
         prompt = WQLocalizedFormat(@"Last scanned %@ · Pull to refresh", date);
     }
-    _busy = _scanning;
+    _busy = _scanning || _mutating;   // a scan from another screen must not unlock a running restore
     if (_scanTask.persistenceFailed) prompt = WQLocalized(@"Could not save scan state. Keep WQ Files open.");
     // The iPad's tab bar sits where the prompt is drawn: the list shows it then.
     BOOL covered = wq_tab_bar_covers_prompt(self);
@@ -1630,6 +1631,7 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
 
 - (void)toggleScan
 {
+    if (_mutating) return;
     if (_scanTask.running) [_scanTask pause];
     else { _resumeScan = YES; [self scan]; }
 }
@@ -1689,6 +1691,9 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
 // and look for the app name database again if it wasn't found before.
 - (void)userRefresh
 {
+    // A restore, backup, clear or import is running: a scan started now
+    // would take over the busy state and unlock the list under it.
+    if (_mutating) { [self.refreshControl endRefreshing]; return; }
     wq_enumerate_invalidate();
     wq_display_names_reset_miss();
     [self scan];
@@ -1738,6 +1743,8 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
 - (void)setBusy:(BOOL)busy status:(NSString *)status
 {
     _busy = busy;
+    // Busy without a scan of this screen: a restore, backup, clear, import or comparison.
+    _mutating = busy && !_scanning;
     _status = status;
     _fraction = -1;
     [self.tableView reloadData];
@@ -3218,7 +3225,7 @@ static NSDictionary<NSString *, NSArray<NSString *> *> *wq_compare_backup_with_l
     }
     // A part the backup doesn't hold: unless the backup was imported, the
     // restore empties it, so everything in it now is "new" (and would go).
-    if (WQAppsSupportRestorePurgesMissingPart(manifest[@"Reason"])) {
+    if (manifest != nil && WQAppsSupportRestorePurgesMissingPart(manifest[@"Reason"])) {
         for (NSString *part in WQAppsSupportBackupParts(bundleID)) {
             if ([parts containsObject:part]) continue;
             NSString *live = wq_part_path(container, part);
@@ -3487,7 +3494,9 @@ static void wq_restore_backup(WQAppItem *app, NSString *backup, NSDictionary<NSS
     BOOL ok = YES;
     NSDictionary *restorePlan = app.isGroup ? @{ kWQGroupBackupPart: @YES }
         : WQRestorePlan([parts containsObject:@"Documents"], [parts containsObject:@"Library"]);
-    BOOL purgeMissing = WQAppsSupportRestorePurgesMissingPart(manifest[@"Reason"]);
+    // A backup without a checklist (made before manifests) never recorded
+    // which parts the app had: a part it lacks is left alone, not emptied.
+    BOOL purgeMissing = manifest != nil && WQAppsSupportRestorePurgesMissingPart(manifest[@"Reason"]);
     for (NSString *part in WQAppsSupportBackupParts(app.bundleID)) {
         if (!ok) break;
         NSString *src = [staging stringByAppendingPathComponent:part];

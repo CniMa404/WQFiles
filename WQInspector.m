@@ -377,9 +377,13 @@ static NSString *wq_inspector_check(JSValue *result, WQInspectorResult *out, CFA
 }
 
 // A property list as values JavaScript gets as plain JSON-like data.
-static id wq_inspector_plain(id value, NSUInteger depth)
+static id wq_inspector_plain(id value, NSUInteger depth, NSUInteger *budget)
 {
-    if (depth > 64) return NSNull.null;
+    // Shared objects in a binary plist are copied once per reference here:
+    // without a count, a file of a few hundred bytes exhausts memory before
+    // the script (and its time limit) even starts.
+    if (depth > 64 || *budget == 0) return NSNull.null;
+    (*budget)--;
     if ([value isKindOfClass:NSString.class] || [value isKindOfClass:NSNumber.class]) return value;
     if ([value isKindOfClass:NSDate.class]) {
         static NSISO8601DateFormatter *formatter;
@@ -393,13 +397,17 @@ static id wq_inspector_plain(id value, NSUInteger depth)
     if ([value isKindOfClass:NSData.class]) return [(NSData *)value base64EncodedStringWithOptions:0];
     if ([value isKindOfClass:NSArray.class]) {
         NSMutableArray *out = [NSMutableArray new];
-        for (id v in value) [out addObject:wq_inspector_plain(v, depth + 1)];
+        for (id v in value) {
+            if (*budget == 0) break;
+            [out addObject:wq_inspector_plain(v, depth + 1, budget)];
+        }
         return out;
     }
     if ([value isKindOfClass:NSDictionary.class]) {
         NSMutableDictionary *out = [NSMutableDictionary new];
-        [(NSDictionary *)value enumerateKeysAndObjectsUsingBlock:^(id key, id v, BOOL *__unused stop) {
-            out[[key description]] = wq_inspector_plain(v, depth + 1);
+        [(NSDictionary *)value enumerateKeysAndObjectsUsingBlock:^(id key, id v, BOOL *stop) {
+            if (*budget == 0) { *stop = YES; return; }
+            out[[key description]] = wq_inspector_plain(v, depth + 1, budget);
         }];
         return out;
     }
@@ -414,7 +422,8 @@ static id wq_inspector_plist(NSData *bytes, BOOL truncated)
     NSString *headText = [[NSString alloc] initWithData:head encoding:NSUTF8StringEncoding] ?: @"";
     if (!binary && ![headText containsString:@"<plist"]) return nil;
     id plist = [NSPropertyListSerialization propertyListWithData:bytes options:NSPropertyListImmutable format:NULL error:nil];
-    return plist ? wq_inspector_plain(plist, 0) : nil;
+    NSUInteger budget = 500000;   // values handed to the script, at most
+    return plist ? wq_inspector_plain(plist, 0, &budget) : nil;
 }
 
 // UTF-8 text of the bytes; a capped snapshot may end inside a character.

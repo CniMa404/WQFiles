@@ -225,6 +225,8 @@ static BOOL WQWebReserveSpace(unsigned long long length, unsigned long long rese
     dispatch_source_t _source;
     dispatch_semaphore_t _slots;
     NSData *_expectedAuth;
+    NSUInteger _authFailures;             // wrong passwords in a row; with _authBlockedUntil under @synchronized(self)
+    CFAbsoluteTime _authBlockedUntil;
     atomic_bool _stopped;
     NSLock *_publishLock;
     NSMutableSet<NSNumber *> *_clients;      // accepted sockets still being served; guarded by _publishLock
@@ -442,8 +444,33 @@ static NSString *WQWebRealPath(NSString *path)
             [[lines[i] substringFromIndex:colon.location + 1] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
     }
     BOOL isHead = [method isEqualToString:@"HEAD"];
-    if (![self authorized:headers[@"authorization"]]) {
-        if (headers[@"authorization"]) usleep(800000);   // slows down guessing
+    NSTimeInterval blockedFor = 0;
+    BOOL attempt = headers[@"authorization"] != nil;
+    @synchronized (self) { blockedFor = _authBlockedUntil - CFAbsoluteTimeGetCurrent(); }
+    if (attempt && blockedFor > 0) {
+        // Not even looked at: a guess made now must not learn whether it was right.
+        [self respond:fd status:429 type:@"text/plain; charset=utf-8"
+                 body:[WQLocalized(@"WQ Files: password required.") dataUsingEncoding:NSUTF8StringEncoding]
+                 head:isHead extra:@{@"Retry-After": [NSString stringWithFormat:@"%.0f", ceil(blockedFor)]}];
+        return;
+    }
+    BOOL authorized = [self authorized:headers[@"authorization"]];
+    if (attempt) {
+        @synchronized (self) {
+            if (authorized) {
+                _authFailures = 0;
+            } else {
+                NSTimeInterval lockout = WQWebAuthLockout(++_authFailures);
+                if (lockout > 0) {
+                    _authBlockedUntil = CFAbsoluteTimeGetCurrent() + lockout;
+                    wq_log(@"wifi sharing: %lu wrong passwords in a row; refusing sign-ins for %.0f s",
+                           (unsigned long)_authFailures, lockout);
+                }
+            }
+        }
+    }
+    if (!authorized) {
+        if (attempt) usleep(800000);   // slows down guessing
         [self respond:fd status:401 type:@"text/plain; charset=utf-8"
                  body:[WQLocalized(@"WQ Files: password required.") dataUsingEncoding:NSUTF8StringEncoding]
                  head:isHead extra:@{@"WWW-Authenticate": @"Basic realm=\"WQ Files\", charset=\"UTF-8\""}];
@@ -666,11 +693,13 @@ static NSString *WQWebRealPath(NSString *path)
     if (![header.lowercaseString hasPrefix:@"basic "]) return NO;
     NSData *given = [[NSData alloc] initWithBase64EncodedString:[header substringFromIndex:6]
                                                         options:NSDataBase64DecodingIgnoreUnknownCharacters];
-    if (given.length != _expectedAuth.length) return NO;
+    // Constant time, also for a wrong length: returning early told a guesser
+    // how long the password is.
     const uint8_t *a = given.bytes, *b = _expectedAuth.bytes;
-    uint8_t diff = 0;
-    for (NSUInteger i = 0; i < given.length; i++) diff |= a[i] ^ b[i];   // constant time
-    return diff == 0;
+    NSUInteger expected = _expectedAuth.length;
+    uint8_t diff = given.length == expected ? 0 : 1;
+    for (NSUInteger i = 0; i < expected; i++) diff |= (i < given.length ? a[i] : 0) ^ b[i];
+    return diff == 0 && expected > 0;
 }
 
 // Full path for components below the shared folder, or nil when something on
@@ -752,7 +781,7 @@ static NSString *WQWebRealPath(NSString *path)
 - (void)respond:(int)fd status:(int)status type:(NSString *)type body:(NSData *)body head:(BOOL)head
           extra:(nullable NSDictionary<NSString *, NSString *> *)extra
 {
-    NSDictionary *reasons = @{@200: @"OK", @201: @"Created", @206: @"Partial Content", @411: @"Length Required", @507: @"Insufficient Storage", @302: @"Found", @400: @"Bad Request", @401: @"Unauthorized",
+    NSDictionary *reasons = @{@200: @"OK", @201: @"Created", @206: @"Partial Content", @411: @"Length Required", @507: @"Insufficient Storage", @302: @"Found", @400: @"Bad Request", @401: @"Unauthorized", @429: @"Too Many Requests",
                               @403: @"Forbidden", @404: @"Not Found", @405: @"Method Not Allowed", @416: @"Range Not Satisfiable",
                               @431: @"Request Header Fields Too Large", @500: @"Internal Server Error"};
     NSMutableString *h = [NSMutableString stringWithFormat:@"HTTP/1.1 %d %@\r\nContent-Type: %@\r\nContent-Length: %lu\r\n"

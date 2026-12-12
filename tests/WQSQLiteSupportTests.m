@@ -52,6 +52,12 @@ int main(void)
         for (size_t i = 0; i < sizeof reals / sizeof reals[0]; i++)
             check(strtod(wq_sqlite_real_text(reals[i]).UTF8String, NULL) == reals[i], @"REAL text round-trips");
         check([wq_sqlite_real_text(0.1) isEqualToString:@"0.1"], @"short REAL text stays short");
+        // A table can be named with bytes that are not UTF-8; the name must
+        // still be a string (nil in a collection literal was a crash).
+        const char invalid[] = { 't', (char)0xff, 'x', 0 };
+        check(@(invalid) == nil && WQSQLiteString(invalid).length == 3, @"a non-UTF-8 name still gives a string");
+        check([WQSQLiteString("plain") isEqualToString:@"plain"] && [WQSQLiteString(NULL) isEqualToString:@"?"],
+              @"ordinary and missing text");
         long long exact = 0;
         check(wq_sqlite_exact_integer(@"9223372036854775807", &exact) && exact == LLONG_MAX, @"largest integer is exact");
         check(wq_sqlite_exact_integer(@"-9223372036854775808", &exact) && exact == LLONG_MIN, @"smallest integer is exact");

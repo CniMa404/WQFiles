@@ -103,6 +103,25 @@ require(hotdog, "now - gHDLastCarrierAttempt < kWQHDCarrierSearchRetry", "the au
 require(access, "for (NSNumber *handle in gGrants.allValues) wq_release_handle(handle.longLongValue);", "changing the route drops cached grants")
 require(main, ": !wq_worse_query_available() && wq_hotdog_service_refused() ? WQLocalized(", "the restart hint only shows where hotd0g is in use")
 require(launch_services, "if (searched) *searched = bestPath != nil || searchedDaemons;", "a store search that found nothing is not repeated at once")
+# A backup without a checklist never said which parts the app had: restoring
+# it must not empty the part it lacks.
+require(apps, "BOOL purgeMissing = manifest != nil && WQAppsSupportRestorePurgesMissingPart(manifest[@\"Reason\"]);",
+        "a legacy backup does not empty a part it lacks")
+require(apps, "if (_mutating) { [self.refreshControl endRefreshing]; return; }", "pull to refresh waits for a running restore")
+require(apps, "_busy = _scanning || _mutating;", "a scan cannot unlock the list under a running restore")
+webserver = (ROOT / "WQWebServer.m").read_text()
+require(webserver, "NSTimeInterval lockout = WQWebAuthLockout(++_authFailures);", "wrong Wi-Fi passwords lead to a lockout")
+require(webserver, "if (attempt && blockedFor > 0) {", "a locked-out sign-in is refused before the password is looked at")
+for name in ("WQSQLiteViewer.m", "WQSQLiteSave.m"):
+    text = (ROOT / name).read_text()
+    if "@(sqlite3_errmsg" in text or "@((const char *)" in text:
+        raise AssertionError(f"{name}: SQLite text must go through WQSQLiteString (nil for non-UTF-8 bytes)")
+require((ROOT / "WQPlistEditor.m").read_text(), "if (shared && !WQPCountNodes(shared, &budget)) {",
+        "the plist editor counts values before making the editable copy")
+require((ROOT / "WQInspector.m").read_text(), "wq_inspector_plain(plist, 0, &budget)", "inspectors get a bounded copy of a plist")
+require(ui, "wq_alert_not_shown(title, message,", "a message that cannot be shown goes to the Log")
+require(main, "- (void)placeFavorites", "Favorites can be placed at the top of the start screen")
+require(main, "CGFloat bottom = wq_content_bottom_inset(self);", "the bottom inset follows the tab bar")
 require(main, "shouldSelectViewController:(UIViewController *)viewController",
         "re-tapping a tab asks before leaving an editor with unsaved changes")
 require(main, "self.delegate = self;\n    self.tabBar.tintColor", "the tab controller is its own delegate")
@@ -110,7 +129,7 @@ require(apps, "installed = wq_install_part(src, dst, YES, &error);",
         "a confirmed restore installs over a part that does not hold still")
 require(apps, "BOOL lenient = [safetyManifest[kBackupTakenWhileChanging] isEqual:@YES];",
         "rollback from a copy taken while the app wrote does not require it to hold still")
-require(apps, "if (WQAppsSupportRestorePurgesMissingPart(manifest[@\"Reason\"])) {\n        for (NSString *part in WQAppsSupportBackupParts(bundleID)) {\n            if ([parts containsObject:part]) continue;",
+require(apps, "if (manifest != nil && WQAppsSupportRestorePurgesMissingPart(manifest[@\"Reason\"])) {\n        for (NSString *part in WQAppsSupportBackupParts(bundleID)) {\n            if ([parts containsObject:part]) continue;",
         "compare lists what a restore removes from a part the backup lacks")
 require(main, "wq_move_expecting(path, dest, wq_identity_at(identities, i)", "Move Here revalidates the picked identity")
 require(main, "wq_delete_tree_expecting(path, wq_identity_at(identities, i)", "folder delete revalidates the selected identity")

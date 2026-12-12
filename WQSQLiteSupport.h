@@ -9,6 +9,17 @@
 
 #import <Foundation/Foundation.h>
 #import <sqlite3.h>
+
+// A C string from SQLite as an NSString, never nil. Names and error messages
+// can hold bytes that are not UTF-8 (a database can name a table anything);
+// @(text) is nil then, and a nil in a collection literal is a crash, a nil
+// error a success.
+static inline NSString *_Nonnull WQSQLiteString(const char *_Nullable text)
+{
+    if (!text) return @"?";
+    return [NSString stringWithUTF8String:text]
+        ?: [[NSString alloc] initWithCString:text encoding:NSISOLatin1StringEncoding] ?: @"?";
+}
 #include <errno.h>
 #include <fcntl.h>
 #include <stdlib.h>
@@ -206,7 +217,7 @@ static inline BOOL wq_sqlite_export_csv(sqlite3 *db, NSString *sql, NSString *pa
     }
     sqlite3_stmt *stmt = NULL;
     if (sqlite3_prepare_v2(db, sql.UTF8String, -1, &stmt, NULL) != SQLITE_OK) {
-        failure = @(sqlite3_errmsg(db));
+        failure = WQSQLiteString(sqlite3_errmsg(db));
     } else if (!stmt) {
         failure = WQLocalized(@"Nothing to run.");
     } else if (!sqlite3_stmt_readonly(stmt)) {
@@ -234,7 +245,7 @@ static inline BOOL wq_sqlite_export_csv(sqlite3 *db, NSString *sql, NSString *pa
                     failure = WQLocalized(@"Cancelled");
             }
         }
-        if (!failure && rc != SQLITE_DONE) failure = @(sqlite3_errmsg(db));
+        if (!failure && rc != SQLITE_DONE) failure = WQSQLiteString(sqlite3_errmsg(db));
         if (!failure && !wq_sqlite_csv_flush(fd, buffer))
             failure = [WQLocalized(@"write failed") stringByAppendingFormat:@" (%s)", strerror(errno)];
     }

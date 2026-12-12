@@ -1080,6 +1080,17 @@ UIView *wq_empty_state_view(NSString *symbol, NSString *title, NSString *subtitl
     return container;
 }
 
+CGFloat wq_content_bottom_inset(UIViewController *vc)
+{
+    static const CGFloat kAir = 16;
+    UITabBar *bar = vc.tabBarController.tabBar;
+    if (!bar || bar.hidden || !bar.window || !vc.isViewLoaded) return kAir;
+    CGRect frame = [bar convertRect:bar.bounds toView:vc.view];
+    if (CGRectGetMidY(frame) < CGRectGetMidY(vc.view.bounds)) return kAir;   // floats at the top
+    CGFloat covered = CGRectGetMaxY(vc.view.bounds) - CGRectGetMinY(frame);
+    return MAX((CGFloat)0, covered - vc.view.safeAreaInsets.bottom) + kAir;
+}
+
 void wq_set_table_empty_state(UITableView *table, NSString *symbol, NSString *title, NSString *subtitle)
 {
     static const NSInteger kEmptyTag = 0x454d5054;   // "EMPT"
@@ -1122,17 +1133,29 @@ UIViewController *wq_presentation_host(UIViewController *host)
     return host;
 }
 
+// A message for a screen the user has left, or that has something else up,
+// is not shown. It used to vanish; now the Log has it ("Items not deleted:
+// 4 of 300" after leaving the folder was otherwise never seen anywhere).
+static void wq_alert_not_shown(NSString *title, NSString *message, NSString *why)
+{
+    wq_log(@"message not shown (%@): %@%@%@", why, WQLocalizedNullable(title) ?: @"",
+           title.length && message.length ? @": " : @"", WQLocalizedNullable(message) ?: @"");
+}
+
 static void wq_alert_attempt(UIViewController *host, NSString *title, NSString *message, int retries)
 {
-    if (!host || !host.isViewLoaded || !host.view.window) return;
+    if (!host || !host.isViewLoaded || !host.view.window) { wq_alert_not_shown(title, message, @"its screen is gone"); return; }
     UIWindowScene *scene = host.view.window.windowScene;
-    if (scene && scene.activationState != UISceneActivationStateForegroundActive) return;
+    if (scene && scene.activationState != UISceneActivationStateForegroundActive) { wq_alert_not_shown(title, message, @"the app is not in front"); return; }
     UINavigationController *nav = host.navigationController;
-    if (nav && nav.topViewController != host) return;
+    if (nav && nav.topViewController != host) { wq_alert_not_shown(title, message, @"its screen is not in front"); return; }
     // With the search field active, present over the search (otherwise the
     // message was dropped because the host already presents it).
     UIViewController *presenter = wq_presentation_host(host);
-    if (presenter.presentedViewController && !presenter.presentedViewController.isBeingDismissed) return;
+    if (presenter.presentedViewController && !presenter.presentedViewController.isBeingDismissed) {
+        wq_alert_not_shown(title, message, @"another message is up");
+        return;
+    }
     UIViewController *presented = presenter.presentedViewController;
     if (presented) {
         // A result can arrive while a sheet is still closing (an import that

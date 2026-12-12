@@ -19,7 +19,27 @@ enum {
     WQPMaxDataBytes = 4 * 1024,
     WQPMaxDataInputCharacters = 16 * 1024,
     WQPMaxSerializedBytes = 64 * 1024 * 1024,
+    // How many values the editor holds at most. Every reference to a shared
+    // object counts, because the editable copy gives each reference its own.
+    WQPMaxEditableNodes = 2000000,
 };
+
+// Counts the values in a parsed property list as the editable copy would hold
+// them, taking from *budget. NO as soon as the budget is used up, so a plist
+// built to expand without end stops the count early.
+static inline BOOL WQPCountNodes(id value, NSUInteger *budget)
+{
+    if (*budget == 0) return NO;
+    (*budget)--;
+    if ([value isKindOfClass:NSArray.class]) {
+        for (id item in (NSArray *)value)
+            if (!WQPCountNodes(item, budget)) return NO;
+    } else if ([value isKindOfClass:NSDictionary.class]) {
+        for (id key in (NSDictionary *)value)
+            if (!WQPCountNodes([(NSDictionary *)value objectForKey:key], budget)) return NO;
+    }
+    return YES;
+}
 
 static inline BOOL WQPStringInputWithinLimit(NSString *text)
 {

@@ -993,6 +993,7 @@ static NSString *wq_index_letter(NSString *name)
 }
 
 static NSString *const kWQFavorites = @"WQFavorites";
+static NSString *const kWQFavoritesOnTopPref = @"WQFavoritesOnTop";   // new design: the section's place on the start screen
 
 static NSArray<NSDictionary *> *wq_favorites(void)
 {
@@ -5232,7 +5233,13 @@ static NSAttributedString *wq_release_notes_attributed(NSString *markdown)
         style.alignment = NSTextAlignmentLeft;
         style.paragraphSpacing = 8;
         NSString *bullet = nil;
-        if ([line hasPrefix:@"## "]) {
+        if ([line hasPrefix:@"### "]) {
+            line = [line substringFromIndex:4];
+            font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
+            UIFontDescriptor *d = [font.fontDescriptor fontDescriptorWithSymbolicTraits:UIFontDescriptorTraitBold];
+            if (d) font = [UIFont fontWithDescriptor:d size:0];
+            style.paragraphSpacingBefore = 10;
+        } else if ([line hasPrefix:@"## "]) {
             line = [line substringFromIndex:3];
             font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
             style.paragraphSpacingBefore = 14;
@@ -5976,6 +5983,30 @@ static NSAttributedString *WQPrismButtonTitle(NSString *title)
         attributes:@{NSFontAttributeName: [UIFont systemFontOfSize:12.0 weight:UIFontWeightSemibold]}];
 }
 
+// Who found the two ways in. The worse_query part is translated; hotd0g and
+// the handle are names, so the second part reads the same in every language.
+static NSString *wq_credit_line(void)
+{
+    return [NSString stringWithFormat:@"%@\nhotd0g: @lost_fnm", WQLocalized(@"Sandbox escape: worse_query by @forcequitOS")];
+}
+
+// The credit under the start screens: two people now, so tapping it offers both.
+static UIButton *wq_credit_button(UIButtonConfiguration *configuration)
+{
+    UIButton *button = [UIButton buttonWithConfiguration:configuration primaryAction:nil];
+    UIAction *(^link)(NSString *, NSString *) = ^UIAction *(NSString *title, NSString *handle) {
+        return [UIAction actionWithTitle:title image:[UIImage systemImageNamed:@"at"] identifier:nil handler:^(UIAction *__unused a) {
+            NSURL *url = [NSURL URLWithString:[@"https://x.com/" stringByAppendingString:handle]];
+            [UIApplication.sharedApplication openURL:url options:@{} completionHandler:nil];
+        }];
+    };
+    button.menu = [UIMenu menuWithChildren:@[link(@"worse_query: @forcequitOS", @"forcequitOS"),
+                                             link(@"hotd0g: @lost_fnm", @"lost_fnm")]];
+    button.showsMenuAsPrimaryAction = YES;
+    button.titleLabel.numberOfLines = 0;
+    return button;
+}
+
 static UIView *WQPrismSectionHeaderView(NSString *title, NSString *detail)
 {
     UILabel *label = [UILabel new];
@@ -6128,6 +6159,7 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
     UIStackView *_contentStack;
     UIStackView *_containersStack;
     UIStackView *_favoritesStack;
+    UIView *_containersHeader, *_toolsRail, *_favoritesHeader, *_favoritesRail;
     UIStackView *_systemRows;
     UIView *_systemSection;
     UIView *_heroView;
@@ -6229,8 +6261,7 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
     _scroll.translatesAutoresizingMaskIntoConstraints = NO;
     _scroll.alwaysBounceVertical = YES;
     _scroll.showsVerticalScrollIndicator = NO;
-    _scroll.contentInset = UIEdgeInsetsMake(0, 0, 104, 0);
-    _scroll.verticalScrollIndicatorInsets = UIEdgeInsetsMake(0, 0, 104, 0);
+    // The bottom inset follows the tab bar; see viewDidLayoutSubviews.
     [self.view addSubview:_scroll];
     [self setContentScrollView:_scroll forEdge:NSDirectionalRectEdgeTop];
 
@@ -6257,6 +6288,7 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
     [_contentStack setCustomSpacing:20 afterView:_heroView];
 
     UIView *containersHeader = WQPrismSectionHeaderView(WQLocalizedNullable(@"Containers"), nil);
+    _containersHeader = containersHeader;
     [_contentStack addArrangedSubview:containersHeader];
     [_contentStack setCustomSpacing:10 afterView:containersHeader];
 
@@ -6268,12 +6300,12 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
     UIView *toolsHeader = WQPrismSectionHeaderView(WQLocalizedNullable(@"Tools"), nil);
     [_contentStack addArrangedSubview:toolsHeader];
     [_contentStack setCustomSpacing:16 afterView:toolsHeader];
-    [_contentStack addArrangedSubview:[self buildToolsRail]];
+    _toolsRail = [self buildToolsRail];
+    [_contentStack addArrangedSubview:_toolsRail];
 
-    UIView *favoritesHeader = WQPrismSectionHeaderView(WQLocalizedNullable(@"Favorites"), nil);
-    [_contentStack addArrangedSubview:favoritesHeader];
-    [_contentStack setCustomSpacing:16 afterView:favoritesHeader];
-    [_contentStack addArrangedSubview:[self buildFavoritesRail]];
+    _favoritesHeader = [self buildFavoritesHeader];
+    _favoritesRail = [self buildFavoritesRail];
+    [self placeFavorites];
 
     [self buildSystemSection];
     [_contentStack addArrangedSubview:[self buildFooter]];
@@ -6410,6 +6442,65 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
     return grid;
 }
 
+// Favorites sit under Tools, or right under the top card for those who
+// start from them: the header's menu moves the section.
+- (UIView *)buildFavoritesHeader
+{
+    UIStackView *header = (UIStackView *)WQPrismSectionHeaderView(WQLocalizedNullable(@"Favorites"), nil);
+    UIView *spacer = [UIView new];
+    [spacer setContentHuggingPriority:UILayoutPriorityDefaultLow - 1 forAxis:UILayoutConstraintAxisHorizontal];
+    [header addArrangedSubview:spacer];
+    UIButtonConfiguration *cfg = [UIButtonConfiguration plainButtonConfiguration];
+    cfg.image = [UIImage systemImageNamed:@"ellipsis.circle"];
+    cfg.buttonSize = UIButtonConfigurationSizeSmall;
+    cfg.baseForegroundColor = UIColor.secondaryLabelColor;
+    cfg.contentInsets = NSDirectionalEdgeInsetsZero;
+    UIButton *more = [UIButton buttonWithConfiguration:cfg primaryAction:nil];
+    more.accessibilityLabel = WQLocalizedNullable(@"Favorites");
+    __weak typeof(self) weakSelf = self;
+    more.menu = [UIMenu menuWithChildren:@[[UIDeferredMenuElement elementWithUncachedProvider:^(void (^completion)(NSArray<UIMenuElement *> *)) {
+        BOOL onTop = [NSUserDefaults.standardUserDefaults boolForKey:kWQFavoritesOnTopPref];
+        UIAction *top = [UIAction actionWithTitle:WQLocalizedNullable(@"Show at the Top") image:[UIImage systemImageNamed:@"arrow.up.to.line"]
+                                       identifier:nil handler:^(UIAction *__unused a) {
+            [NSUserDefaults.standardUserDefaults setBool:!onTop forKey:kWQFavoritesOnTopPref];
+            [UIView animateWithDuration:0.25 animations:^{
+                [weakSelf placeFavorites];
+                [weakSelf.view layoutIfNeeded];
+            }];
+        }];
+        top.state = onTop ? UIMenuElementStateOn : UIMenuElementStateOff;
+        completion(@[top]);
+    }]]];
+    more.showsMenuAsPrimaryAction = YES;
+    [header addArrangedSubview:more];
+    return header;
+}
+
+- (void)placeFavorites
+{
+    if (!_favoritesHeader || !_favoritesRail) return;
+    for (UIView *view in @[_favoritesHeader, _favoritesRail]) {
+        [_contentStack removeArrangedSubview:view];
+        [view removeFromSuperview];
+    }
+    BOOL onTop = [NSUserDefaults.standardUserDefaults boolForKey:kWQFavoritesOnTopPref];
+    NSUInteger index = [_contentStack.arrangedSubviews indexOfObject:onTop ? _containersHeader : _toolsRail];
+    if (index == NSNotFound) index = _contentStack.arrangedSubviews.count;
+    else if (!onTop) index++;   // after Tools, or before Containers
+    [_contentStack insertArrangedSubview:_favoritesHeader atIndex:index];
+    [_contentStack insertArrangedSubview:_favoritesRail atIndex:index + 1];
+    [_contentStack setCustomSpacing:16 afterView:_favoritesHeader];
+}
+
+- (void)viewDidLayoutSubviews
+{
+    [super viewDidLayoutSubviews];
+    CGFloat bottom = wq_content_bottom_inset(self);
+    if (fabs(_scroll.contentInset.bottom - bottom) < 0.5) return;
+    _scroll.contentInset = UIEdgeInsetsMake(0, 0, bottom, 0);
+    _scroll.verticalScrollIndicatorInsets = UIEdgeInsetsMake(0, 0, bottom, 0);
+}
+
 - (UIView *)buildFavoritesRail
 {
     UIScrollView *rail = [[UIScrollView alloc] initWithFrame:CGRectZero];
@@ -6496,13 +6587,12 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
     links.alignment = UIStackViewAlignmentCenter;
 
     UIButtonConfiguration *creditCfg = [UIButtonConfiguration plainButtonConfiguration];
-    creditCfg.attributedTitle = [[NSAttributedString alloc] initWithString:WQLocalized(@"Sandbox escape: worse_query by @forcequitOS")
+    creditCfg.attributedTitle = [[NSAttributedString alloc] initWithString:wq_credit_line()
         attributes:@{NSFontAttributeName: [UIFont preferredFontForTextStyle:UIFontTextStyleCaption2]}];
+    creditCfg.titleAlignment = UIButtonConfigurationTitleAlignmentCenter;
     creditCfg.buttonSize = UIButtonConfigurationSizeSmall;
     creditCfg.baseForegroundColor = UIColor.tertiaryLabelColor;
-    UIButton *credit = [UIButton buttonWithConfiguration:creditCfg primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://x.com/forcequitOS"] options:@{} completionHandler:nil];
-    }]];
+    UIButton *credit = wq_credit_button(creditCfg);
 
     UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[version, links, credit]];
     stack.axis = UILayoutConstraintAxisVertical;
@@ -7452,7 +7542,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     } else if (indexPath.row == 4) {
         wq_open_release_notes(self.navigationController);
     } else {
-        NSString *version = [NSString stringWithFormat:@"%@\n\n%@", wq_app_version_line(), WQLocalizedNullable(@"Sandbox escape: worse_query by @forcequitOS")];
+        NSString *version = [NSString stringWithFormat:@"%@\n\n%@", wq_app_version_line(), wq_credit_line()];
         UIAlertController *alert = wq_alert_controller(@"WQ Files", version, UIAlertControllerStyleAlert);
         [alert addAction:wq_alert_action(@"GitHub", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
             [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/kolbicz/WQFiles"] options:@{} completionHandler:nil];
@@ -7479,7 +7569,14 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     [super viewDidLoad];
     wq_prism_install_background(self);
     self.tableView.backgroundColor = [UIColor clearColor];
-    self.tableView.contentInset = UIEdgeInsetsMake(0, 0, 90, 0);
+}
+
+- (void)viewDidLayoutSubviews
+{
+    [super viewDidLayoutSubviews];
+    CGFloat bottom = wq_content_bottom_inset(self);
+    if (fabs(self.tableView.contentInset.bottom - bottom) < 0.5) return;
+    self.tableView.contentInset = UIEdgeInsetsMake(0, 0, bottom, 0);
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView { return 1; }
@@ -7879,12 +7976,11 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     links.spacing = 12;
 
     UIButtonConfiguration *creditCfg = [UIButtonConfiguration plainButtonConfiguration];
-    creditCfg.attributedTitle = [[NSAttributedString alloc] initWithString:WQLocalized(@"Sandbox escape: worse_query by @forcequitOS")
+    creditCfg.attributedTitle = [[NSAttributedString alloc] initWithString:wq_credit_line()
         attributes:@{NSFontAttributeName: [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote]}];
+    creditCfg.titleAlignment = UIButtonConfigurationTitleAlignmentCenter;
     creditCfg.buttonSize = UIButtonConfigurationSizeSmall;
-    UIButton *credit = [UIButton buttonWithConfiguration:creditCfg primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://x.com/forcequitOS"] options:@{} completionHandler:nil];
-    }]];
+    UIButton *credit = wq_credit_button(creditCfg);
 
     UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[by, links, credit]];
     stack.axis = UILayoutConstraintAxisVertical;

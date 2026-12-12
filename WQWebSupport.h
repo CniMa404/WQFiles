@@ -21,6 +21,19 @@ static NSString *const kWQUploadStagePrefix = @".wq-upload-";
 
 // `base` + `suffix` (+ "." `ext`) within the 255-byte name limit, cutting
 // whole characters off the end of `base` when needed.
+// Password guessing. A wrong password only cost 0.8 s per connection, on 12
+// connections at once: about 15 guesses a second for as long as sharing was
+// on. After this many wrong passwords in a row the server refuses every
+// attempt for a while, doubling each time, up to ten minutes. A right
+// password, or stopping and starting sharing, clears it.
+static const NSUInteger kWQWebAuthFreeFailures = 8;
+static inline NSTimeInterval WQWebAuthLockout(NSUInteger failures)
+{
+    if (failures < kWQWebAuthFreeFailures) return 0;
+    NSUInteger steps = failures - kWQWebAuthFreeFailures;
+    return steps >= 6 ? 600 : 15.0 * (double)(1u << steps);
+}
+
 static inline NSString *WQUploadCandidate(NSString *base, NSString *ext, NSString *suffix)
 {
     NSString *tail = ext.length ? [NSString stringWithFormat:@"%@.%@", suffix, ext] : suffix;

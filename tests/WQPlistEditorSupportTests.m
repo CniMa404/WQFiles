@@ -15,6 +15,29 @@ static int failures;
     } \
 } while (0)
 
+// A binary plist can reference one array many times; the editable copy
+// gives every reference its own. The count sees that before the copy is made.
+static void TestNodeCount(void)
+{
+    NSUInteger budget = 10;
+    WQCheck(WQPCountNodes(@{@"a": @1, @"b": @[@2, @3]}, &budget) && budget == 5);   // dict, 1, array, 2, 3
+    budget = 4;
+    WQCheck(!WQPCountNodes(@{@"a": @1, @"b": @[@2, @3]}, &budget));
+    // Eight levels of ten references each: 11,111,111 values from 8 objects.
+    id level = @[@0];
+    for (int i = 0; i < 8; i++) {
+        NSMutableArray *next = [NSMutableArray new];
+        for (int j = 0; j < 10; j++) [next addObject:level];
+        level = next;
+    }
+    budget = WQPMaxEditableNodes;
+    NSDate *start = NSDate.date;
+    WQCheck(!WQPCountNodes(level, &budget) && budget == 0);
+    WQCheck(-start.timeIntervalSinceNow < 5.0);   // stops at the limit, not at the end
+    budget = WQPMaxEditableNodes;
+    WQCheck(WQPCountNodes(@[], &budget) && budget == WQPMaxEditableNodes - 1);
+}
+
 static void TestInputLimits(void)
 {
     NSString *stringLimit = [@"" stringByPaddingToLength:WQPMaxStringInputCharacters
@@ -194,6 +217,7 @@ int main(void)
 {
     @autoreleasepool {
         TestInputLimits();
+        TestNodeCount();
         TestFractionalDates();
         TestPreviewAndSerializedLimits();
         TestFormatPolicy();

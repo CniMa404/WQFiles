@@ -214,7 +214,17 @@ static void wqp_alert(UIViewController *host, NSString *title, NSString *message
         }
         NSPropertyListFormat format = NSPropertyListBinaryFormat_v1_0;
         NSError *parseError = nil;
-        id root = data ? [NSPropertyListSerialization propertyListWithData:data
+        // A binary plist can reference one object many times. Parsed
+        // immutably those stay shared; the editable copy gives each its own,
+        // so 150 bytes can turn into gigabytes. Count first.
+        id shared = data ? [NSPropertyListSerialization propertyListWithData:data options:NSPropertyListImmutable
+                                                                     format:NULL error:&parseError] : nil;
+        NSUInteger budget = WQPMaxEditableNodes;
+        if (shared && !WQPCountNodes(shared, &budget)) {
+            data = nil;
+            error = WQLocalizedFormat(@"The property list is too large to edit (maximum %lu MiB).", (unsigned long)(WQPMaxSerializedBytes / (1024 * 1024)));
+        }
+        id root = data && shared ? [NSPropertyListSerialization propertyListWithData:data
                                                                   options:NSPropertyListMutableContainersAndLeaves
                                                                    format:&format error:&parseError] : nil;
         dispatch_async(dispatch_get_main_queue(), ^{

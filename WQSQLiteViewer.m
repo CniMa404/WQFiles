@@ -123,7 +123,7 @@ static BOOL wq_sqlite_copy(NSString *src, NSString *dst, NSString **error)
     sqlite3 *db = NULL;
     int rc = sqlite3_open_v2(copy.fileSystemRepresentation, &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_NOMUTEX, NULL);
     if (rc != SQLITE_OK) {
-        *error = db ? @(sqlite3_errmsg(db)) : WQLocalized(@"cannot open the database");
+        *error = db ? WQSQLiteString(sqlite3_errmsg(db)) : WQLocalized(@"cannot open the database");
         if (db) sqlite3_close(db);
         return nil;
     }
@@ -134,7 +134,7 @@ static BOOL wq_sqlite_copy(NSString *src, NSString *dst, NSString **error)
     if (rc == SQLITE_OK) rc = sqlite3_step(probe);
     sqlite3_finalize(probe);
     if (rc != SQLITE_ROW) {
-        *error = @(sqlite3_errmsg(db));
+        *error = WQSQLiteString(sqlite3_errmsg(db));
         sqlite3_close(db);
         return nil;
     }
@@ -173,7 +173,7 @@ static NSString *wq_sqlite_rowid_alias(sqlite3 *db, NSString *table)
     if (sqlite3_prepare_v2(db, info.UTF8String, -1, &stmt, NULL) == SQLITE_OK)
         while (sqlite3_step(stmt) == SQLITE_ROW) {
             const unsigned char *n = sqlite3_column_text(stmt, 1);
-            if (n) [names addObject:@((const char *)n).lowercaseString];
+            if (n) [names addObject:WQSQLiteString((const char *)n).lowercaseString];
         }
     sqlite3_finalize(stmt);
     for (NSString *alias in @[@"rowid", @"_rowid_", @"oid"]) {
@@ -379,7 +379,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
         long long updatedRowid = rowid;
         sqlite3_stmt *stmt = NULL;
         if (sqlite3_prepare_v2(snapshot.db, sql.UTF8String, -1, &stmt, NULL) != SQLITE_OK) {
-            error = @(sqlite3_errmsg(snapshot.db));
+            error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
         } else {
             BOOL bound = YES;
             if (text) bound = wq_sqlite_bind_typed(stmt, 1, text, previousType);
@@ -389,9 +389,9 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
             if (!bound) error = WQLocalized(@"The text can't be stored as UTF-8, so nothing was changed.");
             if (rc == SQLITE_ROW) {
                 updatedRowid = sqlite3_column_int64(stmt, 0);
-                if (sqlite3_step(stmt) != SQLITE_DONE) error = @(sqlite3_errmsg(snapshot.db));
+                if (sqlite3_step(stmt) != SQLITE_DONE) error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
             } else if (bound) {
-                error = rc == SQLITE_DONE ? WQLocalized(@"The row is gone.") : @(sqlite3_errmsg(snapshot.db));
+                error = rc == SQLITE_DONE ? WQLocalized(@"The row is gone.") : WQSQLiteString(sqlite3_errmsg(snapshot.db));
             }
         }
         sqlite3_finalize(stmt);
@@ -592,12 +592,12 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
         NSString *error = nil;
         sqlite3_stmt *stmt = NULL;
         if (sqlite3_prepare_v2(snapshot.db, sql.UTF8String, -1, &stmt, NULL) != SQLITE_OK) {
-            error = @(sqlite3_errmsg(snapshot.db));
+            error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
         } else if (!sqlite3_stmt_readonly(stmt)) {
             error = WQLocalized(@"Only read-only statements can run here.");
         } else {
             int count = sqlite3_column_count(stmt);
-            for (int i = first; i < count; i++) [columns addObject:@(sqlite3_column_name(stmt, i) ?: "?")];
+            for (int i = first; i < count; i++) [columns addObject:WQSQLiteString(sqlite3_column_name(stmt, i))];
             int rc = SQLITE_DONE;
             while (rows.count < page && (rc = sqlite3_step(stmt)) == SQLITE_ROW) {
                 NSMutableArray *values = [NSMutableArray arrayWithCapacity:(NSUInteger)count];
@@ -614,7 +614,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
                 [types addObject:kinds];
                 if (alias) [rowids addObject:@(sqlite3_column_int64(stmt, 0))];
             }
-            if (rows.count < page && rc != SQLITE_DONE) error = @(sqlite3_errmsg(snapshot.db));
+            if (rows.count < page && rc != SQLITE_DONE) error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
         }
         sqlite3_finalize(stmt);
         dispatch_async(dispatch_get_main_queue(), ^{
@@ -733,10 +733,10 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     dispatch_async(snapshot.queue, ^{
         NSString *error = nil;
         sqlite3_stmt *stmt = NULL;
-        if (sqlite3_prepare_v2(snapshot.db, sql.UTF8String, -1, &stmt, NULL) != SQLITE_OK) error = @(sqlite3_errmsg(snapshot.db));
+        if (sqlite3_prepare_v2(snapshot.db, sql.UTF8String, -1, &stmt, NULL) != SQLITE_OK) error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
         else {
             sqlite3_bind_int64(stmt, 1, rowid.longLongValue);
-            if (sqlite3_step(stmt) != SQLITE_DONE) error = @(sqlite3_errmsg(snapshot.db));
+            if (sqlite3_step(stmt) != SQLITE_DONE) error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
         }
         sqlite3_finalize(stmt);
         dispatch_async(dispatch_get_main_queue(), ^{
@@ -909,7 +909,7 @@ static int wq_sqlite_edit_authorizer(void *__unused context, int action, const c
             // earlier ones ran (CREATE TABLE t; INSERT INTO t …): leave its
             // errors to the run inside the savepoint.
             if (rc != SQLITE_OK && writes) break;
-            if (rc != SQLITE_OK) { error = @(sqlite3_errmsg(db)); break; }
+            if (rc != SQLITE_OK) { error = WQSQLiteString(sqlite3_errmsg(db)); break; }
             cursor = tail;
         }
 
@@ -924,11 +924,11 @@ static int wq_sqlite_edit_authorizer(void *__unused context, int action, const c
                     sqlite3_set_authorizer(db, wq_sqlite_edit_authorizer, NULL);
                     rc = sqlite3_exec(db, sql.UTF8String, NULL, NULL, NULL);
                     sqlite3_set_authorizer(db, NULL, NULL);
-                    if (rc != SQLITE_OK) error = @(sqlite3_errmsg(db));
+                    if (rc != SQLITE_OK) error = WQSQLiteString(sqlite3_errmsg(db));
                     sqlite3_progress_handler(db, 0, NULL, NULL);
                     if (rc == SQLITE_OK && !cancellation.isCancelled) {
                         committed = sqlite3_exec(db, "RELEASE wq_edit", NULL, NULL, NULL) == SQLITE_OK;
-                        if (!committed) error = @(sqlite3_errmsg(db));
+                        if (!committed) error = WQSQLiteString(sqlite3_errmsg(db));
                     }
                     if (!committed) {
                         sqlite3_exec(db, "ROLLBACK TO wq_edit", NULL, NULL, NULL);
@@ -936,7 +936,7 @@ static int wq_sqlite_edit_authorizer(void *__unused context, int action, const c
                     }
                     changed = wq_sqlite_total_changes(db) - before;
                 } else {
-                    error = @(sqlite3_errmsg(db));
+                    error = WQSQLiteString(sqlite3_errmsg(db));
                 }
             } else if (statements == 0) {
                 error = WQLocalized(@"Nothing to run.");
@@ -1060,7 +1060,7 @@ static int wq_sqlite_edit_authorizer(void *__unused context, int action, const c
                                -1, &stmt, NULL) == SQLITE_OK) {
             while (sqlite3_step(stmt) == SQLITE_ROW) {
                 const unsigned char *name = sqlite3_column_text(stmt, 0), *type = sqlite3_column_text(stmt, 1);
-                if (name && type) [tables addObject:@{ @"name": @((const char *)name), @"type": @((const char *)type) }];
+                if (name && type) [tables addObject:@{ @"name": WQSQLiteString((const char *)name), @"type": WQSQLiteString((const char *)type) }];
             }
         }
         sqlite3_finalize(stmt);
