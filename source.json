@@ -21,6 +21,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.9.63",
+          "buildVersion": "135",
+          "date": "2026-12-12",
+          "size": 3775340,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.63/WQFiles.ipa",
+          "localizedDescription": "Clearer help when the Siri Shortcuts service behind hotd0g stops working (restart, or kill siriactionsd when jailbroken), a selection toolbar with icons, Choose Icon without the keyboard in the way, Favorites at the top, and many fixes to restores, moves, cache cleaning, the editors and Wi-Fi Sharing.",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.9.62",
           "buildVersion": "133",
           "date": "2026-12-12",
