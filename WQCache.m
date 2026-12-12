@@ -889,7 +889,6 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
         });
         NSMutableArray<WQCacheItem *> *items = [NSMutableArray new];
         NSMutableArray<NSString *> *emptyRoots = [NSMutableArray new];
-        BOOL scanLimited = NO;
         NSUInteger failedEnumerations = 0;
         NSUInteger limitedContainers = 0;
         NSUInteger limitedMeasurements = 0;
@@ -903,18 +902,17 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
         for (NSString *root in roots) {
             if (cancellation.isCancelled) return;
             float share = 1.0f / (float)roots.count, base = (float)[roots indexOfObject:root] * share;
-            NSString *kind = [root.lastPathComponent isEqualToString:@"Application"] ? @"apps" : @"extensions";
             BOOL isAppRoot = [root.lastPathComponent isEqualToString:@"Application"];
+            NSString *kind = isAppRoot ? WQLocalized(@"App containers") : WQLocalized(@"App extension containers");
             NSArray *containers = wq_enumerate(root, 0, cancellation, ^(int64_t done, int64_t total, NSUInteger __unused f) {
                 dispatch_async(dispatch_get_main_queue(), ^{
                     if (generation != self->_scanGeneration || cancellation.isCancelled) return;
-                    [self setStatus:WQLocalizedFormat(@"Finding %@… %lld%%", kind, (long long)(done * 100 / total))
+                    [self setStatus:[NSString stringWithFormat:@"%@ · %@ %lld%%", kind, WQLocalized(@"Searching…"), (long long)(total ? done * 100 / total : 0)]
                            progress:base + share * 0.1f * (total ? (float)done / (float)total : 0)];
                 });
             });
             if (!containers) {
                 if (cancellation.isCancelled) return;
-                scanLimited = YES;
                 failedEnumerations++;
                 wq_log(@"cache scan: %@ container enumeration failed", kind);
                 continue;
@@ -928,7 +926,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
                 });
             }
             if (!cancellation.isCancelled && !wq_display_names_loaded()) wq_load_display_names();
-            if (!containers.count) [emptyRoots addObject:kind];
+            if (!containers.count) [emptyRoots addObject:[NSString stringWithFormat:@"%@ · %@", kind, WQLocalized(@"This folder is empty.")]];
             NSUInteger idx = 0;
             checkedContainers += containers.count;
             for (NSString *c in containers) {
@@ -943,8 +941,8 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
                     dispatch_async(dispatch_get_main_queue(), ^{
                         if (generation != self->_scanGeneration || cancellation.isCancelled) return;
                         self->_scanBytes = soFar;
-                        [self setStatus:WQLocalizedFormat(@"Measuring %@ %lu of %lu…", kind,
-                                         (unsigned long)idx, (unsigned long)containers.count)
+                        [self setStatus:[NSString stringWithFormat:@"%@ · %@", kind, WQLocalizedFormat(@"Measuring %lu/%lu…",
+                                         (unsigned long)idx, (unsigned long)containers.count)]
                                progress:base + share * (0.1f + 0.9f * (float)idx / (float)containers.count)];
                     });
                 }
@@ -966,13 +964,11 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
                     : WQCacheMeasurementLimited;
                 if (tempState == WQCacheMeasurementCancelled) return;
                 if (!granted || !safeContainer) {
-                    scanLimited = YES;
                     limitedContainers++;
                     wq_log(@"cache scan: %@ (%@) %@", c.lastPathComponent, wq_bundle_id_for_container(c) ?: @"unknown app",
                            safeContainer ? @"refused access" : @"failed the path safety check");
                 }
                 if (cacheState == WQCacheMeasurementLimited || tempState == WQCacheMeasurementLimited) {
-                    scanLimited = YES;
                     limitedMeasurements++;
                 }
                 BOOL cacheKnown = cacheState != WQCacheMeasurementLimited;
@@ -1040,7 +1036,6 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
                 WQCacheCaptureContainerIdentity(item);
                 if (!bid.length || !item.containerIdentityKnown) {
                     item.limited = YES;
-                    scanLimited = YES;
                     missingIdentities++;
                 }
                 item.selected = !item.limited;
@@ -1117,7 +1112,6 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
         }
         if (crashState == WQCacheMeasurementCancelled) return;
         BOOL crashLimited = crashState == WQCacheMeasurementLimited;
-        if (crashLimited) scanLimited = YES;
         if (crashState == WQCacheMeasurementLimited || crash > 0) {
             WQCacheItem *logs = [WQCacheItem new];
             logs.name = WQLocalized(@"Crash Logs");
@@ -1158,28 +1152,19 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
                 (unsigned long)missingIdentities)];
         }
         NSString *note = nil;
-        // No containers at all matters more than one limited measurement.
-        if (scanLimited && emptyRoots.count) {
-            NSString *empty = WQLocalizedFormat(emptyRoots.count == 1 ? @"No %@ container found." : @"No %@ containers found.",
-                                                [emptyRoots componentsJoinedByString:@" or "]);
-            [notes insertObject:[empty stringByTrimmingCharactersInSet:[NSCharacterSet characterSetWithCharactersInString:@".。"]] atIndex:0];
-        }
         // Only app and extension problems make the scan incomplete; Crash
         // Logs that can't be measured get their own sentence. A list without
         // app rows says how many were checked (everything was already clean
         // looked like a broken scan).
         NSUInteger appRows = 0;
         for (WQCacheItem *item in items) if (!item.crashLogs) appRows++;
-        NSMutableArray<NSString *> *sentences = [NSMutableArray new];
+        NSMutableArray<NSString *> *sentences = [emptyRoots mutableCopy];
         if (!appRows && checkedContainers && !failedEnumerations && !limitedContainers)
             [sentences addObject:WQLocalizedFormat(@"%lu apps and extensions checked: none has 64 KB or more in its caches and temporary files.",
                                                    (unsigned long)checkedContainers)];
         if (notes.count) {
             [notes addObject:WQLocalized(@"limited rows are excluded; the remaining rows can still be cleaned")];
             [sentences addObject:WQLocalizedFormat(@"Scan incomplete: %@. See Log.", [notes componentsJoinedByString:@"; "])];
-        } else if (emptyRoots.count) {
-            [sentences addObject:WQLocalizedFormat(emptyRoots.count == 1 ? @"No %@ container found." : @"No %@ containers found.",
-                                                   [emptyRoots componentsJoinedByString:@" or "])];
         }
         if (crashLimited) [sentences addObject:WQLocalized(@"Crash Logs can't be fully measured on this device.")];
         if (sentences.count) note = [sentences componentsJoinedByString:@" "];
