@@ -652,7 +652,6 @@
 "Delete Backup…" = "Dzēst dublējumu…";
 "No App Group" = "Nav App Group";
 "WQ Files by kolbicz" = "WQ Files, autors kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Sandbox apiešana: worse_query, autors @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "Operētājsistēmā iOS 26 nevar piekļūt Sistēmas datiem un Sistēmas grupām (worse_query tās aptver tikai iOS 27), savukārt Iekšējiem dēmoniem nepieciešams skenēt katru faila ID: pirmais skenējums bieži lietotā ierīcē var aizņemt gandrīz stundu, bet vēlāk tiek pārbaudīti tikai jauni faili.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Pārrakstītie un dzēstie faili vispirms tiek kopēti dublējumos (tie redzami arī lietotnē Faili). Lai atjaunotu dublējumu, turiet to nospiestu.";
 "Go to Path" = "Doties uz ceļu";

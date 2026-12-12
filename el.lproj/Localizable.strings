@@ -652,7 +652,6 @@
 "Delete Backup…" = "Διαγραφή αντιγράφου ασφαλείας…";
 "No App Group" = "Δεν υπάρχει App Group";
 "WQ Files by kolbicz" = "WQ Files από kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Παράκαμψη sandbox: worse_query από @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "Στο iOS 26 δεν είναι δυνατή η πρόσβαση στα Δεδομένα συστήματος και στις Ομάδες συστήματος (το worse_query τα καλύπτει μόνο στο iOS 27), ενώ οι Εσωτερικές υπηρεσίες απαιτούν σάρωση κάθε αναγνωριστικού αρχείου: η πρώτη μπορεί να διαρκέσει σχεδόν μία ώρα σε συσκευή με πολλή χρήση, ενώ οι επόμενες ελέγχουν μόνο νέα αρχεία.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Τα αρχεία που αντικαθίστανται ή διαγράφονται αντιγράφονται πρώτα στα Αντίγραφα ασφαλείας (ορατά και στην εφαρμογή Αρχεία). Πατήστε παρατεταμένα ένα αντίγραφο ασφαλείας για να το επαναφέρετε.";
 "Go to Path" = "Μετάβαση στη διαδρομή";

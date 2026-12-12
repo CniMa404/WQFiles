@@ -652,7 +652,6 @@
 "Delete Backup…" = "Back-up verwijderen…";
 "No App Group" = "Geen App-groep";
 "WQ Files by kolbicz" = "WQ Files door kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Sandbox-ontsnapping: worse_query door @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "Op iOS 26 zijn Systeemgegevens en Systeemgroepen niet toegankelijk (worse_query ondersteunt deze alleen op iOS 27). Voor Interne daemons moet elk bestands-ID worden gescand: de eerste scan kan op een intensief gebruikt apparaat bijna een uur duren; latere scans controleren alleen nieuwe bestanden.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Overschreven en verwijderde bestanden worden eerst naar Back-ups gekopieerd (ook zichtbaar in de Bestanden-app). Houd een back-up ingedrukt om deze terug te zetten.";
 "Go to Path" = "Ga naar pad";

@@ -652,7 +652,6 @@
 "Delete Backup…" = "Șterge copia de rezervă…";
 "No App Group" = "Niciun App Group";
 "WQ Files by kolbicz" = "WQ Files de kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Evadare din sandbox: worse_query de @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "Pe iOS 26, Datele de sistem și Grupurile de sistem nu pot fi accesate (worse_query le acoperă doar pe iOS 27), iar Procesele interne necesită scanarea fiecărui ID de fișier: prima scanare poate dura aproape o oră pe un dispozitiv utilizat intens, iar cele ulterioare verifică doar fișierele noi.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Fișierele suprascrise și șterse sunt copiate mai întâi în Copii de rezervă (vizibile și în aplicația Fișiere). Ține apăsată o copie de rezervă pentru a o restaura.";
 "Go to Path" = "Accesează calea";

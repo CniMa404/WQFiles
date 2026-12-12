@@ -864,11 +864,12 @@ welcome.
 
 ## Credit and license
 
-- Sandbox techniques: [worse_query](https://github.com/forcequitOS/worse_query) and
-  [hotd0g](https://github.com/lostfnm/hotd0g) (with ideas from
-  [blobswap](https://github.com/rooootdev/blobswap) and
-  [M7C10](https://github.com/iOSVNNews/M7C10))
-  by Taj C (forcequit), GPL-3.0-or-later. This app reimplements it.
+- Sandbox escapes: [worse_query](https://github.com/forcequitOS/worse_query) by
+  forcequit ([@forcequitOS](https://x.com/forcequitOS)) and
+  [hotd0g](https://github.com/lostfnm/hotd0g) by lost
+  ([@lost_fnm](https://x.com/lost_fnm)), both GPL-3.0-or-later; hotd0g with
+  ideas from [blobswap](https://github.com/rooootdev/blobswap) and
+  [M7C10](https://github.com/iOSVNNews/M7C10). This app reimplements both.
 - Container enumeration with `fsgetpath`: from
   [KAMUI](https://github.com/murk-sus/kamui-escape) by murk-sus.
 - Simplified Chinese translation: [iosrxwy](https://github.com/iosrxwy)

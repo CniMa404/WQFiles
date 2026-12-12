@@ -652,7 +652,6 @@
 "Delete Backup…" = "このバックアップを削除…";
 "No App Group" = "App グループがありません";
 "WQ Files by kolbicz" = "WQ Files（作者: kolbicz）";
-"Sandbox escape: worse_query by @forcequitOS" = "サンドボックスエスケープ: @forcequitOS による worse_query";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "iOS 26 では、システムデータとシステムグループに到達できません（worse_query が対応するのは iOS 27 のみ）。内部デーモンには全ファイル ID の走査が必要で、使い込んだ端末では初回に1時間近くかかることがあります。以降は新しいファイルだけを確認します。";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "上書き・削除されたファイルは先にバックアップへコピーされます（ファイル App でも参照できます）。バックアップを長押しすると復元できます。";
 "Go to Path" = "パスへ移動";

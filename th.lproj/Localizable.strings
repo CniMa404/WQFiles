@@ -652,7 +652,6 @@
 "Delete Backup…" = "ลบข้อมูลสำรอง…";
 "No App Group" = "ไม่มี App Group";
 "WQ Files by kolbicz" = "WQ Files โดย kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Sandbox escape: worse_query โดย @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "บน iOS 26 เข้าถึงข้อมูลระบบและ System Groups ไม่ได้ (worse_query รองรับเฉพาะ iOS 27) และ Internal Daemons ต้องสแกนไฟล์ทุก id: ครั้งแรกอาจใช้เวลาเกือบชั่วโมงบนเครื่องที่ใช้งานมาก ครั้งต่อไปจะตรวจเฉพาะไฟล์ใหม่";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "ไฟล์ที่ถูกเขียนทับและลบจะถูกคัดลอกไปยังข้อมูลสำรองก่อน (มองเห็นได้ในแอปไฟล์ด้วย) กดค้างที่ข้อมูลสำรองเพื่อกู้คืน";
 "Go to Path" = "ไปที่พาธ";

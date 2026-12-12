@@ -652,7 +652,6 @@
 "Delete Backup…" = "Suprimeix la còpia de seguretat…";
 "No App Group" = "No hi ha cap App Group";
 "WQ Files by kolbicz" = "WQ Files, de kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Escapament del sandbox: worse_query, de @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "A iOS 26 no es pot accedir a Dades del sistema ni a Grups del sistema (worse_query només hi dona accés a iOS 27), i Dímons interns requereix escanejar tots els identificadors de fitxer: el primer escaneig pot trigar gairebé una hora en un dispositiu molt utilitzat; els següents només comproven els fitxers nous.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Els fitxers sobreescrits i suprimits es copien primer a Còpies de seguretat (també visibles a l'app Fitxers). Mantén premuda una còpia per restaurar-la.";
 "Go to Path" = "Ves al camí";

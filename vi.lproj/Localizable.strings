@@ -652,7 +652,6 @@
 "Delete Backup…" = "Xóa Bản sao lưu…";
 "No App Group" = "Không có Nhóm ứng dụng";
 "WQ Files by kolbicz" = "WQ Files bởi kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Thoát hộp cát (Sandbox escape): worse_query bởi @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "Trên iOS 26, Dữ liệu hệ thống và Nhóm hệ thống không thể truy cập được (worse_query chỉ hỗ trợ chúng trên iOS 27) và Trình nền nội bộ cần phải quét mọi ID tệp: lần quét đầu tiên có thể mất gần một giờ trên một thiết bị đã sử dụng nhiều, những lần sau chỉ kiểm tra tệp mới.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Các tệp bị ghi đè và bị xóa sẽ được sao chép vào Bản sao lưu trước (cũng hiển thị trong ứng dụng Tệp). Nhấn và giữ một bản sao lưu để khôi phục nó.";
 "Go to Path" = "Đi tới Đường dẫn";

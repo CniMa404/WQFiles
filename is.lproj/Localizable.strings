@@ -652,7 +652,6 @@
 "Delete Backup…" = "Eyða afriti…";
 "No App Group" = "Enginn App Group";
 "WQ Files by kolbicz" = "WQ Files eftir kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Sandbox-undanbragð: worse_query eftir @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "Í iOS 26 er ekki hægt að ná í Kerfisgögn og Kerfishópa (worse_query nær aðeins til þeirra í iOS 27), og Innri bakgrunnsferli þurfa skönnun á hverju skráarauðkenni: fyrsta skönnun getur tekið næstum klukkustund á mikið notuðu tæki, en síðari skannanir athuga aðeins nýjar skrár.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Yfirskrifaðar og eyddar skrár eru fyrst afritaðar í Afrit (sjást einnig í Skráaforritinu). Haltu afriti inni til að endurheimta það.";
 "Go to Path" = "Fara í slóð";

@@ -652,7 +652,6 @@
 "Delete Backup…" = "Izbriši varnostno kopijo…";
 "No App Group" = "Ni App Group";
 "WQ Files by kolbicz" = "WQ Files avtorja kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Obhod peskovnika: worse_query avtorja @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "V sistemu iOS 26 ni mogoče dostopati do Sistemskih podatkov in Sistemskih skupin (worse_query jih pokriva samo v iOS 27), Notranji demoni pa zahtevajo pregled vsakega ID-ja datoteke: prvi lahko na pogosto uporabljeni napravi traja skoraj eno uro, poznejši pregledi pa preverijo samo nove datoteke.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Prepisane in izbrisane datoteke se najprej kopirajo v Varnostne kopije (vidne so tudi v aplikaciji Datoteke). Dolgo pritisnite varnostno kopijo, da jo obnovite.";
 "Go to Path" = "Pojdi na pot";

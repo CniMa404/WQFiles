@@ -652,7 +652,6 @@
 "Delete Backup…" = "حذف النسخة الاحتياطية…";
 "No App Group" = "لا توجد مجموعة تطبيقات";
 "WQ Files by kolbicz" = "WQ Files بواسطة kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "الهروب من الـ sandbox: worse_query بواسطة @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "على iOS 26، لا يمكن الوصول إلى بيانات النظام ومجموعات النظام (يغطّيهما worse_query على iOS 27 فقط)، وتحتاج الخدمات الداخلية إلى فحص كل معرّف ملف: الفحص الأول قد يستغرق معظم ساعة على جهاز كثير الاستخدام، والفحوصات اللاحقة تتحقق من الملفات الجديدة فقط.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "تُنسخ الملفات المستبدلة والمحذوفة إلى «النسخ الاحتياطية» أولاً (وتظهر أيضاً في تطبيق الملفات). اضغط مطولاً على نسخة احتياطية لاستعادتها.";
 "Go to Path" = "الانتقال إلى مسار";

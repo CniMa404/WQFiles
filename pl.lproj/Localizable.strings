@@ -652,7 +652,6 @@
 "Delete Backup…" = "Usuń kopię zapasową…";
 "No App Group" = "Brak App Group";
 "WQ Files by kolbicz" = "WQ Files autorstwa kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Ucieczka z piaskownicy: worse_query autorstwa @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "W iOS 26 dane systemowe i grupy systemowe są niedostępne (worse_query obsługuje je tylko w iOS 27), a wewnętrzne demony wymagają skanowania identyfikatorów wszystkich plików: pierwsze skanowanie może trwać prawie godzinę na intensywnie używanym urządzeniu, kolejne sprawdzają tylko nowe pliki.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Nadpisane i usunięte pliki są najpierw kopiowane do Kopii zapasowych (widocznych także w aplikacji Pliki). Przytrzymaj kopię zapasową, aby ją przywrócić.";
 "Go to Path" = "Przejdź do ścieżki";

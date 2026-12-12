@@ -652,7 +652,6 @@
 "Delete Backup…" = "Padam Sandaran…";
 "No App Group" = "Tiada Kumpulan Aplikasi";
 "WQ Files by kolbicz" = "WQ Files oleh kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Pelepasan sandbox: worse_query oleh @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "Pada iOS 26, Data Sistem dan Kumpulan Sistem tidak boleh diakses (worse_query hanya menyokongnya pada iOS 27), manakala Daemon Dalaman memerlukan imbasan setiap ID fail: imbasan pertama boleh mengambil hampir sejam pada peranti yang kerap digunakan, imbasan seterusnya hanya memeriksa fail baharu.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Fail yang ditindih dan dipadam disalin ke Sandaran terlebih dahulu (juga boleh dilihat dalam aplikasi Files). Tekan lama sandaran untuk memulihkannya.";
 "Go to Path" = "Pergi ke Laluan";

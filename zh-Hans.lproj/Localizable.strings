@@ -652,7 +652,6 @@
 "Delete Backup…" = "删除备份…";
 "No App Group" = "缺少应用组";
 "WQ Files by kolbicz" = "WQ Files，作者 kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "沙盒逃逸：worse_query，作者 @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "在 iOS 26 上无法访问系统数据和系统组（worse_query 仅在 iOS 27 上覆盖它们），而内部守护进程需要扫描每个文件 ID：在频繁使用的设备上，首次扫描可能耗时将近一小时；后续扫描只检查新文件。";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "被覆盖或删除的文件会先复制到“备份”（也可在“文件”App 中查看）。长按备份可将其还原。";
 "Go to Path" = "前往路径";

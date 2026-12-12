@@ -652,7 +652,6 @@
 "Delete Backup…" = "Yedeği Sil…";
 "No App Group" = "App Group Yok";
 "WQ Files by kolbicz" = "WQ Files - kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Sandbox kaçışı: worse_query, @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "iOS 26'da Sistem Verileri ve Sistem Grupları erişilemez (worse_query bunları yalnızca iOS 27'de kapsar) ve Dahili Daemon'lar her dosya kimliğinin taranmasını gerektirir: ilk tarama sık kullanılan bir aygıtta bir saate yakın sürebilir, sonrakiler yalnızca yeni dosyaları kontrol eder.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Üzerine yazılan ve silinen dosyalar önce Yedekler'e kopyalanır (Dosyalar uygulamasında da görünür). Geri yüklemek için bir yedeğe uzun basın.";
 "Go to Path" = "Yola Git";

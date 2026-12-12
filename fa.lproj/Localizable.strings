@@ -652,7 +652,6 @@
 "Delete Backup…" = "حذف نسخهٔ پشتیبان…";
 "No App Group" = "بدون App Group";
 "WQ Files by kolbicz" = "WQ Files از kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "گریز از سندباکس: worse_query از @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "در iOS 26 دسترسی به داده‌های سیستم و گروه‌های سیستم ممکن نیست (worse_query فقط در iOS 27 آن‌ها را پوشش می‌دهد) و سرویس‌های داخلی به اسکن شناسهٔ همهٔ فایل‌ها نیاز دارند: اسکن اول در دستگاهی که مدت زیادی استفاده شده ممکن است نزدیک به یک ساعت طول بکشد؛ اسکن‌های بعدی فقط فایل‌های جدید را بررسی می‌کنند.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "فایل‌های بازنویسی‌شده و حذف‌شده ابتدا در «نسخه‌های پشتیبان» کپی می‌شوند (در برنامهٔ Files نیز قابل مشاهده‌اند). برای بازیابی، انگشت را روی یک نسخهٔ پشتیبان نگه دارید.";
 "Go to Path" = "رفتن به مسیر";

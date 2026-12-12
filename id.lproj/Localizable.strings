@@ -652,7 +652,6 @@
 "Delete Backup…" = "Hapus Cadangan…";
 "No App Group" = "Tidak Ada App Group";
 "WQ Files by kolbicz" = "WQ Files oleh kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Sandbox escape: worse_query oleh @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "Di iOS 26, System Data dan System Groups tidak dapat diakses (worse_query hanya mencakupnya di iOS 27), dan Internal Daemons memerlukan pemindaian setiap ID file: pemindaian pertama dapat memakan hampir satu jam pada perangkat yang sering digunakan, sedangkan pemindaian berikutnya hanya memeriksa file baru.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "File yang ditimpa dan dihapus terlebih dahulu disalin ke Cadangan (juga terlihat di aplikasi Files). Tekan lama cadangan untuk memulihkannya.";
 "Go to Path" = "Buka Path";

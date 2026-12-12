@@ -6021,11 +6021,11 @@ static NSAttributedString *WQPrismButtonTitle(NSString *title)
         attributes:@{NSFontAttributeName: [UIFont systemFontOfSize:12.0 weight:UIFontWeightSemibold]}];
 }
 
-// Who found the two ways in. The worse_query part is translated; hotd0g and
-// the handle are names, so the second part reads the same in every language.
+// Who found the two ways in. Names and handles, so the line reads the same in
+// every language.
 static NSString *wq_credit_line(void)
 {
-    return [NSString stringWithFormat:@"%@\nhotd0g: @lost_fnm", WQLocalized(@"Sandbox escape: worse_query by @forcequitOS")];
+    return WQLocalized(@"Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm");
 }
 
 // The credit under the start screens: two people now, so tapping it offers both.

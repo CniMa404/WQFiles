@@ -652,7 +652,6 @@
 "Delete Backup…" = "Biztonsági mentés törlése…";
 "No App Group" = "Nincs App Group";
 "WQ Files by kolbicz" = "WQ Files, készítette: kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Sandbox-megkerülés: worse_query, készítette: @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "Az iOS 26 rendszerben a Rendszeradatok és a Rendszercsoportok nem érhetők el (a worse_query csak az iOS 27 rendszerben fedi le őket), a Belső démonokhoz pedig minden fájlazonosítót át kell vizsgálni: az első vizsgálat egy sokat használt eszközön közel egy órát is igénybe vehet, a későbbiek csak az új fájlokat ellenőrzik.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "A felülírt és törölt fájlok először a Biztonsági mentések közé másolódnak (a Fájlok alkalmazásban is láthatók). A visszaállításhoz tartsa hosszan lenyomva a biztonsági mentést.";
 "Go to Path" = "Ugrás az elérési útra";

@@ -652,7 +652,6 @@
 "Delete Backup…" = "Kustuta varukoopia…";
 "No App Group" = "App Group puudub";
 "WQ Files by kolbicz" = "WQ Files, autor kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Liivakastist väljumine: worse_query, autor @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "iOS 26-s pole süsteemiandmetele ega süsteemirühmadele juurdepääsu (worse_query toetab neid ainult iOS 27-s) ning sisemised deemonid nõuavad iga fail-ID skannimist: esimesel korral võib see sageli kasutatavas seadmes võtta peaaegu tunni, hiljem kontrollitakse ainult uusi faile.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Ülekirjutatud ja kustutatud failid kopeeritakse esmalt varukoopiatesse (need on nähtavad ka rakenduses Failid). Taastamiseks vajutage varukoopiat pikalt.";
 "Go to Path" = "Mine asukohateele";

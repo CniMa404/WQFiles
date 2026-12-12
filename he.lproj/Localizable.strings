@@ -652,7 +652,6 @@
 "Delete Backup…" = "מחיקת גיבוי…";
 "No App Group" = "אין App Group";
 "WQ Files by kolbicz" = "WQ Files מאת kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "פריצת Sandbox: worse_query מאת @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "ב־iOS 26 לא ניתן לגשת לנתוני מערכת ולקבוצות מערכת (worse_query תומך בהם רק ב־iOS 27), ולצורך גישה לתהליכי מערכת פנימיים יש לסרוק כל מזהה קובץ: הסריקה הראשונה עשויה להימשך כמעט שעה במכשיר שנעשה בו שימוש רב, וסריקות מאוחרות יותר בודקות רק קבצים חדשים.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "קבצים שנדרסים או נמחקים מועתקים תחילה לגיבויים (הם מופיעים גם באפליקציית Files). לחץ לחיצה ממושכת על גיבוי כדי לשחזר אותו.";
 "Go to Path" = "מעבר לנתיב";

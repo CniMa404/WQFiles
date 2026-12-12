@@ -652,7 +652,6 @@
 "Delete Backup…" = "Poista varmuuskopio…";
 "No App Group" = "Ei App Groupia";
 "WQ Files by kolbicz" = "WQ Files, tekijä kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Hiekkalaatikon ohitus: worse_query, tekijä @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "iOS 26:ssa Järjestelmätietoihin ja Järjestelmäryhmiin ei pääse käsiksi (worse_query kattaa ne vain iOS 27:ssä), ja Sisäiset taustapalvelut edellyttävät kaikkien tiedostotunnusten skannausta: ensimmäinen skannaus voi kestää paljon käytetyllä laitteella lähes tunnin, myöhemmissä tarkistetaan vain uudet tiedostot.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Ylikirjoitetut ja poistetut tiedostot kopioidaan ensin Varmuuskopioihin (näkyvät myös Tiedostot-apissa). Palauta varmuuskopio painamalla sitä pitkään.";
 "Go to Path" = "Siirry polkuun";

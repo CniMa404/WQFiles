@@ -652,7 +652,6 @@
 "Delete Backup…" = "Radera säkerhetskopia…";
 "No App Group" = "Ingen appgrupp";
 "WQ Files by kolbicz" = "WQ Files av kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Sandbox-kringgående: worse_query av @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "På iOS 26 går det inte att nå Systemdata och Systemgrupper (worse_query stöder dem endast på iOS 27). Interna daemoner kräver en skanning av varje fil-ID: den första kan ta nästan en timme på en välanvänd enhet, senare skanningar kontrollerar endast nya filer.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Överskrivna och raderade filer kopieras först till Säkerhetskopior (som även visas i appen Filer). Håll på en säkerhetskopia för att återställa den.";
 "Go to Path" = "Gå till sökväg";

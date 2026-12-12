@@ -652,7 +652,6 @@
 "Delete Backup…" = "Odstranit zálohu…";
 "No App Group" = "Žádná App Group";
 "WQ Files by kolbicz" = "WQ Files od kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Únik ze sandboxu: worse_query od @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "V iOS 26 nelze získat přístup k systémovým datům a systémovým skupinám (worse_query je pokrývá pouze v iOS 27) a interní démoni vyžadují skenování všech ID souborů: první sken může na intenzivně používaném zařízení trvat téměř hodinu, další kontrolují pouze nové soubory.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Přepsané a odstraněné soubory se nejprve kopírují do Záloh (jsou viditelné také v aplikaci Soubory). Chcete-li zálohu obnovit, podržte ji prstem.";
 "Go to Path" = "Přejít na cestu";

@@ -652,7 +652,6 @@
 "Delete Backup…" = "காப்புப்பிரதியை நீக்கு…";
 "No App Group" = "App Group இல்லை";
 "WQ Files by kolbicz" = "kolbicz உருவாக்கிய WQ Files";
-"Sandbox escape: worse_query by @forcequitOS" = "@forcequitOS உருவாக்கிய Sandbox escape: worse_query";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "iOS 26-இல் System Data மற்றும் System Groups-ஐ அணுக முடியாது (worse_query அவற்றை iOS 27-இல் மட்டுமே அணுகும்). Internal Daemons-க்கு ஒவ்வொரு கோப்பு ID-யையும் ஸ்கேன் செய்ய வேண்டும்: அதிகம் பயன்படுத்தப்பட்ட சாதனத்தில் முதல் ஸ்கேன் கிட்டத்தட்ட ஒரு மணிநேரம் ஆகலாம்; அடுத்தடுத்த ஸ்கேன்கள் புதிய கோப்புகளை மட்டுமே சரிபார்க்கும்.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "மேலெழுதப்படும் மற்றும் நீக்கப்படும் கோப்புகள் முதலில் Backups-க்கு நகலெடுக்கப்படும் (Files செயலியிலும் காணலாம்). காப்புப்பிரதியை மீட்டமைக்க அதை நீண்ட நேரம் அழுத்தவும்.";
 "Go to Path" = "பாதைக்குச் செல்";

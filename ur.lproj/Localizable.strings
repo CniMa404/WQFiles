@@ -652,7 +652,6 @@
 "Delete Backup…" = "بیک اپ حذف کریں…";
 "No App Group" = "App Group موجود نہیں";
 "WQ Files by kolbicz" = "kolbicz کی جانب سے WQ Files";
-"Sandbox escape: worse_query by @forcequitOS" = "@forcequitOS کا Sandbox escape: worse_query";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "iOS 26 پر System Data اور System Groups تک رسائی ممکن نہیں (worse_query انہیں صرف iOS 27 پر دستیاب کرتا ہے)، اور Internal Daemons کے لیے ہر فائل ID اسکین کرنا ضروری ہے: زیادہ استعمال شدہ ڈیوائس پر پہلا اسکین تقریباً ایک گھنٹہ لے سکتا ہے، بعد کے اسکین صرف نئی فائلیں چیک کرتے ہیں۔";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "اوور رائٹ اور حذف کی گئی فائلیں پہلے Backups میں کاپی کی جاتی ہیں (Files ایپ میں بھی نظر آتی ہیں)۔ بیک اپ بحال کرنے کے لیے اسے دیر تک دبائیں۔";
 "Go to Path" = "راستے پر جائیں";

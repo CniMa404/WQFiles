@@ -652,7 +652,6 @@
 "Delete Backup…" = "Ištrinti atsarginę kopiją…";
 "No App Group" = "Nėra programų grupės";
 "WQ Files by kolbicz" = "WQ Files autorius kolbicz";
-"Sandbox escape: worse_query by @forcequitOS" = "Smėlio dėžės apėjimas: worse_query autorius @forcequitOS";
 "On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files." = "iOS 26 sistemoje System Data ir System Groups nepasiekiami (worse_query juos apima tik iOS 27), o Internal Daemons reikia kiekvieno failo id nuskaitymo: pirmasis gali užtrukti didžiąją valandos dalį intensyviai naudojamame įrenginyje, vėlesni tikrina tik naujus failus.";
 "Overwritten and deleted files are copied to Backups first (also visible in the Files app). Long-press a backup to restore it." = "Perrašyti ir ištrinti failai pirmiausia kopijuojami į Atsargines kopijas (taip pat matomi Files programoje). Ilgai paspauskite atsarginę kopiją, kad ją atkurtumėte.";
 "Go to Path" = "Eiti į kelią";
