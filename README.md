@@ -7,11 +7,11 @@ escapes: no jailbreak and no kernel exploit. See [Access routes](#access-routes)
 
 > [!WARNING]
 > **Apple patched worse_query in iOS 27.3 beta 2** (build 24C5049d). WQ Files
-> falls back to hotd0g there, on iOS 16/17/18, and wherever the signature has
+> falls back to hotd0g there, on iOS 15 to 18, and wherever the signature has
 > no App Group. hotd0g needs no special entitlement (tested with a free
-> certificate on iOS 16, 17, 18 and iPadOS 27.0.1, and with paid development
-> and distribution signatures on iPadOS 27.0.1); on iOS 18 and
-> iOS 27 it needs a FileProvider carrier (iOS 16/17 don't). See
+> certificate on iOS 15.8.8, 16, 17, 18 and iPadOS 27.0.1, and with paid
+> development and distribution signatures on iPadOS 27.0.1); on iOS 18 and
+> iOS 27 it needs a FileProvider carrier (iOS 15/16/17 don't). See
 > [Signing: hotd0g](#signing-hotd0g-ios-161718).
 
 <p align="center"><img src="screenshots/ipad-home.webp" width="520" alt="WQ Files home screen on iPad"></p>
@@ -44,7 +44,8 @@ there, out of hotd0g's reach, so app names come from LaunchServices itself
 instead. The Shortcuts actions need iOS 16, so they are missing there;
 everything else is the same as on iOS 16. On iOS 15 the editors (text, plist, hex, SQLite) show
 their own Back button so they can ask about unsaved changes; swiping back
-doesn't ask. iOS 14 and older are not supported.
+doesn't ask. Crash Logs can't be read there: hotd0g's grant for
+`Library/Logs/CrashReporter` is refused. iOS 14 and older are not supported.
 
 WQ Files is available in 44 languages (see [Translations](#translations)). It follows
 the device language; **Language** in WQ Files' Settings picks another, used
@@ -61,9 +62,9 @@ Tested by the maintainer on:
 | iPad Air 5 | iPadOS 27.0.1 |
 | iPhone 14 Pro (iPhone15,2) | 26.7.1 |
 
-Through hotd0g it was also tested on iOS 16, 17 and 18, signed with a free
-certificate. Users have also reported it working on iOS 26.5, 26.7.3, 27.2 and
-27.3 beta 1. On iOS 27.3 beta 2 or later, and on iOS 16/17/18, hotd0g is used instead; see
+Through hotd0g it was also tested on iOS 15.8.8 (iPad5,3), 16, 17 and 18,
+signed with a free certificate. Users have also reported it working on iOS 26.5, 26.7.3, 27.2 and
+27.3 beta 1. On iOS 27.3 beta 2 or later, and on iOS 15 to 18, hotd0g is used instead; see
 [Access routes](#access-routes) for its signing requirements.
 Works on a device or iOS version not listed here? Open an issue with the Log
 (Settings → Log → Share).
@@ -98,7 +99,7 @@ every file id (`fsgetpath`, the way KAMUI does it): minutes on a well-used
 device the first time, so WQ Files asks before it starts and shows a scan
 window; later scans only check new files.
 
-With hotd0g (iOS 16/17/18, and patched iOS 27.3+) the parents are ordinary
+With hotd0g (iOS 15 to 18, and patched iOS 27.3+) the parents are ordinary
 folders once granted, so they are listed directly and no full scan is asked
 for. If hotd0g can't reach them (for example a missing carrier), WQ Files
 says why in the Log and in the Apps screen instead of starting a scan that
@@ -113,12 +114,12 @@ used; the Log shows the choice.
 | Route | Works on | Needs |
 |---|---|---|
 | **worse_query** (default where available) | iOS 26.0–26.7.3, iOS 27.0–27.3 beta 1 | An App Group entitlement |
-| **hotd0g** | iOS 15.0–27.3 | No special entitlement. A FileProvider carrier on iOS 18 and iOS 27 (iOS 16/17 need none); where worse_query works, the carrier is optional and only speeds up listing |
+| **hotd0g** | iOS 15.0–27.3 | No special entitlement. A FileProvider carrier on iOS 18 and iOS 27 (iOS 15/16/17 need none); where worse_query works, the carrier is optional and only speeds up listing |
 
 **Automatic** uses worse_query where it works and falls back to hotd0g.
 **Prefer hotd0g** tries hotd0g first. **worse_query only** disables hotd0g.
-Where worse_query is unavailable (iOS 16/17/18, no App Group, or iOS 27.3 beta 2+),
-hotd0g is the only route and is tried first regardless. On iOS 16/17/18 the
+Where worse_query is unavailable (iOS 15 to 18, no App Group, or iOS 27.3 beta 2+),
+hotd0g is the only route and is tried first regardless. On iOS 15 to 18 the
 **worse_query only** choice is hidden and ignored (a persisted value shows as
 Automatic): worse_query does not exist there, so honoring it would leave the
 app unable to open any other app's folder. The Log says so once on startup.
@@ -127,11 +128,16 @@ hotd0g works by connecting to Siri Shortcuts' XPC service, which resolves a
 bookmark without the access check its siblings have. The service accepted
 every signature tried so far: a build with neither the Siri entitlement nor an
 App Group listed every app when signed with a free Apple ID certificate (iOS
-16, 17, 18 and iPadOS 27.0.1), a paid development profile and an Ad Hoc
+15.8.8, 16, 17, 18 and iPadOS 27.0.1), a paid development profile and an Ad Hoc
 distribution profile (iPadOS 27.0.1); adding `com.apple.developer.siri`
 changed nothing. If the connection is ever
 refused, the Log shows `hotdog: VoiceShortcuts XPC …` with error 4097 and the
 signature's `siri=` and `dev=` flags.
+
+The service can also stop answering after many folders were opened (seen on
+iOS 15.8.8 after several launches): it then refuses everything, even WQ
+Files' own folder, until it restarts. The startup check and the container
+lists then say to restart the device.
 
 ### What hotd0g reaches
 
@@ -157,14 +163,14 @@ is under the mobile home; it cannot climb past `/private/var/mobile` into
 
 **App icons therefore cannot come from the app bundles here.** WQ Files tries
 the system's icon API and LaunchServices' `iconDataForVariant:` first, then
-the bundle. On iOS 16 and 17 the system answers, so apps show their own icons;
+the bundle. On iOS 15, 16 and 17 the system answers, so apps show their own icons;
 on releases that refuse those, use **App Store Icons** for App
 Store apps and **Choose Icon** (an App Store app, or an image from Photos or
 Files) for the rest. The system icon cache under
 `/private/var/containers/Shared/SystemGroup/.../com.apple.IconsCache` is outside
 hotd0g's reach.
 
-App Bundles and System Data/System Groups are hidden on iOS 16/17/18 because
+App Bundles and System Data/System Groups are hidden on iOS 15 to 18 because
 their parents are outside this reach.
 
 ## Tools
@@ -266,6 +272,11 @@ the groups whose names match it, with their sizes.
 Cache and temp size per app, plus crash logs. Search, **Select All**,
 **Invert**, **None** and **Large Caches** (50 MB and more). Long-press an app
 to copy its bundle ID or jump to its Caches, tmp or data folder.
+
+**Crash Logs** covers both folders iOS keeps them in
+(`/private/var/mobile/Library/Logs/CrashReporter` and the osanalytics system
+group), as far as they open on the device; **Delete Crash Logs** empties each.
+Where a folder is refused, the Log says so (see [Troubleshooting](#troubleshooting)).
 
 **Your own folders and files:** long-press one inside an app's data (for
 example Instagram's `Library/Application Support/Instagram/VideoUpload`, which
@@ -641,7 +652,7 @@ and only change what you understand.
   `enumerate: …` and `app scan: …` in **Log**. The current build only treats a
   *missing* parent as failure; a denied parent and a completion-probe miss
   still return the scanned subset, so refresh instead of assuming there are
-  no apps. With hotd0g (iOS 16/17/18, no App Group, or patched iOS 27.3+) no scan
+  no apps. With hotd0g (iOS 15 to 18, no App Group, or patched iOS 27.3+) no scan
   is attempted: the Log says `enumerate …: worse_query is unavailable and
   hotd0g can't list it` and the Apps screen points to **hotd0g Local Setup**.
 - **hotd0g can't connect** (`hotdog: VoiceShortcuts XPC … 4097` in the Log):
@@ -650,8 +661,19 @@ and only change what you understand.
   your iOS version and the tool you signed with; adding
   `com.apple.developer.siri` (see [Signing: hotd0g](#signing-hotd0g-ios-161718))
   is worth a try, but it made no difference where it was tested.
+- **hotd0g stopped working after many folders** (`hotdog: the Siri Shortcuts
+  service refuses even WQ Files' own folder` in the Log, and the startup check
+  says to restart): the Siri Shortcuts service is stuck. Restarting the device
+  restarts it; reopening WQ Files doesn't.
+- **Crash Logs only partly deleted**: iOS keeps crash logs in
+  `/private/var/mobile/Library/Logs/CrashReporter` (what **Analytics Data** in
+  iOS Settings mostly shows) and in the osanalytics system group. Since 0.9.62
+  the Cache Cleaner deletes both, but only the ones that open: through
+  worse_query on iOS 27.0.1 and 27.2.1 the first is refused, and the Log says
+  `cache scan: Crash Logs can't be read at …`. **Prefer hotd0g** opened it on
+  iPadOS 27.0.1.
 - **hotd0g says a carrier is missing**: a carrier is needed only on iOS 18 and
-  iOS 27; on iOS 16/17 hotd0g reaches the folders without one. Where it is
+  iOS 27; on iOS 15/16/17 hotd0g reaches the folders without one. Where it is
   needed and iCloud Drive is on, hotd0g uses the `Mobile Documents` /
   `com~apple~CloudDocs` FileProvider bookmark automatically, so no picker
   appears. With iCloud Drive off, choose any folder under **On My iPhone** once
@@ -736,7 +758,7 @@ hotd0g needs no special entitlement. A build with neither
 
 | Signature | `get-task-allow` | Siri | Tested on | Result |
 |---|---|---|---|---|
-| Free Apple ID certificate (AltStore, SideStore, Sideloadly) | 1 | no | iOS 16, 17, 18, iPadOS 27.0.1 | works |
+| Free Apple ID certificate (AltStore, SideStore, Sideloadly) | 1 | no | iOS 15.8.8, 16, 17, 18, iPadOS 27.0.1 | works |
 | Paid development profile (Xcode) | 1 | no | iPadOS 27.0.1 | works |
 | Ad Hoc distribution profile (Feather, ESign and similar sign this way) | 0 | no | iPadOS 27.0.1 | works |
 | Ad Hoc distribution profile | 0 | yes | iPadOS 27.0.1 | works |
@@ -755,7 +777,7 @@ profile:
    support this). Keep the Bundle ID matched to the profile.
 3. Install, then open **Settings → Log**. A failed hotd0g line shows
    `siri=1` when the signature has it.
-4. Carrier: needed on iOS 18 and iOS 27; iOS 16/17 reach the folders without
+4. Carrier: needed on iOS 18 and iOS 27; iOS 15/16/17 reach the folders without
    one. With iCloud Drive on, hotd0g finds the bookmark itself. Otherwise open
    **Settings → Troubleshooting → hotd0g Local Setup** and choose any folder
    under **On My iPhone** once. The folder is bookmarked, not read. On iOS 26/27
