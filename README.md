@@ -114,7 +114,7 @@ used; the Log shows the choice.
 | Route | Works on | Needs |
 |---|---|---|
 | **worse_query** (default where available) | iOS 26.0–26.7.3, iOS 27.0–27.3 beta 1 | An App Group entitlement |
-| **hotd0g** | iOS 15.0–27.3 | No special entitlement. A FileProvider carrier on iOS 18 and iOS 27 (iOS 15/16/17 need none); where worse_query works, the carrier is optional and only speeds up listing |
+| **hotd0g** | iOS 15.0 and later, including iOS 27.3 beta 2+ (tested up to iPadOS 27.0.1) | No special entitlement. A FileProvider carrier on iOS 18 and iOS 27 (iOS 15/16/17 need none); where worse_query works, the carrier is optional and only speeds up listing |
 
 **Automatic** uses worse_query where it works and falls back to hotd0g.
 **Prefer hotd0g** tries hotd0g first. **worse_query only** disables hotd0g.
@@ -612,11 +612,13 @@ and only change what you understand.
   leave it partly usable (app names, an untested iOS version) are shown once as
   a warning. The result is in **Log** as `health: …`.
 
-- **iOS 27.3 beta 2 or later**: Apple patched worse_query there. The startup
-  check recognizes these builds by their build number: when no folder opens,
-  it says the patch is the reason (and offers no Reset Access Cache, which
-  can't help); the iOS version row warns about it even if some folders still
-  open. Stay on 27.3 beta 1 or earlier.
+- **iOS 27.3 beta 2 or later** (including the 27.3 RC and release): Apple
+  patched worse_query there, so WQ Files recognizes these builds by their
+  build number and uses hotd0g automatically, as on iOS 15 to 18; no setting
+  needs changing. hotd0g needs a FileProvider carrier on iOS 27 (see
+  [Signing: hotd0g](#signing-hotd0g-ios-161718)). It hasn't been tested on
+  27.3 yet: if no folder opens, restart the device, and if it still fails,
+  please open an issue with the Log.
 
 - **LiveContainer**: inside LiveContainer, iOS reports WQ Files' App Group as
   a stand-in folder in LiveContainer's own group, while access tokens are

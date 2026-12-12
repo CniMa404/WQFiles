@@ -1068,8 +1068,6 @@
 "There are no files or folders in here." = "Ovdje nema datoteka ni mapa.";
 "Empty" = "Prazno";
 "None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Nije moguće otvoriti nijednu od %lu provjerenih mapa aplikacija čak ni nakon popravka predmemorije pristupa. Druga aplikacija koja dijeli App Group WQ Filesa (primjerice LiveContainer) može ometati rad: zatvorite je, a zatim dodirnite Ponovno postavi predmemoriju pristupa i Pokušaj ponovno. Ako stanje ostane isto, pošaljite Zapisnik.";
-"None of %lu sampled app folders could be opened. Apple patched worse_query, the sandbox escape WQ Files is built on, in iOS 27.3 beta 2, so it can't work on this build (%@). It works up to iOS 27.3 beta 1 and on iOS 26." = "Nije moguće otvoriti nijednu od %lu provjerenih mapa aplikacija. Apple je zakrpao worse_query, izlazak iz sandboxa na kojem se temelji WQ Files, u iOS-u 27.3 beta 2 pa ne može raditi u ovoj verziji (%@). Radi do iOS-a 27.3 beta 1 i na iOS-u 26.";
-"iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2. Folders that still open here may stop opening." = "iOS %@ (%@): Apple je zakrpao worse_query u iOS-u 27.3 beta 2. Mape koje se ovdje još otvaraju mogle bi se prestati otvarati.";
 "Invert Selection" = "Obrni odabir";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ nije obična datoteka pa bi se vraćena baza podataka mogla otvoriti s drugim podacima. Uklonite je i ponovno vratite.";
 "%@ could not be reset: %@" = "Nije moguće ponovno postaviti %@: %@";

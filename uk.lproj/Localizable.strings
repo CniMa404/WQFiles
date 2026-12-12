@@ -1068,8 +1068,6 @@
 "There are no files or folders in here." = "Тут немає файлів або папок.";
 "Empty" = "Порожньо";
 "None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Не вдалося відкрити жодну з %lu перевірених папок програм навіть після відновлення кешу доступу. Інша програма, яка використовує App Group WQ Files (наприклад, у LiveContainer), може заважати: закрийте її, а потім натисніть «Скинути кеш доступу» та «Спробувати ще раз». Якщо проблема не зникне, надішліть журнал.";
-"None of %lu sampled app folders could be opened. Apple patched worse_query, the sandbox escape WQ Files is built on, in iOS 27.3 beta 2, so it can't work on this build (%@). It works up to iOS 27.3 beta 1 and on iOS 26." = "Не вдалося відкрити жодну з %lu перевірених папок програм. Apple виправила worse_query, обхід Sandbox, на якому базується WQ Files, в iOS 27.3 beta 2, тому він не працює в цій збірці (%@). Він працює до iOS 27.3 beta 1 включно та в iOS 26.";
-"iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2. Folders that still open here may stop opening." = "iOS %@ (%@): Apple виправила worse_query в iOS 27.3 beta 2. Папки, які ще відкриваються тут, можуть перестати відкриватися.";
 "Invert Selection" = "Інвертувати вибір";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ не є звичайним файлом, тому відновлена база даних може відкритися з іншими даними. Видаліть його та повторіть відновлення.";
 "%@ could not be reset: %@" = "Не вдалося скинути %@: %@";

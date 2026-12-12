@@ -1064,8 +1064,6 @@
 "There are no files or folders in here." = "ここにはファイルもフォルダもありません。";
 "Empty" = "空";
 "None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "アクセスキャッシュを修復しても、サンプルのアプリフォルダ %lu 個のどれも開けませんでした。WQ Files の App グループを共有する別のアプリ（LiveContainer 内など）が妨げている可能性があります。それを閉じてから「アクセスキャッシュをリセット」と「再試行」をタップしてください。この状態が続く場合はログを送ってください。";
-"None of %lu sampled app folders could be opened. Apple patched worse_query, the sandbox escape WQ Files is built on, in iOS 27.3 beta 2, so it can't work on this build (%@). It works up to iOS 27.3 beta 1 and on iOS 26." = "サンプルのアプリフォルダ %lu 個のどれも開けませんでした。Apple は WQ Files が基盤とするサンドボックスエスケープ worse_query に iOS 27.3 beta 2 でパッチを当てたため、このビルド（%@）では動作しません。iOS 27.3 beta 1 までと iOS 26 では動作します。";
-"iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2. Folders that still open here may stop opening." = "iOS %@（%@）: Apple は iOS 27.3 beta 2 で worse_query にパッチを当てました。ここでまだ開けるフォルダも、開けなくなる可能性があります。";
 "Invert Selection" = "選択を反転";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ は通常のファイルではないため、復元したデータベースが別のデータで開かれる可能性があります。これを削除して、もう一度復元してください。";
 "%@ could not be reset: %@" = "%@ をリセットできませんでした: %@";

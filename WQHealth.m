@@ -166,7 +166,7 @@ NSArray<WQHealthCheck *> *wq_health_run(void (^stage)(NSString *))
         // On a supported iOS the technique works; a failure there is local
         // (access cache, another app in the same App Group), not "iOS".
         : access == WQHealthFailed && patched
-            ? WQLocalizedFormat(@"None of %lu sampled app folders could be opened. Apple patched worse_query, the sandbox escape WQ Files is built on, in iOS 27.3 beta 2, so it can't work on this build (%@). It works up to iOS 27.3 beta 1 and on iOS 26.", (unsigned long)sample.count, build)
+            ? WQLocalizedFormat(@"None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log.", (unsigned long)sample.count, build)
         : access == WQHealthFailed && (os.majorVersion == 26 || os.majorVersion == 27)
             ? WQLocalizedFormat(@"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log.", (unsigned long)sample.count)
         : access == WQHealthFailed ? WQLocalizedFormat(@"None of %lu sampled app folders could be opened: the sandbox escape doesn't work on iOS %@.", (unsigned long)sample.count, osText)
@@ -200,14 +200,15 @@ NSArray<WQHealthCheck *> *wq_health_run(void (^stage)(NSString *))
     }
     gBundlesReachable = bundles;
 
-    // 5. iOS version. Older releases work through hotd0g when it found the
-    // containers; that is still marked experimental until device-validated.
-    BOOL hotdogWorks = os.majorVersion < 26 && containers.count > 1 && !wq_worse_query_available();
+    // 5. iOS version. Older releases and builds where worse_query is patched
+    // (27.3 beta 2+) work through hotd0g when it found the containers; that
+    // is still marked experimental until device-validated.
+    BOOL hotdogWorks = (os.majorVersion < 26 || patched) && containers.count > 1 && !wq_worse_query_available();
     BOOL tested = ((os.majorVersion == 26 || os.majorVersion == 27) && !patched) || hotdogWorks;
     [checks addObject:wq_check(@"iOS version", tested ? WQHealthOK : WQHealthWarning,
         tested && hotdogWorks ? WQLocalizedFormat(@"iOS %@ through hotd0g (experimental).", osText)
         : tested ? osText
-        : patched ? WQLocalizedFormat(@"iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2. Folders that still open here may stop opening.", osText, build)
+        : patched ? WQLocalizedFormat(@"iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here.", osText, build)
         : WQLocalizedFormat(@"iOS %@ hasn't been tested with this version of WQ Files.", osText))];
 
     NSMutableArray *summary = [NSMutableArray new];

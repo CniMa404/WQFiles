@@ -1064,8 +1064,6 @@
 "There are no files or folders in here." = "Čia nėra failų ar aplankų.";
 "Empty" = "Tuščia";
 "None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Nepavyko atidaryti nė vieno iš %lu atrinktų programų aplankų, net po prieigos podėlio taisymo. Kita programa, kuri dalijasi WQ Files programų grupe (pvz. LiveContainer), gali trukdyti: uždarykite ją, tada bakstelėkite Atstatyti prieigos podėlį ir Bandyti dar kartą. Jei taip lieka, atsiųskite Žurnalą.";
-"None of %lu sampled app folders could be opened. Apple patched worse_query, the sandbox escape WQ Files is built on, in iOS 27.3 beta 2, so it can't work on this build (%@). It works up to iOS 27.3 beta 1 and on iOS 26." = "Nepavyko atidaryti nė vieno iš %lu atrinktų programų aplankų. Apple pataisė worse_query, smėlio dėžės apėjimą, ant kurio pastatyta WQ Files, iOS 27.3 beta 2, todėl jis neveikia šioje versijoje (%@). Veikia iki iOS 27.3 beta 1 ir iOS 26.";
-"iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2. Folders that still open here may stop opening." = "iOS %@ (%@): Apple pataisė worse_query iOS 27.3 beta 2. Aplankai, kurie čia vis dar atsidaro, gali nustoti atsidaryti.";
 "Invert Selection" = "Invertuoti pasirinkimą";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ nėra paprastas failas, todėl atkurta duomenų bazė gali atsidaryti su kitais duomenimis. Pašalinkite jį ir atkurkite iš naujo.";
 "%@ could not be reset: %@" = "%@ nepavyko atstatyti: %@";

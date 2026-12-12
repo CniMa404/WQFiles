@@ -1068,8 +1068,6 @@
 "There are no files or folders in here." = "Täällä ei ole tiedostoja eikä kansioita.";
 "Empty" = "Tyhjä";
 "None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Yhtäkään %lu tutkitusta sovelluskansiosta ei voitu avata edes käyttöoikeusvälimuistin korjaamisen jälkeen. Toinen WQ Filesin App Groupin jakava sovellus (esimerkiksi LiveContainer) voi häiritä toimintaa: sulje se ja napauta sitten Nollaa käyttöoikeusvälimuisti ja Yritä uudelleen. Jos tilanne jatkuu, lähetä loki.";
-"None of %lu sampled app folders could be opened. Apple patched worse_query, the sandbox escape WQ Files is built on, in iOS 27.3 beta 2, so it can't work on this build (%@). It works up to iOS 27.3 beta 1 and on iOS 26." = "Yhtäkään %lu tutkitusta sovelluskansiosta ei voitu avata. Apple korjasi worse_queryn, hiekkalaatikon ohituksen, johon WQ Files perustuu, iOS 27.3 beta 2:ssa, joten se ei toimi tässä versiossa (%@). Se toimii iOS 27.3 beta 1:een asti sekä iOS 26:ssa.";
-"iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2. Folders that still open here may stop opening." = "iOS %@ (%@): Apple korjasi worse_queryn iOS 27.3 beta 2:ssa. Täällä yhä avautuvat kansiot voivat lakata avautumasta.";
 "Invert Selection" = "Käännä valinta";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ ei ole tavallinen tiedosto, joten palautettu tietokanta voi avautua muiden tietojen kanssa. Poista se ja palauta uudelleen.";
 "%@ could not be reset: %@" = "Kohdetta %@ ei voitu nollata: %@";

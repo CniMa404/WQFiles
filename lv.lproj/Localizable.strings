@@ -1068,8 +1068,6 @@
 "There are no files or folders in here." = "Šeit nav failu vai mapju.";
 "Empty" = "Tukšs";
 "None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Neizdevās atvērt nevienu no %lu pārbaudītajām lietotņu mapēm pat pēc piekļuves kešatmiņas labošanas. Cita lietotne, kas koplieto WQ Files App Group (piemēram, LiveContainer), var traucēt: aizveriet to, pēc tam pieskarieties Atiestatīt piekļuves kešatmiņu un Mēģināt vēlreiz. Ja situācija nemainās, nosūtiet žurnālu.";
-"None of %lu sampled app folders could be opened. Apple patched worse_query, the sandbox escape WQ Files is built on, in iOS 27.3 beta 2, so it can't work on this build (%@). It works up to iOS 27.3 beta 1 and on iOS 26." = "Neizdevās atvērt nevienu no %lu pārbaudītajām lietotņu mapēm. Apple iOS 27.3 beta 2 izlabojusi worse_query — sandbox apiešanu, uz kuras balstās WQ Files —, tāpēc tā nevar darboties šajā versijā (%@). Tā darbojas līdz iOS 27.3 beta 1 un iOS 26.";
-"iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2. Folders that still open here may stop opening." = "iOS %@ (%@): Apple iOS 27.3 beta 2 izlabojusi worse_query. Mapes, kas šeit vēl atveras, var pārstāt atvērties.";
 "Invert Selection" = "Apgriezt atlasi";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ nav parasts fails, tāpēc atjaunotā datubāze var tikt atvērta ar citiem datiem. Noņemiet to un atjaunojiet vēlreiz.";
 "%@ could not be reset: %@" = "Neizdevās atiestatīt %@: %@";

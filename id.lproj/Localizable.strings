@@ -1068,8 +1068,6 @@
 "There are no files or folders in here." = "Tidak ada file atau folder di sini.";
 "Empty" = "Kosong";
 "None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Tidak satu pun dari %lu folder aplikasi yang diuji dapat dibuka, bahkan setelah cache akses diperbaiki. Aplikasi lain yang berbagi App Group WQ Files (misalnya di LiveContainer) dapat mengganggu: tutup aplikasi tersebut, lalu ketuk Atur Ulang Cache Akses dan Coba Lagi. Jika tetap seperti ini, kirim Log.";
-"None of %lu sampled app folders could be opened. Apple patched worse_query, the sandbox escape WQ Files is built on, in iOS 27.3 beta 2, so it can't work on this build (%@). It works up to iOS 27.3 beta 1 and on iOS 26." = "Tidak satu pun dari %lu folder aplikasi yang diuji dapat dibuka. Apple menambal worse_query, sandbox escape yang menjadi dasar WQ Files, di iOS 27.3 beta 2, sehingga tidak dapat berfungsi pada build ini (%@). Fitur ini berfungsi hingga iOS 27.3 beta 1 dan pada iOS 26.";
-"iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2. Folders that still open here may stop opening." = "iOS %@ (%@): Apple menambal worse_query di iOS 27.3 beta 2. Folder yang masih dapat dibuka di sini mungkin akan berhenti terbuka.";
 "Invert Selection" = "Balikkan Pilihan";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ bukan file biasa, sehingga database yang dipulihkan mungkin terbuka bersama data lain. Hapus dan pulihkan lagi.";
 "%@ could not be reset: %@" = "%@ tidak dapat diatur ulang: %@";
