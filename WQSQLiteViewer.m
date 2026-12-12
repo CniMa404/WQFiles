@@ -219,7 +219,6 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
 - (instancetype)initWithSnapshot:(WQSQLiteSnapshot *)snapshot table:(nullable NSString *)table rowidAlias:(nullable NSString *)alias
                            rowid:(long long)rowid columns:(NSArray<NSString *> *)columns values:(NSArray<NSString *> *)values
                            types:(NSArray<NSNumber *> *)types title:(NSString *)title;
-@property (nonatomic, copy, nullable) void (^onChange)(NSNumber *oldRowid, NSNumber *newRowid, NSArray<NSString *> *values, NSArray<NSNumber *> *types);
 @end
 
 @implementation WQSQLiteRowViewController {
@@ -421,7 +420,6 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
             if (values) {
                 self->_values = values;
                 self->_types = types;
-                if (self.onChange) self.onChange(@(rowid), @(updatedRowid), values, types);
             } else {
                 // The list re-reads itself (the generation changed); this
                 // screen would show the old values, so stop offering edits.
@@ -468,7 +466,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     NSMutableArray<NSNumber *> *_rowids;
     NSString *_table, *_alias;       // _alias: how this table's rowid is reached, if it has one
     BOOL _aliasResolved;
-    BOOL _rowWritesAreLocal;          // no triggers or foreign keys: a write changes only its own row
+    BOOL _deletesAreLocal;          // no triggers or foreign keys: deleting affects only its own row
     NSUInteger _generation;
     NSUInteger _loadEpoch;            // bumps when the shown rows are thrown away
     BOOL _loading, _done;
@@ -623,7 +621,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
                 [self loadMore];
                 return;
             }
-            if (!self->_aliasResolved) self->_rowWritesAreLocal = local;
+            if (!self->_aliasResolved) self->_deletesAreLocal = local;
             self->_alias = alias;
             self->_aliasResolved = YES;
             if (error) { self->_error = error; self->_done = YES; [self.tableView reloadData]; return; }
@@ -692,24 +690,8 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
                    rowid:hasRowid ? _rowids[row].longLongValue : 0 columns:_columns values:_rows[row]
                    types:row < _types.count ? _types[row] : @[]
                    title:WQLocalizedFormat(@"Row %ld", (long)indexPath.row + 1)];
-    __weak typeof(self) weakSelf = self;
-    detail.onChange = ^(NSNumber *oldRowid, NSNumber *newRowid, NSArray<NSString *> *values, NSArray<NSNumber *> *types) {
-        typeof(self) strongSelf = weakSelf;
-        if (!strongSelf) return;
-        // A changed rowid moves the row in the table's order: patching it in
-        // place would make the next page skip one row and repeat this one.
-        // The stale generation makes the list load again when it reappears.
-        if (![oldRowid isEqualToNumber:newRowid]) return;
-        NSUInteger at = [strongSelf->_rowids indexOfObject:oldRowid];
-        if (at == NSNotFound) return;
-        strongSelf->_rowids[at] = newRowid;
-        strongSelf->_rows[at] = values;
-        strongSelf->_types[at] = types;
-        // Otherwise the generation stays stale and the list is read again
-        // when it reappears: a trigger may have changed other rows too.
-        if (strongSelf->_rowWritesAreLocal) strongSelf->_generation = strongSelf->_snapshot.generation;
-        [strongSelf.tableView reloadData];
-    };
+    // UPDATE can remove another row through ON CONFLICT REPLACE. The
+    // snapshot generation refreshes this list on return from the editor.
     [self.navigationController pushViewController:detail animated:YES];
 }
 
@@ -742,7 +724,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
         dispatch_async(dispatch_get_main_queue(), ^{
             if (error) { done(NO); wq_alert(self, @"Cannot delete", error); return; }
             [snapshot changed];
-            if (!self->_rowWritesAreLocal) { done(YES); [self reloadAllRows]; return; }
+            if (!self->_deletesAreLocal) { done(YES); [self reloadAllRows]; return; }
             self->_generation = snapshot.generation;
             NSUInteger at = [self->_rowids indexOfObject:rowid];
             if (at != NSNotFound) {
