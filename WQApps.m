@@ -448,7 +448,7 @@ static const NSUInteger kWQCompareShown = 300;
             config.secondaryText = detail;
             self.contentUnavailableConfiguration = config;
         } else {
-            self.tableView.backgroundView = wq_empty_state_view(@"checkmark.circle", title, detail);
+            wq_set_table_empty_state(self.tableView, @"checkmark.circle", title, detail);
         }
     }
 }
@@ -1486,8 +1486,15 @@ WQShortcutResult *wq_shortcut_restore_backup(NSString *backupPath)
             return wq_shortcut_failure(WQLocalized(@"This is not the folder of an app backup. List App Backups gives the folders that can be restored."));
         NSString *error = nil;
         BOOL verified = NO;
-        if (!wq_validate_backup(backup, identifier, YES, NULL, NULL, &verified, &error))
+        NSDictionary *manifest = nil;
+        if (!wq_validate_backup(backup, identifier, YES, NULL, &manifest, &verified, &error))
             return wq_shortcut_failure(WQLocalizedFormat(@"The backup is not safe to restore (%@). Nothing was changed.", error ?: WQLocalized(@"invalid manifest")));
+        // A copy taken while the app was writing can hold half-written files.
+        // The app labels it and a person decides; a shortcut can't.
+        if ([manifest[kBackupTakenWhileChanging] isEqual:@YES]) {
+            wq_log(@"shortcut: backup %@ of %@ was taken while the app was writing; left to the app", backup.lastPathComponent, identifier);
+            return wq_shortcut_failure(WQLocalized(@"This backup is unverified or was changed after it was made. Restore it in WQ Files, which shows what is different and asks first."));
+        }
         NSDictionary *approved = nil;
         NSDictionary *edited = verified ? wq_backup_edited_parts(backup, identifier, &approved, NULL, &error) : nil;
         if (verified && !edited)

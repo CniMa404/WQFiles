@@ -299,7 +299,7 @@
 "Clearing %@…" = "%@ صاف کیا جا رہا ہے…";
 "Data cleared" = "ڈیٹا صاف ہوگیا";
 "Partly cleared" = "جزوی طور پر صاف ہوا";
-"Freed about %@.%@ Open %@ to start fresh." = "تقریباً %@.%@ جگہ خالی ہوئی۔ نئے سرے سے شروع کرنے کے لیے %@ کھولیں۔";
+"Freed about %@.%@ Open %@ to start fresh." = "تقریباً %@ جگہ خالی ہوئی۔%@ نئے سرے سے شروع کرنے کے لیے %@ کھولیں۔";
 " %@. Keep the app closed and try again." = " %@۔ ایپ بند رکھیں اور دوبارہ کوشش کریں۔";
 "Some items could not be removed (see Log)" = "کچھ آئٹمز ہٹائے نہیں جا سکے (Log دیکھیں)";
 "Clear %@?" = "کیا %@ صاف کریں؟";
@@ -369,10 +369,10 @@
 "Cleaning…" = "صاف کیا جا رہا ہے…";
 "Clean cancelled: %@. Scan again before retrying." = "صفائی منسوخ ہوگئی: %@۔ دوبارہ کوشش سے پہلے اسکین کریں۔";
 "Cleaning %lu of %lu: %@" = "صفائی %lu از %lu: %@";
-"Stopped. Freed %@.%@" = "رک گیا۔ %@.%@ جگہ خالی ہوئی";
+"Stopped. Freed %@.%@" = "رک گیا۔ %@ جگہ خالی ہوئی۔%@";
 " Some items could not be removed (see Log)." = " کچھ آئٹمز ہٹائے نہیں جا سکے (Log دیکھیں)۔";
 "Clean stopped: %@. Scan again before retrying." = "صفائی رک گئی: %@۔ دوبارہ کوشش سے پہلے اسکین کریں۔";
-"Freed %@.%@" = "%@.%@ جگہ خالی ہوئی";
+"Freed %@.%@" = "%@ جگہ خالی ہوئی۔%@";
 " Close running apps first." = " پہلے چلتی ہوئی ایپس بند کریں۔";
 "%lu of %lu" = "%lu از %lu";
 "%lu apps and extensions" = "%lu ایپس اور ایکسٹینشنز";
@@ -763,7 +763,7 @@
 "%@ Nothing was changed." = "%@ کچھ بھی تبدیل نہیں ہوا۔";
 "The import failed." = "درآمد ناکام ہوگیا۔";
 "Imported" = "درآمد ہوگیا";
-"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "%@ کا %@ بیک اپ محفوظ ہوگیا۔ یہ دوسرے بیک اپس کی طرح تصدیق شدہ ہے اور Apps سے بحال کیا جا سکتا ہے۔%@";
+"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "%2$@ کا %1$@ بیک اپ محفوظ ہوگیا۔ یہ دوسرے بیک اپس کی طرح تصدیق شدہ ہے اور Apps سے بحال کیا جا سکتا ہے۔%3$@";
 "\n\nLeft out (only Documents and Library are backed up): %@." = "\n\nشامل نہیں کیا گیا (صرف Documents اور Library کا بیک اپ لیا جاتا ہے): %@۔";
 "Restore Now…" = "ابھی بحال کریں…";
 "It holds data of several apps (%@). Pick one of these folders instead." = "اس میں کئی ایپس کا ڈیٹا ہے (%@)۔ اس کے بجائے ان فولڈرز میں سے ایک منتخب کریں۔";
@@ -1126,8 +1126,8 @@
 "%@ is no longer offered in the Cache Cleaner. Nothing was deleted." = "%@ اب Cache Cleaner میں پیش نہیں کیا جاتا۔ کچھ حذف نہیں ہوا۔";
 "Not Added" = "شامل نہیں ہوا";
 "The app this folder belongs to can't be identified, so it can't be added." = "اس فولڈر کی متعلقہ ایپ کی شناخت نہیں ہوسکی، اس لیے اسے شامل نہیں کیا جا سکتا۔";
-"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays)." = "Cache Cleaner %@ میں سے “%@” خالی کرنے کی پیشکش کرے گا (فولڈر خود برقرار رہے گا)۔";
-"The Cache Cleaner will offer to delete “%@” of %@." = "Cache Cleaner %@ میں سے “%@” حذف کرنے کی پیشکش کرے گا۔";
+"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays)." = "Cache Cleaner %2$@ میں سے “%1$@” خالی کرنے کی پیشکش کرے گا (فولڈر خود برقرار رہے گا)۔";
+"The Cache Cleaner will offer to delete “%@” of %@." = "Cache Cleaner %2$@ میں سے “%1$@” حذف کرنے کی پیشکش کرے گا۔";
 "Add to Cache Cleaner?" = "Cache Cleaner میں شامل کریں؟";
 "Added by you · %@" = "آپ نے شامل کیا · %@";
 "Show in File Browser" = "فائل براؤزر میں دکھائیں";
@@ -1186,7 +1186,7 @@
 "Replaces everything in the App Group %@ with the backup from %@. The current contents are backed up first, and put back if anything fails. Every app that uses this group sees the change: close them first." = "App Group %@ کا تمام مواد %@ کے بیک اپ سے بدل دیتا ہے۔ موجودہ مواد کا پہلے بیک اپ لیا جاتا ہے اور ناکامی کی صورت میں واپس رکھا جاتا ہے۔ اس گروپ کو استعمال کرنے والی ہر ایپ یہ تبدیلی دیکھے گی: انہیں پہلے بند کریں۔";
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "کامیاب بحالی کے بعد وہ بیک اپ حذف ہوجاتا ہے (Keep Data Before Restore بند ہے)۔";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "App Group %@ میں دوبارہ بیک اپ کی فائلیں موجود ہیں۔ پہلے کا ڈیٹا محفوظ نہیں رکھا گیا (Keep Data Before Restore بند ہے)۔";
-"The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@ میں دوبارہ بیک اپ کی فائلیں موجود ہیں۔ پہلے کا ڈیٹا بیک اپ %@.%@ کے طور پر محفوظ ہے۔";
+"The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@ میں دوبارہ بیک اپ کی فائلیں موجود ہیں۔ پہلے کا ڈیٹا بیک اپ %@ کے طور پر محفوظ ہے۔%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "کاپی اصل (%@) سے مطابقت نہیں رکھتی؛ Log ہر فرق کی فہرست دکھاتا ہے";
 "Release Notes" = "ریلیز نوٹس";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "ایپ نقل کے دوران اپنی فائلیں بدلتی رہی۔ اسے ایپ سوئچر میں اوپر سوائپ کرکے بند کریں، تھوڑی دیر انتظار کریں اور دوبارہ کوشش کریں۔";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "تمام ایپس کی کیش صاف کریں";
 "Clean the caches of all apps" = "تمام ایپس کی کیش صاف کریں";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "تمام ایپس اور ایپ ایکسٹینشنز کے Library/Caches اور tmp صاف کرتا ہے اور خالی کیے گئے بائٹس کی تعداد دیتا ہے۔ جو ایپس صاف نہیں ہو سکتیں انہیں چھوڑ دیا جاتا ہے (لاگ دیکھیں)۔ WQ Files کی ترتیبات میں ”Shortcuts کو فائلیں تبدیل کرنے کی اجازت دیں“ اور ”حذف کرنے کی اجازت“ آن ہونا ضروری ہیں۔";
+"From Photos" = "تصاویر سے";
+"From Files" = "فائلز سے";
+"This image can't be used as an icon." = "یہ تصویر آئیکن کے طور پر استعمال نہیں ہو سکتی۔";
+"From Photos and From Files use an image of your own; it stays on this device." = "“تصاویر سے” اور “فائلز سے” آپ کی اپنی تصویر استعمال کرتے ہیں؛ وہ اسی ڈیوائس پر رہتی ہے۔";
+"Type an app name above" = "اوپر ایپ کا نام لکھیں";
+"Back" = "واپس";

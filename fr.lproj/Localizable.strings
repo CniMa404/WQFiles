@@ -299,7 +299,7 @@
 "Clearing %@…" = "Effacement de %@…";
 "Data cleared" = "Données effacées";
 "Partly cleared" = "Partiellement effacé";
-"Freed about %@.%@ Open %@ to start fresh." = "Environ %@.%@ libérés. Ouvrez %@ pour repartir de zéro.";
+"Freed about %@.%@ Open %@ to start fresh." = "Environ %@ libérés.%@ Ouvrez %@ pour repartir de zéro.";
 " %@. Keep the app closed and try again." = " %@. Gardez l’app fermée et réessayez.";
 "Some items could not be removed (see Log)" = "Certains éléments n’ont pas pu être supprimés (voir le journal)";
 "Clear %@?" = "Effacer %@ ?";
@@ -369,10 +369,10 @@
 "Cleaning…" = "Nettoyage…";
 "Clean cancelled: %@. Scan again before retrying." = "Nettoyage annulé : %@. Relancez l’analyse avant de réessayer.";
 "Cleaning %lu of %lu: %@" = "Nettoyage %lu sur %lu : %@";
-"Stopped. Freed %@.%@" = "Arrêté. %@.%@ libérés.";
+"Stopped. Freed %@.%@" = "Arrêté. %@ libérés.%@";
 " Some items could not be removed (see Log)." = " Certains éléments n’ont pas pu être supprimés (voir le journal).";
 "Clean stopped: %@. Scan again before retrying." = "Nettoyage arrêté : %@. Relancez l’analyse avant de réessayer.";
-"Freed %@.%@" = "%@.%@ libérés.";
+"Freed %@.%@" = "%@ libérés.%@";
 " Close running apps first." = " Fermez d’abord les apps en cours d’exécution.";
 "%lu of %lu" = "%lu sur %lu";
 "%lu apps and extensions" = "%lu apps et extensions";
@@ -770,7 +770,7 @@
 "No Documents or Library folder was found in it." = "Aucun dossier Documents ou Library n’y a été trouvé.";
 "Keep Data Before Restore" = "Conserver les données avant restauration";
 "Keep Data Before Restore: restoring an app or file backup first backs up what's there now, so a failed restore can be undone. When off, that backup is deleted once the restore succeeded." = "Conserver les données avant restauration : lors de la restauration d’une sauvegarde d’app ou de fichier, les données actuelles sont d’abord sauvegardées afin de pouvoir annuler une restauration échouée. Si cette option est désactivée, cette sauvegarde est supprimée une fois la restauration réussie.";
-"Write this backup back to\n%@?\n\nIf a file is there now, it is backed up first and that backup is deleted after a successful restore (Keep Data Before Restore is off)." = "Restaurer cette sauvegarde vers\n%@ ?\n\nSi un fichier s’y trouve déjà, il est d’abord sauvegardé ; cette sauvegarde sera supprimée après une restauration réussie (option « Conserver les données avant restauration » désactivée).";
+"Write this backup back to\n%@?\n\nIf a file is there now, it is backed up first and that backup is deleted after a successful restore (Keep Data Before Restore is off)." = "Restaurer cette sauvegarde vers\n%@ ?\n\nSi un fichier s’y trouve déjà, il est d’abord sauvegardé ; cette copie sera supprimée après une restauration réussie (option « Conserver les données avant restauration » désactivée).";
 "Replaces the app's current Documents and Library with the backup from %@; tmp is left untouched. The current data is backed up first, and put back if anything fails; after a successful restore that backup is deleted (Keep Data Before Restore is off). Close the app first: a running app can make the operation non-snapshot-consistent.%@" = "Remplace les dossiers Documents et Library actuels de l’app par ceux de la sauvegarde du %@ ; tmp reste intact. Les données actuelles sont d’abord sauvegardées et restaurées en cas d’échec ; après une restauration réussie, cette sauvegarde est supprimée (option « Conserver les données avant restauration » désactivée). Fermez d’abord l’app : si elle fonctionne, l’opération ne garantit pas un instantané cohérent.%@";
 "Open %@ to use the restored Documents and Library; tmp was not changed. The data from before was not kept (Keep Data Before Restore is off)." = "Ouvrez %@ pour utiliser les dossiers Documents et Library restaurés ; tmp n’a pas été modifié. Les anciennes données n’ont pas été conservées (option « Conserver les données avant restauration » désactivée).";
 "Language" = "Langue";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Vider les caches de toutes les apps";
 "Clean the caches of all apps" = "Vider les caches de toutes les apps";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Vide Library/Caches et tmp de toutes les apps et extensions et renvoie le nombre d’octets libérés. Les apps qui ne peuvent pas être vidées sont ignorées (voir le journal). Nécessite « Autoriser Raccourcis à modifier les fichiers » et « Autoriser la suppression » dans WQ Files.";
+"From Photos" = "Depuis Photos";
+"From Files" = "Depuis Fichiers";
+"This image can't be used as an icon." = "Cette image ne peut pas servir d’icône.";
+"From Photos and From Files use an image of your own; it stays on this device." = "« Depuis Photos » et « Depuis Fichiers » utilisent une image à vous ; elle reste sur cet appareil.";
+"Type an app name above" = "Saisissez un nom d’app ci-dessus";
+"Back" = "Retour";

@@ -299,7 +299,7 @@
 "Clearing %@…" = "%@ அழிக்கப்படுகிறது…";
 "Data cleared" = "தரவு அழிக்கப்பட்டது";
 "Partly cleared" = "ஓரளவு அழிக்கப்பட்டது";
-"Freed about %@.%@ Open %@ to start fresh." = "சுமார் %@.%@ இடம் விடுவிக்கப்பட்டது. புதிதாகத் தொடங்க %@ ஐத் திறக்கவும்.";
+"Freed about %@.%@ Open %@ to start fresh." = "சுமார் %@ இடம் விடுவிக்கப்பட்டது.%@ புதிதாகத் தொடங்க %@ ஐத் திறக்கவும்.";
 " %@. Keep the app closed and try again." = " %@. செயலியை மூடி வைத்து மீண்டும் முயற்சிக்கவும்.";
 "Some items could not be removed (see Log)" = "சில உருப்படிகளை அகற்ற முடியவில்லை (பதிவைப் பார்க்கவும்)";
 "Clear %@?" = "%@ ஐ அழிக்கவா?";
@@ -369,10 +369,10 @@
 "Cleaning…" = "சுத்தம் செய்கிறது…";
 "Clean cancelled: %@. Scan again before retrying." = "சுத்தம் செய்தல் ரத்துசெய்யப்பட்டது: %@. மீண்டும் முயற்சிக்கும் முன் ஸ்கேன் செய்யவும்.";
 "Cleaning %lu of %lu: %@" = "சுத்தம் செய்கிறது %lu / %lu: %@";
-"Stopped. Freed %@.%@" = "நிறுத்தப்பட்டது. %@.%@ இடம் விடுவிக்கப்பட்டது";
+"Stopped. Freed %@.%@" = "நிறுத்தப்பட்டது. %@ இடம் விடுவிக்கப்பட்டது.%@";
 " Some items could not be removed (see Log)." = " சில உருப்படிகளை அகற்ற முடியவில்லை (பதிவைப் பார்க்கவும்).";
 "Clean stopped: %@. Scan again before retrying." = "சுத்தம் செய்தல் நிறுத்தப்பட்டது: %@. மீண்டும் முயற்சிக்கும் முன் ஸ்கேன் செய்யவும்.";
-"Freed %@.%@" = "%@.%@ இடம் விடுவிக்கப்பட்டது";
+"Freed %@.%@" = "%@ இடம் விடுவிக்கப்பட்டது.%@";
 " Close running apps first." = " முதலில் இயங்கும் செயலிகளை மூடவும்.";
 "%lu of %lu" = "%lu / %lu";
 "%lu apps and extensions" = "%lu செயலிகள் மற்றும் நீட்டிப்புகள்";
@@ -763,7 +763,7 @@
 "%@ Nothing was changed." = "%@ எதுவும் மாற்றப்படவில்லை.";
 "The import failed." = "இறக்குமதி தோல்வியடைந்தது.";
 "Imported" = "இறக்குமதி செய்யப்பட்டது";
-"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "%@-இன் %@ காப்புப்பிரதியாகச் சேமிக்கப்பட்டது. மற்ற காப்புப்பிரதிகளைப் போலவே இது சரிபார்க்கப்பட்டது; Apps-இலிருந்து மீட்டமைக்கலாம்.%@";
+"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "%2$@-இன் %1$@ காப்புப்பிரதியாகச் சேமிக்கப்பட்டது. மற்ற காப்புப்பிரதிகளைப் போலவே இது சரிபார்க்கப்பட்டது; Apps-இலிருந்து மீட்டமைக்கலாம்.%3$@";
 "\n\nLeft out (only Documents and Library are backed up): %@." = "\n\nவிடுபட்டவை (Documents மற்றும் Library மட்டுமே காப்புப்பிரதி எடுக்கப்படும்): %@.";
 "Restore Now…" = "இப்போது மீட்டமை…";
 "It holds data of several apps (%@). Pick one of these folders instead." = "இதில் பல செயலிகளின் தரவு உள்ளது (%@). அதற்குப் பதிலாக இந்தக் கோப்புறைகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.";
@@ -1126,8 +1126,8 @@
 "%@ is no longer offered in the Cache Cleaner. Nothing was deleted." = "%@ இனி Cache Cleaner-இல் வழங்கப்படாது. எதுவும் நீக்கப்படவில்லை.";
 "Not Added" = "சேர்க்கப்படவில்லை";
 "The app this folder belongs to can't be identified, so it can't be added." = "இந்தக் கோப்புறை எந்தச் செயலிக்குச் சொந்தமானது என்பதை அடையாளம் காண முடியாததால் சேர்க்க முடியாது.";
-"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays)." = "Cache Cleaner %@ இலிருந்து “%@” உள்ளடக்கத்தை காலி செய்யும் விருப்பத்தை வழங்கும் (கோப்புறை அப்படியே இருக்கும்).";
-"The Cache Cleaner will offer to delete “%@” of %@." = "Cache Cleaner %@ இலிருந்து “%@” ஐ நீக்கும் விருப்பத்தை வழங்கும்.";
+"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays)." = "Cache Cleaner %2$@ இலிருந்து “%1$@” உள்ளடக்கத்தை காலி செய்யும் விருப்பத்தை வழங்கும் (கோப்புறை அப்படியே இருக்கும்).";
+"The Cache Cleaner will offer to delete “%@” of %@." = "Cache Cleaner %2$@ இலிருந்து “%1$@” ஐ நீக்கும் விருப்பத்தை வழங்கும்.";
 "Add to Cache Cleaner?" = "Cache Cleaner-இல் சேர்க்கவா?";
 "Added by you · %@" = "நீங்கள் சேர்த்தது · %@";
 "Show in File Browser" = "கோப்பு உலாவியில் காட்டு";
@@ -1145,7 +1145,7 @@
 "\n\nThe Apps Manager backup also holds App Group data (%@). It isn't imported: a backup holds the app's own data folder only." = "\n\nApps Manager காப்புப்பிரதியில் App Group தரவும் உள்ளது (%@). அது இறக்குமதி செய்யப்படாது: காப்புப்பிரதியில் செயலியின் சொந்த தரவுக் கோப்புறை மட்டுமே இருக்கும்.";
 "\n\nIts keychain items are encrypted by Apps Manager and can't be imported." = "\n\nஅதன் keychain உருப்படிகள் Apps Manager மூலம் குறியாக்கம் செய்யப்பட்டுள்ளன; அவற்றை இறக்குமதி செய்ய முடியாது.";
 "An interrupted restore of %@ was closed because the app was removed or reinstalled since. The data from before the restore is kept as backup %@." = "செயலி பின்னர் அகற்றப்பட்டதால் அல்லது மீண்டும் நிறுவப்பட்டதால் %@-இன் இடைநிறுத்தப்பட்ட மீட்டமைப்பு மூடப்பட்டது. மீட்டமைப்புக்கு முந்தைய தரவு %@ என்ற காப்புப்பிரதியாக வைக்கப்பட்டுள்ளது.";
-"An interrupted restore of %@ could not be undone because its safety backup %@ no longer exists. The recovery was closed; check the app's data and restore a backup if needed." = "பாதுகாப்புக் காப்புப்பிரதி %@ இனி இல்லாததால் %@-இன் இடைநிறுத்தப்பட்ட மீட்டமைப்பைச் செயல்தவிர்க்க முடியவில்லை. மீட்பு மூடப்பட்டது; செயலித் தரவைச் சரிபார்த்து தேவைப்பட்டால் காப்புப்பிரதியை மீட்டமைக்கவும்.";
+"An interrupted restore of %@ could not be undone because its safety backup %@ no longer exists. The recovery was closed; check the app's data and restore a backup if needed." = "பாதுகாப்புக் காப்புப்பிரதி %2$@ இனி இல்லாததால் %1$@-இன் இடைநிறுத்தப்பட்ட மீட்டமைப்பைச் செயல்தவிர்க்க முடியவில்லை. மீட்பு மூடப்பட்டது; செயலித் தரவைச் சரிபார்த்து தேவைப்பட்டால் காப்புப்பிரதியை மீட்டமைக்கவும்.";
 "\n\nSymbolic links in the ZIP that were left out: %lu." = "\n\nZIP-இல் விடுபட்ட symbolic link-கள்: %lu.";
 "\n\nThis data holds no %@ folder. Restoring it leaves the app's %@ as it is." = "\n\nஇந்தத் தரவில் %@ கோப்புறை இல்லை. இதை மீட்டமைத்தால் செயலியின் %@ மாற்றமின்றி இருக்கும்.";
 "The connection is not encrypted: others on the same network can read the password and the files. Share only on a network you trust." = "இணைப்பு குறியாக்கம் செய்யப்படவில்லை: அதே நெட்வொர்க்கில் உள்ளவர்கள் கடவுச்சொல்லையும் கோப்புகளையும் படிக்கலாம். நீங்கள் நம்பும் நெட்வொர்க்கில் மட்டுமே பகிரவும்.";
@@ -1186,7 +1186,7 @@
 "Replaces everything in the App Group %@ with the backup from %@. The current contents are backed up first, and put back if anything fails. Every app that uses this group sees the change: close them first." = "App Group %@-இன் அனைத்தையும் %@-இலிருந்து வரும் காப்புப்பிரதியால் மாற்றும். தற்போதைய உள்ளடக்கம் முதலில் காப்புப்பிரதி எடுக்கப்பட்டு, ஏதேனும் தோல்வியடைந்தால் மீண்டும் வைக்கப்படும். இந்தக் குழுவைப் பயன்படுத்தும் ஒவ்வொரு செயலியும் மாற்றத்தைக் காணும்: அவற்றை முதலில் மூடவும்.";
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "மீட்டமைப்பு வெற்றியடைந்ததும் அந்தக் காப்புப்பிரதி நீக்கப்படும் (மீட்டமைப்பதற்கு முன் தரவைப் பாதுகாத்து வை முடக்கப்பட்டுள்ளது).";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "App Group %@ மீண்டும் காப்புப்பிரதியின் கோப்புகளைக் கொண்டுள்ளது. முந்தைய தரவு பாதுகாக்கப்படவில்லை (மீட்டமைப்பதற்கு முன் தரவைப் பாதுகாத்து வை முடக்கப்பட்டுள்ளது).";
-"The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@ மீண்டும் காப்புப்பிரதியின் கோப்புகளைக் கொண்டுள்ளது. முந்தைய தரவு %@.%@ என்ற காப்புப்பிரதியாக வைக்கப்பட்டுள்ளது.";
+"The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@ மீண்டும் காப்புப்பிரதியின் கோப்புகளைக் கொண்டுள்ளது. முந்தைய தரவு %@ என்ற காப்புப்பிரதியாக வைக்கப்பட்டுள்ளது.%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "நகல் அசலுடன் பொருந்தவில்லை (%@); Log அனைத்து வேறுபாடுகளையும் பட்டியலிடுகிறது";
 "Release Notes" = "வெளியீட்டுக் குறிப்புகள்";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "நகலெடுக்கும் போது செயலி தனது கோப்புகளைத் தொடர்ந்து மாற்றியது. செயலி மாற்றியில் அதை மேலே தள்ளி மூடி, சிறிது நேரம் காத்திருந்து மீண்டும் முயலவும்.";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "அனைத்து செயலிகளின் தற்காலிக சேமிப்பையும் சுத்தம் செய்";
 "Clean the caches of all apps" = "அனைத்து செயலிகளின் தற்காலிக சேமிப்பையும் சுத்தம் செய்";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "அனைத்து செயலிகள் மற்றும் நீட்டிப்புகளின் Library/Caches மற்றும் tmp ஐ சுத்தம் செய்து விடுவிக்கப்பட்ட பைட்களின் எண்ணிக்கையைத் தருகிறது. சுத்தம் செய்ய முடியாத செயலிகள் தவிர்க்கப்படும் (பதிவைப் பார்க்கவும்). WQ Files அமைப்புகளில் “கோப்புகளை மாற்ற Shortcuts-ஐ அனுமதி” மற்றும் “நீக்க அனுமதி” இயக்கப்பட்டிருக்க வேண்டும்.";
+"From Photos" = "புகைப்படங்களிலிருந்து";
+"From Files" = "கோப்புகளிலிருந்து";
+"This image can't be used as an icon." = "இந்தப் படத்தை ஐகானாகப் பயன்படுத்த முடியாது.";
+"From Photos and From Files use an image of your own; it stays on this device." = "“புகைப்படங்களிலிருந்து” மற்றும் “கோப்புகளிலிருந்து” உங்கள் சொந்தப் படத்தைப் பயன்படுத்தும்; அது இந்தச் சாதனத்திலேயே இருக்கும்.";
+"Type an app name above" = "மேலே ஒரு செயலியின் பெயரைத் தட்டச்சு செய்யவும்";
+"Back" = "பின்செல்";

@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Vyčistiť vyrovnávacie pamäte všetkých aplikácií";
 "Clean the caches of all apps" = "Vyčistiť vyrovnávacie pamäte všetkých aplikácií";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Vyčistí Library/Caches a tmp všetkých aplikácií a rozšírení a vráti počet uvoľnených bajtov. Aplikácie, ktoré sa nedajú vyčistiť, sa vynechajú (pozrite si protokol). V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám meniť súbory“ aj „Povoliť odstraňovanie“.";
+"From Photos" = "Z Fotiek";
+"From Files" = "Zo Súborov";
+"This image can't be used as an icon." = "Tento obrázok sa nedá použiť ako ikona.";
+"From Photos and From Files use an image of your own; it stays on this device." = "„Z Fotiek“ a „Zo Súborov“ použijú váš vlastný obrázok; zostane v tomto zariadení.";
+"Type an app name above" = "Zadajte názov aplikácie vyššie";
+"Back" = "Späť";

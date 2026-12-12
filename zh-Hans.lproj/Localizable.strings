@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "清理所有应用的缓存";
 "Clean the caches of all apps" = "清理所有应用的缓存";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "清理所有应用及其扩展的 Library/Caches 和 tmp，并返回释放的字节数。无法清理的应用会被跳过（见日志）。需要在 WQ Files 的设置中开启“允许快捷指令更改文件”和“允许删除”。";
+"From Photos" = "从照片选取";
+"From Files" = "从文件选取";
+"This image can't be used as an icon." = "此图像无法用作图标。";
+"From Photos and From Files use an image of your own; it stays on this device." = "“从照片选取”和“从文件选取”使用你自己的图像；图像只保留在此设备上。";
+"Type an app name above" = "请在上方输入 App 名称";
+"Back" = "返回";

@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Curăță memoria cache a tuturor aplicațiilor";
 "Clean the caches of all apps" = "Curăță memoria cache a tuturor aplicațiilor";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Curăță Library/Caches și tmp pentru toate aplicațiile și extensiile și returnează numărul de octeți eliberați. Aplicațiile care nu pot fi curățate sunt omise (vezi jurnalul). Necesită activarea „Permite aplicației Scurtături să modifice fișiere” și „Permite ștergerea” în configurările WQ Files.";
+"From Photos" = "Din Poze";
+"From Files" = "Din Fișiere";
+"This image can't be used as an icon." = "Această imagine nu poate fi folosită ca pictogramă.";
+"From Photos and From Files use an image of your own; it stays on this device." = "„Din Poze” și „Din Fișiere” folosesc o imagine proprie; aceasta rămâne pe acest dispozitiv.";
+"Type an app name above" = "Introduceți mai sus numele unei aplicații";
+"Back" = "Înapoi";

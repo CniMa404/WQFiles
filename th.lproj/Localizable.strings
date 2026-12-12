@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "ล้างแคชของทุกแอป";
 "Clean the caches of all apps" = "ล้างแคชของทุกแอป";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "ล้าง Library/Caches และ tmp ของทุกแอปและส่วนขยายแอป และส่งคืนจำนวนไบต์ที่ได้คืน แอปที่ล้างไม่ได้จะถูกข้าม (ดูบันทึก) ต้องเปิด “อนุญาตให้คำสั่งลัดเปลี่ยนแปลงไฟล์” และ “อนุญาตให้ลบ” ในการตั้งค่า WQ Files";
+"From Photos" = "จากรูปภาพ";
+"From Files" = "จากไฟล์";
+"This image can't be used as an icon." = "ไม่สามารถใช้ภาพนี้เป็นไอคอนได้";
+"From Photos and From Files use an image of your own; it stays on this device." = "“จากรูปภาพ” และ “จากไฟล์” ใช้ภาพของคุณเอง ภาพจะอยู่บนอุปกรณ์นี้เท่านั้น";
+"Type an app name above" = "พิมพ์ชื่อแอปด้านบน";
+"Back" = "กลับ";

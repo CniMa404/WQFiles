@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "ניקוי המטמון של כל היישומים";
 "Clean the caches of all apps" = "ניקוי המטמון של כל היישומים";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "מנקה את Library/Caches ואת tmp של כל היישומים וההרחבות ומחזירה את מספר הבתים שהתפנו. יישומים שלא ניתן לנקות מדולגים (ראו את היומן). צריך להפעיל את ״אפשר ל־Shortcuts לשנות קבצים״ ואת ״אפשר מחיקה״ בהגדרות WQ Files.";
+"From Photos" = "מתוך ״תמונות״";
+"From Files" = "מתוך ״קבצים״";
+"This image can't be used as an icon." = "לא ניתן להשתמש בתמונה זו כצלמית.";
+"From Photos and From Files use an image of your own; it stays on this device." = "״מתוך תמונות״ ו״מתוך קבצים״ משתמשות בתמונה משלך; היא נשארת במכשיר זה.";
+"Type an app name above" = "יש להקליד שם יישום למעלה";
+"Back" = "חזרה";

@@ -1302,3 +1302,9 @@
 "Clean All App Caches" = "مسح ذاكرة التخزين المؤقت لكل التطبيقات";
 "Clean the caches of all apps" = "مسح ذاكرة التخزين المؤقت لكل التطبيقات";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "يمسح Library/Caches وtmp لكل التطبيقات وملحقاتها ويعيد عدد البايتات التي تم تحريرها. تُستبعد التطبيقات التي لا يمكن مسحها (راجع السجل). يتطلب تفعيل «السماح للاختصارات بتغيير الملفات» و«السماح بالحذف» في إعدادات WQ Files.";
+"From Photos" = "من الصور";
+"From Files" = "من الملفات";
+"This image can't be used as an icon." = "لا يمكن استخدام هذه الصورة كأيقونة.";
+"From Photos and From Files use an image of your own; it stays on this device." = "يستخدم «من الصور» و«من الملفات» صورة خاصة بك؛ وتبقى على هذا الجهاز.";
+"Type an app name above" = "اكتب اسم تطبيق في الأعلى";
+"Back" = "رجوع";

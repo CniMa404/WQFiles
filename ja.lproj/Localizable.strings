@@ -759,7 +759,7 @@
 "%@ Nothing was changed." = "%@ 何も変更されていません。";
 "The import failed." = "読み込みに失敗しました。";
 "Imported" = "読み込みました";
-"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "%@ のバックアップ %@ として保存しました。他のバックアップと同様に検証され、アプリから復元できます。%@";
+"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "%2$@ のバックアップ %1$@ として保存しました。他のバックアップと同様に検証され、アプリから復元できます。%3$@";
 "\n\nLeft out (only Documents and Library are backed up): %@." = "\n\n除外（バックアップされるのは Documents と Library のみ）: %@。";
 "Restore Now…" = "今すぐ復元…";
 "It holds data of several apps (%@). Pick one of these folders instead." = "複数のアプリのデータが含まれています（%@）。代わりにこれらのフォルダのいずれかを選んでください。";
@@ -1302,3 +1302,9 @@
 "Clean All App Caches" = "すべてのアプリのキャッシュを消去";
 "Clean the caches of all apps" = "すべてのアプリのキャッシュを消去";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "すべてのアプリと App 拡張機能の Library/Caches と tmp を消去し、解放したバイト数を返します。消去できないアプリはスキップされます（ログを参照）。WQ Filesの設定で「ショートカットによるファイルの変更を許可」と「削除を許可」をオンにする必要があります。";
+"From Photos" = "写真から";
+"From Files" = "ファイルから";
+"This image can't be used as an icon." = "この画像はアイコンとして使用できません。";
+"From Photos and From Files use an image of your own; it stays on this device." = "「写真から」と「ファイルから」では自分の画像を使用します。画像はこのデバイスにのみ保存されます。";
+"Type an app name above" = "上にアプリ名を入力してください";
+"Back" = "戻る";

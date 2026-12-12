@@ -299,7 +299,7 @@
 "Clearing %@…" = "Membersihkan %@…";
 "Data cleared" = "Data dibersihkan";
 "Partly cleared" = "Dibersihkan sebagian";
-"Freed about %@.%@ Open %@ to start fresh." = "Sekitar %@.%@ ruang dibebaskan. Buka %@ untuk memulai dari awal.";
+"Freed about %@.%@ Open %@ to start fresh." = "Sekitar %@ ruang dibebaskan.%@ Buka %@ untuk memulai dari awal.";
 " %@. Keep the app closed and try again." = " %@. Biarkan aplikasi tertutup lalu coba lagi.";
 "Some items could not be removed (see Log)" = "Beberapa item tidak dapat dihapus (lihat Log)";
 "Clear %@?" = "Bersihkan %@?";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Bersihkan Cache Semua Aplikasi";
 "Clean the caches of all apps" = "Bersihkan cache semua aplikasi";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Membersihkan Library/Caches dan tmp dari semua aplikasi dan ekstensi aplikasi dan mengembalikan jumlah byte yang dikosongkan. Aplikasi yang tidak dapat dibersihkan dilewati (lihat Log). Memerlukan “Izinkan Pintasan Mengubah File” dan “Izinkan Penghapusan” di pengaturan WQ Files.";
+"From Photos" = "Dari Foto";
+"From Files" = "Dari File";
+"This image can't be used as an icon." = "Gambar ini tidak dapat digunakan sebagai ikon.";
+"From Photos and From Files use an image of your own; it stays on this device." = "“Dari Foto” dan “Dari File” menggunakan gambar Anda sendiri; gambar tetap berada di perangkat ini.";
+"Type an app name above" = "Ketik nama app di atas";
+"Back" = "Kembali";

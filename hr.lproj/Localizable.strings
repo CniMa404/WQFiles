@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Očisti predmemorije svih aplikacija";
 "Clean the caches of all apps" = "Očisti predmemorije svih aplikacija";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Čisti Library/Caches i tmp svih aplikacija i proširenja te vraća broj oslobođenih bajtova. Aplikacije koje se ne mogu očistiti preskaču se (pogledajte zapisnik). Zahtijeva „Dopusti Prečacima mijenjanje datoteka” i „Dopusti brisanje” u postavkama WQ Filesa.";
+"From Photos" = "Iz Fotografija";
+"From Files" = "Iz Datoteka";
+"This image can't be used as an icon." = "Ova se slika ne može koristiti kao ikona.";
+"From Photos and From Files use an image of your own; it stays on this device." = "„Iz Fotografija” i „Iz Datoteka” koriste vašu vlastitu sliku; ona ostaje na ovom uređaju.";
+"Type an app name above" = "Upišite naziv aplikacije iznad";
+"Back" = "Natrag";

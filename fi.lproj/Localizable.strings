@@ -763,7 +763,7 @@
 "%@ Nothing was changed." = "%@ Mitään ei muutettu.";
 "The import failed." = "Tuonti epäonnistui.";
 "Imported" = "Tuotu";
-"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "Tallennettu kohteen %@ varmuuskopiona %@. Se on vahvistettu kuten muutkin varmuuskopiot, ja sen voi palauttaa Sovellukset-näkymästä.%@";
+"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "Tallennettu kohteen %2$@ varmuuskopiona %1$@. Se on vahvistettu kuten muutkin varmuuskopiot, ja sen voi palauttaa Sovellukset-näkymästä.%3$@";
 "\n\nLeft out (only Documents and Library are backed up): %@." = "\n\nJätetty pois (vain Documents ja Library varmuuskopioidaan): %@.";
 "Restore Now…" = "Palauta nyt…";
 "It holds data of several apps (%@). Pick one of these folders instead." = "Se sisältää useiden sovellusten tietoja (%@). Valitse sen sijaan jokin näistä kansioista.";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Tyhjennä kaikkien appien välimuistit";
 "Clean the caches of all apps" = "Tyhjennä kaikkien appien välimuistit";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Tyhjentää kaikkien sovellusten ja laajennusten kansiot Library/Caches ja tmp sekä palauttaa vapautuneiden tavujen määrän. Sovellukset, joita ei voi tyhjentää, ohitetaan (katso loki). Vaatii asetukset ”Salli Oikoteiden muuttaa tiedostoja” ja ”Salli poistaminen” WQ Filesissa.";
+"From Photos" = "Kuvista";
+"From Files" = "Tiedostoista";
+"This image can't be used as an icon." = "Tätä kuvaa ei voi käyttää kuvakkeena.";
+"From Photos and From Files use an image of your own; it stays on this device." = "”Kuvista” ja ”Tiedostoista” käyttävät omaa kuvaasi; se pysyy tällä laitteella.";
+"Type an app name above" = "Kirjoita apin nimi yllä";
+"Back" = "Takaisin";

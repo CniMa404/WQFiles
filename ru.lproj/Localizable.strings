@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Очистить кэши всех приложений";
 "Clean the caches of all apps" = "Очистить кэши всех приложений";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Очищает Library/Caches и tmp всех приложений и расширений и возвращает число освобождённых байтов. Приложения, которые нельзя очистить, пропускаются (см. журнал). Требуется включить «Разрешить Командам изменять файлы» и «Разрешить удаление» в настройках WQ Files.";
+"From Photos" = "Из Фото";
+"From Files" = "Из Файлов";
+"This image can't be used as an icon." = "Это изображение нельзя использовать как значок.";
+"From Photos and From Files use an image of your own; it stays on this device." = "«Из Фото» и «Из Файлов» используют ваше изображение; оно остаётся на этом устройстве.";
+"Type an app name above" = "Введите название приложения выше";
+"Back" = "Назад";

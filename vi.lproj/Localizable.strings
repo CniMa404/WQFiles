@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Dọn bộ nhớ đệm của mọi ứng dụng";
 "Clean the caches of all apps" = "Dọn bộ nhớ đệm của mọi ứng dụng";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Dọn Library/Caches và tmp của mọi ứng dụng và tiện ích mở rộng và trả về số byte được giải phóng. Các ứng dụng không dọn được sẽ bị bỏ qua (xem Nhật ký). Cần bật “Cho phép Phím tắt thay đổi tệp” và “Cho phép Xóa” trong cài đặt WQ Files.";
+"From Photos" = "Từ Ảnh";
+"From Files" = "Từ Tệp";
+"This image can't be used as an icon." = "Không thể dùng hình ảnh này làm biểu tượng.";
+"From Photos and From Files use an image of your own; it stays on this device." = "“Từ Ảnh” và “Từ Tệp” dùng hình ảnh của riêng bạn; hình ảnh chỉ nằm trên thiết bị này.";
+"Type an app name above" = "Nhập tên ứng dụng ở trên";
+"Back" = "Quay lại";

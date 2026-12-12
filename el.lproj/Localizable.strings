@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Εκκαθάριση cache όλων των εφαρμογών";
 "Clean the caches of all apps" = "Εκκαθάριση cache όλων των εφαρμογών";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Εκκαθαρίζει τους φακέλους Library/Caches και tmp όλων των εφαρμογών και επεκτάσεων και επιστρέφει τα byte που ελευθερώθηκαν. Όσες εφαρμογές δεν μπορούν να εκκαθαριστούν παραλείπονται (δείτε το αρχείο καταγραφής). Απαιτεί τις ρυθμίσεις «Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» και «Να επιτρέπεται η διαγραφή» στο WQ Files.";
+"From Photos" = "Από τις Φωτογραφίες";
+"From Files" = "Από τα Αρχεία";
+"This image can't be used as an icon." = "Αυτή η εικόνα δεν μπορεί να χρησιμοποιηθεί ως εικονίδιο.";
+"From Photos and From Files use an image of your own; it stays on this device." = "Οι επιλογές «Από τις Φωτογραφίες» και «Από τα Αρχεία» χρησιμοποιούν δική σας εικόνα· παραμένει σε αυτήν τη συσκευή.";
+"Type an app name above" = "Πληκτρολογήστε ένα όνομα εφαρμογής παραπάνω";
+"Back" = "Πίσω";

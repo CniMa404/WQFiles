@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Limpiar cachés de todas las apps";
 "Clean the caches of all apps" = "Limpiar las cachés de todas las apps";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Limpia Library/Caches y tmp de todas las apps y extensiones y devuelve el número de bytes liberados. Las apps que no se pueden limpiar se omiten (consulta el registro). Requiere activar «Permitir que Atajos cambie archivos» y «Permitir eliminar» en los ajustes de WQ Files.";
+"From Photos" = "Desde Fotos";
+"From Files" = "Desde Archivos";
+"This image can't be used as an icon." = "Esta imagen no se puede usar como icono.";
+"From Photos and From Files use an image of your own; it stays on this device." = "«Desde Fotos» y «Desde Archivos» usan una imagen tuya; se queda en este dispositivo.";
+"Type an app name above" = "Escribe arriba el nombre de una app";
+"Back" = "Atrás";

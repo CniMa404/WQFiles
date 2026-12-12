@@ -2520,11 +2520,19 @@ static void wq_dismiss_hud(UIAlertController *hud, void (^finish)(void))
             ? [UIContentUnavailableConfiguration searchConfiguration]
             : (title ? [UIContentUnavailableConfiguration emptyConfiguration] : nil);
         if (symbol.length) config.image = [UIImage systemImageNamed:symbol];
-        config.text = title;
-        config.secondaryText = detail;
+        // A search keeps the system's own "No Results" text unless there is one to show.
+        if (title || !search) {
+            config.text = title;
+            config.secondaryText = detail;
+        }
         self.contentUnavailableConfiguration = config;
     } else {
-        self.tableView.backgroundView = title ? wq_empty_state_view(symbol, title, detail) : nil;
+        // No system search configuration here: say it ourselves.
+        if (search && !title) {
+            symbol = @"magnifyingglass";
+            title = WQLocalized(@"No Matches");
+        }
+        wq_set_table_empty_state(self.tableView, symbol, title, detail);
     }
 }
 
@@ -4634,17 +4642,34 @@ static void wq_trace_navigation_bar(UINavigationController *nav, NSString *when)
     BOOL toolbar = [vc isKindOfClass:WQDirViewController.class] && [(WQDirViewController *)vc wq_wantsToolbar];
     [nav setToolbarHidden:!toolbar animated:animated];
     NSUInteger depth = [nav.viewControllers indexOfObject:vc];
+    static const NSInteger kHomeTag = 0x484f4d45;   // "HOME"
+    NSArray<UIBarButtonItem *> *left = vc.navigationItem.leftBarButtonItems ?: @[];
+    NSUInteger homeAt = [left indexOfObjectPassingTest:^BOOL(UIBarButtonItem *item, NSUInteger __unused i, BOOL *__unused stop) {
+        return item.tag == kHomeTag;
+    }];
     if (depth == NSNotFound || depth < 2) {
-        if (vc.navigationItem.leftBarButtonItem.tag == 0x484f4d45) vc.navigationItem.leftBarButtonItem = nil;
+        if (homeAt != NSNotFound) {
+            NSMutableArray *kept = [left mutableCopy];
+            [kept removeObjectAtIndex:homeAt];
+            vc.navigationItem.leftBarButtonItems = kept.count ? kept : nil;
+        }
         return;
     }
-    if (vc.navigationItem.leftBarButtonItem) return;
+    if (homeAt != NSNotFound) return;
+    // On iOS 15 an editor's own Back button (wq_set_back_action) is already
+    // on the left: Home goes next to it. Any other left button stays alone.
+    BOOL ownBack = left.count == 1 && left.firstObject.tag == kWQBackActionItemTag;
+    if (left.count && !ownBack) return;
     UIBarButtonItem *home = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"house"]
                                                              style:UIBarButtonItemStylePlain target:self action:@selector(goHome)];
-    home.tag = 0x484f4d45;   // "HOME"
+    home.tag = kHomeTag;
     home.accessibilityLabel = WQLocalizedNullable(@"Home");
-    vc.navigationItem.leftItemsSupplementBackButton = YES;
-    vc.navigationItem.leftBarButtonItem = home;
+    if (ownBack) {
+        vc.navigationItem.leftBarButtonItems = @[left.firstObject, home];
+    } else {
+        vc.navigationItem.leftItemsSupplementBackButton = YES;
+        vc.navigationItem.leftBarButtonItem = home;
+    }
 }
 
 // On iOS 27 beta 5 / public beta 3 (24A5408d), the blurred band under the

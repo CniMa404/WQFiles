@@ -1186,7 +1186,7 @@
 "Replaces everything in the App Group %@ with the backup from %@. The current contents are backed up first, and put back if anything fails. Every app that uses this group sees the change: close them first." = "تمام محتوای App Group %@ را با پشتیبان %@ جایگزین می‌کند. ابتدا از محتوای فعلی پشتیبان گرفته می‌شود و اگر مشکلی پیش بیاید، بازگردانده خواهد شد. همهٔ برنامه‌هایی که از این گروه استفاده می‌کنند تغییر را می‌بینند؛ ابتدا آن‌ها را ببندید.";
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "پس از بازیابی موفق، آن پشتیبان حذف می‌شود (گزینهٔ «نگه‌داشتن داده‌ها پیش از بازیابی» خاموش است).";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "App Group %@ دوباره فایل‌های پشتیبان را در خود دارد. داده‌های قبلی نگهداری نشدند (گزینهٔ «نگه‌داشتن داده‌ها پیش از بازیابی» خاموش است).";
-"The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@ دوباره فایل‌های پشتیبان را در خود دارد. داده‌های قبلی به‌عنوان پشتیبان %@.%@ نگهداری شده‌اند.";
+"The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@ دوباره فایل‌های پشتیبان را در خود دارد. داده‌های قبلی به‌عنوان پشتیبان %@ نگهداری شده‌اند.%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "نسخهٔ کپی با نسخهٔ اصلی مطابقت ندارد (%@)؛ گزارش همهٔ تفاوت‌ها را فهرست می‌کند.";
 "Release Notes" = "یادداشت‌های انتشار";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "برنامه هنگام کپی همچنان فایل‌هایش را تغییر می‌داد. آن را در نمای جابه‌جایی برنامه‌ها به بالا بکشید و ببندید، کمی صبر کنید و دوباره تلاش کنید.";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "پاک کردن حافظهٔ نهان همهٔ برنامه‌ها";
 "Clean the caches of all apps" = "پاک کردن حافظهٔ نهان همهٔ برنامه‌ها";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Library/Caches و tmp همهٔ برنامه‌ها و افزونه‌ها را پاک می‌کند و شمار بایت‌های آزادشده را برمی‌گرداند. برنامه‌هایی که پاک نمی‌شوند کنار گذاشته می‌شوند (گزارش را ببینید). در تنظیمات WQ Files باید «اجازهٔ تغییر فایل‌ها به Shortcuts» و «اجازهٔ حذف» فعال باشند.";
+"From Photos" = "از عکس‌ها";
+"From Files" = "از فایل‌ها";
+"This image can't be used as an icon." = "این تصویر را نمی‌توان به‌عنوان نماد استفاده کرد.";
+"From Photos and From Files use an image of your own; it stays on this device." = "«از عکس‌ها» و «از فایل‌ها» از تصویر خود شما استفاده می‌کنند؛ تصویر روی همین دستگاه می‌ماند.";
+"Type an app name above" = "نام یک برنامه را در بالا وارد کنید";
+"Back" = "بازگشت";

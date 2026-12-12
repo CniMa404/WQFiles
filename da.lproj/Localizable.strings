@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Ryd alle apps’ cacher";
 "Clean the caches of all apps" = "Ryd cacherne for alle apps";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Rydder Library/Caches og tmp for alle apps og app-udvidelser og returnerer antallet af frigjorte byte. Apps, der ikke kan ryddes, springes over (se loggen). Kræver »Tillad Genveje at ændre filer« og »Tillad sletning« i indstillingerne for WQ Files.";
+"From Photos" = "Fra Fotos";
+"From Files" = "Fra Arkiver";
+"This image can't be used as an icon." = "Dette billede kan ikke bruges som symbol.";
+"From Photos and From Files use an image of your own; it stays on this device." = "“Fra Fotos” og “Fra Arkiver” bruger dit eget billede; det bliver på denne enhed.";
+"Type an app name above" = "Skriv et appnavn ovenfor";
+"Back" = "Tilbage";

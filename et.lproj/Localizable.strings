@@ -763,7 +763,7 @@
 "%@ Nothing was changed." = "%@ Midagi ei muudetud.";
 "The import failed." = "Importimine nurjus.";
 "Imported" = "Imporditud";
-"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "Salvestati rakenduse %@ varukoopiana %@. See on kontrollitud nagu iga teine varukoopia ja selle saab taastada jaotisest Rakendused.%@";
+"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "Salvestati rakenduse %2$@ varukoopiana %1$@. See on kontrollitud nagu iga teine varukoopia ja selle saab taastada jaotisest Rakendused.%3$@";
 "\n\nLeft out (only Documents and Library are backed up): %@." = "\n\nVälja jäetud (varundatakse ainult Documents ja Library): %@.";
 "Restore Now…" = "Taasta kohe…";
 "It holds data of several apps (%@). Pick one of these folders instead." = "See sisaldab mitme rakenduse andmeid (%@). Valige selle asemel üks neist kaustadest.";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Tühjenda kõigi rakenduste vahemälud";
 "Clean the caches of all apps" = "Tühjenda kõigi rakenduste vahemälud";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Tühjendab kõigi rakenduste ja laienduste kaustad Library/Caches ja tmp ning tagastab vabastatud baitide arvu. Rakendused, mida ei saa tühjendada, jäetakse vahele (vt logi). Vajab WQ Filesi seadetes valikuid „Luba otseteedel faile muuta” ja „Luba kustutamine”.";
+"From Photos" = "Fotodest";
+"From Files" = "Failidest";
+"This image can't be used as an icon." = "Seda pilti ei saa ikoonina kasutada.";
+"From Photos and From Files use an image of your own; it stays on this device." = "„Fotodest” ja „Failidest” kasutavad teie enda pilti; see jääb sellesse seadmesse.";
+"Type an app name above" = "Sisestage ülal rakenduse nimi";
+"Back" = "Tagasi";

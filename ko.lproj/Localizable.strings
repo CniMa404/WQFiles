@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "모든 앱 캐시 비우기";
 "Clean the caches of all apps" = "모든 앱의 캐시 비우기";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "모든 앱과 앱 확장 프로그램의 Library/Caches 및 tmp를 비우고 확보한 바이트 수를 반환합니다. 비울 수 없는 앱은 건너뜁니다(로그 참조). WQ Files 설정에서 ‘단축어가 파일을 변경하도록 허용’ 및 ‘삭제 허용’을 켜야 합니다.";
+"From Photos" = "사진에서";
+"From Files" = "파일에서";
+"This image can't be used as an icon." = "이 이미지는 아이콘으로 사용할 수 없습니다.";
+"From Photos and From Files use an image of your own; it stays on this device." = "‘사진에서’와 ‘파일에서’는 사용자의 이미지를 사용하며, 이미지는 이 기기에만 남습니다.";
+"Type an app name above" = "위에 앱 이름을 입력하십시오";
+"Back" = "뒤로";

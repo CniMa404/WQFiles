@@ -763,7 +763,7 @@
 "%@ Nothing was changed." = "%@ Nekas netika mainīts.";
 "The import failed." = "Importēšana neizdevās.";
 "Imported" = "Importēts";
-"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "Saglabāts kā lietotnes %@ dublējums %@. Tas ir pārbaudīts tāpat kā jebkurš cits dublējums, un to var atjaunot sadaļā Lietotnes.%@";
+"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "Saglabāts kā lietotnes %2$@ dublējums %1$@. Tas ir pārbaudīts tāpat kā jebkurš cits dublējums, un to var atjaunot sadaļā Lietotnes.%3$@";
 "\n\nLeft out (only Documents and Library are backed up): %@." = "\n\nIzlaists (tiek dublētas tikai Documents un Library mapes): %@.";
 "Restore Now…" = "Atjaunot tūlīt…";
 "It holds data of several apps (%@). Pick one of these folders instead." = "Tajā ir vairāku lietotņu dati (%@). Tā vietā izvēlieties vienu no šīm mapēm.";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Notīrīt visu lietotņu kešatmiņas";
 "Clean the caches of all apps" = "Notīrīt visu lietotņu kešatmiņas";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Notīra visu lietotņu un paplašinājumu Library/Caches un tmp un atgriež atbrīvoto baitu skaitu. Lietotnes, kuras nevar notīrīt, tiek izlaistas (skatiet žurnālu). Nepieciešams ieslēgt “Atļaut saīsnēm mainīt failus” un “Atļaut dzēšanu” WQ Files iestatījumos.";
+"From Photos" = "No Fotoattēliem";
+"From Files" = "No Failiem";
+"This image can't be used as an icon." = "Šo attēlu nevar izmantot kā ikonu.";
+"From Photos and From Files use an image of your own; it stays on this device." = "“No Fotoattēliem” un “No Failiem” izmanto jūsu attēlu; tas paliek šajā ierīcē.";
+"Type an app name above" = "Augšā ierakstiet lietotnes nosaukumu";
+"Back" = "Atpakaļ";

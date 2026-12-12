@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Hreinsa skyndiminni allra forrita";
 "Clean the caches of all apps" = "Hreinsa skyndiminni allra forrita";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Hreinsar Library/Caches og tmp í öllum forritum og viðbótum og skilar fjölda bæta sem losnuðu. Forritum sem ekki er hægt að hreinsa er sleppt (sjá annál). Krefst „Leyfa Flýtileiðum að breyta skrám“ og „Leyfa eyðingu“ í stillingum WQ Files.";
+"From Photos" = "Úr Myndum";
+"From Files" = "Úr Skrám";
+"This image can't be used as an icon." = "Ekki er hægt að nota þessa mynd sem tákn.";
+"From Photos and From Files use an image of your own; it stays on this device." = "„Úr Myndum“ og „Úr Skrám“ nota þína eigin mynd; hún verður áfram á þessu tæki.";
+"Type an app name above" = "Sláðu inn heiti forrits hér að ofan";
+"Back" = "Til baka";

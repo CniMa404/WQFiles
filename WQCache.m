@@ -858,6 +858,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
         NSUInteger checkedContainers = 0;
         __block unsigned long long foundBytes = 0;
         NSArray<NSDictionary *> *customTargets = wq_cache_custom_targets();
+        NSString *ownHome = [NSHomeDirectory() stringByResolvingSymlinksInPath];
         NSArray *roots = @[@"/private/var/mobile/Containers/Data/Application",
                            @"/private/var/mobile/Containers/Data/PluginKitPlugin"];
         for (NSString *root in roots) {
@@ -894,6 +895,10 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
             for (NSString *c in containers) {
                 if (cancellation.isCancelled) return;
                 idx++;
+                // Never WQ Files itself: its tmp holds an open database's
+                // working copy and upload staging, its Caches the saved
+                // container scan. The Apps scan leaves it out the same way.
+                if ([[c stringByResolvingSymlinksInPath] isEqualToString:ownHome]) continue;
                 if (idx % 10 == 0 || idx == containers.count) {
                     unsigned long long soFar = foundBytes;
                     dispatch_async(dispatch_get_main_queue(), ^{

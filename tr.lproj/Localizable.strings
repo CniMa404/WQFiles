@@ -770,7 +770,7 @@
 "No Documents or Library folder was found in it." = "İçinde Documents veya Library klasörü bulunamadı.";
 "Keep Data Before Restore" = "Geri Yükleme Öncesi Yedeği Sakla";
 "Keep Data Before Restore: restoring an app or file backup first backs up what's there now, so a failed restore can be undone. When off, that backup is deleted once the restore succeeded." = "Geri Yükleme Öncesi Yedeği Sakla: bir uygulama veya dosya yedeğini geri yüklemek, önce mevcut olanın yedeğini alır; böylece başarısız bir geri yükleme geri alınabilir. Kapalıyken bu yedek, geri yükleme başarılı olduğunda silinir.";
-"Write this backup back to\n%@?\n\nIf a file is there now, it is backed up first and that backup is deleted after a successful restore (Keep Data Before Restore is off)." = "Bu yedeği şuraya geri yazmak istiyor musunuz?\n%@\n\nŞu anda orada bir dosya varsa önce yedeği alınır ve geri yükleme başarılı olduktan sonra bu yedek silinir (Geri Yükleme Öncesi Yedeği Sakla kapalı).";
+"Write this backup back to\n%@?\n\nIf a file is there now, it is backed up first and that backup is deleted after a successful restore (Keep Data Before Restore is off)." = "Bu yedeği şuraya geri yazmak istiyor musunuz?\n%@\n\nŞu anda orada bir dosya varsa önce yedeği alınır ve geri yükleme başarılı olduktan sonra alınan o yedek silinir (Geri Yükleme Öncesi Yedeği Sakla kapalı).";
 "Replaces the app's current Documents and Library with the backup from %@; tmp is left untouched. The current data is backed up first, and put back if anything fails; after a successful restore that backup is deleted (Keep Data Before Restore is off). Close the app first: a running app can make the operation non-snapshot-consistent.%@" = "Uygulamanın mevcut Documents ve Library klasörlerinin yerini %@ tarihli yedek alır; tmp'ye dokunulmaz. Mevcut verilerin yedeği önce alınır ve bir şey başarısız olursa geri konur; geri yükleme başarılı olduktan sonra bu yedek silinir (Geri Yükleme Öncesi Yedeği Sakla kapalı). Önce uygulamayı kapatın: çalışan bir uygulama işlemin anlık görüntü tutarlılığını bozabilir.%@";
 "Open %@ to use the restored Documents and Library; tmp was not changed. The data from before was not kept (Keep Data Before Restore is off)." = "Geri yüklenen Documents ve Library klasörlerini kullanmak için %@ uygulamasını açın; tmp değiştirilmedi. Önceki veriler saklanmadı (Geri Yükleme Öncesi Yedeği Sakla kapalı).";
 "Language" = "Dil";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Tüm Uygulama Önbelleklerini Temizle";
 "Clean the caches of all apps" = "Tüm uygulamaların önbelleklerini temizle";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Tüm uygulamaların ve uzantıların Library/Caches ve tmp klasörlerini temizler ve boşaltılan bayt sayısını döndürür. Temizlenemeyen uygulamalar atlanır (günlüğe bakın). WQ Files ayarlarında “Kestirmelerin Dosyaları Değiştirmesine İzin Ver” ve “Silmeye İzin Ver” seçeneklerinin açık olması gerekir.";
+"From Photos" = "Fotoğraflar'dan";
+"From Files" = "Dosyalar'dan";
+"This image can't be used as an icon." = "Bu görüntü simge olarak kullanılamıyor.";
+"From Photos and From Files use an image of your own; it stays on this device." = "“Fotoğraflar'dan” ve “Dosyalar'dan” kendi görüntünüzü kullanır; görüntü bu aygıtta kalır.";
+"Type an app name above" = "Yukarıya bir uygulama adı yazın";
+"Back" = "Geri";

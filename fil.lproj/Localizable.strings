@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Linisin ang Cache ng Lahat ng App";
 "Clean the caches of all apps" = "Linisin ang cache ng lahat ng app";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Nililinis ang Library/Caches at tmp ng lahat ng app at app extension at ibinabalik ang bilang ng mga byte na napalaya. Nilalaktawan ang mga app na hindi malinis (tingnan ang Log). Kailangang i-on ang “Payagan ang Shortcuts na Baguhin ang mga File” at “Payagan ang Pagtanggal” sa settings ng WQ Files.";
+"From Photos" = "Mula sa Photos";
+"From Files" = "Mula sa Files";
+"This image can't be used as an icon." = "Hindi magagamit ang larawang ito bilang icon.";
+"From Photos and From Files use an image of your own; it stays on this device." = "Ang “Mula sa Photos” at “Mula sa Files” ay gumagamit ng sarili mong larawan; nananatili ito sa device na ito.";
+"Type an app name above" = "Mag-type ng pangalan ng app sa itaas";
+"Back" = "Bumalik";

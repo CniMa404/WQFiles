@@ -1184,8 +1184,8 @@
 "WQ Files can't find the App Group %@ on this device. A group backup can only be restored into the group: install an app that uses it, open it once, then try again." = "WQ Files can't find the App Group %@ on this device. A group backup can only be restored into the group: install an app that uses it, open it once, then try again.";
 "App Groups… (%lu)" = "App Groups… (%lu)";
 "Replaces everything in the App Group %@ with the backup from %@. The current contents are backed up first, and put back if anything fails. Every app that uses this group sees the change: close them first." = "Replaces everything in the App Group %@ with the backup from %@. The current contents are backed up first, and put back if anything fails. Every app that uses this group sees the change: close them first.";
-"After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "After a successful restore that backup is deleted (Keep Data Before Restore is off).";
-"The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off).";
+"After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "After a successful restore that backup is deleted (Keep Pre-Restore Backup is off).";
+"The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Pre-Restore Backup is off).";
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "The copy doesn't match the original (%@); the Log lists every difference";
 "Release Notes" = "Release Notes";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Clean All App Caches";
 "Clean the caches of all apps" = "Clean the caches of all apps";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files.";
+"From Photos" = "From Photos";
+"From Files" = "From Files";
+"This image can't be used as an icon." = "This image can't be used as an icon.";
+"From Photos and From Files use an image of your own; it stays on this device." = "From Photos and From Files use an image of your own; it stays on this device.";
+"Type an app name above" = "Type an app name above";
+"Back" = "Back";

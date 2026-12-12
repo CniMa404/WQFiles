@@ -299,7 +299,7 @@
 "Clearing %@…" = "%@ পরিষ্কার করা হচ্ছে…";
 "Data cleared" = "ডেটা পরিষ্কার করা হয়েছে";
 "Partly cleared" = "আংশিক পরিষ্কার করা হয়েছে";
-"Freed about %@.%@ Open %@ to start fresh." = "প্রায় %@.%@ জায়গা খালি হয়েছে। নতুনভাবে শুরু করতে %@ খুলুন।";
+"Freed about %@.%@ Open %@ to start fresh." = "প্রায় %@ জায়গা খালি হয়েছে।%@ নতুনভাবে শুরু করতে %@ খুলুন।";
 " %@. Keep the app closed and try again." = " %@। অ্যাপটি বন্ধ রাখুন এবং আবার চেষ্টা করুন।";
 "Some items could not be removed (see Log)" = "কিছু আইটেম সরানো যায়নি (লগ দেখুন)";
 "Clear %@?" = "%@ পরিষ্কার করবেন?";
@@ -369,10 +369,10 @@
 "Cleaning…" = "পরিষ্কার হচ্ছে…";
 "Clean cancelled: %@. Scan again before retrying." = "পরিষ্কার বাতিল হয়েছে: %@। আবার চেষ্টা করার আগে পুনরায় স্ক্যান করুন।";
 "Cleaning %lu of %lu: %@" = "পরিষ্কার হচ্ছে %lu / %lu: %@";
-"Stopped. Freed %@.%@" = "থেমেছে। %@.%@ জায়গা খালি হয়েছে";
+"Stopped. Freed %@.%@" = "থেমেছে। %@ জায়গা খালি হয়েছে।%@";
 " Some items could not be removed (see Log)." = " কিছু আইটেম সরানো যায়নি (লগ দেখুন)।";
 "Clean stopped: %@. Scan again before retrying." = "পরিষ্কার বন্ধ হয়েছে: %@। আবার চেষ্টা করার আগে পুনরায় স্ক্যান করুন।";
-"Freed %@.%@" = "%@.%@ জায়গা খালি হয়েছে";
+"Freed %@.%@" = "%@ জায়গা খালি হয়েছে।%@";
 " Close running apps first." = " আগে চলমান অ্যাপগুলো বন্ধ করুন।";
 "%lu of %lu" = "%lu / %lu";
 "%lu apps and extensions" = "%luটি অ্যাপ ও এক্সটেনশন";
@@ -763,7 +763,7 @@
 "%@ Nothing was changed." = "%@ কিছুই পরিবর্তন করা হয়নি।";
 "The import failed." = "ইমপোর্ট ব্যর্থ হয়েছে।";
 "Imported" = "ইমপোর্ট করা হয়েছে";
-"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "%@-এর ব্যাকআপ %@ হিসেবে সংরক্ষিত হয়েছে। এটি অন্য ব্যাকআপের মতো যাচাই করা হয়েছে এবং অ্যাপ থেকে পুনরুদ্ধার করা যাবে।%@";
+"Saved as backup %@ of %@. It's verified like any other backup and can be restored from Apps.%@" = "%2$@-এর ব্যাকআপ %1$@ হিসেবে সংরক্ষিত হয়েছে। এটি অন্য ব্যাকআপের মতো যাচাই করা হয়েছে এবং অ্যাপ থেকে পুনরুদ্ধার করা যাবে।%3$@";
 "\n\nLeft out (only Documents and Library are backed up): %@." = "\n\nবাদ দেওয়া হয়েছে (শুধু Documents ও Library-এর ব্যাকআপ নেওয়া হয়): %@।";
 "Restore Now…" = "এখনই পুনরুদ্ধার করুন…";
 "It holds data of several apps (%@). Pick one of these folders instead." = "এতে একাধিক অ্যাপের ডেটা রয়েছে (%@)। এর পরিবর্তে এই ফোল্ডারগুলোর একটি বেছে নিন।";
@@ -1126,8 +1126,8 @@
 "%@ is no longer offered in the Cache Cleaner. Nothing was deleted." = "%@ আর ক্যাশ ক্লিনারে দেওয়া হয় না। কিছুই মুছে ফেলা হয়নি।";
 "Not Added" = "যোগ করা হয়নি";
 "The app this folder belongs to can't be identified, so it can't be added." = "এই ফোল্ডারটি কোন অ্যাপের তা শনাক্ত করা যায়নি, তাই এটি যোগ করা যাবে না।";
-"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays)." = "ক্যাশ ক্লিনার “%@” থেকে %@ খালি করার বিকল্প দেবে (ফোল্ডারটি নিজে থাকবে)।";
-"The Cache Cleaner will offer to delete “%@” of %@." = "ক্যাশ ক্লিনার %@-এর “%@” মুছে ফেলার বিকল্প দেবে।";
+"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays)." = "ক্যাশ ক্লিনার %2$@-এর “%1$@” খালি করার বিকল্প দেবে (ফোল্ডারটি নিজে থাকবে)।";
+"The Cache Cleaner will offer to delete “%@” of %@." = "ক্যাশ ক্লিনার %2$@-এর “%1$@” মুছে ফেলার বিকল্প দেবে।";
 "Add to Cache Cleaner?" = "ক্যাশ ক্লিনারে যোগ করবেন?";
 "Added by you · %@" = "আপনার দ্বারা যোগ করা · %@";
 "Show in File Browser" = "ফাইল ব্রাউজারে দেখান";
@@ -1145,7 +1145,7 @@
 "\n\nThe Apps Manager backup also holds App Group data (%@). It isn't imported: a backup holds the app's own data folder only." = "\n\nApps Manager ব্যাকআপে অ্যাপ গ্রুপের ডেটাও রয়েছে (%@)। এটি ইমপোর্ট করা হয়নি: ব্যাকআপে শুধু অ্যাপের নিজস্ব ডেটা ফোল্ডার থাকে।";
 "\n\nIts keychain items are encrypted by Apps Manager and can't be imported." = "\n\nএর keychain আইটেমগুলো Apps Manager দিয়ে এনক্রিপ্ট করা এবং ইমপোর্ট করা যায় না।";
 "An interrupted restore of %@ was closed because the app was removed or reinstalled since. The data from before the restore is kept as backup %@." = "অ্যাপটি পরে সরানো বা পুনরায় ইনস্টল করা হয়েছে বলে %@-এর বাধাপ্রাপ্ত পুনরুদ্ধার বন্ধ করা হয়েছে। পুনরুদ্ধারের আগের ডেটা %@ ব্যাকআপ হিসেবে রাখা হয়েছে।";
-"An interrupted restore of %@ could not be undone because its safety backup %@ no longer exists. The recovery was closed; check the app's data and restore a backup if needed." = "নিরাপত্তা ব্যাকআপ %@ আর নেই বলে %@-এর বাধাপ্রাপ্ত পুনরুদ্ধার ফিরিয়ে আনা যায়নি। পুনরুদ্ধার প্রক্রিয়া বন্ধ করা হয়েছে; অ্যাপের ডেটা পরীক্ষা করুন এবং প্রয়োজন হলে ব্যাকআপ পুনরুদ্ধার করুন।";
+"An interrupted restore of %@ could not be undone because its safety backup %@ no longer exists. The recovery was closed; check the app's data and restore a backup if needed." = "নিরাপত্তা ব্যাকআপ %2$@ আর নেই বলে %1$@-এর বাধাপ্রাপ্ত পুনরুদ্ধার ফিরিয়ে আনা যায়নি। পুনরুদ্ধার প্রক্রিয়া বন্ধ করা হয়েছে; অ্যাপের ডেটা পরীক্ষা করুন এবং প্রয়োজন হলে ব্যাকআপ পুনরুদ্ধার করুন।";
 "\n\nSymbolic links in the ZIP that were left out: %lu." = "\n\nZIP-এ বাদ পড়া সিম্বলিক লিংক: %luটি।";
 "\n\nThis data holds no %@ folder. Restoring it leaves the app's %@ as it is." = "\n\nএই ডেটায় কোনো %@ ফোল্ডার নেই। এটি পুনরুদ্ধার করলে অ্যাপের %@ অপরিবর্তিত থাকবে।";
 "The connection is not encrypted: others on the same network can read the password and the files. Share only on a network you trust." = "সংযোগটি এনক্রিপ্ট করা নয়: একই নেটওয়ার্কের অন্যরা পাসওয়ার্ড ও ফাইল পড়তে পারে। শুধু বিশ্বাসযোগ্য নেটওয়ার্কে শেয়ার করুন।";
@@ -1186,7 +1186,7 @@
 "Replaces everything in the App Group %@ with the backup from %@. The current contents are backed up first, and put back if anything fails. Every app that uses this group sees the change: close them first." = "অ্যাপ গ্রুপ %@-এর সবকিছু %@ থেকে নেওয়া ব্যাকআপ দিয়ে প্রতিস্থাপন করে। আগে বর্তমান বিষয়বস্তুর ব্যাকআপ নেওয়া হয় এবং কোনো সমস্যা হলে ফিরিয়ে দেওয়া হয়। এই গ্রুপ ব্যবহার করা সব অ্যাপ পরিবর্তনটি দেখতে পাবে: আগে সেগুলো বন্ধ করুন।";
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "পুনরুদ্ধার সফল হলে ব্যাকআপটি মুছে ফেলা হয় (পুনরুদ্ধারের আগে ডেটা রাখুন বন্ধ)।";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "অ্যাপ গ্রুপ %@-এ আবার ব্যাকআপের ফাইলগুলো রয়েছে। আগের ডেটা রাখা হয়নি (পুনরুদ্ধারের আগে ডেটা রাখুন বন্ধ)।";
-"The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "অ্যাপ গ্রুপ %@-এ আবার ব্যাকআপের ফাইলগুলো রয়েছে। আগের ডেটা %@.%@ ব্যাকআপ হিসেবে রাখা হয়েছে।";
+"The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "অ্যাপ গ্রুপ %@-এ আবার ব্যাকআপের ফাইলগুলো রয়েছে। আগের ডেটা %@ ব্যাকআপ হিসেবে রাখা হয়েছে।%@";
 "The copy doesn't match the original (%@); the Log lists every difference" = "কপিটি আসলের সঙ্গে মেলে না (%@); লগে প্রতিটি পার্থক্য তালিকাভুক্ত আছে";
 "Release Notes" = "রিলিজ নোট";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "অনুলিপি করার সময় অ্যাপটি তার ফাইল বদলাতে থাকে। অ্যাপ সুইচারে সোয়াইপ করে অ্যাপটি বন্ধ করুন, একটু অপেক্ষা করে আবার চেষ্টা করুন।";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "সব অ্যাপের ক্যাশে পরিষ্কার করুন";
 "Clean the caches of all apps" = "সব অ্যাপের ক্যাশে পরিষ্কার করুন";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "সব অ্যাপ ও অ্যাপ এক্সটেনশনের Library/Caches ও tmp পরিষ্কার করে এবং কত বাইট খালি হয়েছে তা ফেরত দেয়। যে অ্যাপগুলো পরিষ্কার করা যায় না সেগুলো বাদ থাকে (লগ দেখুন)। WQ Files-এর সেটিংসে “Shortcuts-কে ফাইল পরিবর্তনের অনুমতি দিন” ও “মুছে ফেলার অনুমতি দিন” চালু থাকতে হবে।";
+"From Photos" = "ফটো থেকে";
+"From Files" = "ফাইল থেকে";
+"This image can't be used as an icon." = "এই ছবিটি আইকন হিসেবে ব্যবহার করা যাবে না।";
+"From Photos and From Files use an image of your own; it stays on this device." = "“ফটো থেকে” এবং “ফাইল থেকে” আপনার নিজের ছবি ব্যবহার করে; ছবিটি এই ডিভাইসেই থাকে।";
+"Type an app name above" = "উপরে একটি অ্যাপের নাম লিখুন";
+"Back" = "ফিরে যান";

@@ -32,6 +32,30 @@ def read_table(path: Path) -> dict[str, str]:
     return entries
 
 
+POSITION = re.compile(r"^%(\d+)\$")
+
+
+def argument_types(value: str, where: str) -> list[str]:
+    """The placeholders of a translation in argument order.
+
+    A translation may reorder the arguments with positional specifiers
+    ("%2$@ ... %1$@"): then every placeholder must carry a position, the
+    positions must be 1..n once each, and the type at each position is what
+    the English key has there.
+    """
+    found = PLACEHOLDER.findall(value)
+    real = [item for item in found if item != "%%"]
+    positions = [POSITION.match(item) for item in real]
+    if not any(positions):
+        return found
+    if not all(positions) or len(real) != len(found):
+        raise AssertionError(f"{where}: positional and plain placeholders are mixed")
+    numbered = sorted((int(match.group(1)), POSITION.sub("%", item)) for match, item in zip(positions, real))
+    if [number for number, _ in numbered] != list(range(1, len(numbered) + 1)):
+        raise AssertionError(f"{where}: positions must be 1..{len(numbered)}, once each")
+    return [item for _, item in numbered]
+
+
 LANGUAGES = (
     "zh-Hans", "de", "ar", "it", "es", "ko", "pt-BR", "ru", "pl", "tr", "th", "vi", "ja",
     "fr", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "el", "he", "uk", "id", "ms",
@@ -53,7 +77,7 @@ class LocalizationTests(unittest.TestCase):
             table = read_table(ROOT / f"{language}.lproj/Localizable.strings")
             self.assertEqual(set(english), set(table), language)
             for key, value in table.items():
-                self.assertEqual(PLACEHOLDER.findall(key), PLACEHOLDER.findall(value), f"{language}: {key}")
+                self.assertEqual(PLACEHOLDER.findall(key), argument_types(value, f"{language}: {key}"), f"{language}: {key}")
                 self.assertTrue(value.strip() or not key.strip(), f"{language}: empty value for {key}")
                 self.assertIsNone(BIDI_CONTROLS.search(value), f"{language}: direction control in {key}")
                 self.assertEqual(Counter(INTENT_PARAMETER.findall(key)), Counter(INTENT_PARAMETER.findall(value)),
@@ -89,6 +113,31 @@ class LocalizationTests(unittest.TestCase):
             for key in keys:
                 self.assertNotEqual(english[key], table[key], f"{language}: {key}")
                 self.assertEqual(key.count("\n"), table[key].count("\n"), f"{language}: {key}")
+
+    def test_strings_used_in_code_are_in_the_tables(self):
+        """A text passed to WQLocalized… that is in no table shows in English everywhere.
+
+        The experimental hotd0g route's texts are still changing and are
+        English only for now; they are the one allowed exception, so that a
+        new untranslated text anywhere else fails here.
+        """
+        english = set(read_table(ROOT / "en.lproj/Localizable.strings"))
+        literal = r'@"((?:[^"\\]|\\.)*)"((?:\s*"(?:[^"\\]|\\.)*")*)'
+        call = re.compile(r"WQLocalized(?:Format|Nullable)?\(\s*" + literal)
+        continued = re.compile(r'"((?:[^"\\]|\\.)*)"')
+        hotdog_only = re.compile(r"hotd0g|worse_query|Siri Shortcuts|FileProvider")
+        hotdog_labels = {"Automatic", "Ready", "Access Route", "Choose Folder", "Choose On My iPhone folder",
+                         "Local Setup Failed", "%@\n%@"}
+        missing = []
+        for path in sorted(list(ROOT.glob("*.m")) + list(ROOT.glob("*.h"))):
+            source = path.read_text(encoding="utf-8")
+            for match in call.finditer(source):
+                raw = match.group(1) + "".join(continued.findall(match.group(2)))
+                key = json.loads('"' + raw + '"')
+                if key in english or hotdog_only.search(key) or key in hotdog_labels:
+                    continue
+                missing.append(f"{path.name}: {key[:80]}")
+        self.assertFalse(missing, "used in code but in no string table:\n" + "\n".join(sorted(set(missing))))
 
     def test_language_tables_have_identical_keys(self):
         english = read_table(ROOT / "en.lproj/Localizable.strings")

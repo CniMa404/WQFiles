@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Caches van alle apps wissen";
 "Clean the caches of all apps" = "Wis de caches van alle apps";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Wist Library/Caches en tmp van alle apps en app-extensies en geeft het aantal vrijgemaakte bytes. Apps die niet kunnen worden gewist, worden overgeslagen (zie het logboek). Vereist ‘Opdrachten toestaan bestanden te wijzigen’ en ‘Verwijderen toestaan’ in de instellingen van WQ Files.";
+"From Photos" = "Uit Foto's";
+"From Files" = "Uit Bestanden";
+"This image can't be used as an icon." = "Deze afbeelding kan niet als symbool worden gebruikt.";
+"From Photos and From Files use an image of your own; it stays on this device." = "‘Uit Foto's’ en ‘Uit Bestanden’ gebruiken een eigen afbeelding; die blijft op dit apparaat.";
+"Type an app name above" = "Typ hierboven een appnaam";
+"Back" = "Terug";

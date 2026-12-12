@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Netejar les memòries cau de totes les apps";
 "Clean the caches of all apps" = "Neteja les memòries cau de totes les apps";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Neteja Library/Caches i tmp de totes les apps i extensions i retorna el nombre de bytes alliberats. Les apps que no es poden netejar s’ometen (vegeu el registre). Cal activar «Permet que Dreceres canviï fitxers» i «Permet suprimir» a la configuració de WQ Files.";
+"From Photos" = "Des de Fotos";
+"From Files" = "Des d’Arxius";
+"This image can't be used as an icon." = "Aquesta imatge no es pot utilitzar com a icona.";
+"From Photos and From Files use an image of your own; it stays on this device." = "«Des de Fotos» i «Des d’Arxius» fan servir una imatge teva; es queda en aquest dispositiu.";
+"Type an app name above" = "Escriu el nom d’una app a dalt";
+"Back" = "Enrere";

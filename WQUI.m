@@ -1080,6 +1080,29 @@ UIView *wq_empty_state_view(NSString *symbol, NSString *title, NSString *subtitl
     return container;
 }
 
+void wq_set_table_empty_state(UITableView *table, NSString *symbol, NSString *title, NSString *subtitle)
+{
+    static const NSInteger kEmptyTag = 0x454d5054;   // "EMPT"
+    UIView *empty = title.length ? wq_empty_state_view(symbol, title, subtitle) : nil;
+    empty.tag = kEmptyTag;
+    if (!wq_prism_enabled()) {
+        table.backgroundView = empty;
+        return;
+    }
+    // The backdrop is the background view; the empty state goes on top of it.
+    UIView *backdrop = table.backgroundView;
+    if (!backdrop || backdrop.tag == kEmptyTag) {
+        backdrop = wq_prism_background_view();
+        table.backgroundColor = UIColor.clearColor;
+        table.backgroundView = backdrop;
+    }
+    [[backdrop viewWithTag:kEmptyTag] removeFromSuperview];
+    if (!empty) return;
+    empty.frame = backdrop.bounds;
+    empty.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    [backdrop addSubview:empty];
+}
+
 UIAlertController *wq_alert_controller(NSString *title, NSString *message, UIAlertControllerStyle style)
 {
     return [UIAlertController alertControllerWithTitle:WQLocalizedNullable(title)
@@ -1142,6 +1165,7 @@ void wq_set_back_action(UIViewController *controller, void (^handler)(void))
     UIBarButtonItem *back = [[UIBarButtonItem alloc] initWithPrimaryAction:
         [UIAction actionWithTitle:WQLocalizedNullable(@"Back") image:[UIImage systemImageNamed:@"chevron.backward"]
                        identifier:nil handler:^(UIAction *__unused a) { run(); }]];
+    back.tag = kWQBackActionItemTag;
     controller.navigationItem.leftBarButtonItem = back;
 }
 

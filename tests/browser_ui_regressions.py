@@ -68,6 +68,25 @@ for action in ("copy", "move"):
     body = shortcuts.split(f"WQShortcutResult *wq_shortcut_{action}(", 1)[1].split("\nWQShortcutResult *", 1)[0]
     if body.count("wq_shortcut_read_refusal()") != 2:
         raise AssertionError(f"Shortcuts {action} must check Allow Shortcuts to Read Files twice")
+access = (ROOT / "WQAccess.m").read_text()
+cache = (ROOT / "WQCache.m").read_text()
+# "worse_query only" counts only where worse_query can work; the reverse
+# condition left folders unopenable where hotd0g is the only route.
+require(access, "wq_hotdog_supports(key) && (!worsened || route != WQAccessRouteWorseQueryOnly);",
+        "wq_grant applies the route preference only where worse_query works")
+cache_scan = cache.split("for (NSString *c in containers) {", 1)[1].split("WQCacheMeasureDirectory", 1)[0]
+if "isEqualToString:ownHome]) continue;" not in cache_scan:
+    raise AssertionError("the Cache Cleaner must leave WQ Files' own container out")
+restore_action = apps.split("WQShortcutResult *wq_shortcut_restore_backup(", 1)[1].split("\nWQShortcutResult *", 1)[0]
+if "manifest[kBackupTakenWhileChanging] isEqual:@YES" not in restore_action:
+    raise AssertionError("Shortcuts restore must refuse a copy taken while the app was writing")
+# Before iOS 17 the empty state shares the table's background view with the
+# new design's backdrop: it must go through the helper that keeps both.
+for name, text in (("main.m", main), ("WQApps.m", apps)):
+    if "tableView.backgroundView = " in text:
+        raise AssertionError(f"{name} sets a table background view directly; use wq_set_table_empty_state")
+require(main, "BOOL ownBack = left.count == 1 && left.firstObject.tag == kWQBackActionItemTag;",
+        "iOS 15: Home is added next to an editor's own Back button")
 require(main, "shouldSelectViewController:(UIViewController *)viewController",
         "re-tapping a tab asks before leaving an editor with unsaved changes")
 require(main, "self.delegate = self;\n    self.tabBar.tintColor", "the tab controller is its own delegate")

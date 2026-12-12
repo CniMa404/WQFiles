@@ -299,7 +299,7 @@
 "Clearing %@…" = "Törlés: %@…";
 "Data cleared" = "Adatok törölve";
 "Partly cleared" = "Részben törölve";
-"Freed about %@.%@ Open %@ to start fresh." = "Körülbelül %@.%@ szabadult fel. Nyissa meg ezt: %@ az újrakezdéshez.";
+"Freed about %@.%@ Open %@ to start fresh." = "Körülbelül %@ szabadult fel.%@ Nyissa meg ezt: %@ az újrakezdéshez.";
 " %@. Keep the app closed and try again." = " %@. Tartsa zárva az alkalmazást, és próbálja újra.";
 "Some items could not be removed (see Log)" = "Néhány elem nem távolítható el (lásd a Naplót)";
 "Clear %@?" = "Törli ezt: %@?";
@@ -1126,8 +1126,8 @@
 "%@ is no longer offered in the Cache Cleaner. Nothing was deleted." = "%@ már nem szerepel a Gyorsítótár-tisztítóban. Semmi nem lett törölve.";
 "Not Added" = "Nincs hozzáadva";
 "The app this folder belongs to can't be identified, so it can't be added." = "A mappához tartozó alkalmazás nem azonosítható, ezért nem adható hozzá.";
-"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays)." = "A Gyorsítótár-tisztító felajánlja a(z) %@ „%@” mappájának kiürítését (maga a mappa megmarad).";
-"The Cache Cleaner will offer to delete “%@” of %@." = "A Gyorsítótár-tisztító felajánlja a(z) %@ „%@” mappájának törlését.";
+"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays)." = "A Gyorsítótár-tisztító felajánlja a(z) %2$@ „%1$@” mappájának kiürítését (maga a mappa megmarad).";
+"The Cache Cleaner will offer to delete “%@” of %@." = "A Gyorsítótár-tisztító felajánlja a(z) %2$@ „%1$@” mappájának törlését.";
 "Add to Cache Cleaner?" = "Hozzáadja a Gyorsítótár-tisztítóhoz?";
 "Added by you · %@" = "Ön adta hozzá · %@";
 "Show in File Browser" = "Megjelenítés a fájlkezelőben";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Minden app gyorsítótárának ürítése";
 "Clean the caches of all apps" = "Minden app gyorsítótárának ürítése";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Kiüríti az összes alkalmazás és bővítmény Library/Caches és tmp mappáját, és visszaadja a felszabadított bájtok számát. A nem üríthető alkalmazások kimaradnak (lásd a naplót). A WQ Files beállításaiban be kell kapcsolni: „A Parancsok módosíthatják a fájlokat” és „Törlés engedélyezése”.";
+"From Photos" = "A Fotókból";
+"From Files" = "A Fájlokból";
+"This image can't be used as an icon." = "Ez a kép nem használható ikonként.";
+"From Photos and From Files use an image of your own; it stays on this device." = "„A Fotókból” és „A Fájlokból” saját képet használ; a kép ezen az eszközön marad.";
+"Type an app name above" = "Írjon be fent egy alkalmazásnevet";
+"Back" = "Vissza";

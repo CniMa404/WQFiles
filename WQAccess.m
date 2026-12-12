@@ -709,7 +709,9 @@ static BOOL wq_grant_unchecked(NSString *path)
     BOOL worsened = wq_worse_query_available();
     // On iOS 17/18 worse_query is unavailable, so the "worse_query only"
     // preference cannot be honored; hotd0g is the only way to open anything.
-    BOOL hotdog = wq_hotdog_supports(key) && (worsened || route != WQAccessRouteWorseQueryOnly);
+    // (Same rule as wq_direct_container_children: the preference only counts
+    // where worse_query can work.)
+    BOOL hotdog = wq_hotdog_supports(key) && (!worsened || route != WQAccessRouteWorseQueryOnly);
     if (lstat(key.fileSystemRepresentation, &st) != 0) {
         int statError = errno;
         int64_t handle = -1;

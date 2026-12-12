@@ -299,7 +299,7 @@
 "Clearing %@…" = "Mengosongkan %@…";
 "Data cleared" = "Data dikosongkan";
 "Partly cleared" = "Dikosongkan sebahagian";
-"Freed about %@.%@ Open %@ to start fresh." = "Kira-kira %@.%@ ruang dibebaskan. Buka %@ untuk bermula semula.";
+"Freed about %@.%@ Open %@ to start fresh." = "Kira-kira %@ ruang dibebaskan.%@ Buka %@ untuk bermula semula.";
 " %@. Keep the app closed and try again." = " %@. Pastikan aplikasi ditutup dan cuba lagi.";
 "Some items could not be removed (see Log)" = "Sesetengah item tidak dapat dibuang (lihat Log)";
 "Clear %@?" = "Kosongkan %@?";
@@ -369,10 +369,10 @@
 "Cleaning…" = "Sedang membersihkan…";
 "Clean cancelled: %@. Scan again before retrying." = "Pembersihan dibatalkan: %@. Imbas semula sebelum mencuba lagi.";
 "Cleaning %lu of %lu: %@" = "Membersihkan %lu daripada %lu: %@";
-"Stopped. Freed %@.%@" = "Dihentikan. %@.%@ ruang dibebaskan";
+"Stopped. Freed %@.%@" = "Dihentikan. %@ ruang dibebaskan.%@";
 " Some items could not be removed (see Log)." = " Sesetengah item tidak dapat dibuang (lihat Log).";
 "Clean stopped: %@. Scan again before retrying." = "Pembersihan dihentikan: %@. Imbas semula sebelum mencuba lagi.";
-"Freed %@.%@" = "%@.%@ ruang dibebaskan";
+"Freed %@.%@" = "%@ ruang dibebaskan.%@";
 " Close running apps first." = " Tutup aplikasi yang sedang berjalan dahulu.";
 "%lu of %lu" = "%lu daripada %lu";
 "%lu apps and extensions" = "%lu aplikasi dan sambungan";
@@ -1126,8 +1126,8 @@
 "%@ is no longer offered in the Cache Cleaner. Nothing was deleted." = "%@ tidak lagi ditawarkan dalam Pembersih Cache. Tiada apa-apa dipadam.";
 "Not Added" = "Tidak Ditambah";
 "The app this folder belongs to can't be identified, so it can't be added." = "Aplikasi pemilik folder ini tidak dapat dikenal pasti, jadi folder ini tidak boleh ditambah.";
-"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays)." = "Pembersih Cache akan menawarkan untuk mengosongkan “%@” sebanyak %@ (folder itu sendiri kekal).";
-"The Cache Cleaner will offer to delete “%@” of %@." = "Pembersih Cache akan menawarkan untuk memadam “%@” sebanyak %@.";
+"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays)." = "Pembersih Cache akan menawarkan untuk mengosongkan “%@” bagi %@ (folder itu sendiri kekal).";
+"The Cache Cleaner will offer to delete “%@” of %@." = "Pembersih Cache akan menawarkan untuk memadam “%@” bagi %@.";
 "Add to Cache Cleaner?" = "Tambah ke Pembersih Cache?";
 "Added by you · %@" = "Ditambah oleh anda · %@";
 "Show in File Browser" = "Tunjukkan dalam Pelayar Fail";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Bersihkan Cache Semua Aplikasi";
 "Clean the caches of all apps" = "Bersihkan cache semua aplikasi";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Membersihkan Library/Caches dan tmp bagi semua aplikasi dan sambungan aplikasi dan mengembalikan bilangan bait yang dikosongkan. Aplikasi yang tidak dapat dibersihkan dilangkau (lihat Log). Memerlukan “Benarkan Pintasan Mengubah Fail” dan “Benarkan Pemadaman” dalam tetapan WQ Files.";
+"From Photos" = "Daripada Foto";
+"From Files" = "Daripada Fail";
+"This image can't be used as an icon." = "Imej ini tidak boleh digunakan sebagai ikon.";
+"From Photos and From Files use an image of your own; it stays on this device." = "“Daripada Foto” dan “Daripada Fail” menggunakan imej anda sendiri; imej kekal pada peranti ini.";
+"Type an app name above" = "Taip nama app di atas";
+"Back" = "Kembali";

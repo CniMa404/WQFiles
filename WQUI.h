@@ -43,6 +43,13 @@ UIAlertController *wq_alert_controller(NSString *_Nullable title, NSString *_Nul
 // UIContentUnavailableConfiguration is unavailable. The iOS 17+ code path
 // uses the system configuration instead.
 UIView *wq_empty_state_view(NSString *_Nullable symbol, NSString *_Nullable title, NSString *_Nullable subtitle);
+// Before iOS 17 (no UIContentUnavailableConfiguration): shows the empty state
+// in the table's background view, or clears it with a nil title. In the new
+// design that view is also where the backdrop lives, which stays.
+// iOS 15 has no backAction: wq_set_back_action puts its own Back button on
+// the left, marked with this tag so the Home button can be added next to it.
+static const NSInteger kWQBackActionItemTag = 0x4241434b;   // "BACK"
+void wq_set_table_empty_state(UITableView *table, NSString *_Nullable symbol, NSString *_Nullable title, NSString *_Nullable subtitle);
 UIAlertAction *wq_alert_action(NSString *title, UIAlertActionStyle style, void (^_Nullable handler)(UIAlertAction *));
 NSString *wq_size_text(unsigned long long size);
 // "WQ Files <version> (<build>)".

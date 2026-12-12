@@ -1302,3 +1302,9 @@
 "Clean All App Caches" = "Išvalyti visų programų talpyklas";
 "Clean the caches of all apps" = "Išvalyti visų programų talpyklas";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Išvalo visų programų ir plėtinių Library/Caches ir tmp ir grąžina atlaisvintų baitų skaičių. Programos, kurių išvalyti negalima, praleidžiamos (žr. žurnalą). Reikia įjungti „Leisti Shortcuts keisti failus“ ir „Leisti trinti“ WQ Files nustatymuose.";
+"From Photos" = "Iš „Nuotraukų“";
+"From Files" = "Iš „Failų“";
+"This image can't be used as an icon." = "Šio vaizdo negalima naudoti kaip piktogramos.";
+"From Photos and From Files use an image of your own; it stays on this device." = "Parinktys „Iš Nuotraukų“ ir „Iš Failų“ naudoja jūsų vaizdą; jis lieka šiame įrenginyje.";
+"Type an app name above" = "Viršuje įveskite programos pavadinimą";
+"Back" = "Atgal";

@@ -1126,7 +1126,7 @@
 "%@ is no longer offered in the Cache Cleaner. Nothing was deleted." = "%@ більше не пропонується в Очищувачі кешу. Нічого не видалено.";
 "Not Added" = "Не додано";
 "The app this folder belongs to can't be identified, so it can't be added." = "Не вдалося визначити програму, якій належить ця папка, тому її не можна додати.";
-"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays)." = "Очищувач кешу запропонує очистити «%@» від %@ (сама папка залишиться).";
+"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays)." = "Очищувач кешу запропонує очистити «%@» програми %@ (сама папка залишиться).";
 "The Cache Cleaner will offer to delete “%@” of %@." = "Очищувач кешу запропонує видалити «%@» програми %@.";
 "Add to Cache Cleaner?" = "Додати до Очищувача кешу?";
 "Added by you · %@" = "Додано вами · %@";
@@ -1306,3 +1306,9 @@
 "Clean All App Caches" = "Очистити кеші всіх програм";
 "Clean the caches of all apps" = "Очистити кеші всіх програм";
 "Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Очищає Library/Caches і tmp усіх програм і розширень та повертає кількість звільнених байтів. Програми, які не вдається очистити, пропускаються (див. журнал). Потрібно ввімкнути «Дозволити Shortcuts змінювати файли» і «Дозволити видалення» у налаштуваннях WQ Files.";
+"From Photos" = "З Фото";
+"From Files" = "З Файлів";
+"This image can't be used as an icon." = "Це зображення не можна використати як іконку.";
+"From Photos and From Files use an image of your own; it stays on this device." = "«З Фото» і «З Файлів» використовують ваше власне зображення; воно залишається на цьому пристрої.";
+"Type an app name above" = "Введіть назву програми вище";
+"Back" = "Назад";
