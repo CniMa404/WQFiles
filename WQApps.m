@@ -53,8 +53,13 @@
 static const CGFloat kWQCustomIconSide = 256;
 static const unsigned long long kWQCustomIconMaxSourceBytes = 50ull << 20;
 
-static UIImage *WQCustomIconImage(UIImage *source)
+static UIImage *WQCustomIconImage(NSURL *url)
 {
+    NSNumber *bytes = nil;
+    [url getResourceValue:&bytes forKey:NSURLFileSizeKey error:NULL];
+    if (!bytes || bytes.unsignedLongLongValue > kWQCustomIconMaxSourceBytes) return nil;
+    NSData *data = [NSData dataWithContentsOfURL:url options:NSDataReadingMappedIfSafe error:NULL];
+    UIImage *source = wq_decode_icon_thumbnail(data);
     CGSize size = source.size;
     if (!source || size.width < 1 || size.height < 1) return nil;
     CGFloat side = MIN(size.width, size.height);
@@ -164,14 +169,14 @@ static UIImage *WQCustomIconImage(UIImage *source)
     [picker dismissViewControllerAnimated:YES completion:nil];
     NSItemProvider *provider = results.firstObject.itemProvider;
     if (!provider) return;   // cancelled
-    if (![provider canLoadObjectOfClass:UIImage.class]) {
+    if (![provider hasItemConformingToTypeIdentifier:UTTypeImage.identifier]) {
         wq_alert(self, WQLocalized(@"This image can't be used as an icon."), nil);
         return;
     }
     NSUInteger generation = _generation;
     __weak typeof(self) weakSelf = self;
-    [provider loadObjectOfClass:UIImage.class completionHandler:^(id<NSItemProviderReading> object, NSError *error) {
-        UIImage *icon = [object isKindOfClass:UIImage.class] ? WQCustomIconImage((UIImage *)object) : nil;
+    [provider loadFileRepresentationForTypeIdentifier:UTTypeImage.identifier completionHandler:^(NSURL *url, NSError *error) {
+        UIImage *icon = url ? WQCustomIconImage(url) : nil;
         if (!icon) wq_log(@"choose icon: Photos image unusable (%@)", error.localizedDescription ?: @"no image");
         dispatch_async(dispatch_get_main_queue(), ^{
             [weakSelf useOwnIcon:icon generation:generation];
@@ -198,14 +203,8 @@ static UIImage *WQCustomIconImage(UIImage *source)
     NSUInteger generation = _generation;
     __weak typeof(self) weakSelf = self;
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-        NSNumber *bytes = nil;
-        [url getResourceValue:&bytes forKey:NSURLFileSizeKey error:NULL];
-        UIImage *icon = nil;
-        if (bytes && bytes.unsignedLongLongValue <= kWQCustomIconMaxSourceBytes) {
-            NSData *data = [NSData dataWithContentsOfURL:url options:NSDataReadingMappedIfSafe error:NULL];
-            icon = data.length ? WQCustomIconImage([UIImage imageWithData:data]) : nil;
-        }
-        if (!icon) wq_log(@"choose icon: %@ unusable (%@ bytes)", url.lastPathComponent, bytes ?: @"unknown");
+        UIImage *icon = WQCustomIconImage(url);
+        if (!icon) wq_log(@"choose icon: %@ unusable", url.lastPathComponent);
         [NSFileManager.defaultManager removeItemAtURL:url error:NULL];   // the picker's copy
         dispatch_async(dispatch_get_main_queue(), ^{
             [weakSelf useOwnIcon:icon generation:generation];

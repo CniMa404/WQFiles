@@ -580,7 +580,7 @@ static NSData *_Nullable wq_store_get(NSURL *url, NSUInteger limit)
 
 // An App Store icon, decoded at no more than 512 pixels a side whatever the
 // image claims to be.
-static UIImage *_Nullable wq_store_decode_icon(NSData *_Nullable data)
+UIImage *_Nullable wq_decode_icon_thumbnail(NSData *_Nullable data)
 {
     if (!data.length) return nil;
     CGImageSourceRef source = CGImageSourceCreateWithData((__bridge CFDataRef)data, NULL);
@@ -611,7 +611,7 @@ static NSArray<NSString *> *wq_store_fetch_batch(NSArray<NSString *> *ids, NSStr
         if (!url) { [missing addObject:bid]; continue; }
         if (!wq_store_icons_enabled()) continue;   // switched off meanwhile: no more requests
         NSData *png = wq_store_get(url, WQStoreIconsMaxIconBytes);
-        UIImage *image = wq_store_decode_icon(png);
+        UIImage *image = wq_decode_icon_thumbnail(png);
         if (!image.CGImage) continue;   // try again next launch
         NSData *stored = UIImagePNGRepresentation(image);
         if (stored.length && stored.length <= WQStoreIconsMaxIconBytes && [stored writeToFile:wq_store_file(bid) atomically:YES]) {
@@ -849,7 +849,7 @@ void wq_store_download_icon(NSURL *artwork, void (^completion)(UIImage *_Nullabl
     NSURL *url = WQStoreIconsArtworkURL(artwork.absoluteString);
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         NSData *png = url ? wq_store_get(url, WQStoreIconsMaxIconBytes) : nil;
-        UIImage *image = wq_store_decode_icon(png);
+        UIImage *image = wq_decode_icon_thumbnail(png);
         dispatch_async(dispatch_get_main_queue(), ^{ completion(image.CGImage ? image : nil); });
     });
 }

@@ -87,6 +87,7 @@ void wq_set_chosen_icon(NSString *bundleID, UIImage *_Nullable image, void (^_Nu
 // languages); results as WQStoreIconsSearchResults, nil when no store answered.
 // Completions run on the main thread.
 void wq_store_search(NSString *term, void (^completion)(NSArray<NSDictionary *> *_Nullable results));
+UIImage *_Nullable wq_decode_icon_thumbnail(NSData *_Nullable data);
 void wq_store_download_icon(NSURL *artwork, void (^completion)(UIImage *_Nullable image));
 // Redraws the visible rows (not while editing, so a selection survives).
 void wq_reload_visible_rows(UITableView *tableView);
