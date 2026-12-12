@@ -1333,6 +1333,20 @@ static NSString *wq_shortcut_app_container(NSString *bundleID, BOOL extensions, 
     return wq_validate_container(found, bundleID, st.st_dev, st.st_ino, error) ? found : nil;
 }
 
+// Empties one cache folder of a container a Shortcuts action has just
+// validated. The folder is looked at first and emptied only if it is still
+// that same folder when it is opened: by path alone, something put there
+// between the two steps (a link, another folder) would have been emptied.
+// A folder that isn't there is fine; anything that is not a folder is not.
+static BOOL wq_shortcut_purge_cache_folder(NSString *container, NSString *relative, unsigned long long *freed)
+{
+    NSString *path = [container stringByAppendingPathComponent:relative];
+    struct stat st;
+    if (!wq_stat(path, &st)) return errno == ENOENT || errno == ENOTDIR;
+    if (!S_ISDIR(st.st_mode)) return NO;
+    return wq_purge_contents_expecting(path, st.st_dev, st.st_ino, freed, nil);
+}
+
 WQShortcutResult *wq_shortcut_clean_caches(NSString *bundleID)
 {
     WQShortcutResult *refusal = wq_shortcut_refusal(YES);
@@ -1349,7 +1363,7 @@ WQShortcutResult *wq_shortcut_clean_caches(NSString *bundleID)
         for (NSString *relative in @[@"Library/Caches", @"tmp"]) {
             // Again before each folder: the app may have been removed meanwhile.
             if (!wq_validate_container(container, bundleID, device, inode, &error)) return wq_shortcut_failure(error);
-            if (!wq_purge_contents([container stringByAppendingPathComponent:relative], &freed)) allRemoved = NO;
+            if (!wq_shortcut_purge_cache_folder(container, relative, &freed)) allRemoved = NO;
         }
         if (!allRemoved) wq_log(@"shortcut: some cache items of %@ could not be removed", bundleID);
         // Nothing freed and something refused: not a success. A partly
@@ -1392,7 +1406,7 @@ WQShortcutResult *wq_shortcut_clean_all_caches(void)
                 BOOL allRemoved = YES;
                 for (NSString *relative in @[@"Library/Caches", @"tmp"]) {
                     if (!wq_validate_container(container, bundleID, st.st_dev, st.st_ino, NULL)) { allRemoved = NO; break; }
-                    if (!wq_purge_contents([container stringByAppendingPathComponent:relative], &freed)) allRemoved = NO;
+                    if (!wq_shortcut_purge_cache_folder(container, relative, &freed)) allRemoved = NO;
                 }
                 if (allRemoved) cleaned++;
                 else skipped++;
@@ -2548,11 +2562,27 @@ static void wq_import_discard_copy(NSURL *url)
     }
     [self setBusy:YES status:WQLocalizedFormat(@"Clearing %@…", app.name)];
     dispatch_async(wq_io(), ^{
+        // Read again where the deleting happens: this block can wait behind
+        // other work on the queue, and the switch may be turned off meanwhile.
+        if (!wq_deleting_allowed()) {
+            wq_log(@"clear data: %@ not started; Allow Deleting was turned off", app.bundleID);
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [self finish:WQLocalized(@"Not cleared") message:WQLocalized(@"Allow Deleting was turned off, so nothing was deleted.") dataChanged:NO];
+            });
+            return;
+        }
         unsigned long long freed = 0;
         NSString *error = nil;
         BOOL ok = wq_validate_container(app.container, app.bundleID, app.containerDevice, app.containerInode, &error);
         for (NSString *part in kAppDataParts()) {
             if (!ok) break;
+            // And before each part: turned off now, the parts not reached
+            // stay, and the result says it was only partly cleared.
+            if (!wq_deleting_allowed()) {
+                wq_log(@"clear data: %@ stopped before %@; Allow Deleting was turned off", app.bundleID, part);
+                ok = NO;
+                break;
+            }
             if (!wq_validate_container(app.container, app.bundleID, app.containerDevice, app.containerInode, &error) ||
                 !wq_purge_and_verify([app.container stringByAppendingPathComponent:part], &freed, &error)) ok = NO;
         }

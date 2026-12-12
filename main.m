@@ -2870,21 +2870,6 @@ static void wq_dismiss_hud(UIAlertController *hud, void (^finish)(void))
     wq_set_move_paths(nil, nil, NO);
 }
 
-// Whether the main file and every -wal/-journal of path's SQLite set are in
-// `selected`.
-static BOOL wq_sqlite_set_selected(NSString *path, NSSet<NSString *> *selected)
-{
-    NSString *dir = path.stringByDeletingLastPathComponent;
-    NSString *base = [dir stringByAppendingPathComponent:wq_sqlite_family_base(path.lastPathComponent)];
-    if (![selected containsObject:base]) return NO;
-    for (NSString *suffix in @[@"-wal", @"-journal"]) {
-        NSString *companion = [base stringByAppendingString:suffix];
-        struct stat st;
-        if (lstat(companion.fileSystemRepresentation, &st) == 0 && ![selected containsObject:companion]) return NO;
-    }
-    return YES;
-}
-
 - (void)moveHere
 {
     NSArray<NSString *> *paths = gWQMovePaths;
@@ -2893,23 +2878,10 @@ static BOOL wq_sqlite_set_selected(NSString *path, NSSet<NSString *> *selected)
     NSString *dest = _path;
     wq_set_move_paths(nil, nil, NO);
     [self runIO:^BOOL(NSString **error) {
-        NSUInteger failed = 0;
+        // Selecting a database together with its -wal no longer lets it move
+        // with rows still in the -wal; see wq_move_batch.
         NSString *first = nil;
-        NSSet<NSString *> *selected = [NSSet setWithArray:paths];
-        for (NSNumber *index in wq_sqlite_family_order(paths)) {
-            NSUInteger i = index.unsignedIntegerValue;
-            NSString *path = paths[i];
-            NSString *e = nil;
-            // A SQLite file whose main file and -wal/-journal are all selected
-            // moves even with rows still in the -wal: the set moves together
-            // (main file first).
-            BOOL wholeSet = wq_sqlite_set_selected(path, selected);
-            if (!(wholeSet ? wq_move_set_member_expecting(path, dest, wq_identity_at(identities, i), &e)
-                           : wq_move_expecting(path, dest, wq_identity_at(identities, i), &e))) {
-                failed++;
-                if (!first) first = [NSString stringWithFormat:@"%@: %@", path.lastPathComponent, e ?: @"failed"];
-            }
-        }
+        NSUInteger failed = wq_move_batch(paths, identities, dest, &first);
         if (failed && error) {
             *error = paths.count == 1 ? first
                 : WQLocalizedFormat(@"Items not moved: %lu of %lu.\n\n%@", (unsigned long)failed, (unsigned long)paths.count, first);
@@ -4390,12 +4362,25 @@ static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSS
                 } failure:WQLocalizedNullable(@"Import failed")];
                 return;
             }
+            if (!confirmed) {
+                // What is there can't be identified (it is no regular file,
+                // or can't be read), so "replace the file you were asked
+                // about" can't be kept. No Replace then, which wrote over
+                // whatever was there: the import keeps both, or is dropped.
+                UIAlertController *keep = wq_alert_controller(@"Replace existing file?",
+                    WQVerbatim([NSString stringWithFormat:@"%@\n\n%@", dest, WQLocalized(@"The file can't be read.")]), UIAlertControllerStyleAlert);
+                [keep addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, ^(UIAlertAction *__unused a) { cleanup(); })];
+                [keep addAction:wq_alert_action(@"Keep Both", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+                    [self importFiles:@[source] into:dest.stringByDeletingLastPathComponent replacing:nil];
+                })];
+                [self presentViewController:keep animated:YES completion:nil];
+                return;
+            }
             UIAlertController *alert = wq_alert_controller(@"Replace existing file?", WQLocalizedFormat(@"%@ already exists. It is backed up before being replaced.", dest), UIAlertControllerStyleAlert);
             [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, ^(UIAlertAction *__unused a) { cleanup(); })];
             [alert addAction:wq_alert_action(@"Replace", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
                 [self runIO:^BOOL(NSString **error) {
-                    BOOL ok = confirmed ? wq_write_from_file_if_unchanged(dest, source, confirmed, error)
-                                        : wq_write_from_file(dest, source, error);
+                    BOOL ok = wq_write_from_file_if_unchanged(dest, source, confirmed, error);
                     cleanup();
                     return ok;
                 } failure:WQLocalizedNullable(@"Import failed")];
@@ -4761,19 +4746,52 @@ static void wq_pass_through_edge_effects(UIView *root)
 // editor holding unsaved changes on top, ask first, as Back and Home do.
 - (BOOL)wq_confirmLeavingEditorForHome
 {
-    UIViewController<WQUnsavedEditing> *top = (UIViewController<WQUnsavedEditing> *)self.topViewController;
-    if (![top conformsToProtocol:@protocol(WQUnsavedEditing)] || !top.wq_needsLeaveConfirmation) return NO;
+    if (![self wq_editorToAskBeforeHomeSkipping:nil]) return NO;
     [self goHome];
     return YES;
 }
 
+// The screen nearest the top, above the first one, that has unsaved changes
+// or a save under way. Not only the top one: a plist's or database's nested
+// screens say "nothing to confirm", because Back from them keeps the edits
+// with the screen below. Going Home removes that screen too.
+- (UIViewController<WQUnsavedEditing> *)wq_editorToAskBeforeHomeSkipping:(NSHashTable *)asked
+{
+    UIViewController *root = self.viewControllers.firstObject;
+    for (UIViewController *vc in self.viewControllers.reverseObjectEnumerator) {
+        if (vc == root) break;
+        if (![vc conformsToProtocol:@protocol(WQUnsavedEditing)] || [asked containsObject:vc]) continue;
+        UIViewController<WQUnsavedEditing> *editor = (UIViewController<WQUnsavedEditing> *)vc;
+        if (editor.wq_needsLeaveConfirmation) return editor;
+    }
+    return nil;
+}
+
 - (void)goHome
 {
-    UIViewController<WQUnsavedEditing> *top = (UIViewController<WQUnsavedEditing> *)self.topViewController;
+    [self wq_goHomeHavingAsked:[NSHashTable weakObjectsHashTable]];
+}
+
+// Each screen that has something to lose is brought to the front and asks,
+// from the top down; Home happens once none is left. A screen is asked once,
+// so one that still reports changes after "Discard" can't loop.
+- (void)wq_goHomeHavingAsked:(NSHashTable *)asked
+{
+    UIViewController<WQUnsavedEditing> *editor = [self wq_editorToAskBeforeHomeSkipping:asked];
+    if (!editor) {
+        [self popToRootViewControllerAnimated:YES];
+        return;
+    }
+    [asked addObject:editor];
     __weak typeof(self) weakSelf = self;
-    void (^home)(void) = ^{ [weakSelf popToRootViewControllerAnimated:YES]; };
-    if ([top conformsToProtocol:@protocol(WQUnsavedEditing)]) [top confirmLeaveThen:home];
-    else home();
+    void (^ask)(void) = ^{
+        [editor confirmLeaveThen:^{ [weakSelf wq_goHomeHavingAsked:asked]; }];
+    };
+    if (self.topViewController == editor) { ask(); return; }
+    // The screens above it hold no changes of their own: leaving them is what
+    // Back does. Its question can only be shown once it is in front.
+    [self popToViewController:editor animated:NO];
+    dispatch_async(dispatch_get_main_queue(), ask);
 }
 
 @end

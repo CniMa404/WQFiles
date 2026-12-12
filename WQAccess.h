@@ -218,10 +218,16 @@ BOOL wq_chmod_expecting(NSString *path, mode_t mode, NSDictionary<NSString *, NS
 BOOL wq_move(NSString *path, NSString *destDir, NSString *_Nullable *_Nullable errorText);
 BOOL wq_move_expecting(NSString *path, NSString *destDir, NSDictionary<NSString *, NSNumber *> *_Nullable identity,
                        NSString *_Nullable *_Nullable errorText);
-// As wq_move_expecting, for one file of a SQLite set whose main file and
-// -wal/-journal are all being moved: committed -wal rows don't hold it back.
-BOOL wq_move_set_member_expecting(NSString *path, NSString *destDir, NSDictionary<NSString *, NSNumber *> *_Nullable identity,
-                                  NSString *_Nullable *_Nullable errorText);
+// Moves several items into destDir, each by the rules of wq_move_expecting,
+// and returns how many did not move (*firstError names the first).
+// The files of one SQLite database (its -wal, -shm and -journal) are not
+// given a way around those rules for being selected together: a database
+// with rows still in its -wal is refused, and once one file of a database
+// did not move, the rest of it stays where it is. Moving them one by one
+// regardless left a database at the destination without the rows in the
+// -wal that stayed behind after a name collision.
+NSUInteger wq_move_batch(NSArray<NSString *> *paths, NSArray *_Nullable identities, NSString *destDir,
+                         NSString *_Nullable *_Nullable firstError);
 // Read-only descriptor for a regular file (asks for access when refused), or -1.
 int wq_open_for_reading(NSString *path);
 

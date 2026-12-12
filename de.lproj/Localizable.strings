@@ -324,12 +324,12 @@
 "Some files couldn't be written" = "Einige Dateien konnten nicht geschrieben werden";
 " Recovery will run again at the next launch because the journal could not be removed." = " Die Recovery läuft beim nächsten Start erneut, da das Journal nicht entfernt werden konnte.";
 " Recovery will run again at the next launch." = " Die Recovery läuft beim nächsten Start erneut.";
-"Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "Automatische Recovery von %@ fehlgeschlagen: %@. Das Sicherheits-Backup ist %@; siehe Log.";
+"Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "Die Daten von %@ konnten nicht automatisch auf den Stand vor der Wiederherstellung zurückgesetzt werden: %@. Die Sicherungskopie ist %@; siehe Log.";
 "An interrupted restore was found with an unknown recovery state. The journal was retained for manual recovery." = "Eine unterbrochene Wiederherstellung mit unbekanntem Recovery-Status wurde gefunden. Das Journal wurde für eine manuelle Recovery aufbewahrt.";
 "An interrupted restore was found, but its recovery journal is invalid. The journal was retained for manual recovery%@." = "Eine unterbrochene Wiederherstellung wurde gefunden, aber ihr Recovery-Journal ist ungültig. Das Journal wurde für eine manuelle Recovery aufbewahrt%@.";
-"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "Eine unterbrochene Wiederherstellung von %@ wurde per Recovery repariert, aber ihr Journal konnte nicht festgeschrieben werden (%@). Es wird beim nächsten Start erneut geprüft.";
-"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "Eine unterbrochene Wiederherstellung von %@ wurde per Recovery repariert. Ihr festgeschriebenes Journal wird beim nächsten Start bereinigt (%@).";
-"An interrupted restore of %@ was recovered from its safety backup." = "Eine unterbrochene Wiederherstellung von %@ wurde aus ihrem Sicherheits-Backup repariert.";
+"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "Nach der unterbrochenen Wiederherstellung wurden die Daten von %@ auf den Stand vor der Wiederherstellung zurückgesetzt, aber das Journal konnte nicht festgeschrieben werden (%@). Es wird beim nächsten Start erneut geprüft.";
+"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "Nach der unterbrochenen Wiederherstellung wurden die Daten von %@ auf den Stand vor der Wiederherstellung zurückgesetzt. Das festgeschriebene Journal wird beim nächsten Start bereinigt (%@).";
+"An interrupted restore of %@ was recovered from its safety backup." = "Nach der unterbrochenen Wiederherstellung wurden die Daten von %@ mithilfe der Sicherungskopie auf den Stand vor der Wiederherstellung zurückgesetzt.";
 "The backup is not safe to restore (%@). Nothing was changed." = "Das Backup kann nicht sicher wiederhergestellt werden (%@). Es wurde nichts geändert.";
 "%lu of %lu apps" = "%lu von %lu Apps";
 "%lu apps · %@ of app data" = "%lu Apps · %@ App-Daten";

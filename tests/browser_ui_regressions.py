@@ -145,6 +145,26 @@ sqlite_save = (ROOT / "WQSQLiteSave.m").read_text()
 require(sqlite_save, "original = WQCanonicalVarPath(original);", "a database reached through /var can be saved")
 require(webserver, "[_addresses countForObject:address] >= kWQWebMaxPerAddress", "one address cannot take every connection")
 require(webserver, "gone = WQWebClientGone(fd);", "a ZIP stops when the browser has left")
+# Fixes from the code review of December 12.
+require(main, "NSUInteger failed = wq_move_batch(paths, identities, dest, &first);", "multi-select Move goes through wq_move_batch")
+if "wq_move_set_member_expecting" in main + access or "wholeSet" in access:
+    raise AssertionError("no move may skip the pending -wal check for a selected SQLite set")
+if "wq_purge_contents_cancellable(record.path" in cache:
+    raise AssertionError("the Cache Cleaner must not empty a target by path alone")
+for action in ("clean_caches", "clean_all_caches"):
+    if f"wq_shortcut_{action}(" in apps:
+        body = apps.split(f"WQShortcutResult *wq_shortcut_{action}(", 1)[1].split("\nWQShortcutResult *", 1)[0]
+        if "wq_purge_contents(" in body:
+            raise AssertionError(f"Shortcuts {action} must empty the folder it looked at, not a path")
+clear = apps.split("- (void)clear:(WQAppItem *)app", 1)[1].split("- (void)confirmClear:", 1)[0]
+if clear.count("wq_deleting_allowed()") < 3:
+    raise AssertionError("Clear Data re-reads Allow Deleting on the queue and before each part")
+if "wq_write_from_file(dest, source, error)" in main:
+    raise AssertionError("single-file import must not replace a file whose version is unknown")
+require(main, "- (UIViewController<WQUnsavedEditing> *)wq_editorToAskBeforeHomeSkipping:(NSHashTable *)asked",
+        "Home and tab reselect ask every screen with unsaved changes, not only the top one")
+runner = (ROOT / "tests/run_access_safety_tests.sh").read_text()
+require(runner, 'grep -E "^compile_run $test( |\\$)" tests/run_all_tests.sh', "the standalone runner takes its sources from the main suite")
 require(main, "shouldSelectViewController:(UIViewController *)viewController",
         "re-tapping a tab asks before leaving an editor with unsaved changes")
 require(main, "self.delegate = self;\n    self.tabBar.tintColor", "the tab controller is its own delegate")
@@ -154,7 +174,8 @@ require(apps, "BOOL lenient = [safetyManifest[kBackupTakenWhileChanging] isEqual
         "rollback from a copy taken while the app wrote does not require it to hold still")
 require(apps, "if (manifest != nil && WQAppsSupportRestorePurgesMissingPart(manifest[@\"Reason\"])) {\n        for (NSString *part in WQAppsSupportBackupParts(bundleID)) {\n            if ([parts containsObject:part]) continue;",
         "compare lists what a restore removes from a part the backup lacks")
-require(main, "wq_move_expecting(path, dest, wq_identity_at(identities, i)", "Move Here revalidates the picked identity")
+require((ROOT / "WQAccess.m").read_text(), "BOOL moved = !error && wq_move_expecting(path, destDir, identity, &error);",
+        "Move Here revalidates the picked identity")
 require(main, "wq_delete_tree_expecting(path, wq_identity_at(identities, i)", "folder delete revalidates the selected identity")
 require(main, "wq_rename_expecting(item.path, name, item.identity", "rename revalidates the listed identity")
 require(main, "links or special files (pipes, sockets) are removed without a backup", "delete confirmation discloses unbacked entries")

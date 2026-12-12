@@ -2578,22 +2578,35 @@ BOOL wq_chmod_expecting(NSString *path, mode_t mode, NSDictionary<NSString *, NS
     return ok;
 }
 
-static BOOL wq_move_impl(NSString *path, NSString *destDir, NSDictionary<NSString *, NSNumber *> *identity,
-                         BOOL wholeSet, NSString **errorText);
+NSUInteger wq_move_batch(NSArray<NSString *> *paths, NSArray *identities, NSString *destDir, NSString **firstError)
+{
+    NSUInteger failed = 0;
+    NSString *first = nil;
+    // Databases whose move already failed, by folder and base name.
+    NSMutableDictionary<NSString *, NSString *> *stopped = [NSMutableDictionary new];
+    for (NSNumber *index in wq_sqlite_family_order(paths)) {   // every database before its companions
+        NSUInteger i = index.unsignedIntegerValue;
+        NSString *path = paths[i];
+        id identity = i < identities.count ? identities[i] : nil;
+        if (![identity isKindOfClass:NSDictionary.class]) identity = nil;
+        NSString *family = [path.stringByDeletingLastPathComponent stringByAppendingPathComponent:
+                            wq_sqlite_family_base(path.lastPathComponent)].lowercaseString;
+        NSString *error = stopped[family];
+        BOOL moved = !error && wq_move_expecting(path, destDir, identity, &error);
+        if (moved) continue;
+        if (!stopped[family]) {
+            stopped[family] = error ?: @"failed";
+            if (paths.count > 1)
+                wq_log(@"move: %@ did not move (%@); the other files of its database stay too", path, error ?: @"failed");
+        }
+        failed++;
+        if (!first) first = [NSString stringWithFormat:@"%@: %@", path.lastPathComponent, error ?: @"failed"];
+    }
+    if (firstError) *firstError = first;
+    return failed;
+}
 
 BOOL wq_move_expecting(NSString *path, NSString *destDir, NSDictionary<NSString *, NSNumber *> *identity, NSString **errorText)
-{
-    return wq_move_impl(path, destDir, identity, NO, errorText);
-}
-
-BOOL wq_move_set_member_expecting(NSString *path, NSString *destDir, NSDictionary<NSString *, NSNumber *> *identity,
-                                  NSString **errorText)
-{
-    return wq_move_impl(path, destDir, identity, YES, errorText);
-}
-
-static BOOL wq_move_impl(NSString *path, NSString *destDir, NSDictionary<NSString *, NSNumber *> *identity,
-                         BOOL wholeSet, NSString **errorText)
 {
     NSString *source = WQCanonicalVarPath(path), *target = WQCanonicalVarPath(destDir);
     NSString *name = source.lastPathComponent;
@@ -2624,7 +2637,7 @@ static BOOL wq_move_impl(NSString *path, NSString *destDir, NSDictionary<NSStrin
     }
     // As for delete and write: moving one file of a database another app has
     // open leaves its committed -wal rows behind.
-    NSString *sourceRefusal = wq_sqlite_family_refusal(source) ?: (wholeSet ? nil : wq_sqlite_family_pending_refusal(source));
+    NSString *sourceRefusal = wq_sqlite_family_refusal(source) ?: wq_sqlite_family_pending_refusal(source);
     if (sourceRefusal) { if (errorText) *errorText = sourceRefusal; return NO; }
     int from = wq_open_directory_flags(sourceParent, O_SEARCH);
     if (from < 0) { if (errorText) *errorText = wq_errno(errno); return NO; }

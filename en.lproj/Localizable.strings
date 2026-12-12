@@ -324,12 +324,12 @@
 "Some files couldn't be written" = "Some files couldn't be written";
 " Recovery will run again at the next launch because the journal could not be removed." = " Recovery will run again at the next launch because the journal could not be removed.";
 " Recovery will run again at the next launch." = " Recovery will run again at the next launch.";
-"Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "Automatic recovery of %@ failed: %@. The safety backup is %@; see Log.";
+"Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "The data of %@ could not be put back to its state from before the restore: %@. The safety backup is %@; see Log.";
 "An interrupted restore was found with an unknown recovery state. The journal was retained for manual recovery." = "An interrupted restore was found with an unknown recovery state. The journal was retained for manual recovery.";
 "An interrupted restore was found, but its recovery journal is invalid. The journal was retained for manual recovery%@." = "An interrupted restore was found, but its recovery journal is invalid. The journal was retained for manual recovery%@.";
-"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch.";
-"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@).";
-"An interrupted restore of %@ was recovered from its safety backup." = "An interrupted restore of %@ was recovered from its safety backup.";
+"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "The data of %@ was put back to its state from before the interrupted restore, but the recovery journal could not be committed (%@). It will be checked again at the next launch.";
+"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "The data of %@ was put back to its state from before the interrupted restore. The committed journal will be cleaned up at the next launch (%@).";
+"An interrupted restore of %@ was recovered from its safety backup." = "A restore of %@ was interrupted. Its data was put back to the state from before the restore, from the safety backup.";
 "The backup is not safe to restore (%@). Nothing was changed." = "The backup is not safe to restore (%@). Nothing was changed.";
 "%lu of %lu apps" = "%lu of %lu apps";
 "%lu apps · %@ of app data" = "%lu apps · %@ of app data";

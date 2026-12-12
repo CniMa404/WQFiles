@@ -322,9 +322,9 @@
 "The selected backup changed during restore" = "所选备份在还原期间已更改";
 "The restore finished, but its recovery journal could not be committed (%@)" = "还原已完成，但无法提交其还原日志（%@）";
 "Some files couldn't be written" = "某些文件无法写入";
-" Recovery will run again at the next launch because the journal could not be removed." = " 由于无法移除还原日志，下次启动时将再次执行还原。";
-" Recovery will run again at the next launch." = " 下次启动时将再次执行还原。";
-"Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "%@ 的自动还原失败：%@。安全备份位于 %@；见日志。";
+" Recovery will run again at the next launch because the journal could not be removed." = " 由于无法移除还原日志，下次启动时将再次尝试恢复到还原前的状态。";
+" Recovery will run again at the next launch." = " 下次启动时将再次尝试恢复到还原前的状态。";
+"Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "%@ 的自动恢复未能将数据恢复到还原前的状态：%@。安全备份为 %@；请查看日志。";
 "An interrupted restore was found with an unknown recovery state. The journal was retained for manual recovery." = "发现一次中断的还原，其还原状态未知。还原日志已保留，供手动还原。";
 "An interrupted restore was found, but its recovery journal is invalid. The journal was retained for manual recovery%@." = "发现一次中断的还原，但其还原日志无效。还原日志已保留，供手动还原%@。";
 "An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "%@ 已恢复到还原前的状态，但无法提交其还原日志（%@）。下次启动时会再次检查。";

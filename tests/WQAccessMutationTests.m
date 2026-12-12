@@ -367,11 +367,30 @@ int main(void)
             NSString *setWal = [setDb stringByAppendingString:@"-wal"];
             put(setDb, @"set db"); put(setWal, @"set wal");
             error = nil;
-            check(wq_move_set_member_expecting(setDb, elsewhere, nil, &error) &&
-                  wq_move_set_member_expecting(setWal, elsewhere, nil, &error) &&
-                  has([elsewhere stringByAppendingPathComponent:@"set.sqlite"], @"set db") &&
-                  has([elsewhere stringByAppendingPathComponent:@"set.sqlite-wal"], @"set wal"),
-                  @"a whole SQLite set with rows in its -wal moves together");
+            // Selected together or not, a database with rows in its -wal does
+            // not move: file by file, a name collision on the -wal left the
+            // database at the destination without those rows.
+            NSString *plain = [liveDir stringByAppendingPathComponent:@"plain.txt"];
+            put(plain, @"plain");
+            NSString *firstFailure = nil;
+            NSUInteger notMoved = wq_move_batch(@[setWal, plain, setDb], nil, elsewhere, &firstFailure);
+            check(notMoved == 2 && [firstFailure hasPrefix:@"set.sqlite: "], @"a database with rows in its -wal is refused in a batch as well");
+            check(has(setDb, @"set db") && has(setWal, @"set wal") &&
+                  ![fm fileExistsAtPath:[elsewhere stringByAppendingPathComponent:@"set.sqlite"]] &&
+                  ![fm fileExistsAtPath:[elsewhere stringByAppendingPathComponent:@"set.sqlite-wal"]],
+                  @"... and both of its files stay where they were");
+            check(has([elsewhere stringByAppendingPathComponent:@"plain.txt"], @"plain"), @"... while an unrelated file in the same batch moves");
+            // With nothing pending the database moves; a name that is taken
+            // for its -wal then leaves only an empty -wal behind.
+            truncate(setWal.fileSystemRepresentation, 0);
+            NSString *takenWal = [elsewhere stringByAppendingPathComponent:@"set.sqlite-wal"];
+            put(takenWal, @"someone else's wal");
+            notMoved = wq_move_batch(@[setDb, setWal], nil, elsewhere, &firstFailure);
+            check(notMoved == 1 && has([elsewhere stringByAppendingPathComponent:@"set.sqlite"], @"set db") &&
+                  has(takenWal, @"someone else's wal") && [fm fileExistsAtPath:setWal],
+                  @"a taken -wal name is not replaced and loses no rows: the one left behind is empty");
+            [fm removeItemAtPath:takenWal error:nil];
+            [fm removeItemAtPath:setWal error:nil];
 
             check(wq_enumerate([base stringByAppendingPathComponent:@"absent"], 1, nil, nil) == nil, @"missing enumeration base is failure, not empty success");
             wq_test_volume_limit = 0;

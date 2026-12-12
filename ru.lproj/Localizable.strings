@@ -324,12 +324,12 @@
 "Some files couldn't be written" = "Некоторые файлы не удалось записать";
 " Recovery will run again at the next launch because the journal could not be removed." = " Восстановление запустится снова при следующем запуске, так как журнал не удалось удалить.";
 " Recovery will run again at the next launch." = " Восстановление запустится снова при следующем запуске.";
-"Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "Автоматическое восстановление %@ завершилось сбоем: %@. Страховочная резервная копия: %@; см. журнал.";
+"Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "Не удалось автоматически вернуть данные %@ в состояние до восстановления: %@. Страховочная резервная копия: %@; см. журнал.";
 "An interrupted restore was found with an unknown recovery state. The journal was retained for manual recovery." = "Обнаружено прерванное восстановление с неизвестным состоянием. Журнал сохранён для ручного восстановления.";
 "An interrupted restore was found, but its recovery journal is invalid. The journal was retained for manual recovery%@." = "Обнаружено прерванное восстановление, но его журнал недействителен. Журнал сохранён для ручного восстановления%@.";
-"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "Прерванное восстановление %@ завершено, но его журнал не удалось зафиксировать (%@). Проверка повторится при следующем запуске.";
-"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "Прерванное восстановление %@ завершено. Зафиксированный журнал будет очищен при следующем запуске (%@).";
-"An interrupted restore of %@ was recovered from its safety backup." = "Прерванное восстановление %@ выполнено из страховочной резервной копии.";
+"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "Данные %@ возвращены в состояние до восстановления, но журнал не удалось зафиксировать (%@). Проверка повторится при следующем запуске.";
+"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "Данные %@ возвращены в состояние до восстановления. Зафиксированный журнал будет очищен при следующем запуске (%@).";
+"An interrupted restore of %@ was recovered from its safety backup." = "После прерванного восстановления данные %@ возвращены в состояние до восстановления из страховочной резервной копии.";
 "The backup is not safe to restore (%@). Nothing was changed." = "Восстановление этой резервной копии небезопасно (%@). Ничего не изменено.";
 "%lu of %lu apps" = "%lu из %lu приложений";
 "%lu apps · %@ of app data" = "Приложений: %lu · %@ данных";

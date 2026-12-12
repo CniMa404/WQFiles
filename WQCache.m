@@ -1428,9 +1428,13 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
                 }
                 if (item.customIsFile) {
                     if (!WQCacheDeleteCustomFile(record, &freed)) allOk = NO;
-                } else if (!(record.identityKnown
-                               ? wq_purge_contents_expecting(record.path, record.device, record.inode, &freed, cancellation)
-                               : wq_purge_contents_cancellable(record.path, &freed, cancellation))) {
+                } else if (!record.identityKnown) {
+                    // Not there when it was scanned (the check above let it
+                    // pass because it still isn't). There is nothing of the
+                    // scan to clean; a folder made at that path since then
+                    // was never looked at, so it is not emptied by path.
+                    continue;
+                } else if (!wq_purge_contents_expecting(record.path, record.device, record.inode, &freed, cancellation)) {
                     allOk = NO;
                     if (cancellation.isCancelled) { cancelled = YES; break; }
                 }
