@@ -1003,7 +1003,7 @@ static BOOL wq_hd_connect(NSString **outError)
         // isn't working, and restarting the device restarts it.
         BOOL refused = ([error hasPrefix:@"NSPOSIXErrorDomain"] && code == EPERM) ||
                        ([error hasPrefix:@"NSCocoaErrorDomain"] && code == 4097);
-        if (refused) wq_log(@"hotdog: the Siri Shortcuts service isn't working; restarting the device restarts it");
+        if (refused) wq_log(@"hotdog: the Siri Shortcuts service isn't working; restarting the device (or, jailbroken, killing siriactionsd) restarts it");
         wq_hd_set_status([@"connection failed: " stringByAppendingString:detail]);
         if (outError) *outError = detail;
         [lock lock];

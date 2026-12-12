@@ -659,9 +659,12 @@ and only change what you understand.
   `NSPOSIXErrorDomain (1)`, then `the Siri Shortcuts service isn't working`
   in the Log, and the startup check says to restart): the Siri Shortcuts
   service isn't running or is stuck, for example after many folders were
-  opened. Restart the device; reopening WQ Files doesn't help. If it still
-  fails after a restart, please open an issue with the Log line, your iOS
-  version and the tool you signed with.
+  opened, or a jailbreak or tweaks left it that way. Restart the device;
+  reopening WQ Files doesn't help. On a jailbroken device, killing
+  `siriactionsd` (for example with CocoaTop) works too: launchd starts it
+  again on the next connection. If it still fails after a restart, please
+  open an issue with the Log line, your iOS version and the tool you signed
+  with.
 - **Crash Logs only partly deleted**: iOS keeps crash logs in
   `/private/var/mobile/Library/Logs/CrashReporter` (what **Analytics Data** in
   iOS Settings mostly shows) and in the osanalytics system group. Since 0.9.62
