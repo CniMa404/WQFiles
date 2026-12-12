@@ -32,6 +32,11 @@ int main(void)
         check([WQSiriClientBundleID(@"", @"cz.kolbi.wqfiles") isEqualToString:@"cz.kolbi.wqfiles"], @"empty application-identifier: the signing identifier");
         check(WQSiriClientBundleID(@"ABCDE12345.", nil) == nil, @"team ID only: nothing");
         check(WQSiriClientBundleID(nil, nil) == nil, @"neither: nothing");
+        check(WQSiriIDLooksLikeSignulous(@"app.black2545.jasper7513"), @"Signulous App ID (issue #95)");
+        check(!WQSiriIDLooksLikeSignulous(@"cz.kolbi.wqfiles"), @"a normal bundle ID isn't Signulous");
+        check(!WQSiriIDLooksLikeSignulous(@"cz.kolbi.wqfiles.MPBWHX6FXD"), @"an AltStore bundle ID isn't Signulous");
+        check(!WQSiriIDLooksLikeSignulous(@"app.example.myapp"), @"app. without the digits isn't Signulous");
+        check(!WQSiriIDLooksLikeSignulous(nil), @"nothing isn't Signulous");
         check(!WQWorseQueryPatchedBuild(@"24C5037i"), @"27.3 beta 1 not patched");
         check(WQWorseQueryPatchedBuild(@"24C5049d"), @"27.3 beta 2 patched");
         check(WQWorseQueryPatchedBuild(@"24C5060a"), @"27.3 later beta patched");

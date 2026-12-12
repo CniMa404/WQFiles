@@ -542,6 +542,17 @@ static inline NSString *WQSiriClientBundleID(NSString *applicationIdentifier, NS
     return signingIdentifier.length ? signingIdentifier : nil;
 }
 
+// Signulous signs every app under an App ID of its own, "app.<word><digits>.
+// <word><digits>" (seen: app.black2545.jasper7513, issue #95), and keeps the
+// app's own bundle ID unless "Match provisioning identifier" is on. Loose on
+// purpose: only used to name that option in a message.
+static inline BOOL WQSiriIDLooksLikeSignulous(NSString *bundleID)
+{
+    if (!bundleID.length) return NO;
+    NSRegularExpression *pattern = [NSRegularExpression regularExpressionWithPattern:@"^app\\.[a-z]+[0-9]+\\.[a-z]+[0-9]+$" options:0 error:nil];
+    return [pattern firstMatchInString:bundleID options:0 range:NSMakeRange(0, bundleID.length)] != nil;
+}
+
 // Apple patched worse_query in iOS 27.3 beta 2 (build 24C5049d; beta 1 was
 // 24C5037i and still works). `build` is kern.osversion, e.g. "24C5049d":
 // iOS major - 3 as a number, a letter per minor-release train, then the build

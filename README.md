@@ -672,7 +672,11 @@ and only change what you understand.
   - `identifies WQ Files as "X" … installed as "Y"` with X ≠ Y (or X = `*`):
     the signer wrote another bundle ID (or a wildcard) into
     `application-identifier` than the one it installed WQ Files under. Sign it
-    again with a tool that keeps the two the same.
+    again with a tool that keeps the two the same. **Signulous** does this by
+    default (its IDs look like `app.black2545.jasper7513`): re-sign with
+    **Match provisioning identifier** turned on. iOS then installs WQ Files as
+    a new app next to the old one, so export what you keep in it first
+    ([#95](https://github.com/kolbicz/WQFiles/issues/95)).
   - `LaunchServices record: no`: iOS hasn't registered WQ Files yet, for
     example right after a TrollStore install or a jailbreak. Restart the
     device; on a jailbroken device `uicache` registers it too.
