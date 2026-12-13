@@ -1049,14 +1049,14 @@ static void wq_save_recents(NSArray<NSDictionary *> *list)
 
 // What the Containers list leaves out on this device, and why; nil when
 // everything is offered. hotd0g reaches only /private/var/mobile (Containers,
-// Media, Library), so where it is the only route System Data, System Groups
+// Media, and Library on iOS 27 only: iOS 15-18 refuse it, #98), so where it is the only route System Data, System Groups
 // and the rest of /private/var/containers are hidden, while Internal Daemons
 // are listed directly (no file-id scan).
 static NSString *wq_unreachable_areas_note(void)
 {
     if (wq_system_areas_reachable()) return nil;
     if (!wq_worse_query_supported_os())
-        return WQLocalized(@"With hotd0g, WQ Files reaches the folders under /var/mobile: app, extension, daemon and App Group data, Media and Library. System Data, System Groups and other folders under /var/containers can't be reached.");
+        return WQLocalized(@"With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached.");
     return WQLocalized(@"On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files.");
 }
 
