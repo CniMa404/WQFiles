@@ -251,6 +251,41 @@ static void Test27_3Layout(NSString *path)
     WQCheck([wq_display_name(@"com.example.app") isEqualToString:@"Name27.3"]);
 }
 
+// iOS 18.5: app records 0x230 bytes (+0x0c id, +0x60 container, +0x6c
+// name, .app path at +0x00), plugin records 0xec bytes (+0x0c id, +0x60
+// container).
+static NSData *Store18_5(void)
+{
+    NSMutableData *data = [NSMutableData dataWithLength:0x3000];
+    memcpy(data.mutableBytes, "bdsl", 4);
+    const NSUInteger bundle = 0x200, plugin = 0x500;
+    Put32(data, bundle + 4, 0x230);
+    Put32(data, bundle + 8 + 0x00, 6u << 2);
+    Put32(data, bundle + 8 + 0x0c, 1u << 2);
+    Put32(data, bundle + 8 + 0x60, 2u << 2);
+    Put32(data, bundle + 8 + 0x6c, 3u << 2);
+    Put32(data, plugin + 4, 0xec);
+    Put32(data, plugin + 8 + 0x0c, 4u << 2);
+    Put32(data, plugin + 8 + 0x60, 5u << 2);
+    PutString(data, 0x1000, 1, @"com.example.app18");
+    PutString(data, 0x1080, 2, kAppPath);
+    PutString(data, 0x1100, 3, @"Name18.5");
+    PutString(data, 0x1180, 4, @"com.example.app18.ext");
+    PutString(data, 0x1200, 5, kPluginPath);
+    PutString(data, 0x1280, 6, @"/private/var/containers/Bundle/Application/0F1E2D3C-4B5A-6978-8796-A5B4C3D2E1F0/Example18.app");
+    return data;
+}
+
+static void Test18_5Layout(NSString *path)
+{
+    WriteData(Store18_5(), path);
+    [NSUserDefaults.standardUserDefaults setObject:path forKey:@"WQLaunchServicesStore"];
+    WQCheck([wq_bundle_id_for_container(kAppPath) isEqualToString:@"com.example.app18"]);
+    WQCheck([wq_bundle_id_for_container(kPluginPath) isEqualToString:@"com.example.app18.ext"]);
+    WQCheck([wq_display_name(@"com.example.app18") isEqualToString:@"Name18.5"]);
+    WQCheck([wq_bundle_path_for_id(@"com.example.app18") hasSuffix:@"/Example18.app"]);
+}
+
 #ifdef WQ_LS_TESTING
 extern BOOL wq_ls_test_known_layouts_off;
 extern NSData *wq_ls_store_key(const uint8_t *b, size_t n, size_t heap);
@@ -435,6 +470,7 @@ int main(void)
 #endif
             TestContainerMapping(path);
             Test27_3Layout(path);
+            Test18_5Layout(path);
             TestOversizedStoreFailsClosed(path);
             TestGroupIDsFromEmbeddedPlists();
         } @finally {

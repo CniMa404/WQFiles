@@ -569,17 +569,20 @@ static __attribute__((unused)) NSData *wq_bm_without_extensions(NSData *src)
     return out;
 }
 
-// What the daemon is sent: without extensions where that is turned on (iOS
-// 16 and earlier for now; WQHotdogKeepExtensions=1 turns it off for tests).
-static __attribute__((unused)) NSData *wq_hd_outgoing_bookmark(NSData *bm)
+// What the daemon is sent: folder requests without extensions
+// (WQHotdogKeepExtensions=1 keeps them, for tests); iOS 16.4.1, 17.3.1 and
+// 18.5 leak every one they get. The startup probe (a bookmark of our tmp)
+// keeps its own on every version: on 17.3.1 siriactionsd reads through it
+// and refuses without ("deny(1) file-read-data .../tmp", EPERM), and an
+// EPERM here must only ever mean a stuck service. One per launch.
+static __attribute__((unused)) NSData *wq_hd_outgoing_bookmark(NSData *bm, BOOL probe)
 {
-    static BOOL strip;
+    static BOOL keep;
     static dispatch_once_t once;
     dispatch_once(&once, ^{
-        strip = NSProcessInfo.processInfo.operatingSystemVersion.majorVersion < 17
-            && ![NSUserDefaults.standardUserDefaults boolForKey:@"WQHotdogKeepExtensions"];
+        keep = [NSUserDefaults.standardUserDefaults boolForKey:@"WQHotdogKeepExtensions"];
     });
-    if (!strip) return bm;
+    if (keep || probe) return bm;
     NSData *stripped = wq_bm_without_extensions(bm);
     static dispatch_once_t logged;
     if (stripped.length != bm.length)
@@ -1096,7 +1099,7 @@ static BOOL wq_hd_probe_connection(BOOL useLocalProtocol, NSData *selfBM,
         dispatch_semaphore_signal(sem);
     }];
     @try {
-        [proxy resolveBookmarkData:wq_hd_outgoing_bookmark(selfBM) completion:^(FPSandboxingURLWrapper *__unused wrapper, NSData *__unused reply, NSError *error) {
+        [proxy resolveBookmarkData:wq_hd_outgoing_bookmark(selfBM, YES) completion:^(FPSandboxingURLWrapper *__unused wrapper, NSData *__unused reply, NSError *error) {
             replied = YES;
             if (error && !xpcError) xpcError = error;
             dispatch_semaphore_signal(sem);
@@ -1249,7 +1252,7 @@ static BOOL wq_hd_resolve_bookmark(NSData *bm, NSString **outPath, NSData **outS
         dispatch_semaphore_signal(sem);
     }];
     @try {
-        [proxy resolveBookmarkData:wq_hd_outgoing_bookmark(bm) completion:^(FPSandboxingURLWrapper *wrapper, NSData *__unused reply, NSError *error) {
+        [proxy resolveBookmarkData:wq_hd_outgoing_bookmark(bm, NO) completion:^(FPSandboxingURLWrapper *wrapper, NSData *__unused reply, NSError *error) {
             id w = (id)wrapper;
             if (w) {
                 @try {

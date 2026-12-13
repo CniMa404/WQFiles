@@ -1308,3 +1308,29 @@
 "Show at the Top" = "一番上に表示";
 "App containers" = "アプリのコンテナ";
 "App extension containers" = "アプリ機能拡張のコンテナ";
+
+/* hotd0g */
+"Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "アプリが一覧表示されません: この iOS バージョンでは hotd0g が唯一のアクセス経路ですが、一覧を取得できませんでした（%@）。設定 → トラブルシューティング → hotd0g ローカルセットアップ を使い、ログを参照してください。";
+"Missing, so worse_query can't run: WQ Files uses hotd0g instead, which doesn't use the App Group." = "見つからないため worse_query を実行できません: WQ Files は代わりに hotd0g を使用しており、hotd0g は App グループを使いません。";
+"Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "不要: この iOS バージョンでは WQ Files は hotd0g を使用し、hotd0g は App グループを使いません。";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "hotd0g が経由する Siri ショートカットのサービスが応答しません。実行されていないか、停止しています（多くのフォルダを開いた後など）。端末を再起動してから、WQ Files をもう一度開いてください。脱獄済みの端末では、siriactionsd を終了しても（CocoaTop など）同じ効果があり、次の接続時に再び起動します。";
+"hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "この iOS バージョンでは hotd0g が唯一のアクセス経路ですが、一覧を取得できませんでした: %@。設定 → トラブルシューティング → hotd0g ローカルセットアップ を開き、ログを参照してください。";
+"None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "サンプルのアプリフォルダ %lu 個のどれも開けませんでした。Apple が iOS 27.3 beta 2 で worse_query を修正したため、このビルド（%@）は hotd0g を使用していますが、hotd0g でも開けませんでした。端末を再起動してもう一度お試しください。改善しない場合はログを送信してください。";
+"iOS %@ through hotd0g (experimental)." = "iOS %@、hotd0g 経由（実験的）。";
+"iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@（%@）: Apple が iOS 27.3 beta 2 で worse_query を修正したため、ここでは WQ Files は hotd0g を使用します。";
+"The Siri Shortcuts service, which hotd0g goes through, only answers apps it can identify, and WQ Files' signature has neither an application-identifier nor a signing identifier. Sign WQ Files again with another tool." = "hotd0g が経由する Siri ショートカットのサービスは識別できるアプリにのみ応答しますが、WQ Files の署名には application-identifier も署名識別子もありません。別のツールで WQ Files に署名し直してください。";
+"The Siri Shortcuts service, which hotd0g goes through, only answers installed apps. Signulous signed WQ Files as \"%@\" but installed it as \"%@\". Sign it again in Signulous with Match provisioning identifier turned on (iOS installs it as a new app, so export your backups first)." = "hotd0g が経由する Siri ショートカットのサービスはインストール済みのアプリにのみ応答します。Signulous は WQ Files を「%@」として署名しましたが、「%@」としてインストールしました。Signulous で「Match provisioning identifier」をオンにして署名し直してください（iOS は新しいアプリとしてインストールするため、先にバックアップを書き出してください）。";
+"The Siri Shortcuts service, which hotd0g goes through, only answers installed apps. It identifies WQ Files by its signature as \"%@\", but WQ Files is installed as \"%@\". Sign WQ Files again so that the application-identifier matches the bundle ID (some signers change one but not the other)." = "hotd0g が経由する Siri ショートカットのサービスはインストール済みのアプリにのみ応答します。このサービスは署名から WQ Files を「%@」と識別しますが、WQ Files は「%@」としてインストールされています。application-identifier がバンドル ID と一致するように WQ Files に署名し直してください（一方だけを変更する署名ツールもあります）。";
+"On iOS 16 and earlier, the Siri Shortcuts service, which hotd0g goes through, only answers apps whose signature has an application-identifier, and this install has none (TrollStore keeps the IPA's own entitlements, and older WQ Files IPAs had none). Install the latest WQ Files IPA with TrollStore again; your data stays." = "iOS 16 以前では、hotd0g が経由する Siri ショートカットのサービスは署名に application-identifier があるアプリにのみ応答しますが、このインストールにはありません（TrollStore は IPA 自身のエンタイトルメントを保持し、古い WQ Files の IPA にはありませんでした）。最新の WQ Files IPA を TrollStore で再インストールしてください。データは保持されます。";
+"The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too." = "hotd0g が経由する Siri ショートカットのサービスは iOS に登録されたアプリにのみ応答しますが、iOS にはまだ WQ Files（%@）の記録がありません。端末を再起動してください。脱獄済みの端末では uicache でも登録できます。";
+"With hotd0g, WQ Files reaches the folders under /var/mobile: app, extension, daemon and App Group data, Media and Library. System Data, System Groups and other folders under /var/containers can't be reached." = "hotd0g では、WQ Files は /var/mobile 以下のフォルダ（アプリ、拡張機能、デーモン、App グループのデータ、Media、Library）にアクセスできます。システムデータ、システムグループ、その他の /var/containers 以下のフォルダにはアクセスできません。";
+"The Siri Shortcuts service, which hotd0g goes through, isn't answering. Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "hotd0g が経由する Siri ショートカットのサービスが応答しません。端末を再起動してから、WQ Files をもう一度開いてください。脱獄済みの端末では、siriactionsd を終了しても（CocoaTop など）同じ効果があり、次の接続時に再び起動します。";
+"Sandbox escapes: worse_query by @forcequitOS and hotd0g by @lost_fnm" = "サンドボックスエスケープ: worse_query（@forcequitOS）、hotd0g（@lost_fnm）";
+"Prefer hotd0g" = "hotd0g を優先";
+"worse_query only" = "worse_query のみ";
+"Automatic" = "自動";
+"hotd0g Local Setup" = "hotd0g ローカルセットアップ";
+"Ready" = "準備完了";
+"Choose On My iPhone folder" = "「このiPhone内」のフォルダを選択";
+"hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g が時間内に応答しませんでした。Siri ショートカットのサービスが遅いか停止している可能性があります。端末を再起動して（脱獄済みなら siriactionsd を終了して）もう一度お試しください。ログを参照してください。";
+"Access Route" = "アクセス経路";

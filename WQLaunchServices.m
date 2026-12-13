@@ -278,6 +278,13 @@ static const WQLSLayout kWQLSLayouts[] = {
     { "27.3b", 0x25c, 0x0c, 0x6c, 0x70, 0x78, 0x00, 0x134, 0x04, 0x58 },
     { "27.3c", 0x25c, 0x0c, 0x6c, 0x70, 0x78, 0x00, 0x0f0, 0x00, 0x6c },
     { "27.3d", 0x25c, 0x0c, 0x6c, 0x70, 0x78, 0x00, 0x0f0, 0x04, 0x6c },
+    // iOS 18.5 (22F76, worked out from the store on an iPhone 16 Pro Max):
+    // 0x230-byte app records (bundle id +0x0c, container +0x60, a name
+    // matching Apple's apps at +0x6c) and 0xec-byte plugin records (bundle id
+    // +0x0c, container +0x60). A separate display name field isn't known, so
+    // the name is used for both; the .app path is assumed at +0x00 as on 26
+    // and 27 (only .app paths are taken from it).
+    { "18.5",  0x230, 0x0c, 0x60, 0x6c, 0x6c, 0x00, 0x0ec, 0x0c, 0x60 },
 };
 static const size_t kWQLSLayoutCount = sizeof(kWQLSLayouts) / sizeof(kWQLSLayouts[0]);
 static const size_t kWQLSMaxRecordSize = 0x25c;

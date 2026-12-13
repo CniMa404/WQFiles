@@ -117,24 +117,20 @@ class LocalizationTests(unittest.TestCase):
     def test_strings_used_in_code_are_in_the_tables(self):
         """A text passed to WQLocalized… that is in no table shows in English everywhere.
 
-        The experimental hotd0g route's texts are still changing and are
-        English only for now; they are the one allowed exception, so that a
-        new untranslated text anywhere else fails here.
+        hotd0g's texts included: they reach users on the health screen.
         """
         english = set(read_table(ROOT / "en.lproj/Localizable.strings"))
         literal = r'@"((?:[^"\\]|\\.)*)"((?:\s*"(?:[^"\\]|\\.)*")*)'
         call = re.compile(r"WQLocalized(?:Format|Nullable)?\(\s*" + literal)
         continued = re.compile(r'"((?:[^"\\]|\\.)*)"')
-        hotdog_only = re.compile(r"hotd0g|worse_query|Siri Shortcuts|FileProvider")
-        hotdog_labels = {"Automatic", "Ready", "Access Route", "Choose Folder", "Choose On My iPhone folder",
-                         "Local Setup Failed", "%@\n%@"}
+        not_text = {"%@\n%@"}
         missing = []
         for path in sorted(list(ROOT.glob("*.m")) + list(ROOT.glob("*.h"))):
             source = path.read_text(encoding="utf-8")
             for match in call.finditer(source):
                 raw = match.group(1) + "".join(continued.findall(match.group(2)))
                 key = json.loads('"' + raw + '"')
-                if key in english or hotdog_only.search(key) or key in hotdog_labels:
+                if key in english or key in not_text:
                     continue
                 missing.append(f"{path.name}: {key[:80]}")
         self.assertFalse(missing, "used in code but in no string table:\n" + "\n".join(sorted(set(missing))))
