@@ -1495,23 +1495,23 @@ static mode_t wq_permission_bit(NSInteger section, NSInteger row)
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     if (indexPath.section != 0) return;
-    UIAlertController *alert = wq_alert_controller(WQLocalized(@"Permissions"),
-        WQLocalized(@"Enter three octal digits, like 644 or 755."), UIAlertControllerStyleAlert);
+    UIAlertController *alert = wq_alert_controller(@"Permissions",
+        @"Enter three octal digits, like 644 or 755.", UIAlertControllerStyleAlert);
     NSString *current = [NSString stringWithFormat:@"%03o", (unsigned)_mode];
     [alert addTextFieldWithConfigurationHandler:^(UITextField *field) {
         field.text = current;
         field.keyboardType = UIKeyboardTypeNumberPad;
     }];
-    [alert addAction:wq_alert_action(WQLocalized(@"Cancel"), UIAlertActionStyleCancel, nil)];
+    [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
     __weak typeof(self) weakSelf = self;
     __weak UIAlertController *weakAlert = alert;
-    [alert addAction:wq_alert_action(WQLocalized(@"OK"), UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+    [alert addAction:wq_alert_action(@"OK", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
         typeof(self) strongSelf = weakSelf;
         NSString *text = [weakAlert.textFields.firstObject.text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
         if (!strongSelf) return;
         NSCharacterSet *octal = [[NSCharacterSet characterSetWithCharactersInString:@"01234567"] invertedSet];
         if (text.length != 3 || [text rangeOfCharacterFromSet:octal].location != NSNotFound) {
-            wq_alert(strongSelf, WQLocalized(@"Not changed"), WQLocalized(@"Enter three octal digits, like 644 or 755."));
+            wq_alert(strongSelf, @"Not changed", @"Enter three octal digits, like 644 or 755.");
             return;
         }
         strongSelf->_mode = (mode_t)strtoul(text.UTF8String, NULL, 8) & 0777;
@@ -1526,12 +1526,12 @@ static mode_t wq_permission_bit(NSInteger section, NSInteger row)
     // folder execute (to open it). Taking one away is confirmed first.
     mode_t needed = S_IRUSR | S_IWUSR | (_folder ? S_IXUSR : 0);
     if ((_original & needed & ~_mode) != 0) {
-        UIAlertController *alert = wq_alert_controller(WQLocalized(@"Permissions"),
-            WQLocalized(@"Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?"),
+        UIAlertController *alert = wq_alert_controller(@"Permissions",
+            @"Without read and write for the owner (and execute, for a folder), the app this belongs to and WQ Files may no longer be able to use it. Change anyway?",
             UIAlertControllerStyleAlert);
-        [alert addAction:wq_alert_action(WQLocalized(@"Cancel"), UIAlertActionStyleCancel, nil)];
+        [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
         __weak typeof(self) weakSelf = self;
-        [alert addAction:wq_alert_action(WQLocalized(@"Change Anyway"), UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
+        [alert addAction:wq_alert_action(@"Change Anyway", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
             [weakSelf apply];
         })];
         [self presentViewController:alert animated:YES completion:nil];
@@ -1555,7 +1555,7 @@ static mode_t wq_permission_bit(NSInteger section, NSInteger row)
             if (!strongSelf) return;
             if (!ok) {
                 [strongSelf refresh];
-                wq_alert(strongSelf, WQLocalized(@"Not changed"), error);
+                wq_alert(strongSelf, @"Not changed", error);
                 return;
             }
             strongSelf->_original = mode;
@@ -1944,7 +1944,7 @@ static void wq_toggle_cache_cleaner_target(UIViewController *host, NSString *pat
     NSDictionary *existing = wq_cache_custom_target_for_path(path);
     if (existing) {
         wq_cache_custom_target_remove(existing[@"bundle"], relative);
-        wq_alert(host, @"Removed from Cache Cleaner", WQLocalizedFormat(@"%@ is no longer offered in the Cache Cleaner. Nothing was deleted.", WQVerbatim(path.lastPathComponent)));
+        wq_alert(host, @"Removed from Cache Cleaner", WQVerbatim(WQLocalizedFormat(@"%@ is no longer offered in the Cache Cleaner. Nothing was deleted.", WQVerbatim(path.lastPathComponent))));
         return;
     }
     __weak UIViewController *weakHost = host;
@@ -1955,7 +1955,7 @@ static void wq_toggle_cache_cleaner_target(UIViewController *host, NSString *pat
             UIViewController *h = weakHost;
             if (!h) return;
             if (!bundle.length) {
-                wq_alert(h, @"Not Added", WQLocalized(@"The app this folder belongs to can't be identified, so it can't be added."));
+                wq_alert(h, @"Not Added", @"The app this folder belongs to can't be identified, so it can't be added.");
                 return;
             }
             NSString *what = isDir
@@ -2846,7 +2846,7 @@ static void wq_dismiss_hud(UIAlertController *hud, void (^finish)(void))
 - (void)startMove:(NSArray<NSString *> *)paths identities:(NSArray *)identities
 {
     wq_set_move_paths(paths, identities, NO);
-    wq_alert(self, paths.count == 1 ? WQLocalized(@"Move") : WQLocalizedFormat(@"Move %lu items", (unsigned long)paths.count),
+    wq_alert(self, paths.count == 1 ? @"Move" : WQVerbatim(WQLocalizedFormat(@"Move %lu items", (unsigned long)paths.count)),
              @"Open the folder you want to move to, then tap Move Here at the bottom. Any app's folder works.");
 }
 
@@ -3020,8 +3020,8 @@ static NSString *wq_sqlite_set_key(NSString *path)
             void (^finish)(void) = ^{
                 if (!ok && !quietCancel) wq_alert(self, failureTitle, error ?: @"Unknown error");
                 else if (ok && wasCancelled)
-                    wq_alert(self, title, note ? [NSString stringWithFormat:@"%@\n\n%@", WQLocalized(@"It had already finished when you cancelled, so the result was kept."), note]
-                                               : WQLocalized(@"It had already finished when you cancelled, so the result was kept."));
+                    wq_alert(self, title, WQVerbatim(note ? [NSString stringWithFormat:@"%@\n\n%@", WQLocalized(@"It had already finished when you cancelled, so the result was kept."), note]
+                                               : @"It had already finished when you cancelled, so the result was kept."));
                 else if (ok && done) { [self reload]; done(note); return; }
                 else if (ok && note) wq_alert(self, title, note);
                 [self reload];
@@ -3138,7 +3138,7 @@ static NSString *wq_sqlite_set_key(NSString *path)
         dir.readOnly = self.readOnly;
         [self.navigationController pushViewController:dir animated:YES];
         if (note) dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            wq_alert(dir, WQLocalized(@"Extracting"), note);
+            wq_alert(dir, @"Extracting", note);
         });
     } : nil];
 }
@@ -3643,9 +3643,9 @@ static NSString *wq_sqlite_set_key(NSString *path)
     UIViewController *next;
     if (item.unreadable) {
         NSString *owner = item.uid == 0 ? @"root" : [NSString stringWithFormat:@"uid %u", item.uid];
-        wq_alert(self, WQLocalized(@"No access"),
-                 WQLocalizedFormat(@"This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can.",
-                                   owner, item.mode & 07777, (int)getuid()));
+        wq_alert(self, @"No access",
+                 WQVerbatim(WQLocalizedFormat(@"This item belongs to %@ (mode %o). WQ Files runs as mobile (uid %d) and can't open it; no app without root can.",
+                                   owner, item.mode & 07777, (int)getuid())));
         return;
     }
     if (item.isLink) {
@@ -3984,7 +3984,7 @@ static NSString *wq_sqlite_set_key(NSString *path)
     if (wq_refuse_if_deleting_off(self)) return;
     for (NSString *path in paths) {
         if (wq_is_protected_folder(path)) {
-            wq_alert(self, @"Cannot delete", WQLocalizedFormat(@"%@\n\nThis folder holds an app's or the system's data and can't be deleted here.", path));
+            wq_alert(self, @"Cannot delete", WQVerbatim(WQLocalizedFormat(@"%@\n\nThis folder holds an app's or the system's data and can't be deleted here.", path)));
             return;
         }
     }
@@ -4069,11 +4069,11 @@ static NSString *wq_sqlite_set_key(NSString *path)
             void (^finish)(void) = ^{
                 if (!ok && !stopped)
                     wq_alert(self, @"Not everything was deleted",
-                             WQLocalizedFormat(@"%lu files were deleted (copies are in Backups), then:\n%@", (unsigned long)done, error ?: @"unknown error"));
+                             WQVerbatim(WQLocalizedFormat(@"%lu files were deleted (copies are in Backups), then:\n%@", (unsigned long)done, error ?: @"unknown error")));
                 // Stopped part-way: say what is already gone (review DR-55).
                 else if (stopped && done)
                     wq_alert(self, @"Stopped",
-                             WQLocalizedFormat(@"Stopped after %lu files were deleted. Copies of deleted files are in Backups; the rest is still there.", (unsigned long)done));
+                             WQVerbatim(WQLocalizedFormat(@"Stopped after %lu files were deleted. Copies of deleted files are in Backups; the rest is still there.", (unsigned long)done)));
                 [self reload];
             };
             wq_dismiss_hud(hud, finish);
@@ -4099,7 +4099,7 @@ static NSString *wq_sqlite_set_key(NSString *path)
     } else {
         message = WQLocalizedFormat(@"%@\n\nThis special file is removed; no backup is kept.", item.path);
     }
-    UIAlertController *alert = wq_alert_controller(WQLocalizedFormat(@"Delete \"%@\"?", item.name), message, UIAlertControllerStyleAlert);
+    UIAlertController *alert = wq_alert_controller(WQVerbatim(WQLocalizedFormat(@"Delete \"%@\"?", item.name)), message, UIAlertControllerStyleAlert);
     [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
     [alert addAction:wq_alert_action(@"Delete", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
         [self runIO:^BOOL(NSString **error) { return wq_delete_expecting(item.path, item.identity, error); } failure:WQLocalizedNullable(@"Cannot delete")];
@@ -4247,8 +4247,8 @@ static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSS
         dispatch_async(dispatch_get_main_queue(), ^{
             if (!conflicts.count) { [self importFiles:sources into:dir replacing:nil]; return; }
             UIAlertController *ask = wq_alert_controller(@"Replace existing files?",
-                WQLocalizedFormat(@"%lu of the %lu files already exist here. Replace them (each is backed up first) or keep both?",
-                                  (unsigned long)conflicts.count, (unsigned long)sources.count), UIAlertControllerStyleAlert);
+                WQVerbatim(WQLocalizedFormat(@"%lu of the %lu files already exist here. Replace them (each is backed up first) or keep both?",
+                                  (unsigned long)conflicts.count, (unsigned long)sources.count)), UIAlertControllerStyleAlert);
             [ask addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, ^(UIAlertAction *__unused a) {
                 for (NSString *source in sources) [NSFileManager.defaultManager removeItemAtPath:source error:nil];
             })];
@@ -4404,7 +4404,7 @@ static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSS
                 [self presentViewController:keep animated:YES completion:nil];
                 return;
             }
-            UIAlertController *alert = wq_alert_controller(@"Replace existing file?", WQLocalizedFormat(@"%@ already exists. It is backed up before being replaced.", dest), UIAlertControllerStyleAlert);
+            UIAlertController *alert = wq_alert_controller(@"Replace existing file?", WQVerbatim(WQLocalizedFormat(@"%@ already exists. It is backed up before being replaced.", dest)), UIAlertControllerStyleAlert);
             [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, ^(UIAlertAction *__unused a) { cleanup(); })];
             [alert addAction:wq_alert_action(@"Replace", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
                 [self runIO:^BOOL(NSString **error) {
@@ -9095,7 +9095,7 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle)
 {
     if (!wq_any_unsaved_editor()) return YES;
     [toggle setOn:wq_prism_enabled() animated:YES];
-    wq_alert(host, WQLocalized(@"Unsaved changes"), nil);
+    wq_alert(host, @"Unsaved changes", nil);
     return NO;
 }
 
