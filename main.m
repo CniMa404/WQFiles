@@ -4548,7 +4548,7 @@ static NSString *const kSystemGroupRoot = @"/private/var/containers/Shared/Syste
 {
     NSDictionary *info = NSBundle.mainBundle.infoDictionary;
     return WQLocalizedFormat(@"WQ Files %@ (%@)\n%@\n\n%@",
-            info[@"CFBundleShortVersionString"] ?: @"?", info[@"CFBundleVersion"] ?: @"?", wq_device_line(), wq_log_text());
+            info[@"CFBundleShortVersionString"] ?: @"?", wq_app_build_tag(), wq_device_line(), wq_log_text());
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -8440,7 +8440,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     UILabel *by = [UILabel new];
     NSDictionary *info = NSBundle.mainBundle.infoDictionary;
     by.text = WQLocalizedFormat(@"WQ Files %@ (%@) by kolbicz",
-               info[@"CFBundleShortVersionString"] ?: @"?", info[@"CFBundleVersion"] ?: @"?");
+               info[@"CFBundleShortVersionString"] ?: @"?", wq_app_build_tag());
     by.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
     by.textColor = UIColor.secondaryLabelColor;
 

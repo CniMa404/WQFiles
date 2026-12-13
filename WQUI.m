@@ -40,11 +40,21 @@ NSString *wq_device_line(void)
                     : [NSString stringWithFormat:@"%@ · iOS %@", model, ver];
 }
 
-// "WQ Files 0.9.4 (66)": in the strip, so screenshots show the version.
+// "66", or "66, 0634f4c" with the commit the build comes from (build.sh
+// writes it; "+" after it marks local changes): previews share one build number.
+NSString *wq_app_build_tag(void)
+{
+    NSDictionary *info = NSBundle.mainBundle.infoDictionary;
+    NSString *build = info[@"CFBundleVersion"] ?: @"?";
+    NSString *commit = info[@"WQBuildCommit"];
+    return [commit isKindOfClass:NSString.class] && commit.length ? [NSString stringWithFormat:@"%@, %@", build, commit] : build;
+}
+
+// "WQ Files 0.9.4 (66, 0634f4c)": in the strip, so screenshots show the build.
 NSString *wq_app_version_line(void)
 {
     NSDictionary *info = NSBundle.mainBundle.infoDictionary;
-    return [NSString stringWithFormat:@"WQ Files %@ (%@)", info[@"CFBundleShortVersionString"] ?: @"?", info[@"CFBundleVersion"] ?: @"?"];
+    return [NSString stringWithFormat:@"WQ Files %@ (%@)", info[@"CFBundleShortVersionString"] ?: @"?", wq_app_build_tag()];
 }
 
 const CGFloat kWQDeviceStripHeight = 46;

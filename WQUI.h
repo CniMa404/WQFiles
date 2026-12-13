@@ -59,6 +59,7 @@ UIAlertAction *wq_alert_action(NSString *title, UIAlertActionStyle style, void (
 NSString *wq_size_text(unsigned long long size);
 // "WQ Files <version> (<build>)".
 NSString *wq_app_version_line(void);
+NSString *wq_app_build_tag(void);
 // Height of the strip wq_device_header draws (16 pt of space follow it).
 extern const CGFloat kWQDeviceStripHeight;
 UIView *wq_device_header(CGFloat width);
