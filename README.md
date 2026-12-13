@@ -752,6 +752,12 @@ https://raw.githubusercontent.com/kolbicz/WQFiles/main/source.json
 ```
 
 Or download `WQFiles.ipa` from [Releases](https://github.com/kolbicz/WQFiles/releases) and sign it yourself.
+With TrollStore or TrollStore Lite, install `WQFiles-trollstore.tipa` instead.
+
+**[Sideload WQ Files properly](docs/sideloading.md)** compares the tools
+(AltStore, SideStore, Impactor, Sideloadly, LiveContainer, certificate
+signers, Signulous, TrollStore) and covers every signing problem reported so
+far.
 
 **Install from FlekSt0re** opens WQ Files on [FlekStore](https://flekstore.com/WQFiles).
 
