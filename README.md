@@ -60,13 +60,17 @@ Tested by the maintainer on:
 | iPhone 17 Pro Max (iPhone18,2) | 27.0.1 | worse_query |
 | iPad Air 5 (iPad13,17) | iPadOS 27.0.1 | worse_query and hotd0g |
 | iPhone 16 Pro Max (iPhone17,2) | 27.2.1 | worse_query |
-| iPhone 14 Pro (iPhone15,2) | 26.7.1 | worse_query |
+| iPhone 14 Pro (iPhone15,2) | 26.7.1 | worse_query and hotd0g |
 | iPhone 16 Pro Max (iPhone17,2) | 18.5 | hotd0g |
+| iPhone 11 (iPhone12,1) | 18.0.1 | hotd0g (signed, and TrollStore Lite) |
+| iPad Pro 10.5" (iPad7,3) | iPadOS 17.7.11 | hotd0g (TrollStore Lite) |
 | iPhone 15 Pro Max (iPhone16,2) | 17.3.1 | hotd0g |
 | iPhone 11 Pro (iPhone12,3) | 16.4.1 | hotd0g |
 | iPad Air 2 (iPad5,3) | iPadOS 15.8.8 | hotd0g |
 
-hotd0g was tested with a free certificate. Users have also reported WQ Files
+hotd0g was tested with a free certificate, and with TrollStore Lite using
+WQFiles-trollstore.tipa (WQFiles.ipa has no application-identifier, which
+hotd0g needs at least on iOS 16 and 17). Users have also reported WQ Files
 working on iOS 26.5, 26.7.3, 27.2 and 27.3 beta 1. On iOS 27.3 beta 2 or later,
 and on iOS 15 to 18, hotd0g is used; see [Access routes](#access-routes) for
 its signing requirements.
