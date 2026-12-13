@@ -1379,3 +1379,10 @@
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "niciun purtător FileProvider; alegeți un folder din On My iPhone în configurarea locală hotd0g";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "niciun purtător FileProvider, iar ruta simplă a marcajului este refuzată pe această versiune de iOS; alegeți un folder din On My iPhone în configurarea locală hotd0g";
 "failed" = "eșuat";
+
+/* media errors */
+"the player failed" = "playerul a eșuat";
+"The file could not be read" = "Fișierul nu a putut fi citit";
+"read past the end of the file" = "citire dincolo de sfârșitul fișierului";
+"the file changed while it was playing" = "fișierul s-a modificat în timpul redării";
+"the file is shorter than when it was opened" = "fișierul este mai scurt decât când a fost deschis";

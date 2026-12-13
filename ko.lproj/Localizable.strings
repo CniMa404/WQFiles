@@ -1379,3 +1379,10 @@
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider 캐리어가 없음. hotd0g 로컬 설정에서 On My iPhone 아래 폴더를 선택하세요";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider 캐리어가 없고 이 iOS 버전에서는 일반 북마크 경로가 거부됨. hotd0g 로컬 설정에서 On My iPhone 아래 폴더를 선택하세요";
 "failed" = "실패";
+
+/* media errors */
+"the player failed" = "플레이어가 실패했습니다";
+"The file could not be read" = "파일을 읽을 수 없습니다";
+"read past the end of the file" = "파일 끝을 넘어 읽었습니다";
+"the file changed while it was playing" = "재생 중에 파일이 변경되었습니다";
+"the file is shorter than when it was opened" = "파일이 열었을 때보다 짧습니다";

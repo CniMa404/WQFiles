@@ -1379,3 +1379,10 @@
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "nav FileProvider nesēja; izvēlieties mapi sadaļā On My iPhone hotd0g vietējā iestatījumā";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "nav FileProvider nesēja, un vienkāršais grāmatzīmes maršruts šajā iOS versijā tiek noraidīts; izvēlieties mapi sadaļā On My iPhone hotd0g vietējā iestatījumā";
 "failed" = "neizdevās";
+
+/* media errors */
+"the player failed" = "atskaņotājā radās kļūda";
+"The file could not be read" = "Failu neizdevās nolasīt";
+"read past the end of the file" = "lasīšana aiz faila beigām";
+"the file changed while it was playing" = "fails mainījās atskaņošanas laikā";
+"the file is shorter than when it was opened" = "fails ir īsāks nekā atverot";

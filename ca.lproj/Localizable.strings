@@ -1379,3 +1379,10 @@
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "cap portador de FileProvider; trieu una carpeta a On My iPhone a la configuració local de hotd0g";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "cap portador de FileProvider, i la ruta del marcador simple es rebutja en aquesta versió d’iOS; trieu una carpeta a On My iPhone a la configuració local de hotd0g";
 "failed" = "ha fallat";
+
+/* media errors */
+"the player failed" = "el reproductor ha fallat";
+"The file could not be read" = "No s'ha pogut llegir el fitxer";
+"read past the end of the file" = "s'ha llegit més enllà del final del fitxer";
+"the file changed while it was playing" = "el fitxer ha canviat mentre es reproduïa";
+"the file is shorter than when it was opened" = "el fitxer és més curt que quan es va obrir";

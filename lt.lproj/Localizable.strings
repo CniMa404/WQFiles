@@ -1375,3 +1375,10 @@
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "nėra FileProvider nešiklio; pasirinkite aplanką, esantį On My iPhone, hotd0g vietinėje sąrankoje";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "nėra FileProvider nešiklio, o paprastas žymės maršrutas šioje iOS versijoje atmetamas; pasirinkite aplanką, esantį On My iPhone, hotd0g vietinėje sąrankoje";
 "failed" = "nepavyko";
+
+/* media errors */
+"the player failed" = "grotuvas sugedo";
+"The file could not be read" = "Failo nepavyko nuskaityti";
+"read past the end of the file" = "skaitymas už failo pabaigos";
+"the file changed while it was playing" = "failas pasikeitė leidžiant";
+"the file is shorter than when it was opened" = "failas trumpesnis nei atidarius";

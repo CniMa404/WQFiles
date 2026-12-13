@@ -1379,3 +1379,10 @@
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "کوئی FileProvider کیریئر نہیں؛ hotd0g Local Setup میں On My iPhone کے تحت فولڈر منتخب کریں";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "کوئی FileProvider کیریئر نہیں، اور اس iOS ورژن پر سادہ بک مارک راستہ مسترد ہوتا ہے؛ hotd0g Local Setup میں On My iPhone کے تحت فولڈر منتخب کریں";
 "failed" = "ناکام";
+
+/* media errors */
+"the player failed" = "پلیئر ناکام ہو گیا";
+"The file could not be read" = "فائل پڑھی نہیں جا سکی";
+"read past the end of the file" = "فائل کے آخر سے آگے پڑھا گیا";
+"the file changed while it was playing" = "چلانے کے دوران فائل بدل گئی";
+"the file is shorter than when it was opened" = "کھولنے کے وقت کے مقابلے میں فائل چھوٹی ہے";

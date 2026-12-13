@@ -1379,3 +1379,10 @@
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ei FileProvider-kantajaa; valitse kansio kohdasta On My iPhone hotd0gin paikallisessa asennuksessa";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ei FileProvider-kantajaa, ja tavallinen kirjanmerkkipolku hylätään tässä iOS-versiossa; valitse kansio kohdasta On My iPhone hotd0gin paikallisessa asennuksessa";
 "failed" = "epäonnistui";
+
+/* media errors */
+"the player failed" = "soitin epäonnistui";
+"The file could not be read" = "Tiedostoa ei voitu lukea";
+"read past the end of the file" = "luettiin tiedoston lopun ohi";
+"the file changed while it was playing" = "tiedosto muuttui toiston aikana";
+"the file is shorter than when it was opened" = "tiedosto on lyhyempi kuin avattaessa";

@@ -1379,3 +1379,10 @@
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ไม่มี FileProvider carrier; เลือกโฟลเดอร์ภายใต้ On My iPhone ในการตั้งค่าโลคอลของ hotd0g";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ไม่มี FileProvider carrier และเส้นทาง bookmark แบบธรรมดาถูกปฏิเสธใน iOS เวอร์ชันนี้; เลือกโฟลเดอร์ภายใต้ On My iPhone ในการตั้งค่าโลคอลของ hotd0g";
 "failed" = "ล้มเหลว";
+
+/* media errors */
+"the player failed" = "โปรแกรมเล่นล้มเหลว";
+"The file could not be read" = "ไม่สามารถอ่านไฟล์ได้";
+"read past the end of the file" = "อ่านเกินจุดสิ้นสุดของไฟล์";
+"the file changed while it was playing" = "ไฟล์เปลี่ยนไประหว่างการเล่น";
+"the file is shorter than when it was opened" = "ไฟล์สั้นกว่าตอนที่เปิด";

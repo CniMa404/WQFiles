@@ -1379,3 +1379,10 @@
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ni nosilca FileProvider; izberite mapo v On My iPhone v hotd0g Local Setup";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ni nosilca FileProvider in običajna pot prek zaznamkov je v tej različici iOS zavrnjena; izberite mapo v On My iPhone v hotd0g Local Setup";
 "failed" = "ni uspelo";
+
+/* media errors */
+"the player failed" = "predvajalnik je odpovedal";
+"The file could not be read" = "Datoteke ni bilo mogoče prebrati";
+"read past the end of the file" = "branje čez konec datoteke";
+"the file changed while it was playing" = "datoteka se je med predvajanjem spremenila";
+"the file is shorter than when it was opened" = "datoteka je krajša kot ob odprtju";

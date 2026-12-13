@@ -1375,3 +1375,10 @@
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "لا يوجد حامل FileProvider؛ اختر مجلدًا ضمن On My iPhone في إعداد hotd0g المحلي";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "لا يوجد حامل FileProvider، ومسار الإشارة المرجعية العادي مرفوض في نسخة iOS هذه؛ اختر مجلدًا ضمن On My iPhone في إعداد hotd0g المحلي";
 "failed" = "فشل";
+
+/* media errors */
+"the player failed" = "فشل المشغّل";
+"The file could not be read" = "تعذّرت قراءة الملف";
+"read past the end of the file" = "قراءة تتجاوز نهاية الملف";
+"the file changed while it was playing" = "تغيّر الملف أثناء التشغيل";
+"the file is shorter than when it was opened" = "الملف أقصر مما كان عليه عند فتحه";

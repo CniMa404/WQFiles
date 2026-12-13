@@ -1379,3 +1379,10 @@
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "nincs FileProvider-hordozó; válasszon mappát az On My iPhone alatt a hotd0g helyi beállításában";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "nincs FileProvider-hordozó, és az egyszerű jelölőútvonal elutasított ezen az iOS-verzión; válasszon mappát az On My iPhone alatt a hotd0g helyi beállításában";
 "failed" = "meghiúsult";
+
+/* media errors */
+"the player failed" = "a lejátszó meghibásodott";
+"The file could not be read" = "A fájlt nem sikerült beolvasni";
+"read past the end of the file" = "olvasás a fájl végén túl";
+"the file changed while it was playing" = "a fájl megváltozott lejátszás közben";
+"the file is shorter than when it was opened" = "a fájl rövidebb, mint a megnyitáskor";

@@ -1379,3 +1379,10 @@
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "enginn FileProvider-beri; veldu möppu undir On My iPhone í staðbundinni uppsetningu hotd0g";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "enginn FileProvider-beri, og venjulega bókamerkisleiðin er hafnað í þessari iOS-útgáfu; veldu möppu undir On My iPhone í staðbundinni uppsetningu hotd0g";
 "failed" = "mistókst";
+
+/* media errors */
+"the player failed" = "spilarinn mistókst";
+"The file could not be read" = "Ekki tókst að lesa skrána";
+"read past the end of the file" = "lesið fram yfir enda skrárinnar";
+"the file changed while it was playing" = "skráin breyttist á meðan verið var að spila hana";
+"the file is shorter than when it was opened" = "skráin er styttri en þegar hún var opnuð";
