@@ -214,6 +214,16 @@ require(sharing, "wq_alert_action(@\"Cancel\"", "folder share cancel action")
 clear_preparation = sharing.split("static void wq_clear_preparation", 1)[1].split("static BOOL wq_present_share", 1)[0]
 require(clear_preparation, "if (!host) return;", "nil weak host association guard")
 
+
+# Excluding an app took a second tap: the cache of excluded ids was cleared by
+# a notification observer that could run after the Apps list or the Cache
+# Cleaner had already rebuilt their rows from the same notification.
+excluded_setter = ui.split("void wq_set_app_excluded(", 1)[1].split("\n}\n", 1)[0]
+require(excluded_setter, "gExcludedIDs = nil;", "exclude cache cleared where the list is written")
+if excluded_setter.index("gExcludedIDs = nil;") > excluded_setter.index("postNotificationName:WQExcludedAppsChangedNotification"):
+    raise AssertionError("exclude cache must be cleared before WQExcludedAppsChangedNotification is posted")
+forbid(ui, "usingBlock:^(NSNotification *__unused n) { generation++; }", "exclude cache cleared by a notification observer")
+
 print("browser UI regression checks: PASS")
 
 # App backups never come out empty because access wasn't there yet, and an
