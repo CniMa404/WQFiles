@@ -7595,7 +7595,8 @@ static NSString *const kWQTroubleshootingFooter =
     @"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files.\n\nReset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted.";
 
 // The sandbox-escape route names, for the Troubleshooting row and its chooser.
-// English-only for now: this is an experimental control.
+// They are localization keys; wq_access_route_label keeps the raw names for
+// the Log.
 static NSString *wq_access_route_name(WQAccessRoute route)
 {
     return route == WQAccessRoutePreferHotdog ? WQLocalized(@"Prefer hotd0g")
