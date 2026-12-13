@@ -1747,7 +1747,13 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
         NSMutableArray *lists = [NSMutableArray arrayWithCapacity:apps.count];
         for (WQAppItem *app in apps) [lists addObject:app.bundleID.length ? wq_app_backups(app.bundleID) : @[]];
         dispatch_async(dispatch_get_main_queue(), ^{
-            if (generation != self->_scanGeneration || self->_scanning) return;
+            // Not this list any more (or a scan owns the rows): drop the
+            // result, but do not leave the flag set. offerPendingRestore
+            // refuses while it is set, and a later scan does not clear it.
+            if (generation != self->_scanGeneration || self->_scanning) {
+                self->_refreshingBackups = NO;
+                return;
+            }
             self->_refreshingBackups = NO;
             BOOL changed = NO;
             for (NSUInteger i = 0; i < apps.count; i++) {
