@@ -489,6 +489,104 @@ static __attribute__((unused)) NSData *wq_bm_rebuild(NSData *src, uint32_t key, 
     return out;
 }
 
+// The same bookmark without its sandbox extensions (keys 0xf080 read-write,
+// 0xf081 read-only). On iOS 16, siriactionsd consumes the extension in every
+// bookmark it resolves and never releases it: after about 240 the kernel logs
+// "exhausted sandbox memory capacity; may be leaking extensions" and the
+// daemon refuses everything until it restarts. Our carrier (WQ Files' own
+// Documents) and the probe (our tmp) carry one; the daemon needs neither to
+// resolve a FileProvider item or to answer. Unchanged when there is none.
+static __attribute__((unused)) NSData *wq_bm_without_extensions(NSData *src)
+{
+    BOOL ok = YES;
+    uint32_t hdr = wq_bm_read32(src, 12, &ok);
+    if (!ok || hdr < 16 || hdr > src.length) return src;
+    if (wq_bm_key_offset(src, hdr, 0xf080) == UINT32_MAX && wq_bm_key_offset(src, hdr, 0xf081) == UINT32_MAX) return src;
+    NSMutableArray *tocIDs = [NSMutableArray array], *tocEntries = [NSMutableArray array];
+    uint32_t tocOff = wq_bm_read32(src, hdr, &ok);
+    int guard = 0;
+    while (tocOff && ok && guard++ < 8) {
+        NSUInteger t = hdr + tocOff;
+        uint32_t tid = wq_bm_read32(src, t + 8, &ok), next = wq_bm_read32(src, t + 12, &ok);
+        uint32_t count = wq_bm_read32(src, t + 16, &ok);
+        if (!ok || count > 256) return src;
+        NSMutableArray *ents = [NSMutableArray array];
+        for (uint32_t i = 0; i < count; i++) {
+            NSUInteger e = t + 20 + i * 12;
+            uint32_t k = wq_bm_read32(src, e, &ok), o = wq_bm_read32(src, e + 4, &ok);
+            if (!ok) return src;
+            if (k == 0xf080 || k == 0xf081) continue;
+            [ents addObject:@[@(k), @(o)]];
+        }
+        [tocIDs addObject:@(tid)];
+        [tocEntries addObject:ents];
+        tocOff = next;
+    }
+    if (!tocIDs.count) return src;
+    NSMutableData *body = [NSMutableData data];
+    uint32_t zero = 0;
+    [body appendBytes:&zero length:4];
+    NSMutableDictionary *memo = [NSMutableDictionary dictionary];
+    BOOL bad = NO;
+    NSMutableArray *newEntries = [NSMutableArray array];
+    for (NSArray *ents in tocEntries) {
+        NSMutableArray *ne = [NSMutableArray array];
+        for (NSArray *kv in ents) {
+            uint32_t n = wq_bm_emit(src, hdr, [kv[1] unsignedIntValue], body, memo, UINT32_MAX, nil, 0, &bad);
+            if (bad) return src;
+            [ne addObject:@[kv[0], @(n)]];
+        }
+        [newEntries addObject:ne];
+    }
+    NSMutableArray *tocOffsets = [NSMutableArray array];
+    for (NSUInteger i = 0; i < newEntries.count; i++) {
+        while (body.length % 4) { uint8_t z = 0; [body appendBytes:&z length:1]; }
+        [tocOffsets addObject:@(body.length)];
+        NSArray *ne = newEntries[i];
+        uint32_t count = (uint32_t)ne.count, size = 20 + count * 12 - 8;
+        uint32_t magic = 0xfffffffe, tid = [tocIDs[i] unsignedIntValue], next = 0, v;
+        v = OSSwapHostToLittleInt32(size);  [body appendBytes:&v length:4];
+        v = OSSwapHostToLittleInt32(magic); [body appendBytes:&v length:4];
+        v = OSSwapHostToLittleInt32(tid);   [body appendBytes:&v length:4];
+        v = OSSwapHostToLittleInt32(next);  [body appendBytes:&v length:4];
+        v = OSSwapHostToLittleInt32(count); [body appendBytes:&v length:4];
+        for (NSArray *kv in ne) {
+            v = OSSwapHostToLittleInt32([kv[0] unsignedIntValue]); [body appendBytes:&v length:4];
+            v = OSSwapHostToLittleInt32([kv[1] unsignedIntValue]); [body appendBytes:&v length:4];
+            v = 0; [body appendBytes:&v length:4];
+        }
+    }
+    for (NSUInteger i = 0; i + 1 < tocOffsets.count; i++) {
+        uint32_t nextOff = OSSwapHostToLittleInt32([tocOffsets[i + 1] unsignedIntValue]);
+        [body replaceBytesInRange:NSMakeRange([tocOffsets[i] unsignedIntValue] + 12, 4) withBytes:&nextOff length:4];
+    }
+    uint32_t firstTOC = OSSwapHostToLittleInt32([tocOffsets[0] unsignedIntValue]);
+    [body replaceBytesInRange:NSMakeRange(0, 4) withBytes:&firstTOC length:4];
+    NSMutableData *out = [NSMutableData dataWithBytes:src.bytes length:hdr];
+    [out appendData:body];
+    uint32_t total = OSSwapHostToLittleInt32((uint32_t)out.length);
+    [out replaceBytesInRange:NSMakeRange(4, 4) withBytes:&total length:4];
+    return out;
+}
+
+// What the daemon is sent: without extensions where that is turned on (iOS
+// 16 and earlier for now; WQHotdogKeepExtensions=1 turns it off for tests).
+static __attribute__((unused)) NSData *wq_hd_outgoing_bookmark(NSData *bm)
+{
+    static BOOL strip;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        strip = NSProcessInfo.processInfo.operatingSystemVersion.majorVersion < 17
+            && ![NSUserDefaults.standardUserDefaults boolForKey:@"WQHotdogKeepExtensions"];
+    });
+    if (!strip) return bm;
+    NSData *stripped = wq_bm_without_extensions(bm);
+    static dispatch_once_t logged;
+    if (stripped.length != bm.length)
+        dispatch_once(&logged, ^{ wq_log(@"hotdog: sending bookmarks without their sandbox extension (%lu -> %lu bytes), so siriactionsd has none to leak", (unsigned long)bm.length, (unsigned long)stripped.length); });
+    return stripped;
+}
+
 #pragma mark - the carrier bookmark
 
 // A real FileProvider bookmark supplies the opaque prefix the daemon expects.
@@ -998,7 +1096,7 @@ static BOOL wq_hd_probe_connection(BOOL useLocalProtocol, NSData *selfBM,
         dispatch_semaphore_signal(sem);
     }];
     @try {
-        [proxy resolveBookmarkData:selfBM completion:^(FPSandboxingURLWrapper *__unused wrapper, NSData *__unused reply, NSError *error) {
+        [proxy resolveBookmarkData:wq_hd_outgoing_bookmark(selfBM) completion:^(FPSandboxingURLWrapper *__unused wrapper, NSData *__unused reply, NSError *error) {
             replied = YES;
             if (error && !xpcError) xpcError = error;
             dispatch_semaphore_signal(sem);
@@ -1151,7 +1249,7 @@ static BOOL wq_hd_resolve_bookmark(NSData *bm, NSString **outPath, NSData **outS
         dispatch_semaphore_signal(sem);
     }];
     @try {
-        [proxy resolveBookmarkData:bm completion:^(FPSandboxingURLWrapper *wrapper, NSData *__unused reply, NSError *error) {
+        [proxy resolveBookmarkData:wq_hd_outgoing_bookmark(bm) completion:^(FPSandboxingURLWrapper *wrapper, NSData *__unused reply, NSError *error) {
             id w = (id)wrapper;
             if (w) {
                 @try {
