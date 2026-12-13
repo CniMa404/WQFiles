@@ -2679,7 +2679,7 @@ static void wq_dismiss_hud(UIAlertController *hud, void (^finish)(void))
                     first = failure ?: @"Could not remove a backup.";
             }
             if (first) {
-                if (error) *error = [NSString stringWithFormat:@"%@ Some selected backups may still exist.", first];
+                if (error) *error = WQVerbatim(WQLocalizedFormat(@"%@ Some selected backups may still exist.", first));
                 return NO;
             }
             return YES;
@@ -2949,7 +2949,7 @@ static NSString *wq_sqlite_set_key(NSString *path)
                 if (e || !wq_delete_expecting(path, wq_identity_at(identities, i), &e)) {
                     failed++;
                     if (!failedSets[set]) failedSets[set] = path.lastPathComponent;
-                    if (!first) first = [NSString stringWithFormat:@"%@: %@", path.lastPathComponent, e ?: @"failed"];
+                    if (!first) first = [NSString stringWithFormat:@"%@: %@", path.lastPathComponent, e ?: WQLocalized(@"failed")];
                 }
             }
             if (failed && error) {
@@ -4359,7 +4359,7 @@ static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSS
             }
             if (scoped) [url stopAccessingSecurityScopedResource];
             wq_log(@"import folder: %@ -> %@/%@: %@", url.path, dir, name, ok ? @"OK" : e);
-            if (!ok) { *error = [NSString stringWithFormat:@"%@: %@", url.lastPathComponent, e ?: @"failed"]; return NO; }
+            if (!ok) { *error = [NSString stringWithFormat:@"%@: %@", url.lastPathComponent, e ?: WQLocalized(@"failed")]; return NO; }
             if (![name isEqualToString:url.lastPathComponent]) [renamed addObject:name];
         }
         if (renamed.count)
