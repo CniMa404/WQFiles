@@ -178,6 +178,8 @@ require((ROOT / "WQAccess.m").read_text(), "BOOL moved = !error && wq_move_expec
         "Move Here revalidates the picked identity")
 require(main, "wq_delete_tree_expecting(path, wq_identity_at(identities, i)", "folder delete revalidates the selected identity")
 require(main, "wq_rename_expecting(item.path, name, item.identity", "rename revalidates the listed identity")
+favorites = main.split("static NSArray<NSDictionary *> *wq_favorites(void)", 1)[1].split("static NSUInteger wq_favorite_index", 1)[0]
+require(favorites, '[entry[@"path"] isKindOfClass:NSString.class]', "stored favorites are type-checked")
 require(main, "links or special files (pipes, sockets) are removed without a backup", "delete confirmation discloses unbacked entries")
 forbid(main, "wq_tree_count(path, 1000000, &files, &bytes)", "delete count that lumps links with backed-up files")
 text_save = main.split("- (void)toggleEdit:", 1)[1].split("- (void)share:", 1)[0]

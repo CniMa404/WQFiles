@@ -997,7 +997,16 @@ static NSString *const kWQFavoritesOnTopPref = @"WQFavoritesOnTop";   // new des
 
 static NSArray<NSDictionary *> *wq_favorites(void)
 {
-    return [NSUserDefaults.standardUserDefaults arrayForKey:kWQFavorites] ?: @[];
+    // Like wq_recents: a damaged preferences entry must not crash the start
+    // screen when its path or title is read.
+    NSMutableArray *valid = [NSMutableArray new];
+    for (id entry in [NSUserDefaults.standardUserDefaults arrayForKey:kWQFavorites] ?: @[]) {
+        if (![entry isKindOfClass:NSDictionary.class] || ![entry[@"path"] isKindOfClass:NSString.class]) continue;
+        if (entry[@"title"] && ![entry[@"title"] isKindOfClass:NSString.class]) continue;
+        if (entry[@"readOnly"] && ![entry[@"readOnly"] isKindOfClass:NSNumber.class]) continue;
+        [valid addObject:entry];
+    }
+    return valid;
 }
 
 static NSUInteger wq_favorite_index(NSArray<NSDictionary *> *favorites, NSString *path);
