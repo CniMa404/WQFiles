@@ -500,7 +500,7 @@ typedef NS_ENUM(NSInteger, WQThemeSection) { WQThemeSectionThemes, WQThemeSectio
             cell.accessoryView = swatch;
         }
     } else if (indexPath.section == WQThemeSectionHome) {
-        c.text = @[WQLocalized(@"Default"), @"Flow", @"Minimal"][indexPath.row];
+        c.text = @[WQLocalized(@"Default"), WQLocalized(@"Flow"), WQLocalized(@"Minimal")][indexPath.row];
         c.image = [UIImage systemImageNamed:@[@"square.grid.2x2", @"waveform", @"list.bullet"][indexPath.row]];
         if (indexPath.row == wq_home_layout()) cell.accessoryType = UITableViewCellAccessoryCheckmark;
     } else if (indexPath.section == WQThemeSectionPlain && indexPath.row == 2) {
