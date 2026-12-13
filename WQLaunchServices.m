@@ -285,6 +285,13 @@ static const WQLSLayout kWQLSLayouts[] = {
     // the name is used for both; the .app path is assumed at +0x00 as on 26
     // and 27 (only .app paths are taken from it).
     { "18.5",  0x230, 0x0c, 0x60, 0x6c, 0x6c, 0x00, 0x0ec, 0x0c, 0x60 },
+    // iOS 16.4 (20E247, worked out on an iPhone 14 Pro Max): the same
+    // fields as 18.5 in shorter records, 0x21c bytes for apps and 0xe8 for
+    // plugins.
+    { "16.4",  0x21c, 0x0c, 0x60, 0x6c, 0x6c, 0x00, 0x0e8, 0x0c, 0x60 },
+    // iOS 17.3.1 (21D61, worked out on an iPhone 15 Pro Max): the same
+    // fields again, 0x228-byte app records and 0xe8-byte plugin records.
+    { "17.3",  0x228, 0x0c, 0x60, 0x6c, 0x6c, 0x00, 0x0e8, 0x0c, 0x60 },
 };
 static const size_t kWQLSLayoutCount = sizeof(kWQLSLayouts) / sizeof(kWQLSLayouts[0]);
 static const size_t kWQLSMaxRecordSize = 0x25c;

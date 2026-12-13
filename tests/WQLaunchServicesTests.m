@@ -286,6 +286,76 @@ static void Test18_5Layout(NSString *path)
     WQCheck([wq_bundle_path_for_id(@"com.example.app18") hasSuffix:@"/Example18.app"]);
 }
 
+// iOS 16.4: app records 0x21c bytes (+0x0c id, +0x60 container, +0x6c
+// name, .app path at +0x00), plugin records 0xe8 bytes (+0x0c id, +0x60
+// container).
+static NSData *Store16_4(void)
+{
+    NSMutableData *data = [NSMutableData dataWithLength:0x3000];
+    memcpy(data.mutableBytes, "bdsl", 4);
+    const NSUInteger bundle = 0x200, plugin = 0x500;
+    Put32(data, bundle + 4, 0x21c);
+    Put32(data, bundle + 8 + 0x00, 6u << 2);
+    Put32(data, bundle + 8 + 0x0c, 1u << 2);
+    Put32(data, bundle + 8 + 0x60, 2u << 2);
+    Put32(data, bundle + 8 + 0x6c, 3u << 2);
+    Put32(data, plugin + 4, 0xe8);
+    Put32(data, plugin + 8 + 0x0c, 4u << 2);
+    Put32(data, plugin + 8 + 0x60, 5u << 2);
+    PutString(data, 0x1000, 1, @"com.example.app16");
+    PutString(data, 0x1080, 2, kAppPath);
+    PutString(data, 0x1100, 3, @"Name16.4");
+    PutString(data, 0x1180, 4, @"com.example.app16.ext");
+    PutString(data, 0x1200, 5, kPluginPath);
+    PutString(data, 0x1280, 6, @"/private/var/containers/Bundle/Application/0F1E2D3C-4B5A-6978-8796-A5B4C3D2E1F0/Example16.app");
+    return data;
+}
+
+static void Test16_4Layout(NSString *path)
+{
+    WriteData(Store16_4(), path);
+    [NSUserDefaults.standardUserDefaults setObject:path forKey:@"WQLaunchServicesStore"];
+    WQCheck([wq_bundle_id_for_container(kAppPath) isEqualToString:@"com.example.app16"]);
+    WQCheck([wq_bundle_id_for_container(kPluginPath) isEqualToString:@"com.example.app16.ext"]);
+    WQCheck([wq_display_name(@"com.example.app16") isEqualToString:@"Name16.4"]);
+    WQCheck([wq_bundle_path_for_id(@"com.example.app16") hasSuffix:@"/Example16.app"]);
+}
+
+// iOS 17.3: app records 0x228 bytes (+0x0c id, +0x60 container, +0x6c
+// name, .app path at +0x00), plugin records 0xe8 bytes (+0x0c id, +0x60
+// container).
+static NSData *Store17_3(void)
+{
+    NSMutableData *data = [NSMutableData dataWithLength:0x3000];
+    memcpy(data.mutableBytes, "bdsl", 4);
+    const NSUInteger bundle = 0x200, plugin = 0x500;
+    Put32(data, bundle + 4, 0x228);
+    Put32(data, bundle + 8 + 0x00, 6u << 2);
+    Put32(data, bundle + 8 + 0x0c, 1u << 2);
+    Put32(data, bundle + 8 + 0x60, 2u << 2);
+    Put32(data, bundle + 8 + 0x6c, 3u << 2);
+    Put32(data, plugin + 4, 0xe8);
+    Put32(data, plugin + 8 + 0x0c, 4u << 2);
+    Put32(data, plugin + 8 + 0x60, 5u << 2);
+    PutString(data, 0x1000, 1, @"com.example.app17");
+    PutString(data, 0x1080, 2, kAppPath);
+    PutString(data, 0x1100, 3, @"Name17.3");
+    PutString(data, 0x1180, 4, @"com.example.app17.ext");
+    PutString(data, 0x1200, 5, kPluginPath);
+    PutString(data, 0x1280, 6, @"/private/var/containers/Bundle/Application/0F1E2D3C-4B5A-6978-8796-A5B4C3D2E1F0/Example17.app");
+    return data;
+}
+
+static void Test17_3Layout(NSString *path)
+{
+    WriteData(Store17_3(), path);
+    [NSUserDefaults.standardUserDefaults setObject:path forKey:@"WQLaunchServicesStore"];
+    WQCheck([wq_bundle_id_for_container(kAppPath) isEqualToString:@"com.example.app17"]);
+    WQCheck([wq_bundle_id_for_container(kPluginPath) isEqualToString:@"com.example.app17.ext"]);
+    WQCheck([wq_display_name(@"com.example.app17") isEqualToString:@"Name17.3"]);
+    WQCheck([wq_bundle_path_for_id(@"com.example.app17") hasSuffix:@"/Example17.app"]);
+}
+
 #ifdef WQ_LS_TESTING
 extern BOOL wq_ls_test_known_layouts_off;
 extern NSData *wq_ls_store_key(const uint8_t *b, size_t n, size_t heap);
@@ -471,6 +541,8 @@ int main(void)
             TestContainerMapping(path);
             Test27_3Layout(path);
             Test18_5Layout(path);
+            Test16_4Layout(path);
+            Test17_3Layout(path);
             TestOversizedStoreFailsClosed(path);
             TestGroupIDsFromEmbeddedPlists();
         } @finally {
