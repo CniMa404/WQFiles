@@ -130,8 +130,10 @@ static NSString *WQCacheCustomPaths(NSArray<WQCacheItem *> *items)
 {
     NSMutableArray *paths = [NSMutableArray new];
     for (WQCacheItem *item in items) {
-        if (item.customRelative)
-            [paths addObject:[NSString stringWithFormat:@"%@ · %@", item.bundleID, item.customRelative]];
+        if (!item.customRelative.length) continue;
+        NSString *owner = item.bundleID.length ? item.bundleID : item.name;
+        [paths addObject:owner.length ? [NSString stringWithFormat:@"%@ · %@", owner, item.customRelative]
+                                      : item.customRelative];
     }
     return [paths componentsJoinedByString:@"\n"];
 }
