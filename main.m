@@ -8967,7 +8967,7 @@ static BOOL wq_ios_supported(void)
     UILabel *body = [UILabel new];
     // This screen is reachable only when a sideloader ignores MinimumOSVersion.
     // Keep the rare legacy fallback accurate without reusing the obsolete 26/27 text.
-    body.text = @"WQ Files requires iOS 15 or later.";
+    body.text = WQLocalized(@"WQ Files requires iOS 15 or later.");
     body.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
     body.adjustsFontForContentSizeCategory = YES;
     body.textColor = UIColor.secondaryLabelColor;
