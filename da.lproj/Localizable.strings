@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Vis øverst";
 "App containers" = "Appbeholdere";
 "App extension containers" = "Beholdere til appudvidelser";
+"Excluded Apps" = "Udelukkede apps";
+"Exclude" = "Udelad";
+"Include" = "Medtag";
+"Hide in Apps and the Cache Cleaner" = "Skjul i Apps og Cacheoprydning";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Udelukkede apps vises ikke i Apps eller Cacheoprydning og bliver derfor aldrig ryddet. Tryk på en app, eller skub på den for at medtage den igen.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Ingen udelukkede apps. Hvis du vil holde en app ude af Apps og Cacheoprydning, skal du holde fingeren på den der og vælge Udelad.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Apps vises ikke: På denne iOS-version er hotd0g den eneste adgangsvej, og den kunne ikke vise dem (%@). Brug Indstillinger → Fejlfinding → Lokal opsætning af hotd0g, og se Log.";

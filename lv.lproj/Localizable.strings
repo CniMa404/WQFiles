@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Rādīt augšā";
 "App containers" = "Lietotņu konteineri";
 "App extension containers" = "Lietotņu paplašinājumu konteineri";
+"Excluded Apps" = "Izslēgtās lietotnes";
+"Exclude" = "Izslēgt";
+"Include" = "Iekļaut";
+"Hide in Apps and the Cache Cleaner" = "Paslēpt sadaļā Lietotnes un Kešatmiņas tīrītājā";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Izslēgtās lietotnes netiek rādītas sadaļā Lietotnes un Kešatmiņas tīrītājā, tāpēc tās nekad netiek tīrītas. Pieskarieties lietotnei vai pavelciet pār to, lai to atkal iekļautu.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nav izslēgtu lietotņu. Lai lietotni neiekļautu sadaļā Lietotnes un Kešatmiņas tīrītājā, turiet uz tās pirkstu un izvēlieties Izslēgt.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Lietotnes netiek rādītas: šajā iOS versijā hotd0g ir vienīgais piekļuves ceļš, un tas nevarēja tās uzskaitīt (%@). Izmantojiet Iestatījumi → Problēmu novēršana → hotd0g lokālā iestatīšana un skatiet žurnālu.";

@@ -1312,6 +1312,12 @@
 "Show at the Top" = "En Üstte Göster";
 "App containers" = "Uygulama kapsayıcıları";
 "App extension containers" = "Uygulama uzantısı kapsayıcıları";
+"Excluded Apps" = "Hariç tutulan uygulamalar";
+"Exclude" = "Hariç tut";
+"Include" = "Dahil et";
+"Hide in Apps and the Cache Cleaner" = "Uygulamalar’da ve Önbellek Temizleyici’de gizle";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Hariç tutulan uygulamalar Uygulamalar’da ve Önbellek Temizleyici’de görünmez, bu yüzden hiç temizlenmez. Yeniden dahil etmek için bir uygulamaya dokunun veya üzerinde kaydırın.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Hariç tutulan uygulama yok. Bir uygulamayı Uygulamalar’ın ve Önbellek Temizleyici’nin dışında tutmak için orada uygulamaya dokunup basılı tutun ve Hariç tut’u seçin.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Uygulamalar listelenmiyor: bu iOS sürümünde tek erişim yolu hotd0g ve onları listeleyemedi (%@). Ayarlar → Sorun Giderme → hotd0g Yerel Kurulum'u kullanın ve Günlük'e bakın.";

@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Sýna efst";
 "App containers" = "Gagnahólf forrita";
 "App extension containers" = "Gagnahólf forritsviðbóta";
+"Excluded Apps" = "Útilokuð forrit";
+"Exclude" = "Útiloka";
+"Include" = "Taka með";
+"Hide in Apps and the Cache Cleaner" = "Fela í Forritum og Skyndiminnishreinsi";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Útilokuð forrit birtast hvorki í Forritum né Skyndiminnishreinsi og eru því aldrei hreinsuð. Ýttu á forrit eða strjúktu yfir það til að taka það með aftur.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Engin útilokuð forrit. Til að halda forriti utan Forrita og Skyndiminnishreinsis skaltu halda fingri á því þar og velja Útiloka.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Forrit eru ekki birt: í þessari iOS-útgáfu er hotd0g eina aðgangsleiðin og gat ekki listað þau (%@). Notaðu Stillingar → Úrræðaleit → hotd0g staðbundin uppsetning og skoðaðu atvikaskrá.";

@@ -1312,6 +1312,12 @@
 "Show at the Top" = "سب سے اوپر دکھائیں";
 "App containers" = "ایپ کنٹینرز";
 "App extension containers" = "ایپ ایکسٹینشن کے کنٹینرز";
+"Excluded Apps" = "خارج کردہ ایپس";
+"Exclude" = "خارج کریں";
+"Include" = "شامل کریں";
+"Hide in Apps and the Cache Cleaner" = "ایپس اور کیش صاف کرنے والا میں چھپائیں";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "خارج کردہ ایپس، ایپس یا کیش صاف کرنے والا میں نظر نہیں آتیں، اس لیے وہ کبھی صاف نہیں ہوتیں۔ کسی ایپ کو دوبارہ شامل کرنے کے لیے اس پر ٹیپ یا سوائپ کریں۔";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "کوئی ایپ خارج نہیں ہے۔ کسی ایپ کو ایپس اور کیش صاف کرنے والا سے باہر رکھنے کے لیے وہاں اسے دبا کر رکھیں اور خارج کریں منتخب کریں۔";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "ایپس کی فہرست نہیں دکھائی گئی: اس iOS ورژن پر hotd0g رسائی کا واحد راستہ ہے اور وہ ان کی فہرست نہیں بنا سکا (%@)۔ ترتیبات → مسائل کا حل → hotd0g لوکل سیٹ اپ استعمال کریں، اور Log دیکھیں۔";

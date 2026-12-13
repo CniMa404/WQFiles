@@ -1308,6 +1308,12 @@
 "Show at the Top" = "Rodyti viršuje";
 "App containers" = "Programų konteineriai";
 "App extension containers" = "Programų plėtinių konteineriai";
+"Excluded Apps" = "Neįtrauktos programos";
+"Exclude" = "Neįtraukti";
+"Include" = "Įtraukti";
+"Hide in Apps and the Cache Cleaner" = "Slėpti Programose ir Talpyklos valyme";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Neįtrauktos programos nerodomos Programose ir Talpyklos valyme, todėl niekada nevalomos. Bakstelėkite programą arba perbraukite per ją, kad vėl ją įtrauktumėte.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Neįtrauktų programų nėra. Norėdami palikti programą už Programų ir Talpyklos valymo ribų, ten palaikykite ją nuspaudę ir pasirinkite Neįtraukti.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Programos nerodomos: šioje iOS versijoje hotd0g yra vienintelis prieigos būdas ir jam nepavyko jų išvardyti (%@). Naudokite Nustatymai → Trikčių šalinimas → hotd0g vietinė sąranka ir žr. žurnalą.";

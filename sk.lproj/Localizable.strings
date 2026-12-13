@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Zobraziť hore";
 "App containers" = "Kontajnery aplikácií";
 "App extension containers" = "Kontajnery rozšírení aplikácií";
+"Excluded Apps" = "Vylúčené aplikácie";
+"Exclude" = "Vylúčiť";
+"Include" = "Zahrnúť";
+"Hide in Apps and the Cache Cleaner" = "Skryť v Aplikáciách a Čistení vyrovnávacej pamäte";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Vylúčené aplikácie sa nezobrazujú v Aplikáciách ani v Čistení vyrovnávacej pamäte, takže sa nikdy nečistia. Klepnutím na aplikáciu alebo potiahnutím po nej ju znova zahrniete.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Žiadne vylúčené aplikácie. Ak chcete aplikáciu vynechať z Aplikácií a Čistenia vyrovnávacej pamäte, podržte na nej prst a zvoľte Vylúčiť.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Aplikácie sa nezobrazujú: v tejto verzii iOS je hotd0g jedinou cestou prístupu a nepodarilo sa mu ich načítať (%@). Použite Nastavenia → Riešenie problémov → Lokálne nastavenie hotd0g a pozrite si Protokol.";

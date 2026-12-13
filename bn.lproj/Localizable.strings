@@ -1312,6 +1312,12 @@
 "Show at the Top" = "উপরে দেখান";
 "App containers" = "অ্যাপের কন্টেইনার";
 "App extension containers" = "অ্যাপ এক্সটেনশনের কন্টেইনার";
+"Excluded Apps" = "বাদ দেওয়া অ্যাপ";
+"Exclude" = "বাদ দিন";
+"Include" = "অন্তর্ভুক্ত করুন";
+"Hide in Apps and the Cache Cleaner" = "অ্যাপ ও ক্যাশ ক্লিনারে লুকান";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "বাদ দেওয়া অ্যাপ অ্যাপ বা ক্যাশ ক্লিনারে দেখা যায় না, তাই সেগুলো কখনো পরিষ্কার হয় না। কোনো অ্যাপ আবার অন্তর্ভুক্ত করতে সেটিতে ট্যাপ বা সোয়াইপ করুন।";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "কোনো অ্যাপ বাদ দেওয়া নেই। কোনো অ্যাপকে অ্যাপ ও ক্যাশ ক্লিনার থেকে বাদ দিতে সেখানে সেটি চেপে ধরে রাখুন এবং বাদ দিন বেছে নিন।";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "অ্যাপগুলো তালিকাভুক্ত হয়নি: এই iOS সংস্করণে hotd0g-ই একমাত্র অ্যাক্সেস পথ এবং এটি সেগুলোর তালিকা করতে পারেনি (%@)। সেটিংস → সমস্যা সমাধান → hotd0g লোকাল সেটআপ ব্যবহার করুন, এবং লগ দেখুন।";

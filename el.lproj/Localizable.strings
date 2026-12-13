@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Εμφάνιση στην κορυφή";
 "App containers" = "Περιέκτες εφαρμογών";
 "App extension containers" = "Περιέκτες επεκτάσεων εφαρμογών";
+"Excluded Apps" = "Εξαιρεμένες εφαρμογές";
+"Exclude" = "Εξαίρεση";
+"Include" = "Συμπερίληψη";
+"Hide in Apps and the Cache Cleaner" = "Απόκρυψη στις Εφαρμογές και στην Εκκαθάριση cache";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Οι εξαιρεμένες εφαρμογές δεν εμφανίζονται στις Εφαρμογές ούτε στην Εκκαθάριση cache, οπότε δεν καθαρίζονται ποτέ. Αγγίξτε μια εφαρμογή ή σαρώστε την για να τη συμπεριλάβετε ξανά.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Δεν υπάρχουν εξαιρεμένες εφαρμογές. Για να αφήσετε μια εφαρμογή εκτός Εφαρμογών και Εκκαθάρισης cache, αγγίξτε την παρατεταμένα εκεί και επιλέξτε Εξαίρεση.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Οι εφαρμογές δεν εμφανίζονται: σε αυτήν την έκδοση iOS το hotd0g είναι η μόνη οδός πρόσβασης και δεν μπόρεσε να τις παραθέσει (%@). Χρησιμοποιήστε Ρυθμίσεις → Αντιμετώπιση προβλημάτων → Τοπική ρύθμιση hotd0g και δείτε το Αρχείο καταγραφής.";

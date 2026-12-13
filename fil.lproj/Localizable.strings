@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Ipakita sa Itaas";
 "App containers" = "Mga container ng app";
 "App extension containers" = "Mga container ng extension ng app";
+"Excluded Apps" = "Mga Hindi Isinamang App";
+"Exclude" = "Huwag Isama";
+"Include" = "Isama";
+"Hide in Apps and the Cache Cleaner" = "Itago sa Mga App at Tagalinis ng Cache";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Hindi lumalabas sa Mga App o sa Tagalinis ng Cache ang mga hindi isinamang app, kaya hindi sila nalilinis kailanman. I-tap ang isang app o i-swipe ito para isama itong muli.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Walang hindi isinamang app. Para hindi isama ang isang app sa Mga App at Tagalinis ng Cache, pindutin nang matagal ito roon at piliin ang Huwag Isama.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Hindi nakalista ang mga app: sa bersyong ito ng iOS, hotd0g lang ang paraan ng access at hindi nito mailista ang mga ito (%@). Gamitin ang Mga Setting → Pag-troubleshoot → Lokal na Setup ng hotd0g, at tingnan ang Log.";

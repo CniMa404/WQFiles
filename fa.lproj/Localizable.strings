@@ -1312,6 +1312,12 @@
 "Show at the Top" = "نمایش در بالا";
 "App containers" = "محفظه‌های برنامه‌ها";
 "App extension containers" = "محفظه‌های افزونه‌های برنامه‌ها";
+"Excluded Apps" = "برنامه‌های مستثنا";
+"Exclude" = "مستثنا کردن";
+"Include" = "گنجاندن";
+"Hide in Apps and the Cache Cleaner" = "پنهان کردن در برنامه‌ها و پاک‌سازی حافظه نهان";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "برنامه‌های مستثنا در برنامه‌ها و پاک‌سازی حافظه نهان نمایش داده نمی‌شوند، بنابراین هرگز پاک نمی‌شوند. برای گنجاندن دوباره، روی برنامه ضربه بزنید یا آن را بکشید.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "هیچ برنامه‌ای مستثنا نشده است. برای کنار گذاشتن یک برنامه از برنامه‌ها و پاک‌سازی حافظه نهان، آن را در همان‌جا لمس کرده و نگه دارید و «مستثنا کردن» را انتخاب کنید.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "برنامه‌ها فهرست نشده‌اند: در این نسخهٔ iOS، hotd0g تنها مسیر دسترسی است و نتوانست آن‌ها را فهرست کند (%@). از تنظیمات → عیب‌یابی → راه‌اندازی محلی hotd0g استفاده کنید و گزارش را ببینید.";

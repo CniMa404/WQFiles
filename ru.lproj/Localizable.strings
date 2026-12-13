@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Показывать вверху";
 "App containers" = "Контейнеры приложений";
 "App extension containers" = "Контейнеры расширений приложений";
+"Excluded Apps" = "Исключённые приложения";
+"Exclude" = "Исключить";
+"Include" = "Включить";
+"Hide in Apps and the Cache Cleaner" = "Скрыть в Приложениях и Очистке кэша";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Исключённые приложения не показываются в Приложениях и в Очистке кэша, поэтому никогда не очищаются. Коснитесь приложения или смахните его, чтобы снова включить.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Нет исключённых приложений. Чтобы убрать приложение из Приложений и Очистки кэша, коснитесь его там и удерживайте, затем выберите «Исключить».";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Приложения не отображаются: в этой версии iOS hotd0g — единственный способ доступа, и ему не удалось получить их список (%@). Воспользуйтесь Настройки → Устранение неполадок → Локальная настройка hotd0g и см. журнал.";

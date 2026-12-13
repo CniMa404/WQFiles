@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Hiển thị ở trên cùng";
 "App containers" = "Vùng chứa ứng dụng";
 "App extension containers" = "Vùng chứa tiện ích mở rộng của ứng dụng";
+"Excluded Apps" = "Ứng dụng bị loại trừ";
+"Exclude" = "Loại trừ";
+"Include" = "Bao gồm";
+"Hide in Apps and the Cache Cleaner" = "Ẩn trong Ứng dụng và Dọn dẹp Bộ đệm";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Ứng dụng bị loại trừ không xuất hiện trong Ứng dụng hay Dọn dẹp Bộ đệm, nên không bao giờ bị dọn dẹp. Chạm vào một ứng dụng hoặc vuốt trên nó để bao gồm lại.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Không có ứng dụng bị loại trừ. Để loại một ứng dụng khỏi Ứng dụng và Dọn dẹp Bộ đệm, hãy chạm và giữ ứng dụng đó rồi chọn Loại trừ.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Không liệt kê được ứng dụng: trên phiên bản iOS này, hotd0g là cách truy cập duy nhất và nó không thể liệt kê chúng (%@). Hãy dùng Cài đặt → Khắc phục Sự cố → Thiết lập cục bộ hotd0g và xem Nhật ký.";

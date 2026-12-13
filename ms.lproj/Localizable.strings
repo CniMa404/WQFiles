@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Tunjukkan di Atas";
 "App containers" = "Bekas aplikasi";
 "App extension containers" = "Bekas sambungan aplikasi";
+"Excluded Apps" = "Aplikasi Dikecualikan";
+"Exclude" = "Kecualikan";
+"Include" = "Sertakan";
+"Hide in Apps and the Cache Cleaner" = "Sembunyikan dalam Aplikasi dan Pembersih Cache";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Aplikasi yang dikecualikan tidak muncul dalam Aplikasi atau Pembersih Cache, jadi ia tidak pernah dibersihkan. Ketik aplikasi atau leret padanya untuk menyertakannya semula.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Tiada aplikasi dikecualikan. Untuk mengecualikan aplikasi daripada Aplikasi dan Pembersih Cache, sentuh dan tahan aplikasi itu di sana dan pilih Kecualikan.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Aplikasi tidak disenaraikan: pada versi iOS ini hotd0g ialah satu-satunya laluan akses dan ia tidak dapat menyenaraikannya (%@). Gunakan Tetapan → Penyelesaian Masalah → Persediaan Setempat hotd0g, dan lihat Log.";

@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Afișează sus";
 "App containers" = "Containerele aplicațiilor";
 "App extension containers" = "Containerele extensiilor de aplicații";
+"Excluded Apps" = "Aplicații excluse";
+"Exclude" = "Exclude";
+"Include" = "Include";
+"Hide in Apps and the Cache Cleaner" = "Ascunde în Aplicații și în Curățare cache";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Aplicațiile excluse nu apar în Aplicații sau în Curățare cache, deci nu sunt curățate niciodată. Atinge o aplicație sau glisează pe ea pentru a o include din nou.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nicio aplicație exclusă. Ca să lași o aplicație în afara Aplicațiilor și a Curățării cache, ține apăsat pe ea acolo și alege Exclude.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Aplicațiile nu sunt listate: pe această versiune de iOS, hotd0g este singura cale de acces și nu le-a putut lista (%@). Folosește Configurări → Depanare → Configurare locală hotd0g și consultă Jurnalul.";

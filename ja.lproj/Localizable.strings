@@ -1308,6 +1308,12 @@
 "Show at the Top" = "一番上に表示";
 "App containers" = "アプリのコンテナ";
 "App extension containers" = "アプリ機能拡張のコンテナ";
+"Excluded Apps" = "除外したアプリ";
+"Exclude" = "除外";
+"Include" = "含める";
+"Hide in Apps and the Cache Cleaner" = "アプリとキャッシュクリーナーで非表示";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "除外したアプリはアプリとキャッシュクリーナーに表示されないため、クリーンされることはありません。アプリをタップするかスワイプすると、再び含めます。";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "除外したアプリはありません。アプリとキャッシュクリーナーからアプリを外すには、そこでアプリを長押しして「除外」を選びます。";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "アプリが一覧表示されません: この iOS バージョンでは hotd0g が唯一のアクセス経路ですが、一覧を取得できませんでした（%@）。設定 → トラブルシューティング → hotd0g ローカルセットアップ を使い、ログを参照してください。";

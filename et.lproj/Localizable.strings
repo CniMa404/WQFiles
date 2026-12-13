@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Kuva üleval";
 "App containers" = "Rakenduste konteinerid";
 "App extension containers" = "Rakenduselaiendite konteinerid";
+"Excluded Apps" = "Välistatud rakendused";
+"Exclude" = "Välista";
+"Include" = "Kaasa";
+"Hide in Apps and the Cache Cleaner" = "Peida Rakendustes ja Vahemälu puhastajas";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Välistatud rakendusi ei näidata Rakendustes ega Vahemälu puhastajas, seega neid ei puhastata kunagi. Rakenduse uuesti kaasamiseks puuduta seda või libista sellel.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Välistatud rakendusi pole. Rakenduse jätmiseks Rakendustest ja Vahemälu puhastajast välja hoia sellel sõrme ja vali Välista.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Rakendusi ei kuvata: selles iOS-i versioonis on hotd0g ainus juurdepääsutee ja see ei suutnud neid loetleda (%@). Kasutage valikut Seaded → Tõrkeotsing → hotd0g kohalik seadistus ja vaadake logi.";

@@ -1312,6 +1312,12 @@
 "Show at the Top" = "மேலே காட்டு";
 "App containers" = "செயலிக் கொள்கலன்கள்";
 "App extension containers" = "செயலி நீட்டிப்புகளின் கொள்கலன்கள்";
+"Excluded Apps" = "விலக்கப்பட்ட செயலிகள்";
+"Exclude" = "விலக்கு";
+"Include" = "சேர்";
+"Hide in Apps and the Cache Cleaner" = "செயலிகள் மற்றும் கேச் துப்புரவாளரில் மறை";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "விலக்கப்பட்ட செயலிகள் செயலிகள் அல்லது கேச் துப்புரவாளரில் தோன்றாது, எனவே அவை ஒருபோதும் சுத்தம் செய்யப்படாது. மீண்டும் சேர்க்க ஒரு செயலியைத் தட்டவும் அல்லது அதன் மீது ஸ்வைப் செய்யவும்.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "விலக்கப்பட்ட செயலிகள் இல்லை. ஒரு செயலியை செயலிகள் மற்றும் கேச் துப்புரவாளரிலிருந்து விலக்க, அங்கே அதைத் தொட்டுப் பிடித்து விலக்கு என்பதைத் தேர்வுசெய்யவும்.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "செயலிகள் பட்டியலிடப்படவில்லை: இந்த iOS பதிப்பில் hotd0g மட்டுமே அணுகல் வழி, அதனால் அவற்றைப் பட்டியலிட முடியவில்லை (%@). அமைப்புகள் → சிக்கல் தீர்த்தல் → hotd0g உள்ளூர் அமைவு என்பதைப் பயன்படுத்தி, பதிவைப் பார்க்கவும்.";

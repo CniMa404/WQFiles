@@ -1308,6 +1308,12 @@
 "Show at the Top" = "Mostra in alto";
 "App containers" = "Contenitori delle app";
 "App extension containers" = "Contenitori delle estensioni delle app";
+"Excluded Apps" = "App escluse";
+"Exclude" = "Escludi";
+"Include" = "Includi";
+"Hide in Apps and the Cache Cleaner" = "Nascondi in App e in Pulizia cache";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Le app escluse non compaiono in App né in Pulizia cache, quindi non vengono mai pulite. Tocca un’app o scorri su di essa per includerla di nuovo.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nessuna app esclusa. Per escludere un’app da App e da Pulizia cache, tienila premuta lì e scegli Escludi.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Le app non sono elencate: su questa versione di iOS hotd0g è l'unica via di accesso e non è riuscito a elencarle (%@). Usa Impostazioni → Risoluzione dei problemi → Configurazione locale di hotd0g e vedi Log.";

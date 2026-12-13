@@ -1312,6 +1312,12 @@
 "Show at the Top" = "แสดงไว้ด้านบน";
 "App containers" = "คอนเทนเนอร์ของแอป";
 "App extension containers" = "คอนเทนเนอร์ของส่วนขยายแอป";
+"Excluded Apps" = "แอปที่ยกเว้น";
+"Exclude" = "ยกเว้น";
+"Include" = "รวม";
+"Hide in Apps and the Cache Cleaner" = "ซ่อนในแอปและตัวล้างแคช";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "แอปที่ยกเว้นจะไม่แสดงในแอปหรือตัวล้างแคช จึงไม่ถูกล้างเลย แตะแอปหรือปัดบนแอปเพื่อรวมกลับมาอีกครั้ง";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "ไม่มีแอปที่ยกเว้น หากต้องการไม่ให้แอปอยู่ในแอปและตัวล้างแคช ให้แตะค้างที่แอปนั้นแล้วเลือก ยกเว้น";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "ไม่แสดงรายการแอป: บน iOS เวอร์ชันนี้ hotd0g เป็นช่องทางเข้าถึงเดียว และแสดงรายการแอปไม่ได้ (%@) ใช้ การตั้งค่า → การแก้ไขปัญหา → ตั้งค่า hotd0g ในเครื่อง และดูบันทึก";

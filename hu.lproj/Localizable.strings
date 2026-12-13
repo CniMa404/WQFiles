@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Megjelenítés felül";
 "App containers" = "Alkalmazástárolók";
 "App extension containers" = "Alkalmazásbővítmények tárolói";
+"Excluded Apps" = "Kizárt alkalmazások";
+"Exclude" = "Kizárás";
+"Include" = "Bevonás";
+"Hide in Apps and the Cache Cleaner" = "Elrejtés az Alkalmazásokban és a Gyorsítótár-tisztítóban";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "A kizárt alkalmazások nem jelennek meg az Alkalmazásokban és a Gyorsítótár-tisztítóban, így soha nem lesznek tisztítva. Koppints egy alkalmazásra, vagy húzd el rajta az ujjad, hogy újra bevond.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nincsenek kizárt alkalmazások. Ha egy alkalmazást ki szeretnél hagyni az Alkalmazásokból és a Gyorsítótár-tisztítóból, tartsd rajta az ujjad, és válaszd a Kizárás lehetőséget.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Az alkalmazások nem jelennek meg: ebben az iOS-verzióban a hotd0g az egyetlen hozzáférési út, és nem tudta listázni őket (%@). Használja a Beállítások → Hibaelhárítás → hotd0g helyi beállítása menüpontot, és nézze meg a Naplót.";

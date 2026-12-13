@@ -14,6 +14,7 @@
 #import "WQAccess.h"
 #import "WQLaunchServices.h"
 #import "WQHealth.h"
+#import "WQAccessSafety.h"
 #import "WQHotdog.h"
 #import "WQCore.h"
 #import "WQAppsSupport.h"
@@ -1687,6 +1688,7 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
     _scanTask = [WQScanTask taskNamed:@"apps"];
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(scanTaskChanged:) name:WQScanTaskChangedNotification object:_scanTask];
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(storeIconsChanged:) name:WQStoreIconsChangedNotification object:nil];
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(excludedAppsChanged) name:WQExcludedAppsChangedNotification object:nil];
     // A resized iPad window moves the tab bar between top and bottom, and
     // with it the place for the "Last scanned" line.
     if (@available(iOS 17.0, *)) {
@@ -1976,6 +1978,12 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
     });
 }
 
+- (void)excludedAppsChanged
+{
+    [self rebuildVisibleApps];
+    [self.tableView reloadData];
+}
+
 - (NSArray<WQAppItem *> *)visibleApps
 {
     return _visibleApps ?: @[];
@@ -1983,7 +1991,9 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
 
 - (void)rebuildVisibleApps
 {
-    NSArray<WQAppItem *> *shown = _apps ?: @[];
+    NSArray<WQAppItem *> *shown = [_apps ?: @[] filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(WQAppItem *a, NSDictionary *__unused b) {
+        return !wq_app_excluded(a.bundleID);   // Settings → Excluded Apps
+    }]];
     NSInteger filter = [NSUserDefaults.standardUserDefaults integerForKey:kWQAppsFilterPref];
     if (filter > 0) {
         shown = [shown filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(WQAppItem *a, NSDictionary *__unused b) {
@@ -2109,6 +2119,22 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
                                                          animated:YES];
             }]];
         }
+        if (app.bundleID.length) {
+            UIAction *exclude = [UIAction actionWithTitle:WQLocalizedNullable(@"Exclude") image:[UIImage systemImageNamed:@"eye.slash"] identifier:nil
+                                                  handler:^(UIAction *__unused a) { wq_set_app_excluded(app.bundleID, app.name, YES); }];
+            exclude.subtitle = WQLocalized(@"Hide in Apps and the Cache Cleaner");
+            [actions addObject:exclude];
+        }
+        if (app.container.length) {
+            // The app's data folder as a favorite, without opening it first.
+            NSString *favoritePath = WQCanonicalVarPath(app.container);
+            BOOL saved = wq_is_favorite(favoritePath);
+            [actions addObject:[UIAction actionWithTitle:WQLocalized(saved ? @"Remove from Favorites" : @"Add to Favorites")
+                                                   image:[UIImage systemImageNamed:saved ? @"star.slash" : @"star"] identifier:nil
+                                                 handler:^(UIAction *__unused a) {
+                wq_set_favorite(favoritePath, app.name ?: app.bundleID, NO, !saved);
+            }]];
+        }
         if (app.bundleID.length && !app.isGroup) {
             [actions addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"Choose Icon…") image:[UIImage systemImageNamed:@"photo.badge.plus"] identifier:nil
                                                   handler:^(UIAction *__unused a) {
@@ -2172,7 +2198,7 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
     if (_status) return _status;
     unsigned long long total = 0;
     for (WQAppItem *a in _apps) total += a.bytes;
-    if (_query.length || [NSUserDefaults.standardUserDefaults integerForKey:kWQAppsFilterPref] > 0)
+    if (_query.length || [NSUserDefaults.standardUserDefaults integerForKey:kWQAppsFilterPref] > 0 || self.visibleApps.count < _apps.count)
         return WQLocalizedFormat(@"%lu of %lu apps", (unsigned long)self.visibleApps.count, (unsigned long)_apps.count);
     return WQLocalizedFormat(@"%lu apps · %@ of app data", (unsigned long)_apps.count, wq_size_text(total));
 }

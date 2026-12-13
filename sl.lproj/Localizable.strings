@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Prikaži na vrhu";
 "App containers" = "Vsebniki aplikacij";
 "App extension containers" = "Vsebniki razširitev aplikacij";
+"Excluded Apps" = "Izključene aplikacije";
+"Exclude" = "Izključi";
+"Include" = "Vključi";
+"Hide in Apps and the Cache Cleaner" = "Skrij v Aplikacijah in Čistilcu predpomnilnika";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Izključene aplikacije se ne prikažejo v Aplikacijah ali Čistilcu predpomnilnika, zato se nikoli ne očistijo. Tapnite aplikacijo ali podrsajte po njej, da jo znova vključite.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Ni izključenih aplikacij. Če želite aplikacijo izpustiti iz Aplikacij in Čistilca predpomnilnika, jo tam pridržite in izberite Izključi.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Aplikacije niso prikazane: v tej različici iOS je hotd0g edina pot dostopa in jih ni mogel izpisati (%@). Uporabite Nastavitve → Odpravljanje težav → Lokalna nastavitev hotd0g in si oglejte dnevnik.";

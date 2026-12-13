@@ -1312,6 +1312,12 @@
 "Show at the Top" = "Näytä ylimpänä";
 "App containers" = "Appien säiliöt";
 "App extension containers" = "Appilaajennusten säiliöt";
+"Excluded Apps" = "Poissuljetut sovellukset";
+"Exclude" = "Sulje pois";
+"Include" = "Ota mukaan";
+"Hide in Apps and the Cache Cleaner" = "Piilota Sovelluksista ja Välimuistin puhdistuksesta";
+"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Poissuljetut sovellukset eivät näy Sovelluksissa eivätkä Välimuistin puhdistuksessa, joten niitä ei koskaan puhdisteta. Ota sovellus taas mukaan napauttamalla tai pyyhkäisemällä sitä.";
+"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Ei poissuljettuja sovelluksia. Jos haluat jättää sovelluksen pois Sovelluksista ja Välimuistin puhdistuksesta, paina sitä pitkään ja valitse Sulje pois.";
 
 /* hotd0g */
 "Apps aren't listed: on this iOS version hotd0g is the only access route and it couldn't list them (%@). Use Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "Appeja ei näytetä: tässä iOS-versiossa hotd0g on ainoa käyttöreitti, eikä se pystynyt listaamaan niitä (%@). Käytä kohtaa Asetukset → Vianmääritys → hotd0g-paikallismääritys ja katso loki.";
