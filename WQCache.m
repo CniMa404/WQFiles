@@ -1308,6 +1308,10 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     // Not during a scan or clean: the browser would show a tree that changes underneath it.
     if (indexPath.section == 0 || _scanning || _cleaning) return nil;
     WQCacheItem *item = self.visibleItems[(NSUInteger)indexPath.row];
+    // Rows restored from a damaged journal can lack targets; the menu indexes
+    // them without the validation that cleaning does, so refuse it here.
+    if (item.targets.count == 0) return nil;
+    if (!item.customRelative && !item.crashLogs && item.targets.count != 2) return nil;
     __weak typeof(self) weakSelf = self;
     return [UIContextMenuConfiguration configurationWithIdentifier:nil previewProvider:nil
                                                     actionProvider:^UIMenu *(NSArray<UIMenuElement *> *__unused suggested) {
