@@ -737,9 +737,12 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
 {
     for (WQCacheItem *it in _items) {
         if (!it.wasExcluded || it.crashLogs || wq_app_excluded(it.bundleID)) continue;
-        // Included again: selected as a fresh scan would select it.
+        // Included again: selected as a fresh scan would select it, which
+        // keeps a row the user unchecked by hand unchecked (the same rule as
+        // in scanTaskChanged).
         it.wasExcluded = NO;
-        it.selected = !it.limited && (!it.customRelative || it.customAutoSelect);
+        it.selected = !it.limited && (!it.customRelative || it.customAutoSelect) &&
+            ![_handDeselected containsObject:WQCacheSelectionKey(it)];
     }
     [self rebuildVisibleItems];
     [self.tableView reloadData];

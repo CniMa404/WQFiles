@@ -192,6 +192,8 @@ require(cache, "if (item.crashLogs)", "crash-log context menu branch")
 cache_menu = cache.split("contextMenuConfigurationForRowAtIndexPath", 1)[1].split("UIContextMenuConfiguration configurationWithIdentifier", 1)[0]
 require(cache_menu, "item.targets.count == 0", "cache menu refuses a row without targets")
 require(cache_menu, "item.targets.count != 2", "cache menu refuses an app row with incomplete targets")
+cache_excluded = cache.split("- (void)excludedAppsChanged", 1)[1].split("- (void)rebuildVisibleItems", 1)[0]
+require(cache_excluded, "_handDeselected containsObject:WQCacheSelectionKey(it)", "re-included app keeps a manual deselection")
 require(cache, "NSUInteger appCount = 0;", "cache header excludes crash logs from app count")
 require(cache, "self.refreshControl = [UIRefreshControl new];", "cache refresh control")
 require(cache, "WQScanTaskChangedNotification", "cache reconnects to application-owned scan state")
