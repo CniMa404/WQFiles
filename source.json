@@ -26,7 +26,7 @@
           "date": "2026-12-13",
           "size": 3890990,
           "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.70/WQFiles.ipa",
-          "localizedDescription": "hotd0g no longer wears out the Siri Shortcuts service, a TrollStore build (WQFiles-trollstore.tipa) for iOS 16 and 17, app names on iOS 16.4, 17.3, 17.7 and 18, the Spectrum theme and Home layouts, Favorites and Exclude by long press, and hints that name the real cause when hotd0g is cut off.",
+          "localizedDescription": "hotd0g no longer wears out the Siri Shortcuts service, a build for TrollStore and TrollStore Lite (WQFiles-trollstore.tipa), app names on iOS 16.4, 17.3, 17.7 and 18, the Spectrum theme and Home layouts, Favorites and Exclude by long press, and hints that name the real cause when hotd0g is cut off.",
           "minOSVersion": "15.0"
         },
         {

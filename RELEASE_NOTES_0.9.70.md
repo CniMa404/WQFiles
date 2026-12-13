@@ -1,9 +1,9 @@
 > **Requires:** iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.
-> **hotd0g needs:** no special entitlement, but on iOS 16 and 17 the signature must have an application-identifier: with TrollStore, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).
+> **hotd0g needs:** no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install **WQFiles-trollstore.tipa**, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See [Signing: hotd0g](https://github.com/kolbicz/WQFiles#signing-hotd0g-ios-161718).
 
 # Worse Query Files 0.9.70
 
-hotd0g no longer wears out the Siri Shortcuts service, a TrollStore build for iOS 16 and 17, app names on more iOS versions, a new theme and Home layouts, and hints that name the real cause when the service cuts WQ Files off.
+hotd0g no longer wears out the Siri Shortcuts service, a build for TrollStore and TrollStore Lite, app names on more iOS versions, a new theme and Home layouts, and hints that name the real cause when the service cuts WQ Files off.
 
 > **Coming from 0.9.63 or older on iOS 15 to 18:** if folders stopped opening after a while (the startup check said the Siri Shortcuts service isn't answering), restart the device once after updating. The old build left the service stuck; this one doesn't.
 
@@ -13,7 +13,7 @@ hotd0g no longer wears out the Siri Shortcuts service, a TrollStore build for iO
 - **Favorites by long press:** long press a folder, container or app to add it to Favorites or remove it; long press a favorite to remove it.
 - **Exclude apps:** long press an app in Apps or a row in the Cache Cleaner to leave it out of both. Settings → Excluded Apps lists them to bring back. Excluded rows are never selected for cleaning.
 - **Delete Crash Logs on their own:** in the Cache Cleaner, a ⋯ button next to Select deletes only the Crash Logs (after showing their size) or opens them in the file browser.
-- **TrollStore build:** each release has **WQFiles-trollstore.tipa** alongside WQFiles.ipa. It has an application-identifier, which hotd0g needs on iOS 16 and 17. TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none, so it can be signed anywhere.
+- **TrollStore build:** each release has **WQFiles-trollstore.tipa** alongside WQFiles.ipa, for TrollStore and TrollStore Lite on any iOS version they run on (tested on iOS 16.4.1, 16.5, iPadOS 17.7.11 and iOS 18.0.1). It has an application-identifier, which hotd0g needs at least on iOS 16 and 17. TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none, so it can be signed anywhere.
 - **The Log names the build:** the Log, the Settings footer and the version line show the commit next to the build number, for example "0.9.70 (136, 1a2b3c4)".
 
 ## Changed
