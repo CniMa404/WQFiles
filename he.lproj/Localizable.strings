@@ -1373,8 +1373,8 @@
 "Cannot remove the completed restore journal" = "לא ניתן להסיר את יומן השחזור שהושלם";
 "Cannot remove the restore recovery journal" = "לא ניתן להסיר את יומן השחזור של השחזור";
 "cleanup failed" = "הניקוי נכשל";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "זורם";
+"Minimal" = "מינימלי";
 "WQ Files requires iOS 15 or later." = "WQ Files דורש iOS 15 ואילך.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "אין נשא FileProvider; בחר תיקייה תחת On My iPhone ב-hotd0g Local Setup";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "אין נשא FileProvider, ומסלול הסימנייה הפשוט נדחה בגרסת iOS זו; בחר תיקייה תחת On My iPhone ב-hotd0g Local Setup";

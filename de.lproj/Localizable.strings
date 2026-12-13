@@ -1369,8 +1369,8 @@
 "Cannot remove the completed restore journal" = "Das abgeschlossene Wiederherstellungsjournal kann nicht entfernt werden";
 "Cannot remove the restore recovery journal" = "Das Wiederherstellungsjournal kann nicht entfernt werden";
 "cleanup failed" = "Bereinigung fehlgeschlagen";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "Fließend";
+"Minimal" = "Minimalistisch";
 "WQ Files requires iOS 15 or later." = "WQ Files erfordert iOS 15 oder neuer.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "kein FileProvider-Träger; wähle in der hotd0g-Lokaleinrichtung einen Ordner unter On My iPhone";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "kein FileProvider-Träger, und der einfache Lesezeichen-Weg wird auf dieser iOS-Version abgelehnt; wähle in der hotd0g-Lokaleinrichtung einen Ordner unter On My iPhone";

@@ -1373,8 +1373,8 @@
 "Cannot remove the completed restore journal" = "Kan ikke fjerne den afsluttede gendannelsesjournal";
 "Cannot remove the restore recovery journal" = "Kan ikke fjerne gendannelsesjournalen";
 "cleanup failed" = "oprydning mislykkedes";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "Flydende";
+"Minimal" = "Minimalistisk";
 "WQ Files requires iOS 15 or later." = "WQ Files kræver iOS 15 eller nyere.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ingen FileProvider-bærer; vælg en mappe under On My iPhone i hotd0g Lokal opsætning";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ingen FileProvider-bærer, og den almindelige bogmærkevej afvises på denne iOS-version; vælg en mappe under On My iPhone i hotd0g Lokal opsætning";

@@ -1373,8 +1373,8 @@
 "Cannot remove the completed restore journal" = "पूर्ण हुए रिस्टोर जर्नल को नहीं हटा सकते";
 "Cannot remove the restore recovery journal" = "रिस्टोर रिकवरी जर्नल को नहीं हटा सकते";
 "cleanup failed" = "सफ़ाई विफल";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "प्रवाह";
+"Minimal" = "न्यूनतम";
 "WQ Files requires iOS 15 or later." = "WQ Files के लिए iOS 15 या बाद का संस्करण आवश्यक है।";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "कोई FileProvider कैरियर नहीं; hotd0g Local Setup में On My iPhone के अंतर्गत फ़ोल्डर चुनें";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "कोई FileProvider कैरियर नहीं, और इस iOS संस्करण पर सादा बुकमार्क मार्ग अस्वीकार किया जाता है; hotd0g Local Setup में On My iPhone के अंतर्गत फ़ोल्डर चुनें";

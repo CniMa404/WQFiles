@@ -1374,7 +1374,7 @@
 "Cannot remove the restore recovery journal" = "Nemožno odstrániť denník obnovy pri obnovovaní";
 "cleanup failed" = "čistenie zlyhalo";
 "Flow" = "Tok";
-"Minimal" = "Minimal";
+"Minimal" = "Minimálny";
 "WQ Files requires iOS 15 or later." = "WQ Files vyžaduje iOS 15 alebo novší.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "žiadny nosič FileProvider; vyberte priečinok v On My iPhone v hotd0g Local Setup";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "žiadny nosič FileProvider a bežná cesta cez záložky je v tejto verzii iOS odmietnutá; vyberte priečinok v On My iPhone v hotd0g Local Setup";

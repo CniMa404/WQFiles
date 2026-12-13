@@ -1374,7 +1374,7 @@
 "Cannot remove the restore recovery journal" = "Hindi matanggal ang journal ng pag-restore";
 "cleanup failed" = "nabigo ang paglilinis";
 "Flow" = "Daloy";
-"Minimal" = "Minimal";
+"Minimal" = "Minimalista";
 "WQ Files requires iOS 15 or later." = "Kailangan ng WQ Files ang iOS 15 o mas bago.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "walang FileProvider carrier; pumili ng folder sa ilalim ng On My iPhone sa hotd0g Local Setup";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "walang FileProvider carrier, at tinatanggihan ang karaniwang ruta ng bookmark sa bersyong ito ng iOS; pumili ng folder sa ilalim ng On My iPhone sa hotd0g Local Setup";

@@ -1374,7 +1374,7 @@
 "Cannot remove the restore recovery journal" = "Nije moguće ukloniti dnevnik oporavka vraćanja";
 "cleanup failed" = "čišćenje nije uspjelo";
 "Flow" = "Tok";
-"Minimal" = "Minimal";
+"Minimal" = "Minimalan";
 "WQ Files requires iOS 15 or later." = "WQ Files zahtijeva iOS 15 ili noviji.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "nema nositelja FileProvider; odaberite mapu u On My iPhone u hotd0g Local Setup";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "nema nositelja FileProvider, a uobičajeni put preko oznaka odbijen je u ovoj verziji iOS-a; odaberite mapu u On My iPhone u hotd0g Local Setup";

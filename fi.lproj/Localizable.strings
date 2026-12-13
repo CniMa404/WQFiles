@@ -1373,8 +1373,8 @@
 "Cannot remove the completed restore journal" = "Valmistunutta palautuksen päiväkirjaa ei voi poistaa";
 "Cannot remove the restore recovery journal" = "Palautuksen palautumispäiväkirjaa ei voi poistaa";
 "cleanup failed" = "siivous epäonnistui";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "Virtaus";
+"Minimal" = "Minimaalinen";
 "WQ Files requires iOS 15 or later." = "WQ Files vaatii iOS 15:n tai uudemman.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ei FileProvider-kantajaa; valitse kansio kohdasta On My iPhone hotd0gin paikallisessa asennuksessa";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ei FileProvider-kantajaa, ja tavallinen kirjanmerkkipolku hylätään tässä iOS-versiossa; valitse kansio kohdasta On My iPhone hotd0gin paikallisessa asennuksessa";

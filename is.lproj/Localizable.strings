@@ -1373,8 +1373,8 @@
 "Cannot remove the completed restore journal" = "Ekki er hægt að fjarlægja loknu endurheimtudagbókina";
 "Cannot remove the restore recovery journal" = "Ekki er hægt að fjarlægja endurheimtudagbókina";
 "cleanup failed" = "hreinsun mistókst";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "Flæði";
+"Minimal" = "Minimalískt";
 "WQ Files requires iOS 15 or later." = "WQ Files krefst iOS 15 eða nýrra.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "enginn FileProvider-beri; veldu möppu undir On My iPhone í staðbundinni uppsetningu hotd0g";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "enginn FileProvider-beri, og venjulega bókamerkisleiðin er hafnað í þessari iOS-útgáfu; veldu möppu undir On My iPhone í staðbundinni uppsetningu hotd0g";

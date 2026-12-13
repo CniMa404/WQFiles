@@ -1373,8 +1373,8 @@
 "Cannot remove the completed restore journal" = "نمی‌توان ژورنال بازیابی تکمیل‌شده را حذف کرد";
 "Cannot remove the restore recovery journal" = "نمی‌توان ژورنال بازیابیِ بازیابی را حذف کرد";
 "cleanup failed" = "پاک‌سازی ناموفق بود";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "روان";
+"Minimal" = "حداقلی";
 "WQ Files requires iOS 15 or later." = "WQ Files به iOS 15 یا بالاتر نیاز دارد.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "بدون حامل FileProvider؛ در hotd0g Local Setup پوشه‌ای زیر On My iPhone انتخاب کنید";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "بدون حامل FileProvider، و مسیر ساده نشانک در این نسخه iOS رد می‌شود؛ در hotd0g Local Setup پوشه‌ای زیر On My iPhone انتخاب کنید";

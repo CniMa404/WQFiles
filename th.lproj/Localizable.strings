@@ -1374,7 +1374,7 @@
 "Cannot remove the restore recovery journal" = "ไม่สามารถลบบันทึกการกู้คืนสำหรับการกู้คืนได้";
 "cleanup failed" = "การล้างข้อมูลล้มเหลว";
 "Flow" = "โฟลว์";
-"Minimal" = "Minimal";
+"Minimal" = "มินิมอล";
 "WQ Files requires iOS 15 or later." = "WQ Files ต้องใช้ iOS 15 ขึ้นไป";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ไม่มี FileProvider carrier; เลือกโฟลเดอร์ภายใต้ On My iPhone ในการตั้งค่าโลคอลของ hotd0g";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ไม่มี FileProvider carrier และเส้นทาง bookmark แบบธรรมดาถูกปฏิเสธใน iOS เวอร์ชันนี้; เลือกโฟลเดอร์ภายใต้ On My iPhone ในการตั้งค่าโลคอลของ hotd0g";

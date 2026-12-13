@@ -1374,7 +1374,7 @@
 "Cannot remove the restore recovery journal" = "Nie można usunąć dziennika odzyskiwania przywracania";
 "cleanup failed" = "czyszczenie nie powiodło się";
 "Flow" = "Przepływ";
-"Minimal" = "Minimal";
+"Minimal" = "Minimalny";
 "WQ Files requires iOS 15 or later." = "WQ Files wymaga iOS 15 lub nowszego.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "brak nośnika FileProvider; wybierz folder w On My iPhone w hotd0g Local Setup";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "brak nośnika FileProvider, a zwykła metoda zakładek jest odrzucana w tej wersji iOS; wybierz folder w On My iPhone w hotd0g Local Setup";

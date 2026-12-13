@@ -1369,8 +1369,8 @@
 "Cannot remove the completed restore journal" = "完了した復元ジャーナルを削除できません";
 "Cannot remove the restore recovery journal" = "復元リカバリジャーナルを削除できません";
 "cleanup failed" = "クリーンアップに失敗しました";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "フロー";
+"Minimal" = "ミニマル";
 "WQ Files requires iOS 15 or later." = "WQ Files には iOS 15 以降が必要です。";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider キャリアがありません。hotd0g のローカル設定で On My iPhone 内のフォルダを選択してください";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider キャリアがなく、この iOS バージョンでは通常のブックマーク経路が拒否されます。hotd0g のローカル設定で On My iPhone 内のフォルダを選択してください";

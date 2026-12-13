@@ -1373,8 +1373,8 @@
 "Cannot remove the completed restore journal" = "நிறைவடைந்த மீட்டெடுப்பு ஜர்னலை அகற்ற முடியவில்லை";
 "Cannot remove the restore recovery journal" = "மீட்டெடுப்பு மீட்பு ஜர்னலை அகற்ற முடியவில்லை";
 "cleanup failed" = "சுத்தம் செய்தல் தோல்வியடைந்தது";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "பாய்வு";
+"Minimal" = "குறைந்தபட்ச";
 "WQ Files requires iOS 15 or later." = "WQ Files-க்கு iOS 15 அல்லது அதற்குப் பிந்தையது தேவை.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider கேரியர் இல்லை; hotd0g Local Setup-இல் On My iPhone-இன் கீழ் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider கேரியர் இல்லை, மேலும் இந்த iOS பதிப்பில் சாதாரண புக்மார்க் வழி நிராகரிக்கப்படுகிறது; hotd0g Local Setup-இல் On My iPhone-இன் கீழ் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்";

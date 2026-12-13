@@ -1373,8 +1373,8 @@
 "Cannot remove the completed restore journal" = "Kan het voltooide hersteljournaal niet verwijderen";
 "Cannot remove the restore recovery journal" = "Kan het hersteljournaal niet verwijderen";
 "cleanup failed" = "opschonen mislukt";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "Vloeiend";
+"Minimal" = "Minimaal";
 "WQ Files requires iOS 15 or later." = "WQ Files vereist iOS 15 of nieuwer.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "geen FileProvider-drager; kies een map onder On My iPhone in Lokale installatie van hotd0g";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "geen FileProvider-drager, en de gewone bladwijzerroute wordt op deze iOS-versie geweigerd; kies een map onder On My iPhone in Lokale installatie van hotd0g";

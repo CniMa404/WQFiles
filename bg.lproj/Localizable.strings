@@ -1374,7 +1374,7 @@
 "Cannot remove the restore recovery journal" = "Не може да се премахне журналът за възстановяване";
 "cleanup failed" = "почистването е неуспешно";
 "Flow" = "Поток";
-"Minimal" = "Minimal";
+"Minimal" = "Минимален";
 "WQ Files requires iOS 15 or later." = "WQ Files изисква iOS 15 или по-нова версия.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "няма носител FileProvider; изберете папка в On My iPhone в hotd0g Local Setup";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "няма носител FileProvider и обичайният път през отметки се отхвърля в тази версия на iOS; изберете папка в On My iPhone в hotd0g Local Setup";

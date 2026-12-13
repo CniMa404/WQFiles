@@ -1369,8 +1369,8 @@
 "Cannot remove the completed restore journal" = "تعذّر حذف سجل الاستعادة المكتمل";
 "Cannot remove the restore recovery journal" = "تعذّر حذف سجل استرداد الاستعادة";
 "cleanup failed" = "فشل التنظيف";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "انسيابي";
+"Minimal" = "بسيط";
 "WQ Files requires iOS 15 or later." = "يتطلب WQ Files نظام iOS 15 أو أحدث.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "لا يوجد حامل FileProvider؛ اختر مجلدًا ضمن On My iPhone في إعداد hotd0g المحلي";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "لا يوجد حامل FileProvider، ومسار الإشارة المرجعية العادي مرفوض في نسخة iOS هذه؛ اختر مجلدًا ضمن On My iPhone في إعداد hotd0g المحلي";

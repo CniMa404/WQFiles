@@ -1374,7 +1374,7 @@
 "Cannot remove the restore recovery journal" = "Δεν είναι δυνατή η αφαίρεση του ημερολογίου ανάκτησης της επαναφοράς";
 "cleanup failed" = "αποτυχία καθαρισμού";
 "Flow" = "Ροή";
-"Minimal" = "Minimal";
+"Minimal" = "Μινιμαλιστικό";
 "WQ Files requires iOS 15 or later." = "Το WQ Files απαιτεί iOS 15 ή νεότερο.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "δεν υπάρχει φορέας FileProvider· επιλέξτε φάκελο στην On My iPhone στην Τοπική ρύθμιση του hotd0g";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "δεν υπάρχει φορέας FileProvider και η απλή διαδρομή σελιδοδείκτη απορρίπτεται σε αυτή τη έκδοση iOS· επιλέξτε φάκελο στην On My iPhone στην Τοπική ρύθμιση του hotd0g";

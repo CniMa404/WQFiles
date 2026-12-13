@@ -1373,8 +1373,8 @@
 "Cannot remove the completed restore journal" = "완료된 복원 저널을 제거할 수 없음";
 "Cannot remove the restore recovery journal" = "복원 복구 저널을 제거할 수 없음";
 "cleanup failed" = "정리 실패";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "플로우";
+"Minimal" = "미니멀";
 "WQ Files requires iOS 15 or later." = "WQ Files에는 iOS 15 이상이 필요합니다.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider 캐리어가 없음. hotd0g 로컬 설정에서 On My iPhone 아래 폴더를 선택하세요";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider 캐리어가 없고 이 iOS 버전에서는 일반 북마크 경로가 거부됨. hotd0g 로컬 설정에서 On My iPhone 아래 폴더를 선택하세요";

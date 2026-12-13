@@ -1374,7 +1374,7 @@
 "Cannot remove the restore recovery journal" = "Geri yükleme günlüğü kaldırılamıyor";
 "cleanup failed" = "temizlik başarısız oldu";
 "Flow" = "Akış";
-"Minimal" = "Minimal";
+"Minimal" = "Minimalist";
 "WQ Files requires iOS 15 or later." = "WQ Files, iOS 15 veya üzerini gerektirir.";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider taşıyıcısı yok; On My iPhone altında hotd0g yerel kurulumunda bir klasör seçin";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider taşıyıcısı yok ve bu iOS sürümünde düz yer imi yolu reddediliyor; On My iPhone altında hotd0g yerel kurulumunda bir klasör seçin";

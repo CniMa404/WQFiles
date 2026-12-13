@@ -1373,8 +1373,8 @@
 "Cannot remove the completed restore journal" = "无法移除已完成的恢复日志";
 "Cannot remove the restore recovery journal" = "无法移除恢复恢复日志";
 "cleanup failed" = "清理失败";
-"Flow" = "Flow";
-"Minimal" = "Minimal";
+"Flow" = "流式";
+"Minimal" = "极简";
 "WQ Files requires iOS 15 or later." = "WQ Files 需要 iOS 15 或更高版本。";
 "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "没有 FileProvider 载体；请在 hotd0g 本地设置中的 On My iPhone 下选择一个文件夹";
 "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "没有 FileProvider 载体，并且在此 iOS 版本上普通书签途径被拒绝；请在 hotd0g 本地设置中的 On My iPhone 下选择一个文件夹";
