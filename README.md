@@ -69,7 +69,7 @@ Tested by the maintainer on:
 | iPad Pro 10.5" (iPad7,3) | iPadOS 17.7.11 | hotd0g (TrollStore Lite) |
 | iPhone 15 Pro Max (iPhone16,2) | 17.3.1 | hotd0g |
 | iPhone 11 Pro (iPhone12,3) | 16.4.1 | hotd0g |
-| iPad Air 2 (iPad5,3) | iPadOS 15.8.8 | hotd0g |
+| iPad Air 2 (iPad5,3) | iPadOS 15.8.8 | hotd0g (signed, and TrollStore) |
 
 hotd0g was tested with a free certificate, and with TrollStore Lite using
 WQFiles-trollstore.tipa (WQFiles.ipa has no application-identifier, which
