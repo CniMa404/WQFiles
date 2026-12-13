@@ -472,6 +472,8 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     NSUInteger _loadEpoch;            // bumps when the shown rows are thrown away
     BOOL _loading, _done, _budgetReached;
     NSUInteger _resultCost;
+    NSUInteger _restoreRows;          // after a reload: read this many rows again, then
+    CGPoint _restoreOffset;           // scroll back to where the list was
     NSString *_error;
     NSMutableArray<NSString *> *_exportDirs;
     BOOL _exporting;
@@ -506,6 +508,12 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
 
 - (void)reloadAllRows
 {
+    // Back from editing row 500: read as many rows as were shown and keep the
+    // place, instead of starting again at the top.
+    if (!_restoreRows) {
+        _restoreRows = _rows.count;
+        _restoreOffset = self.tableView.contentOffset;
+    }
     _generation = _snapshot.generation;
     _loadEpoch++;
     [_rows removeAllObjects];
@@ -553,7 +561,8 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     _loading = YES;
     NSUInteger offset = _rows.count;
     NSUInteger previousCost = _resultCost;
-    NSUInteger page = _limit ? _limit : kWQSQLitePage;
+    NSUInteger page = _limit ? _limit
+        : _restoreRows > offset ? MIN(MAX(_restoreRows - offset, kWQSQLitePage), (NSUInteger)2000) : kWQSQLitePage;
     WQSQLiteSnapshot *snapshot = _snapshot;
     NSString *table = _table, *knownAlias = _alias;
     BOOL aliasResolved = _aliasResolved;
@@ -645,7 +654,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
             if (!self->_aliasResolved) self->_deletesAreLocal = local;
             self->_alias = alias;
             self->_aliasResolved = YES;
-            if (error) { self->_error = error; self->_done = YES; [self.tableView reloadData]; return; }
+            if (error) { self->_error = error; self->_done = YES; self->_restoreRows = 0; [self.tableView reloadData]; return; }
             self->_resultCost = resultCost;
             self->_budgetReached = budgetReached;
             if (!self->_columns) self->_columns = columns;
@@ -654,6 +663,15 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
             [self->_rowids addObjectsFromArray:rowids];
             if (rows.count < page || self->_limit) self->_done = YES;
             [self.tableView reloadData];
+            if (self->_restoreRows) {
+                if (self->_rows.count < self->_restoreRows && !self->_done) { [self loadMore]; return; }
+                self->_restoreRows = 0;
+                UITableView *tv = self.tableView;
+                [tv layoutIfNeeded];
+                CGFloat top = -tv.adjustedContentInset.top;
+                CGFloat bottom = MAX(top, tv.contentSize.height + tv.adjustedContentInset.bottom - tv.bounds.size.height);
+                tv.contentOffset = CGPointMake(self->_restoreOffset.x, MIN(MAX(self->_restoreOffset.y, top), bottom));
+            }
         });
     });
 }
@@ -667,7 +685,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
 {
     if (_error || !_columns) return nil;
     NSString *more = _done ? @"" : @"+";
-    if (_budgetReached || (_limit && _rows.count >= _limit)) more = WQLocalizedFormat(@" (first %lu)", (unsigned long)_limit);
+    if (_budgetReached || (_limit && _rows.count >= _limit)) more = WQLocalizedFormat(@" (first %lu)", (unsigned long)_rows.count);
     return WQLocalizedFormat(@"%lu%@ rows · %lu columns", (unsigned long)_rows.count, more, (unsigned long)_columns.count);
 }
 
