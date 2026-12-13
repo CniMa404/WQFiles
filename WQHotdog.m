@@ -995,10 +995,15 @@ static NSString *wq_hd_identity_check(void)
         return WQLocalizedFormat(@"The Siri Shortcuts service, which hotd0g goes through, only answers installed apps. Signulous signed WQ Files as \"%@\" but installed it as \"%@\". Sign it again in Signulous with Match provisioning identifier turned on (iOS installs it as a new app, so export your backups first).", seen, installed);
     if (installed.length && ![seen isEqualToString:installed])
         return WQLocalizedFormat(@"The Siri Shortcuts service, which hotd0g goes through, only answers installed apps. It identifies WQ Files by its signature as \"%@\", but WQ Files is installed as \"%@\". Sign WQ Files again so that the application-identifier matches the bundle ID (some signers change one but not the other).", seen, installed);
-    // iOS 17 and later fall back to the signing identifier; iOS 16 needs the
-    // entitlement, which TrollStore installs of older IPAs don't have.
-    if (!appID.length && NSProcessInfo.processInfo.operatingSystemVersion.majorVersion < 17)
-        return WQLocalized(@"On iOS 16 and earlier, the Siri Shortcuts service, which hotd0g goes through, only answers apps whose signature has an application-identifier, and this install has none (TrollStore keeps the IPA's own entitlements, and older WQ Files IPAs had none). Install the latest WQ Files IPA with TrollStore again; your data stays.");
+    // iOS 16 and 17 need the entitlement (iPadOS 17.7.11 cut off an install
+    // without one and answered the .tipa); iOS 27.0.1 falls back to the
+    // signing identifier; 18 and 26 are untested, and TrollStore Lite runs
+    // there too. This only runs once the service has cut WQ Files off, and
+    // then an install without the entitlement is best fixed with the .tipa
+    // on any version (TrollStore keeps the IPA's entitlements, and the
+    // release IPA has none: entitlements.plist stays portable).
+    if (!appID.length)
+        return WQLocalized(@"The Siri Shortcuts service, which hotd0g goes through, cut WQ Files off, and this install's signature has no application-identifier, which the service needs at least on iOS 16 and 17 (TrollStore keeps the IPA's own entitlements, and WQFiles.ipa has none). Install WQFiles-trollstore.tipa from the release with TrollStore; your data stays.");
     if (record == 0)
         return WQLocalizedFormat(@"The Siri Shortcuts service, which hotd0g goes through, only answers apps iOS has registered, and iOS has no record of WQ Files (%@) yet. Restart the device; on a jailbroken device, uicache registers it too.", seen);
     return nil;
