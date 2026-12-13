@@ -552,7 +552,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     NSString *_status;   // scan / clean progress, nil when idle
     NSString *_listNote; // what the navigation prompt would say, where the tab bar covers it
     NSString *_result;   // last clean result
-    BOOL _scanning, _cleaning, _scanLimited, _cleanRequiresRescan;
+    BOOL _scanning, _cleaning, _cleanRequiresRescan;
     // A refresh asked for while cleaning runs once the cleaning has ended:
     // a scan must not replace the list (or the Stop button) under it.
     BOOL _refreshAfterClean, _rescanAfterClean;
@@ -901,7 +901,6 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     _scanning = YES;
     _scanProgress = 0;
     _scanBytes = 0;
-    _scanLimited = NO;
     _cleanRequiresRescan = NO;
     _result = nil;
     [self updateButtons];
@@ -1491,7 +1490,6 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
             dispatch_async(dispatch_get_main_queue(), ^{
                 self->_cleaning = NO;
                 self->_cleanCancellation = nil;
-                self->_scanLimited = YES;
                 self->_cleanRequiresRescan = YES;
                 self->_status = nil;
                 BOOL rescanned = [self rescanAfterClean:NO];
@@ -1545,7 +1543,6 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
                 return;
             }
             if (validationFailure) {
-                self->_scanLimited = YES;
                 self->_cleanRequiresRescan = YES;
                 self->_status = nil;
                 BOOL rescanned = [self rescanAfterClean:NO];

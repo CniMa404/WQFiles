@@ -187,6 +187,7 @@ forbid(text_save, "wq_file_version(", "post-write pathname version adoption")
 require(header, "void wq_share_cancel(UIViewController *host);", "share cancellation API")
 cache = (ROOT / "WQCache.m").read_text()
 require(cache, "_cleanRequiresRescan", "clean requires rescan after a validation failure")
+forbid(cache, "_scanLimited", "unused cache scan-limited state")
 require(cache, "item.selected = !item.limited", "limited cache rows are not selected")
 require(cache, "if (item.crashLogs)", "crash-log context menu branch")
 cache_menu = cache.split("contextMenuConfigurationForRowAtIndexPath", 1)[1].split("UIContextMenuConfiguration configurationWithIdentifier", 1)[0]
