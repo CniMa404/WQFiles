@@ -1260,17 +1260,27 @@ static BOOL wq_hd_resolve_bookmark(NSData *bm, NSString **outPath, NSData **outS
         [proxy resolveBookmarkData:wq_hd_outgoing_bookmark(bm, NO) completion:^(FPSandboxingURLWrapper *wrapper, NSData *__unused reply, NSError *error) {
             id w = (id)wrapper;
             if (w) {
+                // Types are checked: the reply comes from another process.
+                // The token and the path first, each optional key on its own:
+                // iOS 15's wrapper has no promiseScope or original document,
+                // and reading them in one statement threw away the token too
+                // (every folder refused on iPadOS 15.8.8).
                 @try {
-                    // Types are checked: the reply comes from another process.
-                    id s = [w valueForKey:@"scope"], u = [w valueForKey:@"url"], p = [w valueForKey:@"promiseScope"];
-                    id o = [[w valueForKey:@"originalDocumentURLWrapper"] valueForKey:@"scope"];
-                    if ([s isKindOfClass:NSData.class]) scope = s;
+                    id t = [w valueForKey:@"scope"];
+                    if ([t isKindOfClass:NSData.class]) scope = t;
+                    id u = [w valueForKey:@"url"];
                     if ([u isKindOfClass:NSURL.class]) path = [u path];
-                    if ([p isKindOfClass:NSData.class]) promiseScope = p;
-                    if ([o isKindOfClass:NSData.class]) originalScope = o;
                 } @catch (NSException *ex) {
                     kvcError = ex.reason;
                 }
+                @try {
+                    id p = [w valueForKey:@"promiseScope"];
+                    if ([p isKindOfClass:NSData.class]) promiseScope = p;
+                } @catch (NSException *__unused ex) {}
+                @try {
+                    id o = [[w valueForKey:@"originalDocumentURLWrapper"] valueForKey:@"scope"];
+                    if ([o isKindOfClass:NSData.class]) originalScope = o;
+                } @catch (NSException *__unused ex) {}
             }
             if (error) resolveError = error;
             dispatch_semaphore_signal(sem);
