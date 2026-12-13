@@ -227,6 +227,8 @@ excluded_setter = ui.split("void wq_set_app_excluded(", 1)[1].split("\n}\n", 1)[
 require(excluded_setter, "gExcludedIDs = nil;", "exclude cache cleared where the list is written")
 if excluded_setter.index("gExcludedIDs = nil;") > excluded_setter.index("postNotificationName:WQExcludedAppsChangedNotification"):
     raise AssertionError("exclude cache must be cleared before WQExcludedAppsChangedNotification is posted")
+if excluded_setter.index("wq_excluded_apps()") < excluded_setter.index("@synchronized (WQExcludedAppsChangedNotification)"):
+    raise AssertionError("the excluded-apps read-modify-write must be inside the lock")
 forbid(ui, "usingBlock:^(NSNotification *__unused n) { generation++; }", "exclude cache cleared by a notification observer")
 
 print("browser UI regression checks: PASS")
