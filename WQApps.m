@@ -1629,7 +1629,11 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
         (_scanTask.status.length ? WQLocalized(_scanTask.status) : WQLocalized(@"Scan queued; previous results kept"))) :
         (_scanTask.status.length ? WQLocalized(_scanTask.status) : ([result[@"note"] isKindOfClass:NSString.class] ? result[@"note"] : nil));
     NSString *prompt = nil;
-    if (_scanTask.finishedAt) {
+    // While a scan runs, the date of the last one reads like this scan's:
+    // the status row shows the scan instead. Paused, the old results (and
+    // their date) are what the list shows, so the line comes back.
+    BOOL activelyScanning = _scanning && !_scanTask.paused;
+    if (_scanTask.finishedAt && !activelyScanning) {
         NSString *date = [NSDateFormatter localizedStringFromDate:_scanTask.finishedAt dateStyle:NSDateFormatterShortStyle timeStyle:NSDateFormatterShortStyle];
         prompt = WQLocalizedFormat(@"Last scanned %@ · Pull to refresh", date);
     }
@@ -1638,7 +1642,7 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
     // The iPad's tab bar sits where the prompt is drawn: the list shows it then.
     BOOL covered = wq_tab_bar_covers_prompt(self);
     if (covered) self.navigationItem.prompt = nil;
-    else if (prompt) self.navigationItem.prompt = prompt;
+    else if (prompt || activelyScanning) self.navigationItem.prompt = prompt;
     _listNote = covered ? prompt : nil;
     if (!_scanning) [self.refreshControl endRefreshing];
     [self.tableView reloadData];
