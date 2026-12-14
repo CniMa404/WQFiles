@@ -4725,7 +4725,11 @@ static void wq_trace_navigation_bar(UINavigationController *nav, NSString *when)
     if (ownBack) {
         vc.navigationItem.leftBarButtonItems = @[left.firstObject, home];
     } else {
-        vc.navigationItem.leftItemsSupplementBackButton = YES;
+        // On the Home tab's first folder Back leads to the start screen too:
+        // Home alone. Swiping back still works (gestureRecognizerShouldBegin).
+        BOOL backIsHome = depth == 1 && !self.wq_isOtherTab;
+        vc.navigationItem.hidesBackButton = backIsHome;
+        vc.navigationItem.leftItemsSupplementBackButton = !backIsHome;
         vc.navigationItem.leftBarButtonItem = home;
     }
 }
