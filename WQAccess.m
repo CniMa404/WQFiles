@@ -1762,7 +1762,8 @@ NSString *wq_permission_hint(NSString *path, BOOL forWriting)
 
 NSString *wq_write_refusal(NSString *path)
 {
-    if (wq_permission_hint(path, YES)) return wq_permission_hint(path, YES);
+    NSString *permissionHint = wq_permission_hint(path, YES);
+    if (permissionHint) return permissionHint;
     if (wq_is_backup_storage_path(path)) return nil;   // the editors refuse those themselves
     int parent = wq_open_directory_flags(path.stringByDeletingLastPathComponent, O_SEARCH);
     if (parent < 0) return nil;   // unreadable too: the viewer says why
