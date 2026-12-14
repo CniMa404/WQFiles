@@ -6495,8 +6495,9 @@ static NSArray<NSArray<NSString *> *> *wq_go_to_path_locations(void)
     NSMutableArray<NSArray<NSString *> *> *locations = [NSMutableArray new];
     [locations addObject:@[@"", @"/private/var/mobile/Containers", @"shippingbox"]];
     [locations addObject:@[@"", @"/private/var/mobile/Media", @"photo.on.rectangle"]];
-    // Library is refused up to iOS 18 (see the note on Home).
-    if (NSProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 19)
+    // Library is refused up to iOS 18 (see the note on Home); after 18
+    // comes iOS 26.
+    if (NSProcessInfo.processInfo.operatingSystemVersion.majorVersion > 18)
         [locations addObject:@[@"", @"/private/var/mobile/Library", @"building.columns"]];
     return locations;
 }
@@ -6802,7 +6803,9 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:picker];
     nav.modalPresentationStyle = UIModalPresentationPageSheet;
     UISheetPresentationController *sheet = nav.sheetPresentationController;
-    sheet.detents = @[UISheetPresentationControllerDetent.mediumDetent, UISheetPresentationControllerDetent.largeDetent];
+    // Full height from the start: the keyboard comes up right away and would
+    // push a medium sheet up to full height a moment later.
+    sheet.detents = @[UISheetPresentationControllerDetent.largeDetent];
     sheet.prefersGrabberVisible = YES;
     [host presentViewController:nav animated:YES completion:nil];
 }

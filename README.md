@@ -103,7 +103,7 @@ there, and WQ Files shows a notice instead of scanning.
 - **Go to Path** for any absolute path. The paths you opened there are listed
   under it (up to 20, newest first): tap one to open it again, tap its × or
   swipe it away to remove it. Below them are the escape's root folders:
-  `/private/var/mobile/Containers`, `Media`, and `Library` (iOS 19 and later).
+  `/private/var/mobile/Containers`, `Media`, and `Library` (iOS 26 and later).
 - **Home**: the house button next to Back returns to the start screen in one
   tap, on every folder level and from the Apps, Clean and Backups tabs.
 
