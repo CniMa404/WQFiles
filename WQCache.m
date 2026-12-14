@@ -1226,11 +1226,15 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
 {
     if (section == 0 || !_items.count) return nil;
     NSUInteger shown = self.visibleItems.count;
-    NSUInteger appCount = 0;
-    for (WQCacheItem *item in _items) if (!item.crashLogs) appCount++;
+    if (_query.length) return WQLocalizedFormat(@"%lu of %lu", (unsigned long)shown, (unsigned long)_items.count);
+    NSUInteger appCount = 0, customCount = 0;
+    for (WQCacheItem *item in _items) {
+        if (item.customRelative) customCount++;
+        else if (!item.crashLogs) appCount++;
+    }
+    if (customCount) return WQLocalizedFormat(@"%lu items", (unsigned long)_items.count);
     if (!appCount) return WQLocalized(@"Crash Logs");
-    return _query.length ? WQLocalizedFormat(@"%lu of %lu", (unsigned long)shown, (unsigned long)_items.count)
-                         : WQLocalizedFormat(@"%lu apps and extensions", (unsigned long)appCount);
+    return WQLocalizedFormat(@"%lu apps and extensions", (unsigned long)appCount);
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
