@@ -264,6 +264,11 @@ void wq_enumerate_invalidate(void);
 // NO on iOS 26: there worse_query can't reach System Data, the system groups
 // or the App Groups parent folder (only the individual containers).
 BOOL wq_system_areas_reachable(void);
+// Whether to offer System Data and System Groups: worse_query reaches them
+// (wq_system_areas_reachable) and can run, which needs an App Group. Without
+// one only hotd0g is used, which never reaches /private/var/containers (#103).
+// Reads the entitlement only, so it is cheap on the main thread.
+BOOL wq_system_areas_offered(void);
 NSArray<NSString *> *_Nullable wq_enumerate(NSString *dir, int64_t maxInode,
                                             WQScanCancellation *_Nullable cancellation,
                                             void (^_Nullable progress)(int64_t done, int64_t total, NSUInteger found));

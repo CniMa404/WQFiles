@@ -1081,8 +1081,9 @@ static void wq_save_recents(NSArray<NSDictionary *> *list)
 // are listed directly (no file-id scan).
 static NSString *wq_unreachable_areas_note(void)
 {
-    if (wq_system_areas_reachable()) return nil;
-    if (!wq_worse_query_supported_os())
+    if (wq_system_areas_offered()) return nil;
+    // No App Group: hotd0g alone, whatever the iOS version.
+    if (!wq_worse_query_supported_os() || wq_system_areas_reachable())
         return WQLocalized(@"With hotd0g, WQ Files reaches app, extension, daemon and App Group data and Media under /var/mobile. On iOS 18 and earlier, Library (/var/mobile/Library) is refused. System Data, System Groups and other folders under /var/containers can't be reached.");
     return WQLocalized(@"On iOS 26, System Data and System Groups can't be reached (worse_query covers them on iOS 27 only), and Internal Daemons need a scan of every file id: the first one can take most of an hour on a well-used device, later ones only check new files.");
 }
@@ -6504,7 +6505,7 @@ static NSArray<NSArray<NSString *> *> *wq_container_locations(void)
     // startup check); System Data on iOS 27.
     if (wq_app_bundles_reachable())
         [locations addObject:@[@"App Bundles", @"/private/var/containers/Bundle/Application", @"app.badge"]];
-    if (wq_system_areas_reachable())
+    if (wq_system_areas_offered())
         [locations addObject:@[@"System Data", @"/private/var/containers/Data/System", @"cpu"]];
     return locations;
 }
@@ -7673,7 +7674,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     BOOL cards = _homeLayout != WQHomeLayoutDefault;
     _systemGlass.hidden = cards;
     _systemCards.hidden = !cards;
-    if (cards && wq_system_areas_reachable()) {
+    if (cards && wq_system_areas_offered()) {
         // The same cards as Containers, so the layout reads as one list.
         hasRows = YES;
         NSArray<NSArray *> *items = @[
@@ -7699,7 +7700,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
         } else {
             for (WQPrismCardView *card in made) [_systemCards addArrangedSubview:card];
         }
-    } else if (wq_system_areas_reachable()) {
+    } else if (wq_system_areas_offered()) {
         hasRows = YES;
         [_systemRows addArrangedSubview:[self systemRowWithTitle:WQLocalizedNullable(@"System Data")
                                                          subtitle:@"/containers/Data/System"
@@ -8925,7 +8926,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     // System Groups is the extra last row, on iOS 27 only.
     if (section == 3) return wq_worse_query_supported_os() ? 3 : 2;   // Access Route, hotd0g Local Setup, Reset Access Cache (worse_query only)
     if (section == 2) return 12;   // row 7: Sharing Password, row 8: Show Folder Sizes, row 9: App Store Icons, rows 10 and 11: Shortcuts read and change
-    return section == 0 ? (NSInteger)_locations.count + (wq_system_areas_reachable() ? 1 : 0) : 11;   // row 10: Release Notes
+    return section == 0 ? (NSInteger)_locations.count + (wq_system_areas_offered() ? 1 : 0) : 11;   // row 10: Release Notes
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section

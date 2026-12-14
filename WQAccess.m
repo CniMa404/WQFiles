@@ -393,6 +393,29 @@ BOOL wq_system_areas_reachable(void)
     return NSProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 27 && wq_worse_query_supported_os();
 }
 
+static BOOL wq_app_group_entitled(void)
+{
+    static BOOL entitled;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        SecTaskRef task = SecTaskCreateFromSelf(kCFAllocatorDefault);
+        if (!task) return;
+        CFTypeRef value = SecTaskCopyValueForEntitlement(task, CFSTR("com.apple.security.application-groups"), NULL);
+        if (value) {
+            id groups = (__bridge id)value;
+            entitled = [groups isKindOfClass:NSArray.class] && [groups count] > 0;
+            CFRelease(value);
+        }
+        CFRelease(task);
+    });
+    return entitled;
+}
+
+BOOL wq_system_areas_offered(void)
+{
+    return wq_system_areas_reachable() && wq_app_group_entitled();
+}
+
 // What Library looks like when the Caches swap can't be undone, for the Log:
 // the swap marker, the preserved folder and what Caches is now.
 static NSString *wq_cache_state(int library)
