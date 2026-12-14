@@ -1737,6 +1737,26 @@ NSString *wq_permission_hint(NSString *path, BOOL forWriting)
             owner, st.st_mode & 07777, forWriting ? WQLocalized(@"change") : WQLocalized(@"read"), (int)me, forWriting ? WQLocalized(@"change") : WQLocalized(@"open"));
 }
 
+NSString *wq_write_refusal(NSString *path)
+{
+    if (wq_permission_hint(path, YES)) return wq_permission_hint(path, YES);
+    if (wq_is_backup_storage_path(path)) return nil;   // the editors refuse those themselves
+    int parent = wq_open_directory_flags(path.stringByDeletingLastPathComponent, O_SEARCH);
+    if (parent < 0) return nil;   // unreadable too: the viewer says why
+    const char *name = path.lastPathComponent.fileSystemRepresentation;
+    // O_RDWR without O_TRUNC, as wq_write_checked opens it: nothing is changed.
+    int fd = WQOpenRegularAt(parent, name, O_RDWR, 0);
+    if (fd < 0 && wq_is_denied(errno) && wq_grant(path)) fd = WQOpenRegularAt(parent, name, O_RDWR, 0);
+    int err = errno;
+    close(parent);
+    if (fd >= 0) { close(fd); return nil; }
+    // Refused, or a read-only volume; anything else (gone, not a regular
+    // file) is for the viewer to report.
+    if (!wq_is_denied(err) && err != EROFS) return nil;
+    wq_log(@"open: %@ opens read-only: writing is refused (%@)", path, wq_errno(err));
+    return wq_errno(err);
+}
+
 NSData *wq_read_range(NSString *path, unsigned long long offset, NSUInteger length, NSString **errorText)
 {
     int fd = wq_open(path, O_RDONLY, 0);

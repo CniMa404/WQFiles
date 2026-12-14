@@ -107,6 +107,12 @@ BOOL wq_copy_to_local(NSString *path, NSString *dest, NSString *_Nullable *_Null
 // When Unix permissions (not the sandbox) keep this app out of `path`: an
 // explanation for the user; nil if the owner and mode allow it.
 NSString *_Nullable wq_permission_hint(NSString *path, BOOL forWriting);
+// Whether a save could open the file for writing, tried the way a save does
+// (in place, through its folder, asking for access when refused) without
+// changing anything. nil when it can; otherwise why not (for the Log, not
+// localized; the owner-only case returns wq_permission_hint). Blocks: call it off
+// the main thread.
+NSString *_Nullable wq_write_refusal(NSString *path);
 
 // Whether the owner, group and mode of `st` let this app (uid, gid and its
 // supplementary groups) read the item; for folders, read and search. The

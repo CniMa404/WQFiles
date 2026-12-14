@@ -470,8 +470,20 @@ static UIImage *wq_downsampled_image(NSString *path, NSData *head, NSDictionary 
             self.navigationItem.prompt = info.length ? info : nil;
             if (wq_permission_hint(path, YES)) self->_readOnly = YES;   // only the owner may write it
             [self showDisplay:display];
+            [self markReadOnly];
         });
     });
+}
+
+// Says so in the prompt when text that could be edited can't be (opened
+// read-only, or iOS refuses saving it), unless the reason is already there.
+- (void)markReadOnly
+{
+    if (!_readOnly || _kind == WQViewImage) return;
+    NSString *mark = WQLocalized(@"read only");
+    NSString *prompt = self.navigationItem.prompt;
+    if ([prompt containsString:mark]) return;
+    self.navigationItem.prompt = prompt.length ? [prompt stringByAppendingFormat:@" · %@", mark] : mark;
 }
 
 - (void)showDisplay:(WQFileDisplay *)display
@@ -820,17 +832,19 @@ static void wq_open_media(UINavigationController *nav, NSString *path, BOOL (^st
     });
 }
 
-static void wq_open_file(UINavigationController *nav, NSString *path, BOOL readOnly, WQOpenMode mode)
+static void wq_open_file(UINavigationController *nav, NSString *path, BOOL readOnlyAsked, WQOpenMode mode)
 {
     if (!nav || !path.length) return;
+    BOOL readOnly = readOnlyAsked;
     wq_add_recent(path, path.lastPathComponent, NO, readOnly);
     // All calls originate on the main thread. A newer explicit or automatic
     // open invalidates older sniff requests, and leaving the originating screen
     // also prevents a late push.
     NSUInteger request = ++wq_open_generation;
     UIViewController *origin = nav.topViewController;
-    void (^push)(WQOpenMode) = ^(WQOpenMode m) {
+    void (^push)(WQOpenMode, BOOL) = ^(WQOpenMode m, BOOL refused) {
         if (request != wq_open_generation || nav.topViewController != origin) return;
+        BOOL readOnly = readOnlyAsked || refused;
         if (m == WQOpenMedia) {
             wq_open_media(nav, path, ^BOOL { return request == wq_open_generation && nav.topViewController == origin; });
             return;
@@ -873,7 +887,10 @@ static void wq_open_file(UINavigationController *nav, NSString *path, BOOL readO
             NSData *head = wq_permission_hint(path, NO) ? nil : wq_read_range(path, 0, 4096, NULL);
             m = head ? wq_sniff(head) : WQOpenText;   // unreadable: the file viewer shows why
         }
-        dispatch_async(dispatch_get_main_queue(), ^{ push(m); });
+        // A file that can be read but not saved opens read-only, before any
+        // edit is made, instead of failing only at Save (#101).
+        BOOL refused = !readOnly && m != WQOpenMedia && wq_write_refusal(path) != nil;
+        dispatch_async(dispatch_get_main_queue(), ^{ push(m, refused); });
     });
 }
 
