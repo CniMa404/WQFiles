@@ -31,7 +31,8 @@ other apps' bundles, so apps show a placeholder (see App Store Icons below).
 `/private/var/mobile/Containers` and `/private/var/mobile/Media`. Folders
 under `/private/var/mobile/Library` are refused there: `Logs/CrashReporter`
 on every iOS 15 to 18 device tested, and all of Library on iOS 18.7.8
-([#98](https://github.com/kolbicz/WQFiles/issues/98)); iPadOS 27 opens them.
+([#98](https://github.com/kolbicz/WQFiles/issues/98)). iOS 27 opens them,
+except some on iOS 27.2.1 (see the table below).
 The container parents can
 be listed directly after hotd0g grants them, so App Data, Extension Data,
 Internal Daemons and App Groups appear without the hours-long
@@ -166,7 +167,7 @@ hotd0g's two primitives (PhotosFileProvider path traversal and LocalStorage
 | `/private/var/mobile` | yes | the mobile home itself; Documents, tmp and anything else mobile-owned |
 | `/private/var/mobile/Containers` | yes | app data, extension data, internal daemons, app groups |
 | `/private/var/mobile/Media` | yes | DCIM, PhotoData, Books, downloads |
-| `/private/var/mobile/Library` | iOS 27 only (refused on iOS 15 to 18) | Mail, Messages, Safari, Notes, Preferences, caches, Mobile Documents |
+| `/private/var/mobile/Library` | iOS 27 only (refused on iOS 15 to 18); on iOS 27.2.1, Library and `Logs/CrashReporter` open, but `Caches` and `Preferences` are refused ([#101](https://github.com/kolbicz/WQFiles/issues/101)) | Mail, Messages, Safari, Notes, Preferences, caches, Mobile Documents |
 | `/private/var/containers/Bundle/Application` | **no** | app bundles (`Info.plist`, `Assets.car`, icon PNGs) |
 | `/private/var/containers/Data/System` | **no** | System Data |
 | `/private/var/containers/Shared/SystemGroup` | **no** | system groups, including lsd's icon cache |
