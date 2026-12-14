@@ -5978,6 +5978,7 @@ static UIColor *WQCardShade(UIColor *color, CGFloat strength)
 }
 
 // Flow's wave lines, for a w × h card (left to right; mirror for RTL).
+// The caller owns the returned path and releases it after assigning it to a layer.
 static CGPathRef WQFlowWavesPath(CGFloat w, CGFloat h)
 {
     UIBezierPath *lines = [UIBezierPath bezierPath];
@@ -5987,7 +5988,7 @@ static CGPathRef WQFlowWavesPath(CGFloat w, CGFloat h)
                  controlPoint1:CGPointMake(w * (0.79 + 0.008 * i), h * (1.02 - 0.07 * i))
                  controlPoint2:CGPointMake(w * (0.61 + 0.018 * i), h * (-0.49 + 0.07 * i))];
     }
-    return lines.CGPath;
+    return CGPathCreateCopy(lines.CGPath);
 }
 
 // Flow's card background, also used by the hero.
@@ -6125,7 +6126,9 @@ static BOOL gWQTallHome;
     _waves.bounds = self.bounds;
     _waves.position = CGPointMake(w / 2, h / 2);
     _waves.transform = CATransform3DMakeScale(rtl ? -1 : 1, 1, 1);
-    _waves.path = WQFlowWavesPath(w, h);
+    CGPathRef path = WQFlowWavesPath(w, h);
+    _waves.path = path;
+    CGPathRelease(path);
 }
 
 - (void)updateTint
@@ -7213,11 +7216,14 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     _heroTint.frame = bounds;
     _heroTint.startPoint = flow ? CGPointMake(rtl ? 1 : 0, 0.5) : CGPointMake(rtl ? 1 : 0, 0);
     _heroTint.endPoint = flow ? CGPointMake(rtl ? 0 : 1, 0.5) : CGPointMake(rtl ? 0 : 1, 1);
-    if (flow) {
+    if (flow && (!CGSizeEqualToSize(_heroWaves.bounds.size, bounds.size) || !_heroWaves.path ||
+                 (_heroWaves.transform.m11 < 0) != rtl)) {
         _heroWaves.bounds = bounds;
         _heroWaves.position = CGPointMake(CGRectGetMidX(bounds), CGRectGetMidY(bounds));
         _heroWaves.transform = CATransform3DMakeScale(rtl ? -1 : 1, 1, 1);
-        _heroWaves.path = WQFlowWavesPath(CGRectGetWidth(bounds), CGRectGetHeight(bounds));
+        CGPathRef path = WQFlowWavesPath(CGRectGetWidth(bounds), CGRectGetHeight(bounds));
+        _heroWaves.path = path;
+        CGPathRelease(path);
     }
     [CATransaction commit];
 }
