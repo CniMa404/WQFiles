@@ -29,7 +29,9 @@ jobs:
         run: |
           grep -q 'x-wq-quiet' WQWebServer.m
           grep -q '/api/list/' WQWebServer.m
-          grep -q '_requestReloadScheduled' WQWebServer.m
+          grep -q 'WQWebShareRequestBuffer' WQWebServer.m
+          grep -q 'WQWebAuthState' WQWebServer.m
+          grep -q 'WQWebWaitGate' WQWebServer.m
           grep -q 'WQDiagStartSession' WQWebServer.m
           grep -q 'WQKeepAliveStart' WQWebServer.m
           grep -q '/api/diagnostics' WQWebServer.m
