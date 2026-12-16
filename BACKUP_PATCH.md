@@ -21,8 +21,9 @@ Upstream 0.9.72 hang logs were captured during 6-worker probe traffic. H1/H2/H4
 main-thread samples are in the request-history block -> reloadSections path;
 H3 is a neighbouring Core Animation/UILabel render event whose +890 MB
 footprint jump has no allocation-stack attribution. The 0.9.72 backup patch
-coalesced reloads to 1/s; 0.9.73 added the quiet header; 0.9.74 removes the
-reloads and per-request main-queue blocks entirely and reduces the suspected
+already added 1/s reload coalescing and the X-WQ-Quiet header; 0.9.73 added
+diagnostics and the background audio trial. 0.9.74 removes section reloads
+and per-request main-queue blocks entirely and reduces the suspected
 shared-table churn. H3 still needs device Instruments/Allocations validation.
 
 - Request callbacks run on connection queues, buffer the newest eight lines
