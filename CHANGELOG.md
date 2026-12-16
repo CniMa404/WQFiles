@@ -29,6 +29,13 @@ backup-fork changes in addition to those files.
   (https://github.com/CniMa404/WQFiles/actions/runs/49746951382).
   Earlier Run #9 (https://github.com/CniMa404/WQFiles/actions/runs/49736935548)
   built the same code through the temporary overlay before source promotion.
+- Update-link/privacy follow-up: in-app update URLs, website links and docs now point at the fork;
+  source.json declares NSLocalNetworkUsageDescription; WQUI.h guards an iOS 26-only symbol for older SDKs.
+  Run #21 success (https://github.com/CniMa404/WQFiles/actions/runs/49760563234) on the
+  macos-15-intel hosted pool (macos-26/idle queue capacity was unavailable), building commit
+  c3998ef. Release asset replaced with the resulting WQFiles.ipa: 3,991,711 bytes,
+  sha256 88f39c7e70f711760f33876c594d4c49cd6539e56501ee379411cf91778bafb6.
+  The earlier 809d3405... IPA built by Run #9 was superseded.
 
 ## 0.9.72 backup patch — 138 (2026-12-16, internal build; commit f0b1c2b)
 

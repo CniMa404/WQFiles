@@ -24,9 +24,9 @@
           "version": "0.9.73",
           "buildVersion": "139",
           "date": "2026-12-16",
-          "size": 3992550,
+          "size": 3991711,
           "downloadURL": "https://github.com/CniMa404/WQFiles/releases/download/v0.9.73/WQFiles.ipa",
-          "localizedDescription": "Backup-focused fork build: persistent backup diagnostics and /api/health, paginated /api/list/ with X-WQ-Quiet automation header, coalesced request-list UI updates to prevent main-thread stalls, experimental background audio keepalive, translated footer and CI compatibility fixes. Based on WQ Files 0.9.72 by kolbicz.",
+          "localizedDescription": "Backup-focused fork build: persistent backup diagnostics and /api/health, paginated /api/list/ with X-WQ-Quiet automation header, coalesced request-list UI updates, experimental background audio keepalive, fork-pointed in-app update and release links, translated footer and CI compatibility fixes. Built from commit c3998ef (Run #21).",
           "minOSVersion": "15.0"
         },
         {
