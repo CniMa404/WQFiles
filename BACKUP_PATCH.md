@@ -26,6 +26,12 @@ This is a local fork for high-volume, read-only backups over Wi-Fi Sharing.
    Only names are returned (sizes/attributes are not stat'ed).
    On JSON encoding failure the API returns HTTP 500 (HTML error body from
    `respondError:`).
+4. **Test-build CI compatibility** in `WQAccess.m`: when compiled with
+   `WQ_ACCESS_TESTING`, the inode scanner uses at least two workers. The
+   upstream `WQScanInodeCheckpointTests` gap-crash case blocks one worker on
+   an inode and relies on a second worker to finish another range; a hosted
+   runner that reports fewer than four CPUs selected one worker and timed out
+   after 900 s. Production worker selection is unchanged.
 
 ## Example
 
