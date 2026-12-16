@@ -43,7 +43,8 @@ NS_ASSUME_NONNULL_BEGIN
 // Honored only for requests from a page shown while it was on (X-WQ-Replace).
 // Off by default; settable while running. The sharing screen remembers it.
 @property (atomic) BOOL replaceExisting;
-// Called on the main queue for each served request ("GET /browse/…").
+// Called on the main queue for each served request ("GET /browse/…"),
+// except requests carrying X-WQ-Quiet: 1 or successful quiet uploads.
 @property (nonatomic, copy, nullable) void (^requestHandler)(NSString *line);
 @end
 
