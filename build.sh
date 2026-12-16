@@ -10,8 +10,8 @@ cd "$ROOT"
 MINIMUM_IOS_VERSION=15.0
 # iOS 27 runs an app whose binary names an older SDK in compatibility mode: on
 # the iPhone Duo's open screen that is a phone-sized window with black bars
-# (PR #111). Built with an older Xcode (this Mac stays on macOS 26, which has no
-# Xcode 27), the binary is stamped with this SDK after linking; the code is the
+# (PR #111). Built with an older Xcode (this Mac stays on macOS 15, where Xcode
+# 27 doesn't run), the binary is stamped with this SDK after linking; the code is the
 # same, and iOS 15 to 18 don't read the stamp. A real Xcode 27 needs no stamp.
 MINIMUM_SDK_STAMP=27.0
 FINAL_IPA=${WQFILES_FINAL_IPA:-WQFiles.ipa}
