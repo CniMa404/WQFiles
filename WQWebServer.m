@@ -623,6 +623,7 @@ static BOOL WQWebReserveSpace(unsigned long long length, unsigned long long rese
     NSString *_listCachePath;
     NSDictionary *_listCacheSignature;
     NSArray<NSString *> *_listCacheNames;
+    NSObject *_listCacheLock;
 }
 
 // The real path of a shared folder (as F_GETPATH reports it), for checking
@@ -656,6 +657,7 @@ static NSString *WQWebRealPath(NSString *path)
         _listenFD = -1;
         atomic_init(&_stopped, false);
         _publishLock = [NSLock new];
+        _listCacheLock = [NSObject new];
         _clients = [NSMutableSet new];
         NSMutableArray *roots = [NSMutableArray arrayWithObject:WQWebRealPath(_root)];
         for (WQWebEntry *e in _entries.allValues) [roots addObject:WQWebRealPath(e.path)];
@@ -993,30 +995,30 @@ static NSString *WQWebRealPath(NSString *path)
         BOOL cacheable = !(!components.count && _entries);
         if (cacheable) {
             signature = WQWebDirectorySignature(&st);
-            @synchronized (self) {
+            @synchronized (_listCacheLock) {
                 if (_listCachePath && [_listCachePath isEqualToString:path] &&
                     [_listCacheSignature isEqualToDictionary:signature]) ordered = _listCacheNames;
-            }
-        }
-        if (!ordered) {
-            NSString *errorText = nil;
-            NSArray<NSString *> *names = (!components.count && _entries) ? _entries.allKeys : nil;
-            if (!names) names = [self listShared:path expected:&st error:&errorText];
-            if (!names) {
-                [self respondError:fd status:500 message:(errorText ?: WQLocalized(@"Cannot list this folder")) head:isHead];
-                return;
-            }
-            NSMutableArray<NSString *> *visible = [NSMutableArray arrayWithCapacity:names.count];
-            for (NSString *name in names)
-                if (![name.lowercaseString hasPrefix:kWQUploadStagePrefix]) [visible addObject:name];
-            ordered = [visible sortedArrayUsingSelector:@selector(compare:)];
-            if (cacheable) {
-                @synchronized (self) {
+                if (!ordered) {
+                    NSString *errorText = nil;
+                    NSArray<NSString *> *names = [self listShared:path expected:&st error:&errorText];
+                    if (!names) {
+                        [self respondError:fd status:500 message:(errorText ?: WQLocalized(@"Cannot list this folder")) head:isHead];
+                        return;
+                    }
+                    NSMutableArray<NSString *> *visible = [NSMutableArray arrayWithCapacity:names.count];
+                    for (NSString *name in names)
+                        if (![name.lowercaseString hasPrefix:kWQUploadStagePrefix]) [visible addObject:name];
+                    ordered = [visible sortedArrayUsingSelector:@selector(compare:)];
                     _listCachePath = [path copy];
                     _listCacheSignature = signature;
                     _listCacheNames = ordered;
                 }
             }
+        } else {
+            NSMutableArray<NSString *> *visible = [NSMutableArray arrayWithCapacity:_entries.count];
+            for (NSString *name in _entries.allKeys)
+                if (![name.lowercaseString hasPrefix:kWQUploadStagePrefix]) [visible addObject:name];
+            ordered = [visible sortedArrayUsingSelector:@selector(compare:)];
         }
         long long offset = 0, limit = 1000;
         for (NSString *pair in [query componentsSeparatedByString:@"&"]) {
@@ -1256,6 +1258,18 @@ static NSString *WQWebRealPath(NSString *path)
     return NO;
 }
 
+// wq_list materialises every name before the page cap can be applied. Only
+// one directory read runs at a time so concurrent browser/API requests cannot
+// each hold a huge name array at once. (Named arrays are released after a page
+// is built; the /api/list snapshot uses its own lock/cache.)
+static dispatch_semaphore_t WQWebListingGate(void)
+{
+    static dispatch_semaphore_t gate;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ gate = dispatch_semaphore_create(1); });
+    return gate;
+}
+
 // A folder's entries, read only when the folder opened at `path` is inside
 // the shared folder and, when `expected` is given, is the object checked.
 - (nullable NSArray<NSString *> *)listShared:(NSString *)path expected:(const struct stat *)expected error:(NSString **)error
@@ -1272,7 +1286,12 @@ static NSString *WQWebRealPath(NSString *path)
     struct stat opened;
     BOOL ok = fstat(dir, &opened) == 0 && [self isInsideShared:dir] &&
               (!expected || (opened.st_dev == expected->st_dev && opened.st_ino == expected->st_ino));
-    NSArray<NSString *> *names = ok ? wq_list(path, error) : nil;
+    NSArray<NSString *> *names = nil;
+    if (ok) {
+        dispatch_semaphore_wait(WQWebListingGate(), DISPATCH_TIME_FOREVER);
+        names = wq_list(path, error);
+        dispatch_semaphore_signal(WQWebListingGate());
+    }
     int err = errno;
     // The listing went by path: the folder must still be the one opened.
     struct stat after;
@@ -1944,6 +1963,7 @@ static NSString *WQWebTone(WQWebItem *item)
 - (void)appendRequestLine:(NSString *)line generation:(NSUInteger)generation
 {
     if (!line.length) return;
+    if (line.length > 512) line = [[line substringToIndex:512] stringByAppendingString:@"…"];
     BOOL schedule = NO;
     @synchronized (self) {
         if (generation != _requestGeneration) return;
@@ -1985,7 +2005,7 @@ static NSString *WQWebTone(WQWebItem *item)
     while (merged.count > 8) [merged removeLastObject];
     [_requests setArray:merged];
     NSUInteger newRows = MAX(_requests.count, (NSUInteger)1);
-    if (!self.isViewLoaded || !self.view.window || !_server.running) return;
+    if (!self.isViewLoaded || !_server.running) return;
     CFTimeInterval start = CFAbsoluteTimeGetCurrent();
     if (newRows != oldRows) {
         NSMutableArray<NSIndexPath *> *paths = [NSMutableArray array];
@@ -2028,7 +2048,7 @@ static NSString *WQWebTone(WQWebItem *item)
     WQKeepAliveStop();
     _qr = nil;
     UIApplication.sharedApplication.idleTimerDisabled = NO;
-    if (wasRunning && self.isViewLoaded && self.view.window) [self.tableView reloadData];
+    if (wasRunning && self.isViewLoaded) [self.tableView reloadData];
 }
 
 // The footer text follows the switches. Reloaded after the switch has
@@ -2117,6 +2137,19 @@ static CIContext *WQWebQRCodeContext(void)
         : WQLocalized(@"Allow Uploads: the browser can add files to this folder and its subfolders. Nothing is overwritten or deleted: a file whose name is taken is saved as “name 2”.")];
     _footerText = [text copy];
     return _footerText;
+}
+
+// Requests and the simple rows have fixed heights. The old per-request reloads
+// made UIKit re-measure every row (_faultInRealHeightsOfNeededElements); fixed
+// request rows also keep in-place label changes from silently keeping a stale
+// self-sized height. Only the status/QR cell remains self-sizing, and it is
+// rebuilt only on an explicit Start/Stop (not on request traffic).
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    if (indexPath.section == 1) return 44;
+    if (indexPath.section == 2) return 48;
+    if (indexPath.section == 3) return 54;
+    return UITableViewAutomaticDimension;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
