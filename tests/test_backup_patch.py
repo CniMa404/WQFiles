@@ -60,6 +60,7 @@ class BackupPatchStaticTests(unittest.TestCase):
         self.assertIn('WQWebDirectorySignature(&st)', self.source)
         self.assertIn('_listCacheLock', self.source)
         self.assertIn('WQWebListingGate', self.source)
+        self.assertIn('WQWebBrowseGate', self.source)
 
     def test_version_is_bumped_for_backup_build(self):
         with (ROOT / 'Info.plist').open('rb') as plist_file:
