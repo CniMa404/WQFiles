@@ -1,0 +1,48 @@
+name: Build WQFiles backup-patched IPA
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    paths:
+      - 'WQWebServer.m'
+      - 'WQWebSupport.h'
+      - 'BACKUP_PATCH.md'
+      - 'build.sh'
+      - 'tests/run_all_tests.sh'
+      - 'tests/test_backup_patch.py'
+      - '.github/workflows/build-backup-patch.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-path
+          sw_vers
+
+      - name: Build (runs host regression preflight)
+        run: bash ./build.sh
+
+      - name: Verify patched markers in source
+        run: |
+          grep -q 'x-wq-quiet' WQWebServer.m
+          grep -q '/api/list/' WQWebServer.m
+          grep -q '_requestReloadScheduled' WQWebServer.m
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: WQFiles-backup-patched-ipa
+          path: WQFiles.ipa
+          if-no-files-found: error
+          retention-days: 7
