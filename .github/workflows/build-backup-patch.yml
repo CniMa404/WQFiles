@@ -16,6 +16,13 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7
 
+      - name: Apply backup patch overlay
+        run: |
+          unzip -o backup-patch-0.9.73.zip -d .
+          test "$(plutil -extract CFBundleShortVersionString raw -o - Info.plist)" = "0.9.73"
+          grep -q 'WQDiagStartSession' WQWebServer.m
+          grep -q 'WQKeepAliveStart' WQWebServer.m
+
       - name: Show toolchain
         run: |
           xcodebuild -version
@@ -30,6 +37,13 @@ jobs:
           grep -q 'x-wq-quiet' WQWebServer.m
           grep -q '/api/list/' WQWebServer.m
           grep -q '_requestReloadScheduled' WQWebServer.m
+          grep -q 'WQDiagStartSession' WQWebServer.m
+          grep -q 'WQKeepAliveStart' WQWebServer.m
+          grep -q '/api/diagnostics' WQWebServer.m
+          grep -q 'UIBackgroundModes' Info.plist
+          grep -q '/api/health' WQWebServer.m
+          grep -q '0.9.73' Info.plist
+          grep -q 'AVFoundation' build.sh
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v7
