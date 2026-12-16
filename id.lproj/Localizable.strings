@@ -1393,3 +1393,5 @@
 "Back up, restore and clear are available when the scan is done." = "Cadangkan, pulihkan, dan hapus tersedia setelah pemindaian selesai.";
 "Share Names" = "Bagikan Nama";
 "Share Paths" = "Bagikan Path";
+"%@ (%@ on disk)" = "%@ (%@ di disk)";
+"On Disk" = "Di Disk";

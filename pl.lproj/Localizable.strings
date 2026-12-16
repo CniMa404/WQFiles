@@ -1393,3 +1393,5 @@
 "Back up, restore and clear are available when the scan is done." = "Kopia zapasowa, przywracanie i czyszczenie będą dostępne po zakończeniu skanowania.";
 "Share Names" = "Udostępnij nazwy";
 "Share Paths" = "Udostępnij ścieżki";
+"%@ (%@ on disk)" = "%@ (%@ na dysku)";
+"On Disk" = "Na dysku";

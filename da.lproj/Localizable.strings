@@ -1393,3 +1393,5 @@
 "Back up, restore and clear are available when the scan is done." = "Sikkerhedskopiering, gendannelse og rydning er tilgængelige, når scanningen er færdig.";
 "Share Names" = "Del navne";
 "Share Paths" = "Del stier";
+"%@ (%@ on disk)" = "%@ (%@ på disken)";
+"On Disk" = "På disken";

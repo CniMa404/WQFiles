@@ -1393,3 +1393,5 @@
 "Back up, restore and clear are available when the scan is done." = "Fazer backup, restaurar e limpar ficam disponíveis quando a varredura terminar.";
 "Share Names" = "Compartilhar nomes";
 "Share Paths" = "Compartilhar caminhos";
+"%@ (%@ on disk)" = "%@ (%@ em disco)";
+"On Disk" = "Em disco";

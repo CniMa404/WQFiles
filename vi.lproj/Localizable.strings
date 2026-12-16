@@ -1393,3 +1393,5 @@
 "Back up, restore and clear are available when the scan is done." = "Sao lưu, khôi phục và xóa sẽ dùng được khi quét xong.";
 "Share Names" = "Chia sẻ tên";
 "Share Paths" = "Chia sẻ đường dẫn";
+"%@ (%@ on disk)" = "%@ (%@ trên ổ đĩa)";
+"On Disk" = "Trên ổ đĩa";

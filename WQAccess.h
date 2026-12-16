@@ -13,6 +13,14 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+// The space a file takes on disk, which is what deleting it frees and what
+// iOS Settings counts. A sparse file (a disk image, #110) can be far smaller
+// on disk than its length (st_size); a tiny file still takes a whole block.
+static inline unsigned long long wq_allocated_size(const struct stat *st)
+{
+    return st->st_blocks > 0 ? (unsigned long long)st->st_blocks * 512ULL : 0;
+}
+
 // Log shared with the UI.
 void wq_log(NSString *format, ...) NS_FORMAT_FUNCTION(1, 2);
 

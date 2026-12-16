@@ -37,7 +37,12 @@ int main(int argc, const char *argv[])
                 unsigned long long size = 0;
                 check(wq_measure_tree_resumable(base, @"recovery", @"job1", nil, &size, ^(void (^work)(void)) { work(); }) == WQMeasureResultKnown,
                       @"resume after process termination");
-                check(size == 12, @"completed root bytes reused, child counted once");
+                // Space on disk since #110. "one" was as small as "two" when the
+                // root was measured (one block each); it has grown since, and
+                // reusing the root's bytes means the growth isn't counted.
+                struct stat two;
+                check(lstat([base stringByAppendingPathComponent:@"nested/two"].fileSystemRepresentation, &two) == 0, @"stat fixture");
+                check(size == 2 * wq_allocated_size(&two), @"completed root bytes reused, child counted once");
                 return 0;
             }
             if ([mode isEqual:@"task-crash"]) {
@@ -80,16 +85,26 @@ int main(int argc, const char *argv[])
         [@"1234567" writeToFile:[base stringByAppendingPathComponent:@"nested/two"] atomically:YES encoding:NSUTF8StringEncoding error:nil];
         child(@"measure-crash", base, 23);
         // Existing measured bytes may be historical; resume must not secretly redo them.
-        [@"1234567890" writeToFile:[base stringByAppendingPathComponent:@"one"] atomically:YES encoding:NSUTF8StringEncoding error:nil];
+        // Several blocks, so the change shows in the space on disk too.
+        [[@"" stringByPaddingToLength:100000 withString:@"1234567890" startingAtIndex:0]
+            writeToFile:[base stringByAppendingPathComponent:@"one"] atomically:YES encoding:NSUTF8StringEncoding error:nil];
         child(@"measure-resume", base, 0);
+        struct stat grown, two;
+        lstat([base stringByAppendingPathComponent:@"one"].fileSystemRepresentation, &grown);
+        lstat([base stringByAppendingPathComponent:@"nested/two"].fileSystemRepresentation, &two);
+        check(wq_allocated_size(&grown) > wq_allocated_size(&two), @"the grown file takes more space");
         unsigned long long size = 0;
-        check(wq_measure_tree_resumable(base, @"recovery", @"job2", nil, &size, ^(void (^work)(void)) { work(); }) == WQMeasureResultKnown && size == 17,
+        check(wq_measure_tree_resumable(base, @"recovery", @"job2", nil, &size, ^(void (^work)(void)) { work(); }) == WQMeasureResultKnown &&
+              size == wq_allocated_size(&grown) + wq_allocated_size(&two),
               @"explicit fresh task recomputes changed bytes");
         NSString *old = [base stringByAppendingString:@"-old"];
         [fm moveItemAtPath:base toPath:old error:nil];
         [fm createDirectoryAtPath:base withIntermediateDirectories:YES attributes:nil error:nil];
         [@"x" writeToFile:[base stringByAppendingPathComponent:@"replacement"] atomically:YES encoding:NSUTF8StringEncoding error:nil];
-        check(wq_measure_tree_resumable(base, @"recovery", @"job2", nil, &size, ^(void (^work)(void)) { work(); }) == WQMeasureResultKnown && size == 1,
+        struct stat replacement;
+        lstat([base stringByAppendingPathComponent:@"replacement"].fileSystemRepresentation, &replacement);
+        check(wq_measure_tree_resumable(base, @"recovery", @"job2", nil, &size, ^(void (^work)(void)) { work(); }) == WQMeasureResultKnown &&
+              size == wq_allocated_size(&replacement),
               @"replaced root rejects saved identity and byte count");
         child(@"task-crash", base, 24);
         child(@"task-resume", base, 0);

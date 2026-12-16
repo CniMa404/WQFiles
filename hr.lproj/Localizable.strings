@@ -1393,3 +1393,5 @@
 "Back up, restore and clear are available when the scan is done." = "Sigurnosno kopiranje, vraćanje i brisanje dostupni su kad skeniranje završi.";
 "Share Names" = "Dijeli nazive";
 "Share Paths" = "Dijeli putanje";
+"%@ (%@ on disk)" = "%@ (%@ na disku)";
+"On Disk" = "Na disku";

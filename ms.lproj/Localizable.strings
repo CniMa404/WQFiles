@@ -1393,3 +1393,5 @@
 "Back up, restore and clear are available when the scan is done." = "Sandaran, pemulihan dan pengosongan tersedia apabila imbasan selesai.";
 "Share Names" = "Kongsi Nama";
 "Share Paths" = "Kongsi Laluan";
+"%@ (%@ on disk)" = "%@ (%@ pada cakera)";
+"On Disk" = "Pada Cakera";

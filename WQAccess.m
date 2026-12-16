@@ -4039,7 +4039,7 @@ static void wq_measure_stat_entry(int fd, const char *name, NSString *path, unsi
         else noteLimit([path stringByAppendingPathComponent:@(name)], err);
         return;
     }
-    if (S_ISREG(st.st_mode)) *total += (unsigned long long)MAX((off_t)0, st.st_size);
+    if (S_ISREG(st.st_mode)) *total += wq_allocated_size(&st);
     else if (S_ISDIR(st.st_mode)) {
         NSString *child = [NSFileManager.defaultManager stringWithFileSystemRepresentation:name length:strlen(name)];
         if (child) [pending addObject:[path stringByAppendingPathComponent:child]];
@@ -4069,7 +4069,8 @@ static void wq_measure_directory(int fd, NSString *path, WQScanCancellation *can
     struct attrlist wanted = {0};
     wanted.bitmapcount = ATTR_BIT_MAP_COUNT;
     wanted.commonattr = ATTR_CMN_RETURNED_ATTRS | ATTR_CMN_NAME | ATTR_CMN_ERROR | ATTR_CMN_OBJTYPE;
-    wanted.fileattr = ATTR_FILE_DATALENGTH;
+    // The space used on disk, not the length: sparse files count as stored (#110).
+    wanted.fileattr = ATTR_FILE_ALLOCSIZE;
     BOOL bulk = YES;
 #ifdef WQ_ACCESS_TESTING
     if (wq_test_measure_without_bulk) bulk = NO;
@@ -4132,7 +4133,7 @@ static void wq_measure_directory(int fd, NSString *path, WQScanCancellation *can
 #endif
             if (!name || !name[0]) { noteLimit(path, entryError ?: EIO); continue; }
             if (!strcmp(name, ".") || !strcmp(name, "..")) continue;
-            BOOL sized = (returned.fileattr & ATTR_FILE_DATALENGTH) != 0;
+            BOOL sized = (returned.fileattr & ATTR_FILE_ALLOCSIZE) != 0;
             if (entryError || !typed || (type == kWQObjectRegular && !sized)) {
                 // Not answered in bulk: ask for this entry alone.
                 if (entryError && entryError != ENOENT)
@@ -4430,7 +4431,7 @@ static BOOL wq_remove_entry(int parent, NSString *name, NSString *path, unsigned
             errno = unlinkError;
         }
     }
-    if (rc == 0 && !directory && freed) *freed += (unsigned long long)before.st_size;
+    if (rc == 0 && !directory && freed) *freed += wq_allocated_size(&before);
     if (rc != 0) {
         int err = errno;
         wq_log(@"purge: %@ -> %@ (flags 0x%x, uid %u, mode %o)", path, wq_errno(err),

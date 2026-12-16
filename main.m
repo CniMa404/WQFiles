@@ -72,6 +72,8 @@ static BOOL wq_regular_file_for_ui(NSString *path)
 @property (nonatomic) BOOL isLink;
 @property (nonatomic) BOOL isRegular;
 @property (nonatomic) unsigned long long size;
+// Space on disk (wq_allocated_size): far below `size` for a sparse file (#110).
+@property (nonatomic) unsigned long long diskSize;
 @property (nonatomic) mode_t mode;
 @property (nonatomic) uid_t uid;
 // Owner and mode keep this app out (issue #57): the row is dimmed and a tap
@@ -1307,6 +1309,9 @@ static NSString *wq_info_date(struct timespec ts)
         show(WQLocalized(@"Kind"), kind);
         if (S_ISREG(st.st_mode)) show(WQLocalized(@"Size"), WQVerbatim([NSString stringWithFormat:@"%@ (%lld bytes)",
                                                                          wq_size_text((unsigned long long)st.st_size), (long long)st.st_size]));
+        // The space it takes: smaller than Size for a sparse file (#110).
+        if (S_ISREG(st.st_mode)) show(WQLocalized(@"On Disk"), WQVerbatim([NSString stringWithFormat:@"%@ (%llu bytes)",
+                                                                            wq_size_text(wq_allocated_size(&st)), wq_allocated_size(&st)]));
         if (S_ISDIR(st.st_mode)) show(WQLocalized(@"Size"), WQLocalized(@"Calculating…"));
         show(WQLocalized(@"Created"), WQVerbatim(wq_info_date(st.st_birthtimespec)));
         show(WQLocalized(@"Modified"), WQVerbatim(wq_info_date(st.st_mtimespec)));
@@ -1604,6 +1609,16 @@ static void wq_set_folder_view(BOOL icons, BOOL thumbnails)
 
 // What a file is, as iOS names its type ("PNG image"); nil for folders and
 // for names that say nothing (no extension, or one iOS doesn't know).
+// A file's size as rows show it: its length, and for a sparse file (a disk
+// image, #110) also the much smaller space it takes, as iOS Settings counts.
+static NSString *wq_file_size_text(WQItem *item)
+{
+    NSString *size = wq_size_text(item.size);
+    static const unsigned long long kMB = 1024 * 1024;
+    if (item.diskSize >= item.size / 2 || item.size - item.diskSize < kMB) return size;
+    return WQLocalizedFormat(@"%@ (%@ on disk)", size, wq_size_text(item.diskSize));
+}
+
 static NSString *wq_kind_text(WQItem *item)
 {
     if (item.isDir || item.isLink) return nil;
@@ -2058,13 +2073,14 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
                         item.isDir = S_ISDIR(st.st_mode);
                         item.isRegular = S_ISREG(st.st_mode);
                         item.size = (unsigned long long)st.st_size;
+                        item.diskSize = wq_allocated_size(&st);
                         item.modified = [NSDate dateWithTimeIntervalSince1970:st.st_mtimespec.tv_sec];   // as folders list it: one cached thumbnail
                         item.identity = wq_identity_for_stat(&st);
                         [matches addObject:item];
                         // Keep memory bounded: trim to the largest few now and then.
                         if (largest && matches.count >= largestShown * 20) {
                             [matches sortUsingComparator:^NSComparisonResult(WQItem *a, WQItem *b) {
-                                return a.size == b.size ? NSOrderedSame : (a.size > b.size ? NSOrderedAscending : NSOrderedDescending);
+                                return a.diskSize == b.diskSize ? NSOrderedSame : (a.diskSize > b.diskSize ? NSOrderedAscending : NSOrderedDescending);
                             }];
                             [matches removeObjectsInRange:NSMakeRange(largestShown, matches.count - largestShown)];
                         }
@@ -2073,7 +2089,8 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
             }
         }
         [matches sortUsingComparator:^NSComparisonResult(WQItem *a, WQItem *b) {
-            if (largest && a.size != b.size) return a.size > b.size ? NSOrderedAscending : NSOrderedDescending;
+            // Largest Files is for finding what to delete: by the space it frees (#110).
+            if (largest && a.diskSize != b.diskSize) return a.diskSize > b.diskSize ? NSOrderedAscending : NSOrderedDescending;
             NSComparisonResult order = [a.name localizedStandardCompare:b.name];
             return order == NSOrderedSame ? [a.path localizedStandardCompare:b.path] : order;
         }];
@@ -2319,7 +2336,7 @@ static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
     NSUInteger prefix = [_root hasSuffix:@"/"] ? _root.length : _root.length + 1;
     NSString *relative = item.path.length > prefix ? [item.path substringFromIndex:prefix] : item.path;
     content.secondaryText = _query ? relative
-        : [NSString stringWithFormat:@"%@ · %@", wq_size_text(item.size), relative.stringByDeletingLastPathComponent.length ? relative.stringByDeletingLastPathComponent : @"."];
+        : [NSString stringWithFormat:@"%@ · %@", wq_file_size_text(item), relative.stringByDeletingLastPathComponent.length ? relative.stringByDeletingLastPathComponent : @"."];
     content.secondaryTextProperties.numberOfLines = 2;
     UIImage *thumbnail = nil;
     if (wq_thumbnails_on() && wq_thumbnail_kind(item) != WQThumbnailNone) {
@@ -3015,7 +3032,7 @@ static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
     tile.name.text = item.label ?: item.name;
     tile.name.textColor = item.unreadable ? UIColor.tertiaryLabelColor : UIColor.labelColor;
     NSString *detail = nil;
-    if (!item.isDir) detail = wq_size_text(item.size);
+    if (!item.isDir) detail = wq_file_size_text(item);
     else if (item.folderSize >= 0 && wq_show_folder_sizes() && item.childCount != 0)
         detail = [(item.folderSizeLimited ? @"≥ " : @"") stringByAppendingString:wq_size_text((unsigned long long)item.folderSize)];
     else if (item.childCount == 0) detail = WQLocalized(@"Empty");
@@ -4203,6 +4220,7 @@ static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
                 item.isRegular = S_ISREG(st.st_mode);
                 item.identity = wq_identity_for_stat(&st);
                 item.size = (unsigned long long)st.st_size;
+                item.diskSize = wq_allocated_size(&st);
                 item.mode = st.st_mode;
                 item.uid = st.st_uid;
                 item.unreadable = !item.isLink && (item.isDir || item.isRegular) && !wq_stat_readable(&st);
@@ -4486,7 +4504,7 @@ static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
     NSString *date = wq_folder_date_text(byCreated ? item.created : item.modified);
     // Files: size, kind ("PNG image", #106) and date.
     NSString *kind = wq_kind_text(item);
-    NSString *detail = item.isDir ? date : WQLocalizedFormat(@"%@ · %@", wq_size_text(item.size),
+    NSString *detail = item.isDir ? date : WQLocalizedFormat(@"%@ · %@", wq_file_size_text(item),
                                                             kind ? WQLocalizedFormat(@"%@ · %@", kind, date) : date);
     // Empty folders say so (item count or size), rather than "0 items".
     BOOL emptyFolder = item.isDir && item.childCount == 0;

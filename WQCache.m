@@ -346,7 +346,7 @@ static BOOL WQCacheDeleteCustomFile(WQCacheTargetRecord *record, unsigned long l
     BOOL ok = YES;
     if (fstatat(parent, name, &st, AT_SYMLINK_NOFOLLOW) == 0) {
         if (!S_ISREG(st.st_mode) || st.st_dev != record.device || st.st_ino != record.inode) ok = NO;
-        else if (unlinkat(parent, name, 0) == 0) { if (freed) *freed += (unsigned long long)st.st_size; }
+        else if (unlinkat(parent, name, 0) == 0) { if (freed) *freed += wq_allocated_size(&st); }
         else ok = NO;
     } else ok = errno == ENOENT;
     close(parent);
@@ -1026,7 +1026,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
                             if (isFile) {
                                 struct stat fst;
                                 if (lstat(full.fileSystemRepresentation, &fst) == 0 && S_ISREG(fst.st_mode)) {
-                                    bytes = (unsigned long long)fst.st_size;
+                                    bytes = wq_allocated_size(&fst);
                                     state = WQCacheMeasurementKnown;
                                 } else if (errno == ENOENT) state = WQCacheMeasurementMissing;
                             } else {

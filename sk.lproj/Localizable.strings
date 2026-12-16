@@ -1393,3 +1393,5 @@
 "Back up, restore and clear are available when the scan is done." = "Zálohovanie, obnovenie a vymazanie budú dostupné po dokončení skenovania.";
 "Share Names" = "Zdieľať názvy";
 "Share Paths" = "Zdieľať cesty";
+"%@ (%@ on disk)" = "%@ (%@ na disku)";
+"On Disk" = "Na disku";

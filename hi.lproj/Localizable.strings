@@ -1393,3 +1393,5 @@
 "Back up, restore and clear are available when the scan is done." = "स्कैन पूरा होने पर बैकअप, रीस्टोर और साफ़ करना उपलब्ध होगा।";
 "Share Names" = "नाम शेयर करें";
 "Share Paths" = "पाथ शेयर करें";
+"%@ (%@ on disk)" = "%@ (डिस्क पर %@)";
+"On Disk" = "डिस्क पर";

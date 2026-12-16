@@ -1393,3 +1393,5 @@
 "Back up, restore and clear are available when the scan is done." = "Sauvegarder, restaurer et effacer seront disponibles à la fin de l’analyse.";
 "Share Names" = "Partager les noms";
 "Share Paths" = "Partager les chemins";
+"%@ (%@ on disk)" = "%@ (%@ sur le disque)";
+"On Disk" = "Sur le disque";

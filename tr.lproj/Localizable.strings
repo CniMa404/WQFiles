@@ -1393,3 +1393,5 @@
 "Back up, restore and clear are available when the scan is done." = "Yedekleme, geri yükleme ve temizleme, tarama bitince kullanılabilir.";
 "Share Names" = "Adları Paylaş";
 "Share Paths" = "Yolları Paylaş";
+"%@ (%@ on disk)" = "%@ (diskte %@)";
+"On Disk" = "Diskte";
