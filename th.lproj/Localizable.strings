@@ -1390,3 +1390,4 @@
 "List" = "รายการ";
 "Icons" = "ไอคอน";
 "Thumbnails" = "ภาพย่อ";
+"Back up, restore and clear are available when the scan is done." = "การสำรองข้อมูล กู้คืน และล้างข้อมูลจะใช้ได้เมื่อการสแกนเสร็จสิ้น";

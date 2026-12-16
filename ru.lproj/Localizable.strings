@@ -1390,3 +1390,4 @@
 "List" = "Список";
 "Icons" = "Значки";
 "Thumbnails" = "Миниатюры";
+"Back up, restore and clear are available when the scan is done." = "Резервное копирование, восстановление и очистка станут доступны после завершения сканирования.";

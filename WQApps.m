@@ -2256,7 +2256,10 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
-    if (_busy || !self.visibleApps.count) return;
+    // While only a scan runs, a tap still opens the app (#109), with what is
+    // safe meanwhile; during a backup, restore or clear it waits.
+    BOOL scanOnly = _scanning && !_mutating;
+    if ((_busy && !scanOnly) || !self.visibleApps.count) return;
     // With the search keyboard up, the app's menu (a popover on the row) was
     // laid out around the keyboard and broke when it went away. Put the
     // keyboard away first and open the menu once it's gone.
@@ -2295,6 +2298,24 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
         }
         [sheet addAction:wq_alert_action(@"Copy Container Path", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
             UIPasteboard.generalPasteboard.string = app.container;
+        })];
+        [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
+        UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+        sheet.popoverPresentationController.sourceView = cell ?: self.view;
+        sheet.popoverPresentationController.sourceRect = (cell ?: self.view).bounds;
+        [self presentViewController:sheet animated:YES completion:nil];
+        return;
+    }
+    if (_busy) {
+        // Backing up, restoring and clearing mark this screen busy, which a
+        // running scan would undo when it ends: they wait for the scan.
+        UIAlertController *sheet = wq_alert_controller(WQVerbatim(app.name), WQVerbatim([NSString stringWithFormat:@"%@\n\n%@", app.bundleID,
+                     WQLocalized(@"Back up, restore and clear are available when the scan is done.")]), UIAlertControllerStyleActionSheet);
+        [sheet addAction:wq_alert_action(@"Open Data Folder", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+            [self.navigationController pushViewController:[[WQDirViewController alloc] initWithPath:app.container title:app.name] animated:YES];
+        })];
+        [sheet addAction:wq_alert_action(@"Copy Bundle ID", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+            UIPasteboard.generalPasteboard.string = app.bundleID;
         })];
         [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
         UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
