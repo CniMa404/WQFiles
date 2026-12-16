@@ -8,8 +8,8 @@ Add this AltStore source URL in AltStore / SideStore:
 
 `https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json`
 
-The source lists **WQ Files 0.9.75 (141)** with download URL
-`https://github.com/CniMa404/WQFiles/releases/download/v0.9.75/WQFiles.ipa`.
+The source lists **WQ Files 0.9.76 (142)** with download URL
+`https://github.com/CniMa404/WQFiles/releases/download/v0.9.76/WQFiles.ipa`.
 The app keeps bundle ID `cz.kolbi.wqfiles`, so it updates an existing WQ Files
 installation in place. Use the same Apple ID to keep the App Group entitlement.
 See `CHANGELOG.md` for the backup fork history; upstream release notes are

@@ -1,7 +1,7 @@
 # Changelog — CniMa404 backup fork
 
-This fork is based on WQ Files 0.9.72 (138) by kolbicz. The original commit
-history and all upstream release notes are kept. This file records the
+This fork started from WQ Files 0.9.72 (138) by kolbicz; 0.9.76 merged upstream
+0.9.73 (139). Upstream release notes and the fork history are kept. This file records the
 backup-fork changes in addition to those files.
 
 ## 0.9.76 — 142 (2026-12-16)
@@ -16,6 +16,7 @@ backup-fork changes in addition to those files.
   /api/list, background audio keepalive, request-history fixes, per-address
   auth, ZIP hardening, HTTP header accounting, Dynamic Type, and CI guards.
 - Version 0.9.76 / 142.
+- Round-3 audit follow-up (docs/tests only; binary unchanged): corrected BACKUP_PATCH/README stale 0.9.75 references to 0.9.76; normalized CHANGELOG line endings; added tests/test_round3_smoke.py (release metadata, docs, upstream-feature and fork-hardening guards, optional IPA checks).
 - Build record: GitHub Actions Run #51 — Success, build commit a705835
   (https://github.com/CniMa404/WQFiles/actions/runs/49803097906),
   outer artifact sha256 98a682e1561e1e0aca4081c2d5931067a232bf51c562a8cfe3d32a7004d6b49f;

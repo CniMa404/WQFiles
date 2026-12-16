@@ -768,7 +768,7 @@ and only change what you understand.
 &nbsp;
 </h3>
 
-*(FlekStore badge removed: its listing points to upstream 0.9.72, not this fork's current 0.9.75 build.)*
+*(FlekStore badge removed: its listing points to upstream 0.9.72, not this fork's current 0.9.76 build.)*
 
 Tap **Add AltSource** on your iPhone to add the source in AltStore, SideStore,
 LiveContainer and others (via [AltDirect](https://altdirect.app)), or add it by hand:
@@ -785,7 +785,7 @@ This backup fork's Release provides only `WQFiles.ipa`; upstream's `WQFiles-trol
 signers, Signulous, TrollStore) and covers every signing problem reported so
 far.
 
-**FlekStore** only lists the upstream WQ Files (0.9.72), not this fork's 0.9.75 release. Use the fork source or download link above for 0.9.75.
+**FlekStore** only lists the upstream WQ Files (0.9.72), not this fork's 0.9.76 release. Use the fork source or download link above for 0.9.76.
 
 ## Signing: the App Group
 
