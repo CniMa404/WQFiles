@@ -4,6 +4,28 @@ This fork is based on WQ Files 0.9.72 (138) by kolbicz. The original commit
 history and all upstream release notes are kept. This file records the
 backup-fork changes in addition to those files.
 
+## 0.9.75 — 141 (2026-12-16)
+
+- Round-2 deep audit follow-up: WQWebShareRequestBuffer decouples connection
+  threads from the view controller (no off-main UIViewController dealloc).
+- Auth lockout is per source address; blocked address gets 429 before password
+  verification (owner/other addresses unaffected; correct password clears own).
+- Header limit ignores already-received body bytes; fixes false 431 for PUT.
+- ZIP: short internal archive filename for long folder names; canonical-path
+  exclusion of active WQWeb temp dir from its own archive; 500 response on
+  final open/fstat failure; EOF still cancels abandoned builds (half-close
+  clients unsupported by design).
+- Stop-aware gates + abort during page item loop; browse gate no longer held
+  across socket send (slow clients cannot block all browsers).
+- /browse cap counts after staging filter; Dynamic Type scaled row heights.
+- WQSyntaxTests stable on slow CI: tokenize big inputs once, 120k blob,
+  20s/10s guards.
+- Broad hardening: listing-diff sorted prefix binary search (no O(n²)); ZIP
+  central directory allocation cap 256 MiB -> 64 MiB; launch temp sweep skips
+  items modified after launch (avoid racing new session temp dirs).
+- Version 0.9.75 / 141.
+- Build record: pending Run.
+
 ## 0.9.74 — 140 (2026-12-16)
 
 - H1/H2/H4 follow-up (proven request-history reload path): requestHandler is

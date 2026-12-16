@@ -1,4 +1,4 @@
-# Backup-patched build (based on WQ Files 0.9.72; this build 0.9.74 / 140)
+# Backup-patched build (based on WQ Files 0.9.72; this build 0.9.75 / 141)
 
 This is CniMa404's backup-focused fork for high-volume, read-only backups over Wi-Fi Sharing.
 
@@ -8,14 +8,31 @@ Add this AltStore source URL in AltStore / SideStore:
 
 `https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json`
 
-The source lists **WQ Files 0.9.74 (140)** with download URL
-`https://github.com/CniMa404/WQFiles/releases/download/v0.9.74/WQFiles.ipa`.
+The source lists **WQ Files 0.9.75 (141)** with download URL
+`https://github.com/CniMa404/WQFiles/releases/download/v0.9.75/WQFiles.ipa`.
 The app keeps bundle ID `cz.kolbi.wqfiles`, so it updates an existing WQ Files
 installation in place. Use the same Apple ID to keep the App Group entitlement.
 See `CHANGELOG.md` for the backup fork history; upstream release notes are
 unchanged.
 
-## What changed in 0.9.74 (H3 / H4 memory and render remediation)
+## What changed in 0.9.75 (second deep audit)
+
+- Request buffer no longer captures the view controller (no off-main dealloc).
+- Per-source-address auth lockout; blocked address refused before password check.
+- Header limit counts the header only; ZIP temp filename short; active ZIP temp
+  dir excluded from its own archive; missing final-file response fixed; EOF ZIP
+  cancellation retained (half-close clients unsupported by design).
+- Stop-aware gates; browse gate not held during socket send; item loop aborts
+  on Stop; /browse cap counts filtered entries.
+- Dynamic Type-scaled row heights; WQSyntaxTests made slow-runner stable.
+- Broad hardening (found by the same round): WQAppsSupportListingDiff uses a
+  sorted binary-search prefix check instead of O(changed dirs × all entries);
+  ZIP central-directory allocation cap lowered from 256 MiB to 64 MiB; the
+  launch temp sweep skips items modified after launch (no race with a new
+  share/ZIP/upload temp dir).
+- Version 0.9.75 / 141; see RELEASE_NOTES_0.9.75.md.
+
+## Earlier: 0.9.74 (H3 / H4 memory and render remediation)
 
 Upstream 0.9.72 hang logs were captured during 6-worker probe traffic. H1/H2/H4
 main-thread samples are in the request-history block -> reloadSections path;
@@ -39,10 +56,11 @@ shared-table churn. H3 still needs device Instruments/Allocations validation.
   pointing to /api/list/ or the app instead of building a hundreds-MB HTML
   page. /api/list/ caches its sorted snapshot while dev/inode/ctime/mtime
   (nanosecond) and size of the folder stay unchanged, so paging only slices the cached sorted names.
-- Bounded listing concurrency: WQWebBrowseGate holds through page build and
-  send (one large page at a time); WQWebListingGate serialises raw directory
-  reads; /api/list cache misses serialise on a dedicated lock and never send
-  a response while holding it.
+- Bounded listing concurrency (revised in 0.9.75): WQWebBrowseGate originally
+  covered page build and send; 0.9.75 releases it before socket send so a slow
+  reader cannot block other browsers. WQWebListingGate serialises raw directory
+  reads; /api/list cache misses serialise on a dedicated lock and an error
+  response is sent only after releasing it.
 - Version 0.9.74 / 140; see RELEASE_NOTES_0.9.74.md and CHANGELOG.md.
 
 ## Earlier changes (0.9.73 and the first backup patch)

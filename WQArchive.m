@@ -417,7 +417,10 @@ static BOOL wq_zip_read_directory(int fd, uint64_t fileSize, WQZipItem **itemsOu
     free(tail);
     if (!signature) { *error = WQLocalized(@"Not a ZIP file (no directory found)"); return NO; }
     if (valid > 1) { *error = WQLocalized(@"The ZIP file is ambiguous (it has more than one directory)"); return NO; }
-    if (valid == 0 || cdSize > 256ull * 1024 * 1024) {
+    // Central directory is read into one allocation before any extraction.
+    // 256 MiB allowed a crafted archive to force a multi-hundred-MB peak before
+    // a single byte was unpacked. 64 MiB still fits 100k typical entries.
+    if (valid == 0 || cdSize > 64ull * 1024 * 1024) {
         *error = WQLocalized(@"The ZIP file is damaged (bad directory)");
         return NO;
     }

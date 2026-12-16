@@ -559,13 +559,20 @@ static inline NSDictionary<NSString *, NSArray<NSString *> *> *WQAppsSupportList
     NSMutableArray<NSString *> *all = [NSMutableArray arrayWithArray:added];
     [all addObjectsFromArray:removed];
     [all addObjectsFromArray:changed];
+    // Sort once and binary-search the prefix range. The previous nested scan
+    // was O(changed directories × all entries); a large edited restore could
+    // spend minutes on prefix comparisons while holding the I/O queue.
+    NSArray<NSString *> *allSorted = [all sortedArrayUsingSelector:@selector(compare:)];
     NSIndexSet *covered = [changed indexesOfObjectsPassingTest:^BOOL(NSString *candidate, NSUInteger __unused i, BOOL *__unused stop) {
         id entry = after[candidate];
         if (![entry isKindOfClass:NSString.class] || ![entry hasPrefix:@"d "]) return NO;
         NSString *prefix = [candidate stringByAppendingString:@"/"];
-        for (NSString *other in all)
-            if ([other hasPrefix:prefix]) return YES;
-        return NO;
+        NSUInteger lo = 0, hi = allSorted.count;
+        while (lo < hi) {
+            NSUInteger mid = lo + (hi - lo) / 2;
+            if ([allSorted[mid] compare:prefix] == NSOrderedAscending) lo = mid + 1; else hi = mid;
+        }
+        return lo < allSorted.count && [allSorted[lo] hasPrefix:prefix];
     }];
     [changed removeObjectsAtIndexes:covered];
     return @{ @"added": [added sortedArrayUsingSelector:@selector(compare:)],

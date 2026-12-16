@@ -40,6 +40,10 @@ static void wq_remove_export(NSString *exportDir)
 
 void wq_share_sweep_stale_exports(void)
 {
+    // The cleanup runs later on the serial I/O queue. Remember when launch
+    // started so it never removes a temp dir created by this process in the
+    // meantime (an early share/ZIP/upload can race the startup sweep).
+    NSDate *launchTime = [NSDate date];
     dispatch_async(wq_io(), ^{
         NSFileManager *fm = NSFileManager.defaultManager;
         NSString *tmp = NSTemporaryDirectory();
@@ -63,6 +67,7 @@ void wq_share_sweep_stale_exports(void)
             if (![type isEqualToString:NSFileTypeDirectory] && ![type isEqualToString:NSFileTypeRegular]) continue;
             NSDate *modified = attrs.fileModificationDate;
             if (aged && modified && [modified compare:cutoff] == NSOrderedDescending) continue;   // may still be in use
+            if (!aged && modified && [modified compare:launchTime] == NSOrderedDescending) continue;   // created after launch
             if ([fm removeItemAtPath:item error:nil]) removed++;
         }
         if (removed) wq_log(@"temporary files: removed %lu stale item(s) left by earlier runs", (unsigned long)removed);
