@@ -21,6 +21,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.9.75",
+          "buildVersion": "141",
+          "date": "2026-12-16",
+          "size": 4001118,
+          "downloadURL": "https://github.com/CniMa404/WQFiles/releases/download/v0.9.75/WQFiles.ipa",
+          "localizedDescription": "Second deep-audit hardening: request buffer no longer captures the view controller (main-thread flush only); per-source-address password lockout; stricter HTTP header accounting; ZIP long-name/temp self-inclusion/error-response fixes; stop-aware listing gates; Dynamic Type-scaled row heights; stable syntax tests. Includes 0.9.74 request-history and H3-follow-up changes.",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.9.74",
           "buildVersion": "140",
           "date": "2026-12-16",

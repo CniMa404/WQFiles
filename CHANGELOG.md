@@ -24,7 +24,11 @@ backup-fork changes in addition to those files.
   central directory allocation cap 256 MiB -> 64 MiB; launch temp sweep skips
   items modified after launch (avoid racing new session temp dirs).
 - Version 0.9.75 / 141.
-- Build record: pending Run.
+- Root "/" share: isInsideShared no longer builds a "//" prefix; files/list under / work.
+- Build record: GitHub Actions Run #42 — Success, final main commit 68d893d
+  (https://github.com/CniMa404/WQFiles/actions/runs/49787785167),
+  outer artifact sha256 f14d0a32959d3ee9768f0e2ae09a110c3d5dc84e2222a7aadf7e90f8369c41bc;
+  WQFiles.ipa 4,001,118 bytes sha256 4a112c6e60bdebeb8d8a28c6055a10c66289c973b888aa44eaaba29da9a786e1.
 
 ## 0.9.74 — 140 (2026-12-16)
 
