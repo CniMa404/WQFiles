@@ -21,9 +21,12 @@ backup-fork changes in addition to those files.
 - AVFoundation added to app and test link commands; test-only inode scanner
   worker floor (2) fixes upstream WQScanInodeCheckpointTests on low-core CI.
 - Version 0.9.73 / 139; RELEASE_NOTES_0.9.73.md.
-- AltStore source.json now points at this fork's GitHub Release asset.
-- Commit/build record: GitHub Actions Run #9 success
-  (https://github.com/CniMa404/WQFiles/actions/runs/49736935548).
+- AltStore source.json points at this fork's GitHub Release asset
+  (https://github.com/CniMa404/WQFiles/releases/tag/v0.9.73).
+- Final clean source commit 56103ec: GitHub Actions Run #15 success
+  (https://github.com/CniMa404/WQFiles/actions/runs/49746951382).
+  Earlier Run #9 (https://github.com/CniMa404/WQFiles/actions/runs/49736935548)
+  built the same code through the temporary overlay before source promotion.
 
 ## 0.9.72 backup patch — 138 (2026-12-16, internal build; commit f0b1c2b)
 

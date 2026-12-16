@@ -755,21 +755,22 @@ and only change what you understand.
 ## Install with AltStore, SideStore or FlekStore
 
 <h3 align="center">
-<a href="https://altdirect.app/?url=https://raw.githubusercontent.com/kolbicz/WQFiles/main/source.json"><img src="https://altdirect.app/assets/png/AltSource_Blue.png" width="200"></a>
+<a href="https://altdirect.app/?url=https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json"><img src="https://altdirect.app/assets/png/AltSource_Blue.png" width="200"></a>
 &nbsp;
-<a href="https://github.com/kolbicz/WQFiles/releases/latest/download/WQFiles.ipa"><img src="https://altdirect.app/assets/png/Download_Blue.png" width="200"></a>
+<a href="https://github.com/CniMa404/WQFiles/releases/latest/download/WQFiles.ipa"><img src="https://altdirect.app/assets/png/Download_Blue.png" width="200"></a>
 &nbsp;
-<a href="https://flekstore.com/WQFiles"><img src="screenshots/flekstore-badge.png" width="200" alt="Install from FlekSt0re"></a>
 </h3>
+
+*(FlekStore badge removed: its listing points to upstream 0.9.72, not this fork's 0.9.73 build.)*
 
 Tap **Add AltSource** on your iPhone to add the source in AltStore, SideStore,
 LiveContainer and others (via [AltDirect](https://altdirect.app)), or add it by hand:
 
 ```
-https://raw.githubusercontent.com/kolbicz/WQFiles/main/source.json
+https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json
 ```
 
-Or download `WQFiles.ipa` from [Releases](https://github.com/kolbicz/WQFiles/releases) and sign it yourself.
+Or download `WQFiles.ipa` from [this fork's Releases](https://github.com/CniMa404/WQFiles/releases) and sign it yourself.
 With TrollStore or TrollStore Lite, install `WQFiles-trollstore.tipa` instead.
 
 **[Sideload WQ Files properly](docs/sideloading.md)** compares the tools
@@ -777,7 +778,7 @@ With TrollStore or TrollStore Lite, install `WQFiles-trollstore.tipa` instead.
 signers, Signulous, TrollStore) and covers every signing problem reported so
 far.
 
-**Install from FlekSt0re** opens WQ Files on [FlekStore](https://flekstore.com/WQFiles).
+**FlekStore** only lists the upstream WQ Files (0.9.72), not this fork's 0.9.73 release. Use the fork source or download link above for 0.9.73.
 
 ## Signing: the App Group
 
