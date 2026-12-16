@@ -1805,6 +1805,7 @@ static NSString *WQWebTone(WQWebItem *item)
 #pragma mark - Sharing screen
 
 @interface WQWebShareRequestCell : UITableViewCell
+@property (nonatomic, strong) UILabel *requestLabel;
 @end
 
 @implementation WQWebShareRequestCell
@@ -1812,9 +1813,19 @@ static NSString *WQWebTone(WQWebItem *item)
 {
     if ((self = [super initWithStyle:style reuseIdentifier:reuseIdentifier])) {
         self.selectionStyle = UITableViewCellSelectionStyleNone;
-        self.textLabel.font = [UIFont monospacedSystemFontOfSize:12 weight:UIFontWeightRegular];
-        self.textLabel.numberOfLines = 2;
-        self.textLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+        _requestLabel = [UILabel new];
+        _requestLabel.translatesAutoresizingMaskIntoConstraints = NO;
+        _requestLabel.font = [UIFont monospacedSystemFontOfSize:12 weight:UIFontWeightRegular];
+        _requestLabel.numberOfLines = 2;
+        _requestLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+        [self.contentView addSubview:_requestLabel];
+        UILayoutGuide *m = self.contentView.layoutMarginsGuide;
+        [NSLayoutConstraint activateConstraints:@[
+            [_requestLabel.leadingAnchor constraintEqualToAnchor:m.leadingAnchor],
+            [_requestLabel.trailingAnchor constraintEqualToAnchor:m.trailingAnchor],
+            [_requestLabel.topAnchor constraintEqualToAnchor:self.contentView.topAnchor constant:11],
+            [_requestLabel.bottomAnchor constraintEqualToAnchor:self.contentView.bottomAnchor constant:-11],
+        ]];
     }
     return self;
 }
@@ -1991,17 +2002,17 @@ static NSString *WQWebTone(WQWebItem *item)
     for (NSIndexPath *ip in self.tableView.indexPathsForVisibleRows) {
         if (ip.section != 3 || ip.row < 0 || ip.row >= (NSInteger)_requests.count) continue;
         UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:ip];
-        if ([cell isKindOfClass:[WQWebShareRequestCell class]]) [self configureRequestCell:cell row:ip.row];
+        if ([cell isKindOfClass:[WQWebShareRequestCell class]]) [self configureRequestCell:(WQWebShareRequestCell *)cell row:ip.row];
     }
     CFTimeInterval elapsed = CFAbsoluteTimeGetCurrent() - start;
     if (elapsed > 0.25) WQDiagLog(@"slow request-list update %.3fs", elapsed);
 }
 
-- (void)configureRequestCell:(UITableViewCell *)cell row:(NSInteger)row
+- (void)configureRequestCell:(WQWebShareRequestCell *)cell row:(NSInteger)row
 {
     BOOL hasRequest = row >= 0 && (NSUInteger)row < _requests.count;
-    cell.textLabel.text = hasRequest ? _requests[(NSUInteger)row] : WQLocalized(@"No requests yet.");
-    cell.textLabel.textColor = hasRequest ? UIColor.labelColor : UIColor.secondaryLabelColor;
+    cell.requestLabel.text = hasRequest ? _requests[(NSUInteger)row] : WQLocalized(@"No requests yet.");
+    cell.requestLabel.textColor = hasRequest ? UIColor.labelColor : UIColor.secondaryLabelColor;
 }
 
 - (void)stopSharing
