@@ -1391,3 +1391,5 @@
 "Icons" = "아이콘";
 "Thumbnails" = "썸네일";
 "Back up, restore and clear are available when the scan is done." = "백업, 복원, 지우기는 스캔이 끝나면 사용할 수 있습니다.";
+"Share Names" = "이름 공유";
+"Share Paths" = "경로 공유";

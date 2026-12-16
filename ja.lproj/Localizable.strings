@@ -1387,3 +1387,5 @@
 "Icons" = "アイコン";
 "Thumbnails" = "サムネール";
 "Back up, restore and clear are available when the scan is done." = "バックアップ、復元、消去はスキャンの完了後に使えます。";
+"Share Names" = "名前を共有";
+"Share Paths" = "パスを共有";

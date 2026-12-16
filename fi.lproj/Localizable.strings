@@ -1391,3 +1391,5 @@
 "Icons" = "Kuvakkeet";
 "Thumbnails" = "Pikkukuvat";
 "Back up, restore and clear are available when the scan is done." = "Varmuuskopiointi, palautus ja tyhjennys ovat käytettävissä, kun tarkistus on valmis.";
+"Share Names" = "Jaa nimet";
+"Share Paths" = "Jaa polut";

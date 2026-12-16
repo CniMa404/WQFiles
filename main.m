@@ -1961,6 +1961,17 @@ static void wq_confirm_delete_selection(UIViewController *host, NSArray<NSString
 - (instancetype)initWithPath:(NSString *)path query:(nullable NSString *)query readOnly:(BOOL)readOnly;
 @end
 
+// Select → Share Names: the selected items as plain text, one per line, in
+// the order shown. The share sheet offers AirDrop, Messages, Copy and so on.
+static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, UIBarButtonItem *sender)
+{
+    if (!lines.count) return;
+    NSString *text = [[lines componentsJoinedByString:@"\n"] stringByAppendingString:@"\n"];
+    UIActivityViewController *share = [[UIActivityViewController alloc] initWithActivityItems:@[text] applicationActivities:nil];
+    share.popoverPresentationController.barButtonItem = sender;
+    [host presentViewController:share animated:YES completion:nil];
+}
+
 @implementation WQFolderSearchViewController {
     NSString *_root, *_query, *_status;
     BOOL _readOnly;
@@ -2150,8 +2161,12 @@ static void wq_confirm_delete_selection(UIViewController *host, NSArray<NSString
                                                                 style:UIBarButtonItemStylePlain target:self action:@selector(deleteSelected)];
         del.accessibilityLabel = WQLocalizedNullable(@"Delete");
         del.tintColor = UIColor.systemRedColor;
-        move.enabled = del.enabled = _selected.count > 0;
-        self.toolbarItems = wq_deleting_allowed() ? @[move, flex, del] : @[move, flex];
+        // Results come from many folders, so their full paths.
+        UIBarButtonItem *names = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"list.bullet"]
+                                                                  style:UIBarButtonItemStylePlain target:self action:@selector(shareSelectedPaths:)];
+        names.accessibilityLabel = WQLocalizedNullable(@"Share Paths");
+        move.enabled = del.enabled = names.enabled = _selected.count > 0;
+        self.toolbarItems = wq_deleting_allowed() ? @[move, flex, names, flex, del] : @[move, flex, names];
     } else {
         self.toolbarItems = nil;
     }
@@ -2215,6 +2230,13 @@ static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
         if (!inside) [kept addObject:item];
     }
     return kept;
+}
+
+- (void)shareSelectedPaths:(UIBarButtonItem *)sender
+{
+    NSMutableArray<NSString *> *paths = [NSMutableArray new];
+    for (WQItem *item in [self selectedMatches]) [paths addObject:item.path];
+    wq_share_lines(self, paths, sender);
 }
 
 - (void)moveSelected
@@ -3656,9 +3678,11 @@ static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
         UIBarButtonItem *del = tool(@"trash", WQLocalizedNullable(@"Delete"), @selector(deleteSelectedFiles));
         del.tintColor = UIColor.systemRedColor;
         UIBarButtonItem *rename = tool(@"pencil", WQLocalizedNullable(@"Rename"), @selector(renameSelectedFile));
-        move.enabled = zip.enabled = del.enabled = any;
+        UIBarButtonItem *names = tool(@"list.bullet", WQLocalizedNullable(@"Share Names"), @selector(shareSelectedNames:));
+        move.enabled = zip.enabled = del.enabled = names.enabled = any;
         rename.enabled = _selectedFiles.count == 1;   // issue #41
-        self.toolbarItems = wq_deleting_allowed() ? @[move, flex, rename, flex, zip, flex, del] : @[move, flex, rename, flex, zip];
+        self.toolbarItems = wq_deleting_allowed() ? @[move, flex, rename, flex, zip, flex, names, flex, del]
+                                                  : @[move, flex, rename, flex, zip, flex, names];
     } else if (gWQMovePaths.count) {
         UIBarButtonItem *cancel = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Cancel") style:UIBarButtonItemStylePlain
                                                                   target:self action:@selector(cancelMove)];
@@ -3747,6 +3771,20 @@ static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
     NSMutableArray *identities = [NSMutableArray new];
     for (NSString *path in paths) [identities addObject:listed[path] ?: wq_item_identity(path) ?: (id)NSNull.null];
     return identities;
+}
+
+- (void)shareSelectedNames:(UIBarButtonItem *)sender
+{
+    NSMutableArray<NSString *> *names = [NSMutableArray new];
+    NSMutableOrderedSet<NSString *> *rest = [_selectedFiles mutableCopy];
+    for (WQItem *item in _items) {
+        if (![rest containsObject:item.path]) continue;
+        [names addObject:item.path.lastPathComponent];
+        [rest removeObject:item.path];
+    }
+    // Selected, then hidden by the search field: still part of the selection.
+    for (NSString *path in rest) [names addObject:path.lastPathComponent];
+    wq_share_lines(self, names, sender);
 }
 
 - (void)moveSelectedFiles

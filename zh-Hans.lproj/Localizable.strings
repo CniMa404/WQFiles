@@ -1391,3 +1391,5 @@
 "Icons" = "图标";
 "Thumbnails" = "缩略图";
 "Back up, restore and clear are available when the scan is done." = "扫描完成后即可备份、恢复和清除。";
+"Share Names" = "分享名称";
+"Share Paths" = "分享路径";

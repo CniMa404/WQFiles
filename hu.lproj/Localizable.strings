@@ -1391,3 +1391,5 @@
 "Icons" = "Ikonok";
 "Thumbnails" = "Bélyegképek";
 "Back up, restore and clear are available when the scan is done." = "A mentés, a visszaállítás és a törlés a vizsgálat végeztével érhető el.";
+"Share Names" = "Nevek megosztása";
+"Share Paths" = "Elérési utak megosztása";
