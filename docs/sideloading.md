@@ -52,7 +52,7 @@ Sign with your Apple ID, free or paid. They create the App Group and keep the
 application-identifier matched, so both routes work.
 
 - Add the source in one tap from the [README](../README.md#install-with-altstore-sidestore-or-flekstore),
-  or by hand: `https://raw.githubusercontent.com/kolbicz/WQFiles/main/source.json`.
+  or by hand: `https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json`.
   Updates then show up in the app.
 - They add your team ID to the bundle ID and App Group
   (`cz.kolbi.wqfiles.ABCDE12345`, `group.cz.kolbi.wqfiles.ABCDE12345`). That's
@@ -130,8 +130,7 @@ has no application-identifier** (so that it can be signed anywhere). On iOS
 16 and 17 the Siri Shortcuts service cuts such an install off, so hotd0g
 never connects.
 
-**Install `WQFiles-trollstore.tipa`** from the [release](https://github.com/kolbicz/WQFiles/releases/latest)
-instead. It is the same build with an application-identifier. Tested with
+**TrollStore builds are not included in this backup fork.** This fork's Release provides only `WQFiles.ipa`; if you need the upstream `WQFiles-trollstore.tipa`, use the [upstream release](https://github.com/kolbicz/WQFiles/releases/latest) instead. It is the same build with an application-identifier. Tested with
 TrollStore on iPadOS 15.8.8 and iOS 16.4.1/16.5, and with TrollStore Lite on
 iPadOS 17.7.11 and iOS 18.0.1. Installing it over WQFiles.ipa keeps your
 data.
