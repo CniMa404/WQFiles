@@ -19,6 +19,7 @@ jobs:
       - name: Apply backup patch overlay
         run: |
           unzip -o backup-patch-0.9.73.zip -d .
+          chmod +x build.sh tests/*.sh
           test "$(plutil -extract CFBundleShortVersionString raw -o - Info.plist)" = "0.9.73"
           grep -q 'WQDiagStartSession' WQWebServer.m
           grep -q 'WQKeepAliveStart' WQWebServer.m
