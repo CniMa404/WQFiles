@@ -1,0 +1,38 @@
+# Changelog — CniMa404 backup fork
+
+This fork is based on WQ Files 0.9.72 (138) by kolbicz. The original commit
+history and all upstream release notes are kept. This file records the
+backup-fork changes in addition to those files.
+
+## 0.9.73 — 139 (2026-12-16)
+
+- Persistent backup diagnostics in Documents:
+  `WQBackupDiagnostics.log` (2 MiB rotation), `WQBackupSession.txt`.
+- Logs session start/stop, previous unclean session marker, slow request-list
+  reloads, 1-second main-thread heartbeat, >2 s main-thread stall/recovery,
+  30-second status snapshot and authenticated request count.
+- New authenticated endpoints: `GET /api/health`, `GET /api/diagnostics`.
+- Experimental background audio keepalive: `UIBackgroundModes=audio`, silent
+  1-second WAV on an AVAudioSession Playback+MixWithOthers session, interruption
+  resume attempt. Removed stop-on-background observer. Device validation is
+  required; iOS still does not auto-relaunch after a crash or reboot.
+- 44 localization tables: updated footer copy translated for all languages
+  (old upsteam translations restored before updating the new sentence).
+- AVFoundation added to app and test link commands; test-only inode scanner
+  worker floor (2) fixes upstream WQScanInodeCheckpointTests on low-core CI.
+- Version 0.9.73 / 139; RELEASE_NOTES_0.9.73.md.
+- AltStore source.json now points at this fork's GitHub Release asset.
+- Commit/build record: GitHub Actions Run #9 success
+  (https://github.com/CniMa404/WQFiles/actions/runs/49736935548).
+
+## 0.9.72 backup patch — 138 (2026-12-16, internal build; commit f0b1c2b)
+
+- Request-list UI updates coalesced to at most 1 per second (only while view is
+  visible); removed per-request `reloadSections`.
+- `X-WQ-Quiet: 1` header skips request-history UI updates for GET/HEAD and
+  successful uploads.
+- `GET /api/list/<path>?offset=&limit=` paginated JSON names listing (default
+  1000, max 5000, staging-name filter, virtual root support, 500 on JSON error).
+- Test-only inode scanner worker floor for hosted CI runners.
+- docs: BACKUP_PATCH.md, RELEASE_NOTES_0.9.72 history remains upstream.
+- Build record: Run #6 success (https://github.com/CniMa404/WQFiles/actions/runs/49730410266).

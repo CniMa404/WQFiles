@@ -6,6 +6,9 @@
 //  Basic auth on every request. Routes:
 //    /browse/<path>/   folder page        /file/<path>[?dl=1]  open or download
 //    /zip/<path>       folder as ZIP      /                    → /browse/
+//    /api/list/<path>?offset=&limit=  paginated read-only names (JSON)
+//    /api/health, /api/diagnostics    backup status and persistent diagnostic log
+//    X-WQ-Quiet: 1 requests skip request-history UI updates
 //  <path> is relative to the shared folder; "..", "." and symbolic links are
 //  refused, so nothing outside the folder can be reached.
 //
@@ -20,6 +23,7 @@
 #import "WQTheme.h"
 #import <UIKit/UIKit.h>
 #import <CoreImage/CoreImage.h>
+#import <AVFoundation/AVFoundation.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import <Security/Security.h>
 #import <arpa/inet.h>
@@ -32,6 +36,361 @@
 #import <sys/mount.h>
 #import <sys/stat.h>
 #import <unistd.h>
+#include <stdarg.h>
+#include <time.h>
+
+#pragma mark - Backup diagnostics (persistent) and background keepalive
+
+static _Atomic uint64_t gWQDiagRequests;
+static _Atomic uint64_t gWQDiagMainSeen;
+static _Atomic uint64_t gWQDiagSessionStart;
+static dispatch_source_t gWQDiagTimer;
+static BOOL gWQDiagSessionActive;
+static BOOL gWQDiagStallLogged;
+static uint64_t gWQDiagLastStatus;
+static uint64_t gWQDiagLastTick;
+static _Atomic BOOL gWQKeepAlivePlaying;
+
+static NSLock *WQDiagLock(void)
+{
+    static NSLock *lock;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ lock = [NSLock new]; });
+    return lock;
+}
+
+static dispatch_queue_t WQDiagQueue(void)
+{
+    static dispatch_queue_t queue;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        queue = dispatch_queue_create("cz.kolbi.wqfiles.backup-diagnostics", DISPATCH_QUEUE_SERIAL);
+    });
+    return queue;
+}
+
+static NSString *WQDiagDirectory(void)
+{
+    static NSString *directory;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        directory = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject
+            ?: NSTemporaryDirectory();
+    });
+    return directory;
+}
+
+static NSString *WQDiagLogPath(void)
+{
+    return [WQDiagDirectory() stringByAppendingPathComponent:@"WQBackupDiagnostics.log"];
+}
+
+static NSString *WQDiagSessionPath(void)
+{
+    return [WQDiagDirectory() stringByAppendingPathComponent:@"WQBackupSession.txt"];
+}
+
+// Monotonic time for gaps and uptime; wall-clock jumps must never create a
+// fake main-thread stall or stop the 30 s snapshot cadence.
+static uint64_t WQDiagNowMilliseconds(void)
+{
+    struct timespec ts;
+    if (clock_gettime(CLOCK_MONOTONIC_RAW, &ts) != 0) return 0;
+    return (uint64_t)ts.tv_sec * 1000ull + (uint64_t)ts.tv_nsec / 1000000ull;
+}
+
+static NSString *WQDiagTimestamp(void)
+{
+    time_t t = time(NULL);
+    struct tm tm;
+    gmtime_r(&t, &tm);
+    char buffer[32];
+    strftime(buffer, sizeof buffer, "%Y-%m-%dT%H:%M:%SZ", &tm);
+    return [NSString stringWithUTF8String:buffer] ?: @"?";
+}
+
+// Append one complete line with a single write. The file is rotated at 2 MiB
+// so a long-running sharing session cannot grow without bound. This is only
+// called for start/stop, slow reloads, heartbeats and stalls — not per request.
+static void WQDiagAppendRaw(NSString *line)
+{
+    if (!line.length) return;
+    NSLock *lock = WQDiagLock();
+    [lock lock];
+    NSString *path = WQDiagLogPath();
+    NSFileManager *fm = NSFileManager.defaultManager;
+    NSDictionary *attrs = [fm attributesOfItemAtPath:path error:nil];
+    if ([attrs[NSFileSize] unsignedLongLongValue] > 2ull * 1024ull * 1024ull) {
+        NSString *old = [path stringByAppendingString:@".1"];
+        [fm removeItemAtPath:old error:nil];
+        [fm moveItemAtPath:path toPath:old error:nil];
+    }
+    NSData *data = [[line stringByAppendingString:@"\n"] dataUsingEncoding:NSUTF8StringEncoding];
+    int fd = open(path.fileSystemRepresentation, O_WRONLY | O_CREAT | O_APPEND, 0600);
+    if (fd >= 0) {
+        const char *cursor = data.bytes;
+        size_t left = data.length;
+        while (left > 0) {
+            ssize_t n = write(fd, cursor, left);
+            if (n < 0 && errno == EINTR) continue;
+            if (n <= 0) break;
+            cursor += n;
+            left -= (size_t)n;
+        }
+        close(fd);
+    }
+    [lock unlock];
+}
+
+static void WQDiagLog(NSString *format, ...) NS_FORMAT_FUNCTION(1, 2);
+static void WQDiagLog(NSString *format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    NSString *message = [[NSString alloc] initWithFormat:format arguments:args];
+    va_end(args);
+    WQDiagAppendRaw([NSString stringWithFormat:@"%@ %@", WQDiagTimestamp(), message]);
+}
+
+static NSString *WQDiagReadLog(void)
+{
+    NSLock *lock = WQDiagLock();
+    [lock lock];
+    NSString *text = [NSString stringWithContentsOfFile:WQDiagLogPath() encoding:NSUTF8StringEncoding error:nil];
+    [lock unlock];
+    return text ?: @"";
+}
+
+static void WQDiagWriteState(NSString *state)
+{
+    [state writeToFile:WQDiagSessionPath() atomically:YES encoding:NSUTF8StringEncoding error:nil];
+}
+
+static double WQDiagMainGapSeconds(void)
+{
+    uint64_t seen = atomic_load(&gWQDiagMainSeen);
+    uint64_t now = WQDiagNowMilliseconds();
+    return (seen && now > seen) ? (double)(now - seen) / 1000.0 : 0.0;
+}
+
+static void WQDiagMarkMain(void)
+{
+    atomic_store(&gWQDiagMainSeen, WQDiagNowMilliseconds());
+}
+
+static void WQDiagHeartbeatTick(void)
+{
+    // Runs on WQDiagQueue only. StopSession cancels and synchronizes on this
+    // queue, so a tick can never write RUNNING after STOPPED.
+    if (!gWQDiagSessionActive) return;
+    uint64_t now = WQDiagNowMilliseconds();
+    uint64_t priorTick = gWQDiagLastTick;
+    gWQDiagLastTick = now;
+    if (priorTick && now > priorTick + 5000ull) {
+        // The timer itself did not run for >5 s (process suspended or timer
+        // starved). Do not report that interval as a main-thread stall.
+        atomic_store(&gWQDiagMainSeen, now);
+        gWQDiagStallLogged = NO;
+        WQDiagLog(@"heartbeat timer resumed after %.1fs; main gap reset", (double)(now - priorTick) / 1000.0);
+    } else {
+        double gap = WQDiagMainGapSeconds();
+        if (gap > 2.0 && !gWQDiagStallLogged) {
+            gWQDiagStallLogged = YES;
+            WQDiagLog(@"main heartbeat gap %.2fs requests=%llu", gap,
+                      (unsigned long long)atomic_load(&gWQDiagRequests));
+        } else if (gap < 1.2 && gWQDiagStallLogged) {
+            gWQDiagStallLogged = NO;
+            WQDiagLog(@"main heartbeat recovered gap %.2fs requests=%llu", gap,
+                      (unsigned long long)atomic_load(&gWQDiagRequests));
+        }
+    }
+    // Ping the main queue after reading the previous value; the block stamps
+    // the time when the main thread actually services it.
+    dispatch_async(dispatch_get_main_queue(), ^{ WQDiagMarkMain(); });
+    uint64_t nowSecond = now / 1000ull;
+    if (nowSecond >= gWQDiagLastStatus + 30ull) {
+        gWQDiagLastStatus = nowSecond;
+        unsigned long long requests = (unsigned long long)atomic_load(&gWQDiagRequests);
+        WQDiagLog(@"heartbeat alive mainGap=%.2fs requests=%llu", WQDiagMainGapSeconds(), requests);
+        WQDiagWriteState([NSString stringWithFormat:@"RUNNING last=%@ requests=%llu version=%@ build=%@",
+                          WQDiagTimestamp(), requests,
+                          [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"?",
+                          [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleVersion"] ?: @"?"]);
+    }
+}
+
+static void WQDiagStartSession(void)
+{
+    __block BOOL alreadyActive = NO;
+    dispatch_sync(WQDiagQueue(), ^{ alreadyActive = gWQDiagSessionActive; });
+    if (alreadyActive) return;
+    NSString *old = [[NSString stringWithContentsOfFile:WQDiagSessionPath() encoding:NSUTF8StringEncoding error:nil]
+                     stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    if (old.length && ![old hasPrefix:@"STOPPED "]) {
+        WQDiagLog(@"previous session did not end cleanly: %@", old);
+    }
+    atomic_store(&gWQDiagRequests, (uint64_t)0);
+    uint64_t now = WQDiagNowMilliseconds();
+    atomic_store(&gWQDiagMainSeen, now);
+    atomic_store(&gWQDiagSessionStart, now);
+    WQDiagLog(@"session start version=%@ build=%@",
+              [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"?",
+              [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleVersion"] ?: @"?");
+    WQDiagWriteState([NSString stringWithFormat:@"RUNNING last=%@ requests=0 version=%@ build=%@",
+                      WQDiagTimestamp(),
+                      [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"?",
+                      [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleVersion"] ?: @"?"]);
+    dispatch_sync(WQDiagQueue(), ^{
+        gWQDiagSessionActive = YES;
+        gWQDiagStallLogged = NO;
+        gWQDiagLastStatus = now / 1000ull;
+        gWQDiagLastTick = now;
+        if (gWQDiagTimer) { dispatch_source_cancel(gWQDiagTimer); gWQDiagTimer = nil; }
+        dispatch_source_t timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, WQDiagQueue());
+        if (!timer) { WQDiagLog(@"heartbeat timer unavailable"); return; }
+        dispatch_source_set_timer(timer, dispatch_time(DISPATCH_TIME_NOW, 1000000000ull), 1000000000ull, 500000000ull);
+        dispatch_source_set_event_handler(timer, ^{ WQDiagHeartbeatTick(); });
+        gWQDiagTimer = timer;
+        dispatch_resume(timer);
+    });
+    dispatch_async(dispatch_get_main_queue(), ^{ WQDiagMarkMain(); });
+}
+
+static void WQDiagStopSession(void)
+{
+    __block BOOL wasActive = NO;
+    dispatch_sync(WQDiagQueue(), ^{
+        wasActive = gWQDiagSessionActive;
+        if (!wasActive) return;
+        gWQDiagSessionActive = NO;
+        if (gWQDiagTimer) { dispatch_source_cancel(gWQDiagTimer); gWQDiagTimer = nil; }
+    });
+    if (!wasActive) return;
+    unsigned long long requests = (unsigned long long)atomic_load(&gWQDiagRequests);
+    WQDiagLog(@"session stop requests=%llu", requests);
+    WQDiagWriteState([NSString stringWithFormat:@"STOPPED at=%@ requests=%llu version=%@ build=%@",
+                      WQDiagTimestamp(), requests,
+                      [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"?",
+                      [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleVersion"] ?: @"?"]);
+}
+
+// A silent WAV played with AVAudioSessionCategoryPlayback keeps the process
+// eligible to run while WQ Files is in the background (Info.plist has
+// UIBackgroundModes=audio). It is intentionally tiny: 1 s of 8 kHz mono PCM.
+static AVAudioPlayer *gWQKeepAlivePlayer;
+static id gWQAudioInterruptionObserver;
+
+static void WQInstallAudioInterruptionObserver(void)
+{
+    if (gWQAudioInterruptionObserver) return;
+    gWQAudioInterruptionObserver = [NSNotificationCenter.defaultCenter
+        addObserverForName:AVAudioSessionInterruptionNotification object:nil queue:NSOperationQueue.mainQueue
+        usingBlock:^(NSNotification *note) {
+            NSNumber *typeNumber = note.userInfo[AVAudioSessionInterruptionTypeKey];
+            if (![typeNumber isKindOfClass:NSNumber.class]) return;
+            AVAudioSessionInterruptionType type = (AVAudioSessionInterruptionType)typeNumber.unsignedIntegerValue;
+            if (type == AVAudioSessionInterruptionTypeBegan) {
+                atomic_store(&gWQKeepAlivePlaying, false);
+                WQDiagLog(@"background audio interrupted");
+                return;
+            }
+            if (!gWQKeepAlivePlayer) return;
+            NSNumber *options = note.userInfo[AVAudioSessionInterruptionOptionKey];
+            if (![options isKindOfClass:NSNumber.class] ||
+                !(options.unsignedIntegerValue & AVAudioSessionInterruptionOptionShouldResume)) return;
+            NSError *error = nil;
+            AVAudioSession *session = AVAudioSession.sharedInstance;
+            if ([session setCategory:AVAudioSessionCategoryPlayback
+                        withOptions:AVAudioSessionCategoryOptionMixWithOthers error:&error] &&
+                [session setActive:YES error:&error] && [gWQKeepAlivePlayer play]) {
+                atomic_store(&gWQKeepAlivePlaying, true);
+                WQDiagLog(@"background keepalive audio resumed after interruption");
+            } else {
+                atomic_store(&gWQKeepAlivePlaying, false);
+                WQDiagLog(@"background audio resume failed: %@", error.localizedDescription ?: @"unknown");
+            }
+        }];
+}
+
+static void WQAppendLE16(NSMutableData *data, uint16_t value)
+{
+    uint8_t bytes[2] = {(uint8_t)(value & 0xff), (uint8_t)(value >> 8)};
+    [data appendBytes:bytes length:sizeof bytes];
+}
+
+static void WQAppendLE32(NSMutableData *data, uint32_t value)
+{
+    uint8_t bytes[4] = {(uint8_t)(value & 0xff), (uint8_t)((value >> 8) & 0xff),
+                        (uint8_t)((value >> 16) & 0xff), (uint8_t)(value >> 24)};
+    [data appendBytes:bytes length:sizeof bytes];
+}
+
+static NSData *WQSilentWAV(void)
+{
+    const uint32_t sampleRate = 8000, samples = 8000, dataSize = samples * 2;
+    NSMutableData *data = [NSMutableData dataWithCapacity:44 + dataSize];
+    [data appendBytes:"RIFF" length:4];
+    WQAppendLE32(data, 36 + dataSize);
+    [data appendBytes:"WAVEfmt " length:8];
+    WQAppendLE32(data, 16);
+    WQAppendLE16(data, 1);           // PCM
+    WQAppendLE16(data, 1);           // mono
+    WQAppendLE32(data, sampleRate);
+    WQAppendLE32(data, sampleRate * 2);
+    WQAppendLE16(data, 2);           // block align
+    WQAppendLE16(data, 16);          // bits per sample
+    [data appendBytes:"data" length:4];
+    WQAppendLE32(data, dataSize);
+    [data appendData:[NSMutableData dataWithLength:dataSize]];   // zeros
+    return data;
+}
+
+static void WQKeepAliveStart(void)
+{
+    WQInstallAudioInterruptionObserver();
+    if (atomic_load(&gWQKeepAlivePlaying)) return;
+    NSError *error = nil;
+    AVAudioSession *session = AVAudioSession.sharedInstance;
+    if (![session setCategory:AVAudioSessionCategoryPlayback
+                  withOptions:AVAudioSessionCategoryOptionMixWithOthers error:&error] ||
+        ![session setActive:YES error:&error]) {
+        WQDiagLog(@"background audio setup failed: %@", error.localizedDescription ?: @"unknown");
+        return;
+    }
+    AVAudioPlayer *player = [[AVAudioPlayer alloc] initWithData:WQSilentWAV() error:&error];
+    if (!player) {
+        [session setActive:NO withOptions:AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation error:nil];
+        WQDiagLog(@"background audio init failed: %@", error.localizedDescription ?: @"unknown");
+        return;
+    }
+    player.numberOfLoops = -1;
+    player.volume = 0.0f;
+    BOOL prepared = [player prepareToPlay];
+    BOOL started = [player play];
+    if (started) {
+        gWQKeepAlivePlayer = player;
+        atomic_store(&gWQKeepAlivePlaying, true);
+        WQDiagLog(@"background keepalive audio started (prepared=%d)", prepared);
+    } else {
+        [player stop];
+        [session setActive:NO withOptions:AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation error:nil];
+        atomic_store(&gWQKeepAlivePlaying, false);
+        WQDiagLog(@"background keepalive audio play failed (prepared=%d)", prepared);
+    }
+}
+
+static void WQKeepAliveStop(void)
+{
+    BOOL hadPlayer = gWQKeepAlivePlayer != nil;
+    if (hadPlayer) [gWQKeepAlivePlayer stop];
+    gWQKeepAlivePlayer = nil;
+    atomic_store(&gWQKeepAlivePlaying, false);
+    if (hadPlayer) {
+        [AVAudioSession.sharedInstance setActive:NO withOptions:AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation error:nil];
+        WQDiagLog(@"background keepalive audio stopped");
+    }
+}
+
 
 @implementation WQWebEntry
 @end
@@ -519,6 +878,7 @@ static NSString *WQWebRealPath(NSString *path)
                  head:isHead extra:@{@"WWW-Authenticate": @"Basic realm=\"WQ Files\", charset=\"UTF-8\""}];
         return;
     }
+    atomic_fetch_add(&gWQDiagRequests, 1);
     if ([method isEqualToString:@"PUT"]) {
         NSUInteger bodyStart = end.location + 4;
         [self handleUpload:fd target:target headers:headers
@@ -545,6 +905,33 @@ static NSString *WQWebRealPath(NSString *path)
         if (log) dispatch_async(dispatch_get_main_queue(), ^{ log(line); });
     }
 
+    if ([target isEqualToString:@"/api/health"]) {
+        uint64_t started = atomic_load(&gWQDiagSessionStart);
+        double uptime = started ? MAX(0.0, (double)(WQDiagNowMilliseconds() - started) / 1000.0) : 0.0;
+        unsigned long long logBytes = [[NSFileManager.defaultManager attributesOfItemAtPath:WQDiagLogPath() error:nil][NSFileSize] unsignedLongLongValue];
+        NSDictionary *health = @{
+            @"patched": @"backup-0.9.73",
+            @"version": [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"?",
+            @"build": [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleVersion"] ?: @"?",
+            @"uptimeSeconds": @(uptime),
+            @"requests": @(atomic_load(&gWQDiagRequests)),
+            @"mainHeartbeatAgeSeconds": @(WQDiagMainGapSeconds()),
+            @"audioKeepAlive": @(atomic_load(&gWQKeepAlivePlaying)),
+            @"diagnosticsLogBytes": @(logBytes)
+        };
+        NSData *body = [NSJSONSerialization dataWithJSONObject:health options:0 error:nil];
+        if (!body) {
+            [self respondError:fd status:500 message:[NSString stringWithFormat:WQLocalized(@"Cannot encode %@"), @"health"] head:isHead];
+            return;
+        }
+        [self respond:fd status:200 type:@"application/json; charset=utf-8" body:body head:isHead extra:nil];
+        return;
+    }
+    if ([target isEqualToString:@"/api/diagnostics"]) {
+        NSData *body = [WQDiagReadLog() dataUsingEncoding:NSUTF8StringEncoding] ?: [NSData data];
+        [self respond:fd status:200 type:@"text/plain; charset=utf-8" body:body head:isHead extra:nil];
+        return;
+    }
     if ([target isEqualToString:@"/app.js"]) {
         [self respond:fd status:200 type:@"text/javascript; charset=utf-8" body:[kWQWebScript dataUsingEncoding:NSUTF8StringEncoding]
                  head:isHead extra:nil];
@@ -1416,8 +1803,7 @@ static NSString *WQWebTone(WQWebItem *item)
     }
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Done")
         style:UIBarButtonItemStylePlain target:self action:@selector(close)];
-    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(backgrounded)
-                                               name:UIApplicationDidEnterBackgroundNotification object:nil];
+    // Background audio keepalive replaces the old stop-on-background behavior.
     [self startSharing];
 }
 
@@ -1425,6 +1811,8 @@ static NSString *WQWebTone(WQWebItem *item)
 {
     [NSNotificationCenter.defaultCenter removeObserver:self];
     [_server stop];
+    WQDiagStopSession();
+    WQKeepAliveStop();
     UIApplication.sharedApplication.idleTimerDisabled = NO;
 }
 
@@ -1437,20 +1825,15 @@ static NSString *WQWebTone(WQWebItem *item)
 - (void)viewDidDisappear:(BOOL)animated
 {
     [super viewDidDisappear:animated];
-    if (self.navigationController.isBeingDismissed || self.isBeingDismissed || !self.view.window) [self stopSharing];
-}
-
-- (void)backgrounded
-{
-    if (!_server.running) return;
-    [self stopSharing];
-    _problem = WQLocalized(@"Sharing stopped because WQ Files went to the background.");
-    [self.tableView reloadData];
+    if (self.navigationController.isBeingDismissed || self.isBeingDismissed ||
+        (!self.view.window && UIApplication.sharedApplication.applicationState != UIApplicationStateBackground)) [self stopSharing];
 }
 
 - (void)startSharing
 {
     [_server stop];
+    WQDiagStopSession();
+    WQKeepAliveStop();
     // A new server each time: a new password.
     _server = [[WQWebServer alloc] initWithRoot:_root title:_folderTitle rootEntries:_entries];
     _server.allowUploads = _allowUploads;
@@ -1471,20 +1854,30 @@ static NSString *WQWebTone(WQWebItem *item)
             typeof(self) strongMe = weakMe;
             if (!strongMe) return;
             strongMe->_requestReloadScheduled = NO;
-            if (strongMe.isViewLoaded && strongMe.view.window)
+            if (strongMe.isViewLoaded && strongMe.view.window) {
+                CFTimeInterval reloadStart = CFAbsoluteTimeGetCurrent();
                 [strongMe.tableView reloadSections:[NSIndexSet indexSetWithIndex:3] withRowAnimation:UITableViewRowAnimationNone];
+                CFTimeInterval reloadTime = CFAbsoluteTimeGetCurrent() - reloadStart;
+                if (reloadTime > 0.25) WQDiagLog(@"slow request-list reload %.3fs", reloadTime);
+            }
         });
     };
     NSString *error = nil;
     _problem = [_server start:&error] ? nil : (error ?: WQLocalized(@"Sharing could not start."));
     _qr = _server.running ? [self qrFor:_server.address] : nil;
     UIApplication.sharedApplication.idleTimerDisabled = _server.running;   // a sleeping iPhone stops serving
+    if (_server.running) {
+        WQDiagStartSession();
+        WQKeepAliveStart();
+    }
     [self.tableView reloadData];
 }
 
 - (void)stopSharing
 {
     [_server stop];
+    WQDiagStopSession();
+    WQKeepAliveStop();
     _qr = nil;
     UIApplication.sharedApplication.idleTimerDisabled = NO;
     if (self.isViewLoaded) [self.tableView reloadData];

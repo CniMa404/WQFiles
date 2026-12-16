@@ -1,5 +1,14 @@
 # Worse Query Files
 
+> [!NOTE]
+> **Backup fork (0.9.73, build 139):** this is CniMa404's backup-focused fork of WQ Files
+> by kolbicz. Add the AltStore/SideStore source URL:
+> `https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json`
+> The app keeps the original bundle ID (`cz.kolbi.wqfiles`), so it updates the installed
+> WQ Files in place. See [BACKUP_PATCH.md](BACKUP_PATCH.md) for diagnostics, the quiet
+> header, the paginated listing API, and the experimental background audio keepalive.
+> Original upstream project: https://github.com/kolbicz/WQFiles
+
 **WQ Files** is a file browser, app data manager and cache cleaner for iOS 15
 and later. On iOS 26 and 27 it is built on worse_query; on iOS 15, 16, 17 and 18, and
 on iOS 27.3 beta 2 or later, it uses **hotd0g** instead. Both are sandbox
@@ -381,8 +390,10 @@ any browser on the same Wi-Fi (address and QR code on screen).
   nothing is deleted.
 - Password protected: user `wq`, a new random password each time, or a fixed
   one in **Settings → Sharing Password** (kept in the keychain).
-- It stops when you close the screen or leave WQ Files. The page follows the
-  design and theme.
+- Closing the screen stops sharing. This backup build uses an experimental
+  background audio keepalive, so sharing may continue after switching apps or
+  locking the screen (device validation required). The page follows the design
+  and theme.
 
 > [!CAUTION]
 > The connection is **not encrypted**: others on the same network can read
@@ -407,7 +418,7 @@ Log in an issue if you want the cause looked at.
 | **Show Folder Sizes** | Off | Folders, App Data included, show their size, measured in the background with the rows on screen first. Kept for ten minutes; pull down to measure again. Sorting by size uses them once every folder is measured. |
 | **Keep Data Before Restore** | On | Restoring an app or file backup first backs up what's there now, so a failed restore can be undone. Off: that backup is deleted once the restore succeeded. |
 | **Reopen Last Folder** | Off (on for installations from before 0.9.72) | WQ Files starts in the folder you were in, once the startup check has passed. |
-| **Check for Updates** | On | At most twice a day, downloads the public `source.json` from this repository and shows a note on the start screen when a newer version is out. This is the only connection WQ Files makes itself (Wi-Fi Sharing only listens while its screen is open); nothing about the device or its data is sent. Off: WQ Files stays fully offline. |
+| **Check for Updates** | On | At most twice a day, downloads the public `source.json` from this repository and shows a note on the start screen when a newer version is out. This is the only connection WQ Files makes itself (Wi-Fi Sharing normally listens while its screen is open; this backup build adds an experimental background audio keepalive); nothing about the device or its data is sent. Off: WQ Files stays fully offline. |
 | **New Design** | On | The start screen with container cards and Home, Apps, Clean and Backups tabs; Settings opens from the gear. Off: the classic design, one list with Containers, Tools and Settings. Takes effect right away. |
 | **App Store Icons** | Off | Fetches app icons from Apple; see [App names and icons](#app-names-and-icons). |
 

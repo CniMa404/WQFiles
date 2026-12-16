@@ -1008,7 +1008,7 @@
 "Drop files here or use Upload Files. Nothing is overwritten." = "اسحب الملفات إلى هنا أو استخدم رفع ملفات. لا يُستبدل أي شيء.";
 "Allow Uploads" = "السماح بالرفع";
 "Allow Uploads: the browser can add files to this folder and its subfolders. Nothing is overwritten or deleted: a file whose name is taken is saved as “name 2”." = "السماح بالرفع: يمكن للمتصفح إضافة ملفات إلى هذا المجلد ومجلداته الفرعية. لا يُستبدل أو يُحذف أي شيء: الملف الذي اسمه مستخدم يُحفظ باسم “الاسم 2”.";
-"Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen or leave WQ Files." = "افتح العنوان في متصفح على كمبيوتر أو هاتف متصل بنفس شبكة Wi-Fi وسجّل الدخول باسم المستخدم وكلمة السر. يمكن فتح الملفات وتنزيلها. تتوقف المشاركة عند إغلاق هذه الشاشة أو مغادرة WQ Files.";
+"Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen or leave WQ Files." = "افتح العنوان في متصفح على جهاز كمبيوتر أو هاتف على نفس شبكة Wi-Fi وقم بتسجيل الدخول باستخدام المستخدم وكلمة المرور. يمكن فتح الملفات وتنزيلها. تتوقف المشاركة عند إغلاق هذه الشاشة. قد يستمر هذا الإصدار الاحتياطي في المشاركة في الخلفية (احتفاظ الصوت التجريبي).";
 "The password is the one set in Settings → Sharing Password." = "كلمة السر هي المحددة في الإعدادات ← كلمة سر المشاركة.";
 "The password changes each time; set a fixed one in Settings → Sharing Password." = "تتغير كلمة السر في كل مرة؛ حدّد كلمة ثابتة في الإعدادات ← كلمة سر المشاركة.";
 "Sharing Password" = "كلمة سر المشاركة";

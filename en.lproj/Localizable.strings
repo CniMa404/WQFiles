@@ -1012,7 +1012,7 @@
 "Drop files here or use Upload Files. Nothing is overwritten." = "Drop files here or use Upload Files. Nothing is overwritten.";
 "Allow Uploads" = "Allow Uploads";
 "Allow Uploads: the browser can add files to this folder and its subfolders. Nothing is overwritten or deleted: a file whose name is taken is saved as “name 2”." = "Allow Uploads: the browser can add files to this folder and its subfolders. Nothing is overwritten or deleted: a file whose name is taken is saved as “name 2”.";
-"Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen or leave WQ Files." = "Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen or leave WQ Files.";
+"Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen or leave WQ Files." = "Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen. This backup build may keep sharing in the background (experimental audio keepalive).";
 "The password is the one set in Settings → Sharing Password." = "The password is the one set in Settings → Sharing Password.";
 "The password changes each time; set a fixed one in Settings → Sharing Password." = "The password changes each time; set a fixed one in Settings → Sharing Password.";
 "Sharing Password" = "Sharing Password";

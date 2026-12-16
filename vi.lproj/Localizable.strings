@@ -1012,7 +1012,7 @@
 "Drop files here or use Upload Files. Nothing is overwritten." = "Thả tệp vào đây hoặc dùng Tải tệp lên. Không ghi đè tệp nào.";
 "Allow Uploads" = "Cho phép tải lên";
 "Allow Uploads: the browser can add files to this folder and its subfolders. Nothing is overwritten or deleted: a file whose name is taken is saved as “name 2”." = "Cho phép tải lên: trình duyệt có thể thêm tệp vào thư mục này và các thư mục con. Không ghi đè hay xóa gì: tệp trùng tên được lưu thành “tên 2”.";
-"Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen or leave WQ Files." = "Mở địa chỉ trong trình duyệt trên máy tính hoặc điện thoại cùng mạng Wi-Fi và đăng nhập bằng người dùng và mật khẩu. Có thể mở và tải tệp xuống. Chia sẻ dừng khi bạn đóng màn hình này hoặc rời WQ Files.";
+"Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen or leave WQ Files." = "Mở địa chỉ trong trình duyệt trên máy tính hoặc điện thoại trên cùng một Wi-Fi và đăng nhập bằng người dùng và mật khẩu. Các tập tin có thể được mở và tải xuống. Chia sẻ dừng lại khi bạn đóng màn hình này. Bản sao lưu này có thể tiếp tục chia sẻ ở chế độ nền (lưu giữ âm thanh thử nghiệm).";
 "The password is the one set in Settings → Sharing Password." = "Mật khẩu là mật khẩu đã đặt trong Cài đặt → Mật khẩu chia sẻ.";
 "The password changes each time; set a fixed one in Settings → Sharing Password." = "Mật khẩu thay đổi mỗi lần; đặt mật khẩu cố định trong Cài đặt → Mật khẩu chia sẻ.";
 "Sharing Password" = "Mật khẩu chia sẻ";

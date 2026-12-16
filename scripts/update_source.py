@@ -27,6 +27,7 @@ EXPECTED_APP_PATH = "Payload/WQFiles.app"
 EXPECTED_INFO_PATH = f"{EXPECTED_APP_PATH}/Info.plist"
 EXPECTED_EXECUTABLE_PATH = f"{EXPECTED_APP_PATH}/WQFiles"
 MINIMUM_IOS_VERSION = "15.0"
+DOWNLOAD_REPOSITORY = os.environ.get("WQ_RELEASE_REPOSITORY", "CniMa404/WQFiles")
 
 
 def _version_tuple(value: str) -> Tuple[int, ...]:
@@ -207,7 +208,7 @@ def update_catalog(
         "buildVersion": artifact["build"],
         "date": datetime.date.today().isoformat(),
         "size": os.path.getsize(ipa),
-        "downloadURL": f"https://github.com/kolbicz/WQFiles/releases/download/v{artifact['version']}/WQFiles.ipa",
+        "downloadURL": f"https://github.com/{DOWNLOAD_REPOSITORY}/releases/download/v{artifact['version']}/WQFiles.ipa",
         "localizedDescription": notes,
         # This is deliberately taken from the IPA, never from the old entry.
         "minOSVersion": artifact["minimum_os"],

@@ -1012,7 +1012,7 @@
 "Drop files here or use Upload Files. Nothing is overwritten." = "גרור לכאן קבצים או השתמש באפשרות העלאת קבצים. שום דבר לא יידרס.";
 "Allow Uploads" = "אפשר העלאות";
 "Allow Uploads: the browser can add files to this folder and its subfolders. Nothing is overwritten or deleted: a file whose name is taken is saved as “name 2”." = "אפשר העלאות: הדפדפן יכול להוסיף קבצים לתיקייה הזו ולתיקיות המשנה שלה. שום דבר לא נדרס או נמחק: קובץ ששמו כבר תפוס נשמר בשם “name 2”.";
-"Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen or leave WQ Files." = "פתח את הכתובת בדפדפן במחשב או בטלפון המחוברים לאותה רשת Wi-Fi והתחבר באמצעות שם המשתמש והסיסמה. ניתן לפתוח ולהוריד קבצים. השיתוף נעצר כשסוגרים את המסך הזה או יוצאים מ־WQ Files.";
+"Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen or leave WQ Files." = "פתח את הכתובת בדפדפן במחשב או בטלפון באותו Wi-Fi והיכנס עם המשתמש והסיסמה. ניתן לפתוח ולהוריד קבצים. השיתוף מפסיק כאשר אתה סוגר מסך זה. מבנה גיבוי זה עשוי להמשיך לשתף ברקע (אודיו ניסיוני Keepalive).";
 "The password is the one set in Settings → Sharing Password." = "הסיסמה היא זו שהוגדרה ב־Settings → Sharing Password.";
 "The password changes each time; set a fixed one in Settings → Sharing Password." = "הסיסמה משתנה בכל פעם; הגדר סיסמה קבועה ב־Settings → Sharing Password.";
 "Sharing Password" = "סיסמת שיתוף";

@@ -1008,7 +1008,7 @@
 "Drop files here or use Upload Files. Nothing is overwritten." = "ここにファイルをドロップするか、「ファイルをアップロード」を使ってください。上書きはされません。";
 "Allow Uploads" = "アップロードを許可";
 "Allow Uploads: the browser can add files to this folder and its subfolders. Nothing is overwritten or deleted: a file whose name is taken is saved as “name 2”." = "アップロードを許可: ブラウザからこのフォルダとサブフォルダにファイルを追加できます。上書きも削除もされません。名前が使われているファイルは「name 2」として保存されます。";
-"Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen or leave WQ Files." = "同じ Wi-Fi 上のコンピュータまたはスマートフォンのブラウザでアドレスを開き、ユーザーとパスワードでサインインしてください。ファイルの閲覧とダウンロードができます。この画面を閉じるか WQ Files を離れると共有は停止します。";
+"Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen or leave WQ Files." = "同じ Wi-Fi 上のコンピュータまたは携帯電話のブラウザでアドレスを開き、ユーザーとパスワードを使用してサインインします。 ファイルを開いたり、ダウンロードしたりできます。 この画面を閉じると共有が停止します。 このバックアップ ビルドはバックグラウンドで共有し続ける可能性があります (実験的なオーディオ キープアライブ)。";
 "The password is the one set in Settings → Sharing Password." = "パスワードは設定 → 共有パスワードで設定したものです。";
 "The password changes each time; set a fixed one in Settings → Sharing Password." = "パスワードは毎回変わります。固定するには設定 → 共有パスワードで設定してください。";
 "Sharing Password" = "共有パスワード";

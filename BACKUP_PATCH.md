@@ -1,6 +1,19 @@
-# Backup-patched build (based on WQ Files 0.9.72 / 138)
+# Backup-patched build (based on WQ Files 0.9.72; this build 0.9.73 / 139)
 
-This is a local fork for high-volume, read-only backups over Wi-Fi Sharing.
+This is CniMa404's backup-focused fork for high-volume, read-only backups over Wi-Fi Sharing.
+
+## Install via AltStore / SideStore source
+
+Add this AltStore source URL in AltStore / SideStore:
+
+`https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json`
+
+The source lists **WQ Files 0.9.73 (139)** with download URL
+`https://github.com/CniMa404/WQFiles/releases/download/v0.9.73/WQFiles.ipa`.
+The app keeps bundle ID `cz.kolbi.wqfiles`, so it updates an existing WQ Files
+installation in place. Use the same Apple ID to keep the App Group entitlement.
+See `CHANGELOG.md` for the backup fork history; upstream release notes are
+unchanged.
 
 ## Changes
 
@@ -32,6 +45,30 @@ This is a local fork for high-volume, read-only backups over Wi-Fi Sharing.
    an inode and relies on a second worker to finish another range; a hosted
    runner that reports fewer than four CPUs selected one worker and timed out
    after 900 s. Production worker selection is unchanged.
+5. **Persistent backup diagnostics** (0.9.73): sharing writes a small
+   timestamped log to `Documents/WQBackupDiagnostics.log` (rotated at 2 MiB)
+   and a session state file `Documents/WQBackupSession.txt`. It records
+   session start/stop, slow request-list reloads (>0.25 s), a 1-second
+   main-thread heartbeat, main-thread stalls (>2 s) and recovery, plus a
+   30-second running status snapshot with request count. If a previous
+   state file still says `RUNNING` (no clean `STOPPED`), the next session
+   records that it did not end cleanly. This catches the evidence that the
+   in-memory WQ Log loses on a kill. It cannot record a SIGKILL itself.
+   GET `/api/diagnostics` returns this log; GET `/api/health` returns version,
+   uptime, request count, main-heartbeat age, audio state and log size.
+6. **Background keepalive (self-signed trial)**: Info.plist now has
+   `UIBackgroundModes = audio`. Starting a sharing session sets an
+   AVAudioSession playback category and plays a generated silent 1-second
+   WAV in an infinite loop. The old stop-on-`UIApplicationDidEnterBackground`
+   observer was removed. This may let Wi-Fi Sharing continue while the app is
+   in the background or screen is locked; it is an OS-policy workaround and
+   must be validated on the device. It cannot make iOS relaunch the app after
+   a crash, respring or reboot. Starting/stopping sharing starts/stops the
+   audio and diagnostic session; normal Done still stops sharing. The audio
+   session uses `MixWithOthers` and listens for interruption-ended with
+   `ShouldResume` to try to restart the silent player.
+7. **Version**: Info.plist is 0.9.73 (build 139); Release Notes include
+   `RELEASE_NOTES_0.9.73.md`.
 
 ## Example
 

@@ -49,8 +49,9 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 // Settings-style screen that runs the server while it is open: address, QR
-// code, user and password, recent requests. Stops when closed or when WQ Files
-// goes to the background.
+// code, user and password, recent requests. Closing the screen or dismissing
+// the controller stops it. This backup build removes the stop-on-background
+// behavior and uses an experimental audio keepalive while the server runs.
 void wq_present_wifi_sharing(UIViewController *host, NSString *root, NSString *title,
                              NSArray<WQWebEntry *> *_Nullable rootEntries, BOOL uploadable);
 
