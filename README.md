@@ -642,8 +642,9 @@ and only change what you understand.
   build number and uses hotd0g automatically, as on iOS 15 to 18; no setting
   needs changing. hotd0g needs a FileProvider carrier on iOS 27 (see
   [Signing: hotd0g](#signing-hotd0g-ios-161718)). hotd0g's author reports it
-  unfixed in 27.3, and users report it working on 27.4 beta 1: if no folder opens, restart the device, and if it still
-  fails, please open an issue with the Log.
+  unfixed in 27.3, and users report it working on 27.4 beta 1: if no folder
+  opens, restart the device, and if it still fails, please open an issue with
+  the Log.
 
 - **LiveContainer**: inside LiveContainer, iOS reports WQ Files' App Group as
   a stand-in folder in LiveContainer's own group, while access tokens are
