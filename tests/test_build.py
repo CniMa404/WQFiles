@@ -73,6 +73,30 @@ if [ "$1" = "appintentsmetadataprocessor" ]; then
     fi
     exit 0
 fi
+if [ "$1" = "vtool" ]; then
+    # The build version lives beside the fake binary; a fresh link names
+    # FAKE_LINKED_SDK (default 26.2, like Xcode 26) and minimum 15.0.
+    if [ "$2" = "-show-build" ]; then
+        if [ -f "$3.fake-build" ]; then read -r minos sdk < "$3.fake-build"
+        else minos=15.0; sdk=${FAKE_LINKED_SDK:-26.2}; fi
+        printf '%s:\nLoad command 9\n      cmd LC_BUILD_VERSION\n platform IOS\n    minos %s\n      sdk %s\n' "$3" "$minos" "$sdk"
+        exit 0
+    fi
+    if [ "$2" = "-set-build-version" ]; then
+        if [ -n "${FAKE_VTOOL_LOG:-}" ]; then printf '%s\n' "$*" >> "$FAKE_VTOOL_LOG"; fi
+        if [ "${FAKE_VTOOL_FAIL:-0}" = 1 ]; then exit 1; fi
+        output=
+        previous=
+        for argument in "$@"; do
+            if [ "$previous" = "-output" ]; then output=$argument; fi
+            previous=$argument
+        done
+        test -n "$output"
+        if [ "${FAKE_VTOOL_IGNORED:-0}" != 1 ]; then printf '%s %s\n' "$4" "$5" > "$output.fake-build"; fi
+        exit 0
+    fi
+    exit 2
+fi
 if [ "$1" = "actool" ]; then
     compile=
     partial=
@@ -367,6 +391,66 @@ class StagedBuildTests(unittest.TestCase):
                 text=True, capture_output=True, check=False,
             )
             return result, final.exists()
+
+    def _build_sdk_case(self, **variables):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            final = root / "release" / "WQFiles.ipa"
+            final.parent.mkdir()
+            environment = self._fake_environment(root)
+            environment["WQFILES_FINAL_IPA"] = str(final)
+            environment["FAKE_VTOOL_LOG"] = str(root / "vtool.log")
+            environment.update(variables)
+            result = subprocess.run(
+                [str(BUILD)], cwd=ROOT, env=environment,
+                text=True, capture_output=True, check=False, timeout=120,
+            )
+            log = root / "vtool.log"
+            stamps = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
+            build = None
+            if final.exists():
+                with zipfile.ZipFile(final) as archive:
+                    build = archive.read("Payload/WQFiles.app/WQFiles.fake-build").decode().split() \
+                        if "Payload/WQFiles.app/WQFiles.fake-build" in archive.namelist() else None
+            return result, final.exists(), stamps, build
+
+    def test_older_sdk_is_stamped_27_keeping_ios_15(self):
+        # Xcode 26 on macOS 26 links with SDK 26.2; iOS 27 would letterbox it
+        # on the iPhone Duo's open screen (PR #111).
+        result, published, stamps, build = self._build_sdk_case(FAKE_LINKED_SDK="26.2")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(published)
+        self.assertEqual(len(stamps), 1)
+        self.assertIn("-set-build-version ios 15.0 27.0 -replace", stamps[0])
+        self.assertEqual(build, ["15.0", "27.0"])
+        self.assertIn("stamped SDK 27.0", result.stdout)
+
+    def test_sdk_27_and_later_are_left_alone(self):
+        for version in ("27.0", "27.3", "28.0"):
+            with self.subTest(version=version):
+                result, published, stamps, build = self._build_sdk_case(FAKE_LINKED_SDK=version)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertTrue(published)
+                self.assertEqual(stamps, [])
+                self.assertIsNone(build)
+
+    def test_unreadable_linked_sdk_fails_without_an_ipa(self):
+        result, published, _, _ = self._build_sdk_case(FAKE_LINKED_SDK="unknown")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("can't read the SDK the binary is linked with", result.stderr)
+        self.assertFalse(published)
+
+    def test_failed_stamp_fails_without_an_ipa(self):
+        result, published, _, _ = self._build_sdk_case(FAKE_VTOOL_FAIL="1")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("could not stamp SDK 27.0", result.stderr)
+        self.assertFalse(published)
+
+    def test_stamp_that_did_not_take_is_caught_by_validation(self):
+        result, published, _, _ = self._build_sdk_case(FAKE_VTOOL_IGNORED="1")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("compatibility mode", result.stderr)
+        self.assertFalse(published)
 
     def test_missing_shortcuts_metadata_fails_the_build(self):
         result, published = self._build_with("FAKE_NO_INTENTS")

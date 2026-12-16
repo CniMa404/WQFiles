@@ -859,6 +859,14 @@ The Shortcuts actions are App Intents, which exist in Swift only:
 Shortcuts app reads, so the build needs a full Xcode, not only the Command
 Line Tools. The build fails if an action is missing from that metadata.
 
+iOS 27 runs an app whose binary names an SDK older than 27 in compatibility
+mode, which on the iPhone Duo's open screen is a phone-sized window with
+black bars ([#111](https://github.com/kolbicz/WQFiles/pull/111)). Built with
+Xcode 26, `build.sh` therefore stamps SDK 27.0 into the binary after linking
+(`vtool -set-build-version`), keeping the iOS 15.0 minimum; iOS 15 to 18 don't
+read the stamp. With Xcode 27 nothing is stamped. The build fails if the
+finished binary names an older SDK.
+
 The deployment minimum is iOS 15.0. App Intents (iOS 16) are weak-linked, and
 the Swift object links the toolchain's compatibility libraries for iOS 15. Builds first run the host regression suite,
 then stage and validate the archive, metadata, signature and App Group before

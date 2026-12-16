@@ -8,6 +8,12 @@ set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 cd "$ROOT"
 MINIMUM_IOS_VERSION=15.0
+# iOS 27 runs an app whose binary names an older SDK in compatibility mode: on
+# the iPhone Duo's open screen that is a phone-sized window with black bars
+# (PR #111). Built with an older Xcode (this Mac stays on macOS 26, which has no
+# Xcode 27), the binary is stamped with this SDK after linking; the code is the
+# same, and iOS 15 to 18 don't read the stamp. A real Xcode 27 needs no stamp.
+MINIMUM_SDK_STAMP=27.0
 FINAL_IPA=${WQFILES_FINAL_IPA:-WQFiles.ipa}
 
 # Publish only after the host regression suite passes. The packaged artifact
@@ -45,6 +51,17 @@ fi
 
 plist_value() {
     plutil -extract "$1" raw -o - "$2"
+}
+
+# "sdk" or "minos" from the binary's LC_BUILD_VERSION.
+build_version_field() {
+    xcrun vtool -show-build "$2" 2>/dev/null | awk -v field="$1" '$1 == field { print $2; exit }'
+}
+
+major_version() {
+    local major=${1%%.*}
+    [[ "$major" =~ ^[0-9]+$ ]] || return 1
+    printf '%s\n' "$major"
 }
 
 fail() {
@@ -124,6 +141,13 @@ xcrun --sdk iphoneos clang -fobjc-arc -fmodules -fmodules-cache-path="$OUT/Modul
     -weak_framework AppIntents \
     WQCore.m WQAccess.m WQScanTask.m WQLocalization.m WQLaunchServices.m WQUI.m WQSharing.m WQApps.m WQCache.m WQPlistEditor.m WQHexViewer.m WQSQLiteViewer.m WQSQLiteSave.m WQHealth.m WQTrash.m WQArchive.m WQSyntax.m WQMediaStream.m WQWebServer.m WQTheme.m WQInspector.m WQShortcuts.m WQCrash.m WQHotdog.m main.m "$SWIFT_OBJECT" \
     -L "$SDK/usr/lib/swift" -L "$SWIFT_COMPAT_LIBS" -Xlinker -rpath -Xlinker /usr/lib/swift -lsqlite3 -lz -o "$APP/WQFiles"
+LINKED_SDK=$(build_version_field sdk "$APP/WQFiles")
+LINKED_SDK_MAJOR=$(major_version "$LINKED_SDK") || fail "can't read the SDK the binary is linked with (vtool reported '$LINKED_SDK')"
+if (( LINKED_SDK_MAJOR < ${MINIMUM_SDK_STAMP%%.*} )); then
+    xcrun vtool -set-build-version ios "$MINIMUM_IOS_VERSION" "$MINIMUM_SDK_STAMP" -replace \
+        -output "$APP/WQFiles" "$APP/WQFiles" >/dev/null || fail "vtool could not stamp SDK $MINIMUM_SDK_STAMP"
+    echo "linked with iOS SDK $LINKED_SDK; stamped SDK $MINIMUM_SDK_STAMP (full screen on iOS 27)"
+fi
 cp Info.plist "$APP/Info.plist"
 # What the Shortcuts app reads to list the actions: without this folder in the
 # app, the Swift code is there but no action shows up.
@@ -207,6 +231,15 @@ validate_app() {
         fail "build version does not match source metadata"
     [[ "$(plist_value MinimumOSVersion "$app_path/Info.plist")" == "$EXPECTED_MINIMUM_OS" ]] || \
         fail "minimum OS does not match source metadata"
+    # The binary itself: still from iOS 15.0, and named SDK 27 or later.
+    local binary_sdk binary_minos binary_sdk_major
+    binary_sdk=$(build_version_field sdk "$app_path/WQFiles")
+    binary_minos=$(build_version_field minos "$app_path/WQFiles")
+    [[ "$binary_minos" == "$MINIMUM_IOS_VERSION" ]] || \
+        fail "the binary's minimum OS is '$binary_minos', not $MINIMUM_IOS_VERSION"
+    binary_sdk_major=$(major_version "$binary_sdk") || fail "can't read the binary's SDK ('$binary_sdk')"
+    (( binary_sdk_major >= ${MINIMUM_SDK_STAMP%%.*} )) || \
+        fail "the binary names SDK $binary_sdk: iOS 27 would run it in compatibility mode"
     codesign --verify --deep --strict "$app_path"
     local signed_entitlements
     signed_entitlements=$(codesign -d --entitlements :- "$app_path" 2>&1) || \
