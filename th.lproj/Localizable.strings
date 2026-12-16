@@ -1395,3 +1395,5 @@
 "Share Paths" = "แชร์พาธ";
 "%@ (%@ on disk)" = "%@ (%@ บนดิสก์)";
 "On Disk" = "บนดิสก์";
+"Suggestions" = "คำแนะนำ";
+"%lu more: keep typing to narrow them down" = "อีก %lu รายการ: พิมพ์ต่อเพื่อจำกัดให้แคบลง";

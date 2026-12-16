@@ -1395,3 +1395,5 @@
 "Share Paths" = "Podeli putanje";
 "%@ (%@ on disk)" = "%@ (%@ na disku)";
 "On Disk" = "Na disku";
+"Suggestions" = "Предлози";
+"%lu more: keep typing to narrow them down" = "Још %lu: наставите да куцате да бисте их сузили";

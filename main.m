@@ -7443,6 +7443,78 @@ static void wq_go_to_path_open(UIViewController *host, NSString *path, void (^op
     });
 }
 
+// What Go to Path suggests while typing (#108), like Tab in a shell: the
+// entries of the folder typed so far whose names start with the last part.
+// Dot entries only when that part starts with a dot. `more` counts matches
+// left out past the limit.
+static const NSUInteger kWQPathSuggestionsMax = 100;
+
+// The folders on the way to the paths WQ Files knows. Many folders on the
+// way can't be listed (iOS refuses /private and /private/var; only some
+// folders below are granted), so these are suggested there anyway.
+static NSArray<NSString *> *wq_path_known_children(NSString *dir, NSArray<NSString *> *extra)
+{
+    static NSArray<NSString *> *known;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        known = @[@"/private/var/mobile/Containers/Data/Application",
+                  @"/private/var/mobile/Containers/Data/PluginKitPlugin",
+                  @"/private/var/mobile/Containers/Data/InternalDaemon",
+                  @"/private/var/mobile/Containers/Shared/AppGroup",
+                  @"/private/var/containers/Bundle/Application",
+                  @"/private/var/containers/Data/System",
+                  @"/private/var/containers/Shared/SystemGroup",
+                  @"/private/var/mobile/Media",
+                  @"/private/var/mobile/Library/Logs/CrashReporter"];
+    });
+    NSString *base = [dir hasSuffix:@"/"] ? dir : [dir stringByAppendingString:@"/"];
+    NSMutableOrderedSet<NSString *> *children = [NSMutableOrderedSet orderedSet];
+    for (NSString *path in [known arrayByAddingObjectsFromArray:extra]) {
+        // /var is a link to /private/var: typed either way.
+        NSArray<NSString *> *forms = [path hasPrefix:@"/private/var/"] ? @[path, [path substringFromIndex:8]] : @[path];
+        for (NSString *form in forms) {
+            if (![form hasPrefix:base] || form.length <= base.length) continue;
+            NSString *rest = [form substringFromIndex:base.length];
+            NSString *child = [rest componentsSeparatedByString:@"/"].firstObject;
+            // The last component of a Recent path may be a file: only the
+            // folders on the way are sure.
+            if (child.length && [rest containsString:@"/"]) [children addObject:child];
+            else if (child.length && [known containsObject:path]) [children addObject:child];
+        }
+    }
+    return children.array;
+}
+
+static NSArray<NSDictionary *> *wq_path_suggestions(NSString *dir, NSArray<NSString *> *names, NSString *prefix, NSUInteger *more)
+{
+    BOOL dots = [prefix hasPrefix:@"."];
+    NSMutableArray<NSString *> *matches = [NSMutableArray array];
+    for (NSString *name in names) {
+        if (!dots && [name hasPrefix:@"."]) continue;
+        if (prefix.length && [name rangeOfString:prefix options:NSAnchoredSearch | NSCaseInsensitiveSearch].location == NSNotFound) continue;
+        [matches addObject:name];
+    }
+    [matches sortUsingSelector:@selector(localizedStandardCompare:)];
+    if (more) *more = matches.count > kWQPathSuggestionsMax ? matches.count - kWQPathSuggestionsMax : 0;
+    if (matches.count > kWQPathSuggestionsMax) [matches removeObjectsInRange:NSMakeRange(kWQPathSuggestionsMax, matches.count - kWQPathSuggestionsMax)];
+    NSMutableArray<NSDictionary *> *out = [NSMutableArray arrayWithCapacity:matches.count];
+    for (NSString *name in matches) {
+        NSString *path = [dir stringByAppendingPathComponent:name];
+        struct stat st = {0};
+        BOOL exists = wq_stat(path, &st);
+        BOOL isDir = exists && S_ISDIR(st.st_mode);
+        if (exists && S_ISLNK(st.st_mode)) {
+            struct stat target;
+            isDir = stat(path.fileSystemRepresentation, &target) == 0 && S_ISDIR(target.st_mode);
+        }
+        // What can't even be looked at is one of the known folders on the
+        // way (a listed entry can be looked at).
+        if (!exists) isDir = YES;
+        [out addObject:@{ @"name": name, @"dir": @(isDir) }];
+    }
+    return out;
+}
+
 // Go to Path as a sheet: the path field, and under it the earlier paths.
 @interface WQGoToPathViewController : UITableViewController <UITextFieldDelegate>
 - (instancetype)initWithOpen:(void (^)(NSString *path))open;
@@ -7454,6 +7526,15 @@ static void wq_go_to_path_open(UIViewController *host, NSString *path, void (^op
     NSArray<NSString *> *_history;
     NSArray<NSArray<NSString *> *> *_locations;
     UIBarButtonItem *_openItem;
+    // Suggestions for the typed path (#108): the folder they come from, its
+    // listing (kept while typing inside one folder), and a counter so a
+    // listing that comes back late is dropped.
+    NSArray<NSDictionary *> *_suggestions;
+    NSString *_suggestionsDir;
+    NSUInteger _suggestionsMore;
+    NSString *_listedDir;
+    NSArray<NSString *> *_listedNames;
+    NSUInteger _suggestionsGeneration;
 }
 
 - (instancetype)initWithOpen:(void (^)(NSString *path))open
@@ -7489,6 +7570,9 @@ static void wq_go_to_path_open(UIViewController *host, NSString *path, void (^op
     _field.returnKeyType = UIReturnKeyGo;
     _field.delegate = self;
     [_field addTarget:self action:@selector(updateOpenItem) forControlEvents:UIControlEventEditingChanged];
+    // Suggestions start with the first edit, so the prefilled path doesn't
+    // push Recent down.
+    [_field addTarget:self action:@selector(updateSuggestions) forControlEvents:UIControlEventEditingChanged];
     [self updateOpenItem];
 }
 
@@ -7527,8 +7611,78 @@ static void wq_go_to_path_open(UIViewController *host, NSString *path, void (^op
     return NO;
 }
 
-- (NSInteger)recentSection { return _history.count ? 1 : NSNotFound; }
-- (NSInteger)locationsSection { return _history.count ? 2 : 1; }
+- (NSInteger)suggestionsSection { return _suggestions.count ? 1 : NSNotFound; }
+- (NSInteger)recentSection { return _history.count ? (_suggestions.count ? 2 : 1) : NSNotFound; }
+- (NSInteger)locationsSection { return 1 + (_suggestions.count ? 1 : 0) + (_history.count ? 1 : 0); }
+
+- (void)updateSuggestions
+{
+    NSString *text = _field.text ?: @"";
+    NSUInteger generation = ++_suggestionsGeneration;
+    if (![text hasPrefix:@"/"] || [text containsString:@"\n"]) { [self showSuggestions:@[] dir:nil more:0]; return; }
+    NSRange slash = [text rangeOfString:@"/" options:NSBackwardsSearch];
+    NSString *dir = [text substringToIndex:slash.location + 1];
+    NSString *prefix = [text substringFromIndex:slash.location + 1];
+    // As typed, without the trailing "/": standardizing would turn
+    // /private/var into /var, a link the sandbox treats differently.
+    NSString *listDir = dir.length > 1 ? [dir substringToIndex:dir.length - 1] : @"/";
+    // Typing inside one folder filters the listing already read.
+    NSArray<NSString *> *cached = [listDir isEqualToString:_listedDir] ? _listedNames : nil;
+    NSMutableArray<NSString *> *known = [NSMutableArray arrayWithArray:_history];
+    for (NSArray<NSString *> *location in _locations) [known addObject:location[1]];
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(wq_io(), ^{
+        NSArray<NSString *> *names = cached;
+        if (!names) {
+            NSString *error = nil;
+            names = wq_list(listDir, &error);
+            if (!names) wq_log(@"go to path: %@ can't be listed (%@), suggesting the known folders on the way", listDir, error ?: @"?");
+            NSMutableOrderedSet<NSString *> *all = [NSMutableOrderedSet orderedSetWithArray:names ?: @[]];
+            [all addObjectsFromArray:wq_path_known_children(listDir, known)];
+            names = all.array;
+        }
+        NSUInteger more = 0;
+        NSArray<NSDictionary *> *found = wq_path_suggestions(listDir, names, prefix, &more);
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) strongSelf = weakSelf;
+            if (!strongSelf) return;
+            strongSelf->_listedDir = listDir;
+            strongSelf->_listedNames = names;
+            if (strongSelf->_suggestionsGeneration == generation) [strongSelf showSuggestions:found dir:dir more:more];
+        });
+    });
+}
+
+// Only the suggestions section changes: the field's cell stays, so the
+// keyboard stays up.
+- (void)showSuggestions:(NSArray<NSDictionary *> *)suggestions dir:(NSString *)dir more:(NSUInteger)more
+{
+    BOOL had = _suggestions.count > 0, has = suggestions.count > 0;
+    if (!had && !has) return;
+    _suggestions = suggestions;
+    _suggestionsDir = dir;
+    _suggestionsMore = more;
+    NSIndexSet *section = [NSIndexSet indexSetWithIndex:1];
+    [UIView performWithoutAnimation:^{
+        [self.tableView performBatchUpdates:^{
+            if (had && has) [self.tableView reloadSections:section withRowAnimation:UITableViewRowAnimationNone];
+            else if (has) [self.tableView insertSections:section withRowAnimation:UITableViewRowAnimationNone];
+            else [self.tableView deleteSections:section withRowAnimation:UITableViewRowAnimationNone];
+        } completion:nil];
+    }];
+}
+
+// A folder completes with "/" and lists its own entries; a file completes
+// the path, ready to open.
+- (void)takeSuggestion:(NSDictionary *)suggestion
+{
+    NSString *path = [_suggestionsDir stringByAppendingString:suggestion[@"name"]];
+    if ([suggestion[@"dir"] boolValue]) path = [path stringByAppendingString:@"/"];
+    _field.text = path;
+    [_field becomeFirstResponder];
+    [self updateOpenItem];
+    [self updateSuggestions];
+}
 
 - (void)forget:(NSString *)path
 {
@@ -7543,17 +7697,19 @@ static void wq_go_to_path_open(UIViewController *host, NSString *path, void (^op
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *__unused)tableView
 {
-    return _history.count ? 3 : 2;
+    return 2 + (_suggestions.count ? 1 : 0) + (_history.count ? 1 : 0);
 }
 
 - (NSInteger)tableView:(UITableView *__unused)tableView numberOfRowsInSection:(NSInteger)section
 {
     if (section == 0) return 1;
+    if (section == self.suggestionsSection) return (NSInteger)_suggestions.count;
     return section == self.recentSection ? (NSInteger)_history.count : (NSInteger)_locations.count;
 }
 
 - (NSString *)tableView:(UITableView *__unused)tableView titleForHeaderInSection:(NSInteger)section
 {
+    if (section == self.suggestionsSection) return WQLocalized(@"Suggestions");
     if (section == self.recentSection) return WQLocalized(@"Recent");
     if (section == self.locationsSection) return WQLocalized(@"Locations");
     return nil;
@@ -7561,6 +7717,8 @@ static void wq_go_to_path_open(UIViewController *host, NSString *path, void (^op
 
 - (NSString *)tableView:(UITableView *__unused)tableView titleForFooterInSection:(NSInteger)section
 {
+    if (section == self.suggestionsSection && _suggestionsMore)
+        return [NSString localizedStringWithFormat:WQLocalized(@"%lu more: keep typing to narrow them down"), (unsigned long)_suggestionsMore];
     return section == 0 ? WQLocalized(@"A folder or file path") : nil;
 }
 
@@ -7578,6 +7736,20 @@ static void wq_go_to_path_open(UIViewController *host, NSString *path, void (^op
             [_field.bottomAnchor constraintEqualToAnchor:g.bottomAnchor],
             [_field.heightAnchor constraintGreaterThanOrEqualToConstant:30],
         ]];
+        return cell;
+    }
+    if (indexPath.section == self.suggestionsSection) {
+        NSDictionary *suggestion = _suggestions[(NSUInteger)indexPath.row];
+        BOOL isDir = [suggestion[@"dir"] boolValue];
+        UIListContentConfiguration *c = [UIListContentConfiguration cellConfiguration];
+        c.text = isDir ? [suggestion[@"name"] stringByAppendingString:@"/"] : suggestion[@"name"];
+        c.textProperties.font = [[UIFontMetrics metricsForTextStyle:UIFontTextStyleBody]
+            scaledFontForFont:[UIFont monospacedSystemFontOfSize:15 weight:UIFontWeightRegular]];
+        c.textProperties.numberOfLines = 1;
+        c.textProperties.lineBreakMode = NSLineBreakByTruncatingMiddle;
+        c.image = [UIImage systemImageNamed:isDir ? @"folder" : @"doc"];
+        c.imageProperties.tintColor = isDir ? nil : UIColor.secondaryLabelColor;
+        cell.contentConfiguration = c;
         return cell;
     }
     if (indexPath.section == self.locationsSection) {
@@ -7622,7 +7794,8 @@ static void wq_go_to_path_open(UIViewController *host, NSString *path, void (^op
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
-    if (indexPath.section == self.recentSection) [self openPath:_history[(NSUInteger)indexPath.row]];
+    if (indexPath.section == self.suggestionsSection) [self takeSuggestion:_suggestions[(NSUInteger)indexPath.row]];
+    else if (indexPath.section == self.recentSection) [self openPath:_history[(NSUInteger)indexPath.row]];
     else if (indexPath.section == self.locationsSection) [self openPath:_locations[(NSUInteger)indexPath.row][1]];
 }
 

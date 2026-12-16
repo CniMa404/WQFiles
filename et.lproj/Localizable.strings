@@ -1395,3 +1395,5 @@
 "Share Paths" = "Jaga asukohateid";
 "%@ (%@ on disk)" = "%@ (kettal %@)";
 "On Disk" = "Kettal";
+"Suggestions" = "Soovitused";
+"%lu more: keep typing to narrow them down" = "Veel %lu: jätkake tippimist, et neid kitsendada";

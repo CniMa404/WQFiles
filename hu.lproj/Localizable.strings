@@ -1395,3 +1395,5 @@
 "Share Paths" = "Elérési utak megosztása";
 "%@ (%@ on disk)" = "%@ (%@ a lemezen)";
 "On Disk" = "A lemezen";
+"Suggestions" = "Javaslatok";
+"%lu more: keep typing to narrow them down" = "Még %lu: gépeljen tovább a szűkítéshez";

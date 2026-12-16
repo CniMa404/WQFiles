@@ -1395,3 +1395,5 @@
 "Share Paths" = "Поділитися шляхами";
 "%@ (%@ on disk)" = "%@ (%@ на диску)";
 "On Disk" = "На диску";
+"Suggestions" = "Пропозиції";
+"%lu more: keep typing to narrow them down" = "Ще %lu: продовжуйте вводити, щоб звузити список";

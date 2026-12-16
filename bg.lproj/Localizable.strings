@@ -1395,3 +1395,5 @@
 "Share Paths" = "Споделяне на пътищата";
 "%@ (%@ on disk)" = "%@ (%@ на диска)";
 "On Disk" = "На диска";
+"Suggestions" = "Предложения";
+"%lu more: keep typing to narrow them down" = "Още %lu: продължете да пишете, за да ги стесните";

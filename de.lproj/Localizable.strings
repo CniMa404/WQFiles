@@ -1391,3 +1391,5 @@
 "Share Paths" = "Pfade teilen";
 "%@ (%@ on disk)" = "%@ (%@ belegt)";
 "On Disk" = "Belegt";
+"Suggestions" = "Vorschläge";
+"%lu more: keep typing to narrow them down" = "%lu weitere: weitertippen, um sie einzugrenzen";

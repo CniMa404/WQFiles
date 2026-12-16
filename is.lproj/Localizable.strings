@@ -1395,3 +1395,5 @@
 "Share Paths" = "Deila slóðum";
 "%@ (%@ on disk)" = "%@ (%@ á diski)";
 "On Disk" = "Á diski";
+"Suggestions" = "Tillögur";
+"%lu more: keep typing to narrow them down" = "%lu í viðbót: haltu áfram að skrifa til að þrengja þær";

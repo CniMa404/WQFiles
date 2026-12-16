@@ -1395,3 +1395,5 @@
 "Share Paths" = "Zdieľať cesty";
 "%@ (%@ on disk)" = "%@ (%@ na disku)";
 "On Disk" = "Na disku";
+"Suggestions" = "Návrhy";
+"%lu more: keep typing to narrow them down" = "Ďalších %lu: píšte ďalej a zúžte výber";

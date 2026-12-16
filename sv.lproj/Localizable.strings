@@ -1395,3 +1395,5 @@
 "Share Paths" = "Dela sökvägar";
 "%@ (%@ on disk)" = "%@ (%@ på disken)";
 "On Disk" = "På disken";
+"Suggestions" = "Förslag";
+"%lu more: keep typing to narrow them down" = "%lu till: skriv vidare för att begränsa dem";

@@ -1395,3 +1395,5 @@
 "Share Paths" = "경로 공유";
 "%@ (%@ on disk)" = "%@(디스크에서 %@)";
 "On Disk" = "디스크 사용량";
+"Suggestions" = "제안";
+"%lu more: keep typing to narrow them down" = "%lu개 더: 계속 입력하여 범위를 좁히세요";

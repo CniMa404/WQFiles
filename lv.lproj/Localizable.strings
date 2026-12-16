@@ -1395,3 +1395,5 @@
 "Share Paths" = "Kopīgot ceļus";
 "%@ (%@ on disk)" = "%@ (%@ diskā)";
 "On Disk" = "Diskā";
+"Suggestions" = "Ieteikumi";
+"%lu more: keep typing to narrow them down" = "Vēl %lu: turpiniet rakstīt, lai tos sašaurinātu";

@@ -1395,3 +1395,5 @@
 "Share Paths" = "שיתוף נתיבים";
 "%@ (%@ on disk)" = "%@ (%@ בדיסק)";
 "On Disk" = "בדיסק";
+"Suggestions" = "הצעות";
+"%lu more: keep typing to narrow them down" = "עוד %lu: המשיכו להקליד כדי לצמצם";

@@ -1395,3 +1395,5 @@
 "Share Paths" = "Compartir rutas";
 "%@ (%@ on disk)" = "%@ (%@ en disco)";
 "On Disk" = "En disco";
+"Suggestions" = "Sugerencias";
+"%lu more: keep typing to narrow them down" = "%lu más: sigue escribiendo para acotarlas";

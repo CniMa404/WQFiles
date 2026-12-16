@@ -1391,3 +1391,5 @@
 "Share Paths" = "Bendrinti kelius";
 "%@ (%@ on disk)" = "%@ (%@ diske)";
 "On Disk" = "Diske";
+"Suggestions" = "Pasiūlymai";
+"%lu more: keep typing to narrow them down" = "Dar %lu: rašykite toliau, kad susiaurintumėte";

@@ -1391,3 +1391,5 @@
 "Share Paths" = "مشاركة المسارات";
 "%@ (%@ on disk)" = "%@ (%@ على القرص)";
 "On Disk" = "على القرص";
+"Suggestions" = "اقتراحات";
+"%lu more: keep typing to narrow them down" = "%lu أخرى: تابع الكتابة لتضييق النتائج";

@@ -1395,3 +1395,5 @@
 "Share Paths" = "Partajează căile";
 "%@ (%@ on disk)" = "%@ (%@ pe disc)";
 "On Disk" = "Pe disc";
+"Suggestions" = "Sugestii";
+"%lu more: keep typing to narrow them down" = "Încă %lu: continuați să tastați pentru a le restrânge";

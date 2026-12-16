@@ -1395,3 +1395,5 @@
 "Share Paths" = "Paden delen";
 "%@ (%@ on disk)" = "%@ (%@ op schijf)";
 "On Disk" = "Op schijf";
+"Suggestions" = "Suggesties";
+"%lu more: keep typing to narrow them down" = "Nog %lu: typ verder om ze te beperken";

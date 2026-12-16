@@ -1395,3 +1395,5 @@
 "Share Paths" = "اشتراک‌گذاری مسیرها";
 "%@ (%@ on disk)" = "%@ (%@ روی دیسک)";
 "On Disk" = "روی دیسک";
+"Suggestions" = "پیشنهادها";
+"%lu more: keep typing to narrow them down" = "%lu مورد دیگر: برای محدود کردن به تایپ ادامه دهید";

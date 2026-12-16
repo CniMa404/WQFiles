@@ -1395,3 +1395,5 @@
 "Share Paths" = "Bagikan Path";
 "%@ (%@ on disk)" = "%@ (%@ di disk)";
 "On Disk" = "Di Disk";
+"Suggestions" = "Saran";
+"%lu more: keep typing to narrow them down" = "%lu lagi: terus ketik untuk mempersempitnya";

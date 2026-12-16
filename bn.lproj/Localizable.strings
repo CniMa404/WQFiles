@@ -1395,3 +1395,5 @@
 "Share Paths" = "পাথ শেয়ার করুন";
 "%@ (%@ on disk)" = "%@ (ডিস্কে %@)";
 "On Disk" = "ডিস্কে";
+"Suggestions" = "পরামর্শ";
+"%lu more: keep typing to narrow them down" = "আরও %lu টি: সংকুচিত করতে টাইপ করতে থাকুন";

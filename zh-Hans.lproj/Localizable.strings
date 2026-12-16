@@ -1395,3 +1395,5 @@
 "Share Paths" = "分享路径";
 "%@ (%@ on disk)" = "%@（占用 %@）";
 "On Disk" = "占用空间";
+"Suggestions" = "建议";
+"%lu more: keep typing to narrow them down" = "另有 %lu 项：继续输入以缩小范围";

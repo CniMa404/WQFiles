@@ -1395,3 +1395,5 @@
 "Share Paths" = "Chia sẻ đường dẫn";
 "%@ (%@ on disk)" = "%@ (%@ trên ổ đĩa)";
 "On Disk" = "Trên ổ đĩa";
+"Suggestions" = "Gợi ý";
+"%lu more: keep typing to narrow them down" = "Còn %lu: tiếp tục nhập để thu hẹp";

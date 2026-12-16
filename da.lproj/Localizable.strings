@@ -1395,3 +1395,5 @@
 "Share Paths" = "Del stier";
 "%@ (%@ on disk)" = "%@ (%@ på disken)";
 "On Disk" = "På disken";
+"Suggestions" = "Forslag";
+"%lu more: keep typing to narrow them down" = "%lu mere: skriv videre for at indsnævre dem";

@@ -1391,3 +1391,5 @@
 "Share Paths" = "パスを共有";
 "%@ (%@ on disk)" = "%@（ディスク上 %@）";
 "On Disk" = "ディスク上";
+"Suggestions" = "候補";
+"%lu more: keep typing to narrow them down" = "ほか %lu 件：入力を続けると絞り込めます";

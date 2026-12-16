@@ -1395,3 +1395,5 @@
 "Share Paths" = "पाथ शेयर करें";
 "%@ (%@ on disk)" = "%@ (डिस्क पर %@)";
 "On Disk" = "डिस्क पर";
+"Suggestions" = "सुझाव";
+"%lu more: keep typing to narrow them down" = "%lu और: इन्हें सीमित करने के लिए टाइप करते रहें";
