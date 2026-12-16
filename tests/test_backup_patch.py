@@ -49,6 +49,8 @@ class BackupPatchStaticTests(unittest.TestCase):
         self.assertIn('_footerText', self.source)
         self.assertIn('_footerGeneration', self.source)
         self.assertIn('WQWebQRCodeContext()', self.source)
+        self.assertIn('heightForRowAtIndexPath', self.source)
+        self.assertIn('line.length > 512', self.source)
 
     def test_large_browse_pages_are_bounded_and_list_pages_reuse_a_snapshot(self):
         self.assertIn('kWQWebPageMaxEntries = 5000', self.source)
@@ -56,6 +58,8 @@ class BackupPatchStaticTests(unittest.TestCase):
         self.assertIn('_listCacheSignature', self.source)
         self.assertIn('_listCacheNames', self.source)
         self.assertIn('WQWebDirectorySignature(&st)', self.source)
+        self.assertIn('_listCacheLock', self.source)
+        self.assertIn('WQWebListingGate', self.source)
 
     def test_version_is_bumped_for_backup_build(self):
         with (ROOT / 'Info.plist').open('rb') as plist_file:
