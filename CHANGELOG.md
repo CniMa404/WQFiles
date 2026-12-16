@@ -4,6 +4,23 @@ This fork is based on WQ Files 0.9.72 (138) by kolbicz. The original commit
 history and all upstream release notes are kept. This file records the
 backup-fork changes in addition to those files.
 
+## 0.9.74 — 140 (2026-12-16)
+
+- H3/H4 root-cause remediation: requestHandler is called from connection queues
+  and buffers at most eight lines under a lock; one main callback per second.
+  The share screen updates only the visible request cells in place (never
+  reloadSections:3 per request; rows inserted/deleted only while history fills).
+- Sharing table cells all use dequeue/reuse identifiers; status stack, labels,
+  QR view and constraints built once; QR shares one Core Image context; footer
+  string cached; deferred footer reloads generation-checked; stop is idempotent.
+- /browse browser pages capped at 5000 entries (larger folders link to /api/list/
+  or the app), reducing a real hundreds-MB HTML allocation risk.
+- /api/list reuses a sorted snapshot for unchanged directories (dev/inode/mtime/
+  size signature); no full re-list + re-sort for every page.
+- Static regression tests updated for in-place updates, coalescing, cell reuse,
+  footers, page cap and list snapshot. Version 0.9.74 / 140.
+- Build record: pending Run; update after green build.
+
 ## 0.9.73 — 139 (2026-12-16)
 
 - Persistent backup diagnostics in Documents:

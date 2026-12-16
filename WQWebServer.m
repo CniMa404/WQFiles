@@ -482,6 +482,9 @@ static const CFTimeInterval kWQWebHeaderSeconds = 20;
 static const NSUInteger kWQWebMaxPerAddress = 8;
 // How long a request waits for the one ZIP that may be built at a time.
 static const CFTimeInterval kWQWebZipWaitSeconds = 120;
+// Browser pages build one HTML row per entry in memory. Cap a single page so a
+// huge folder cannot allocate hundreds of MB; automation should use /api/list.
+static const NSUInteger kWQWebPageMaxEntries = 5000;
 
 // Whether the other end has closed the connection. Looks without taking
 // anything: a request has been read in full when this is asked.
@@ -616,10 +619,22 @@ static BOOL WQWebReserveSpace(unsigned long long length, unsigned long long rese
     NSMutableSet<NSNumber *> *_clients;      // accepted sockets still being served; guarded by _publishLock
     NSCountedSet<NSString *> *_addresses;    // connections per remote address; guarded by _publishLock
     NSArray<NSString *> *_sharedRoots;       // real paths everything served must lie in
+    // Sorted /api/list snapshot; pages reuse it while the directory is unchanged.
+    NSString *_listCachePath;
+    NSDictionary *_listCacheSignature;
+    NSArray<NSString *> *_listCacheNames;
 }
 
 // The real path of a shared folder (as F_GETPATH reports it), for checking
 // that what was opened lies inside it.
+static NSDictionary *WQWebDirectorySignature(const struct stat *st)
+{
+    return @{@"dev": @(st->st_dev), @"ino": @(st->st_ino),
+             @"mtime": @(st->st_mtimespec.tv_sec), @"mtime_ns": @(st->st_mtimespec.tv_nsec),
+             @"ctime": @(st->st_ctimespec.tv_sec), @"ctime_ns": @(st->st_ctimespec.tv_nsec),
+             @"size": @(st->st_size)};
+}
+
 static NSString *WQWebRealPath(NSString *path)
 {
     char buffer[PATH_MAX];
@@ -898,11 +913,12 @@ static NSString *WQWebRealPath(NSString *path)
     }
     NSString *line = [NSString stringWithFormat:@"%@ %@", method, target.stringByRemovingPercentEncoding ?: target];
     // Automated backups can opt out of the request-history UI. Without this
-    // header every HTTP request still schedules a main-thread table reload;
-    // a large backup can issue hundreds of requests per second.
+    // header, a large backup would add every request to the requested history;
+    // a large backup can issue hundreds of requests per second. The screen
+    // coalesces these background callbacks before touching UIKit.
     if (![headers[@"x-wq-quiet"] isEqualToString:@"1"]) {
         void (^log)(NSString *) = self.requestHandler;
-        if (log) dispatch_async(dispatch_get_main_queue(), ^{ log(line); });
+        if (log) log(line);
     }
 
     if ([target isEqualToString:@"/api/health"]) {
@@ -910,7 +926,7 @@ static NSString *WQWebRealPath(NSString *path)
         double uptime = started ? MAX(0.0, (double)(WQDiagNowMilliseconds() - started) / 1000.0) : 0.0;
         unsigned long long logBytes = [[NSFileManager.defaultManager attributesOfItemAtPath:WQDiagLogPath() error:nil][NSFileSize] unsignedLongLongValue];
         NSDictionary *health = @{
-            @"patched": @"backup-0.9.73",
+            @"patched": @"backup-0.9.74",
             @"version": [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"?",
             @"build": [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleVersion"] ?: @"?",
             @"uptimeSeconds": @(uptime),
@@ -966,21 +982,42 @@ static NSString *WQWebRealPath(NSString *path)
     } else if ([route isEqualToString:@"/api/list/"]) {
         // Paginated names for large directories. The normal /browse/ page
         // builds every row at once and can consume hundreds of MB on a
-        // 200k-item folder; this endpoint returns at most 5000 names per page.
+        // 200k-item folder; this endpoint returns at most 5000 names per page
+        // and reuses one sorted snapshot while the directory is unchanged.
         if (!S_ISDIR(st.st_mode)) {
             [self respondError:fd status:404 message:WQLocalized(@"Not found.") head:isHead];
             return;
         }
-        NSString *errorText = nil;
-        NSArray<NSString *> *names = (!components.count && _entries) ? _entries.allKeys : nil;
-        if (!names) names = [self listShared:path expected:&st error:&errorText];
-        if (!names) {
-            [self respondError:fd status:500 message:(errorText ?: WQLocalized(@"Cannot list this folder")) head:isHead];
-            return;
+        NSArray<NSString *> *ordered = nil;
+        NSDictionary *signature = nil;
+        BOOL cacheable = !(!components.count && _entries);
+        if (cacheable) {
+            signature = WQWebDirectorySignature(&st);
+            @synchronized (self) {
+                if (_listCachePath && [_listCachePath isEqualToString:path] &&
+                    [_listCacheSignature isEqualToDictionary:signature]) ordered = _listCacheNames;
+            }
         }
-        NSMutableArray<NSString *> *visible = [NSMutableArray arrayWithCapacity:names.count];
-        for (NSString *name in names)
-            if (![name.lowercaseString hasPrefix:kWQUploadStagePrefix]) [visible addObject:name];
+        if (!ordered) {
+            NSString *errorText = nil;
+            NSArray<NSString *> *names = (!components.count && _entries) ? _entries.allKeys : nil;
+            if (!names) names = [self listShared:path expected:&st error:&errorText];
+            if (!names) {
+                [self respondError:fd status:500 message:(errorText ?: WQLocalized(@"Cannot list this folder")) head:isHead];
+                return;
+            }
+            NSMutableArray<NSString *> *visible = [NSMutableArray arrayWithCapacity:names.count];
+            for (NSString *name in names)
+                if (![name.lowercaseString hasPrefix:kWQUploadStagePrefix]) [visible addObject:name];
+            ordered = [visible sortedArrayUsingSelector:@selector(compare:)];
+            if (cacheable) {
+                @synchronized (self) {
+                    _listCachePath = [path copy];
+                    _listCacheSignature = signature;
+                    _listCacheNames = ordered;
+                }
+            }
+        }
         long long offset = 0, limit = 1000;
         for (NSString *pair in [query componentsSeparatedByString:@"&"]) {
             NSRange equals = [pair rangeOfString:@"="];
@@ -993,7 +1030,6 @@ static NSString *WQWebRealPath(NSString *path)
         if (offset < 0) offset = 0;
         if (limit <= 0) limit = 1000;
         if (limit > 5000) limit = 5000;
-        NSArray<NSString *> *ordered = [visible sortedArrayUsingSelector:@selector(compare:)];
         NSUInteger total = ordered.count;
         NSUInteger start = (NSUInteger)MIN((long long)total, offset);
         NSUInteger count = (NSUInteger)MIN((long long)(total - start), limit);
@@ -1099,7 +1135,7 @@ static NSString *WQWebRealPath(NSString *path)
         NSString *line = [NSString stringWithFormat:@"PUT %@", [[@"/" stringByAppendingString:[dirComponents componentsJoinedByString:@"/"]] stringByAppendingPathComponent:finalName]];
         if (![headers[@"x-wq-quiet"] isEqualToString:@"1"]) {
             void (^log)(NSString *) = self.requestHandler;
-            if (log) dispatch_async(dispatch_get_main_queue(), ^{ log(line); });
+            if (log) log(line);
         }
         NSData *json = [NSJSONSerialization dataWithJSONObject:@{@"name": finalName, @"replaced": @(replaced)} options:0 error:nil];
         [self respond:fd status:201 type:@"application/json" body:json head:NO extra:nil];
@@ -1486,6 +1522,10 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
         if (!names && error && !*error) *error = WQLocalized(@"Not found.");
     }
     if (!names) return nil;
+    if (names.count > kWQWebPageMaxEntries) {
+        if (error) *error = [NSString stringWithFormat:@"This folder has more than %lu items. Browser pages are capped to keep memory bounded; use the /api/list/ endpoint or open it in the app.", (unsigned long)kWQWebPageMaxEntries];
+        return nil;
+    }
     BOOL containers = [@[@"Application", @"AppGroup", @"PluginKitPlugin", @"InternalDaemon", @"System"]
                        containsObject:path.lastPathComponent];
     for (NSString *name in names) {
@@ -1720,7 +1760,7 @@ static NSString *WQWebTone(WQWebItem *item)
     }
     [body appendString:@"<div class=\"list\">"];
     if (!items) {
-        [body appendFormat:@"<div class=\"empty\">%@</div>", WQWebHTMLEscape(WQLocalized(@"WQ Files can't open this folder."))];
+        [body appendFormat:@"<div class=\"empty\">%@</div>", WQWebHTMLEscape(error.length ? error : WQLocalized(@"WQ Files can't open this folder."))];
     } else if (!items.count) {
         [body appendFormat:@"<div class=\"empty\">%@</div>", WQWebHTMLEscape(WQLocalized(@"This folder is empty."))];
     }
@@ -1764,6 +1804,22 @@ static NSString *WQWebTone(WQWebItem *item)
 
 #pragma mark - Sharing screen
 
+@interface WQWebShareRequestCell : UITableViewCell
+@end
+
+@implementation WQWebShareRequestCell
+- (instancetype)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier
+{
+    if ((self = [super initWithStyle:style reuseIdentifier:reuseIdentifier])) {
+        self.selectionStyle = UITableViewCellSelectionStyleNone;
+        self.textLabel.font = [UIFont monospacedSystemFontOfSize:12 weight:UIFontWeightRegular];
+        self.textLabel.numberOfLines = 2;
+        self.textLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+    }
+    return self;
+}
+@end
+
 @interface WQWebShareViewController : UITableViewController
 @end
 
@@ -1773,7 +1829,11 @@ static NSString *WQWebTone(WQWebItem *item)
     WQWebServer *_server;
     NSString *_problem;
     NSMutableArray<NSString *> *_requests;
+    NSMutableArray<NSString *> *_pendingRequests;
+    NSUInteger _requestGeneration;
+    NSUInteger _footerGeneration;
     BOOL _requestReloadScheduled;
+    NSString *_footerText;
     UIImage *_qr;
     // Allow Uploads starts off on every visit; Replace Existing Files is
     // remembered (it does nothing until uploads are allowed).
@@ -1788,6 +1848,7 @@ static NSString *WQWebTone(WQWebItem *item)
         _folderTitle = [title copy];
         _entries = [entries copy];
         _requests = [NSMutableArray new];
+        _pendingRequests = [NSMutableArray new];
         _replaceExisting = [NSUserDefaults.standardUserDefaults boolForKey:kWQSharingReplacePref];
         self.title = WQLocalizedNullable(@"Wi-Fi Sharing");
     }
@@ -1834,6 +1895,13 @@ static NSString *WQWebTone(WQWebItem *item)
     [_server stop];
     WQDiagStopSession();
     WQKeepAliveStop();
+    NSUInteger generation = 0;
+    @synchronized (self) {
+        _requestGeneration += 1;
+        generation = _requestGeneration;
+        _requestReloadScheduled = NO;
+        [_pendingRequests removeAllObjects];
+    }
     // A new server each time: a new password.
     _server = [[WQWebServer alloc] initWithRoot:_root title:_folderTitle rootEntries:_entries];
     _server.allowUploads = _allowUploads;
@@ -1842,25 +1910,7 @@ static NSString *WQWebTone(WQWebItem *item)
     _server.requestHandler = ^(NSString *line) {
         typeof(self) me = weakSelf;
         if (!me) return;
-        [me->_requests insertObject:line atIndex:0];
-        if (me->_requests.count > 8) [me->_requests removeLastObject];
-        // Update the request list at most once a second. Previously every
-        // served request reloaded the whole table here; large transfers
-        // queued thousands of reloads on the main thread and froze the app.
-        if (me->_requestReloadScheduled) return;
-        me->_requestReloadScheduled = YES;
-        __weak typeof(me) weakMe = me;
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            typeof(self) strongMe = weakMe;
-            if (!strongMe) return;
-            strongMe->_requestReloadScheduled = NO;
-            if (strongMe.isViewLoaded && strongMe.view.window) {
-                CFTimeInterval reloadStart = CFAbsoluteTimeGetCurrent();
-                [strongMe.tableView reloadSections:[NSIndexSet indexSetWithIndex:3] withRowAnimation:UITableViewRowAnimationNone];
-                CFTimeInterval reloadTime = CFAbsoluteTimeGetCurrent() - reloadStart;
-                if (reloadTime > 0.25) WQDiagLog(@"slow request-list reload %.3fs", reloadTime);
-            }
-        });
+        [me appendRequestLine:line generation:generation];
     };
     NSString *error = nil;
     _problem = [_server start:&error] ? nil : (error ?: WQLocalized(@"Sharing could not start."));
@@ -1873,28 +1923,134 @@ static NSString *WQWebTone(WQWebItem *item)
     [self.tableView reloadData];
 }
 
+// The requestHandler is called on a connection callback queue. Buffer the
+// newest lines under the lock and schedule ONE main-queue callback per second;
+// the main thread only ever sees the latest eight lines. Before 0.9.74 every
+// request dispatched to the main queue (and 0.9.72 reloaded a table section
+// for each one), so a 6-worker probe flooded UIKit with hundreds of cell
+// rebuilds per second. A pending block is discarded when its server generation
+// has been stopped or replaced.
+- (void)appendRequestLine:(NSString *)line generation:(NSUInteger)generation
+{
+    if (!line.length) return;
+    BOOL schedule = NO;
+    @synchronized (self) {
+        if (generation != _requestGeneration) return;
+        [_pendingRequests insertObject:line atIndex:0];
+        if (_pendingRequests.count > 8) [_pendingRequests removeLastObject];
+        if (_requestReloadScheduled) return;
+        _requestReloadScheduled = YES;
+        schedule = YES;
+    }
+    if (!schedule) return;
+    __weak typeof(self) weakSelf = self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        typeof(self) me = weakSelf;
+        if (!me) return;
+        NSArray<NSString *> *pending = nil;
+        @synchronized (me) {
+            if (generation != me->_requestGeneration) return;
+            me->_requestReloadScheduled = NO;
+            pending = [me->_pendingRequests copy];
+            [me->_pendingRequests removeAllObjects];
+        }
+        [me applyRequestLines:pending];
+    });
+}
+
+// Main thread only. Update the already-visible request cells in place instead
+// of reloading the section: reloading asked UIKit to fault in every visible
+// row and measure all heights again (the H4 tailspin), and re-created labels
+// and CA backing stores (the H3 memory jump). Row count changes only while the
+// history fills up to its eight-row cap, so inserting those few rows is rare.
+- (void)applyRequestLines:(NSArray<NSString *> *)pending
+{
+    if (!pending.count) return;
+    NSUInteger oldRows = MAX(_requests.count, (NSUInteger)1);
+    // pending is newest-first. Keep the previous history below this batch,
+    // then trim to the same eight-row cap as the old per-request insert.
+    NSMutableArray<NSString *> *merged = [pending mutableCopy];
+    [merged addObjectsFromArray:_requests];
+    while (merged.count > 8) [merged removeLastObject];
+    [_requests setArray:merged];
+    NSUInteger newRows = MAX(_requests.count, (NSUInteger)1);
+    if (!self.isViewLoaded || !self.view.window || !_server.running) return;
+    CFTimeInterval start = CFAbsoluteTimeGetCurrent();
+    if (newRows != oldRows) {
+        NSMutableArray<NSIndexPath *> *paths = [NSMutableArray array];
+        if (newRows > oldRows) {
+            for (NSUInteger row = oldRows; row < newRows; row++)
+                [paths addObject:[NSIndexPath indexPathForRow:(NSInteger)row inSection:3]];
+            [self.tableView insertRowsAtIndexPaths:paths withRowAnimation:UITableViewRowAnimationNone];
+        } else {
+            for (NSUInteger row = newRows; row < oldRows; row++)
+                [paths addObject:[NSIndexPath indexPathForRow:(NSInteger)row inSection:3]];
+            [self.tableView deleteRowsAtIndexPaths:paths withRowAnimation:UITableViewRowAnimationNone];
+        }
+    }
+    for (NSIndexPath *ip in self.tableView.indexPathsForVisibleRows) {
+        if (ip.section != 3 || ip.row < 0 || ip.row >= (NSInteger)_requests.count) continue;
+        UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:ip];
+        if ([cell isKindOfClass:[WQWebShareRequestCell class]]) [self configureRequestCell:cell row:ip.row];
+    }
+    CFTimeInterval elapsed = CFAbsoluteTimeGetCurrent() - start;
+    if (elapsed > 0.25) WQDiagLog(@"slow request-list update %.3fs", elapsed);
+}
+
+- (void)configureRequestCell:(UITableViewCell *)cell row:(NSInteger)row
+{
+    BOOL hasRequest = row >= 0 && (NSUInteger)row < _requests.count;
+    cell.textLabel.text = hasRequest ? _requests[(NSUInteger)row] : WQLocalized(@"No requests yet.");
+    cell.textLabel.textColor = hasRequest ? UIColor.labelColor : UIColor.secondaryLabelColor;
+}
+
 - (void)stopSharing
 {
+    BOOL wasRunning = _server.running;
+    @synchronized (self) {
+        _requestGeneration += 1;
+        _requestReloadScheduled = NO;
+        [_pendingRequests removeAllObjects];
+    }
     [_server stop];
     WQDiagStopSession();
     WQKeepAliveStop();
     _qr = nil;
     UIApplication.sharedApplication.idleTimerDisabled = NO;
-    if (self.isViewLoaded) [self.tableView reloadData];
+    if (wasRunning && self.isViewLoaded && self.view.window) [self.tableView reloadData];
 }
 
 // The footer text follows the switches. Reloaded after the switch has
-// finished moving, so its animation isn't cut short.
+// finished moving, so its animation isn't cut short. A newer switch cancels an
+// older deferred reload through _footerGeneration. The text itself is cached:
+// UIKit may ask for footer titles many times, and building it calls the
+// keychain to find out whether a fixed sharing password is set.
+- (void)invalidateFooterText
+{
+    _footerText = nil;
+    _footerGeneration += 1;
+}
+
 - (void)reloadSharingFooter
 {
+    [self invalidateFooterText];
+    NSUInteger generation = _footerGeneration;
     __weak typeof(self) weakSelf = self;
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC / 4), dispatch_get_main_queue(), ^{
         typeof(self) me = weakSelf;
-        if (!me || !me.isViewLoaded || [me.tableView numberOfSections] < 3) return;
+        if (!me || generation != me->_footerGeneration || !me.isViewLoaded || [me.tableView numberOfSections] < 3) return;
         [UIView performWithoutAnimation:^{
             [me.tableView reloadSections:[NSIndexSet indexSetWithIndex:2] withRowAnimation:UITableViewRowAnimationNone];
         }];
     });
+}
+
+static CIContext *WQWebQRCodeContext(void)
+{
+    static CIContext *context = nil;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ context = [CIContext contextWithOptions:nil]; });
+    return context;
 }
 
 - (UIImage *)qrFor:(NSString *)text
@@ -1904,7 +2060,7 @@ static NSString *WQWebTone(WQWebItem *item)
     [filter setValue:@"M" forKey:@"inputCorrectionLevel"];
     CIImage *image = [filter.outputImage imageByApplyingTransform:CGAffineTransformMakeScale(12, 12)];
     if (!image) return nil;
-    CGImageRef cg = [[CIContext contextWithOptions:nil] createCGImage:image fromRect:image.extent];
+    CGImageRef cg = [WQWebQRCodeContext() createCGImage:image fromRect:image.extent];
     if (!cg) return nil;
     UIImage *result = [UIImage imageWithCGImage:cg scale:3 orientation:UIImageOrientationUp];
     CGImageRelease(cg);
@@ -1939,6 +2095,7 @@ static NSString *WQWebTone(WQWebItem *item)
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
 {
     if (section != 2) return nil;
+    if (_footerText) return _footerText;
     NSString *text = [NSString stringWithFormat:@"%@ %@",
         WQLocalized(@"Open the address in a browser on a computer or phone on the same Wi-Fi and sign in with the user and password. Files can be opened and downloaded. Sharing stops when you close this screen or leave WQ Files."),
         WQLocalized(wq_sharing_password() ? @"The password is the one set in Settings → Sharing Password."
@@ -1947,117 +2104,148 @@ static NSString *WQWebTone(WQWebItem *item)
     if (_uploadable) text = [text stringByAppendingFormat:@"\n\n%@", _allowUploads && _replaceExisting
         ? WQLocalized(@"Allow Uploads: the browser can add files to this folder and its subfolders. Replace Existing Files is on: an upload replaces the file with the same name, and the old file is kept in File Backups. Folders are never replaced, and nothing is deleted.")
         : WQLocalized(@"Allow Uploads: the browser can add files to this folder and its subfolders. Nothing is overwritten or deleted: a file whose name is taken is saved as “name 2”.")];
-    return text;
+    _footerText = [text copy];
+    return _footerText;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
     UIListContentConfiguration *c;
     if (indexPath.section == 0) {
-        cell.selectionStyle = UITableViewCellSelectionStyleNone;
-        UIStackView *stack = [UIStackView new];
-        stack.axis = UILayoutConstraintAxisVertical;
-        stack.alignment = UIStackViewAlignmentCenter;
-        stack.spacing = 10;
-        stack.translatesAutoresizingMaskIntoConstraints = NO;
-        UILabel *status = [UILabel new];
-        status.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
-        status.numberOfLines = 0;
-        status.textAlignment = NSTextAlignmentCenter;
-        BOOL on = _server.running;
-        status.text = on ? WQLocalizedFormat(@"Sharing “%@” on Wi-Fi", _folderTitle) : (_problem ?: WQLocalized(@"Not sharing"));
-        status.textColor = on ? UIColor.systemGreenColor : UIColor.secondaryLabelColor;
-        [stack addArrangedSubview:status];
-        if (on) {
+        // One reusable status cell. Its stack, labels, QR view and constraints
+        // are built once; earlier every reloadData allocated a fresh stack,
+        // labels, image view and Auto Layout constraints.
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"WQShareStatusCell"];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"WQShareStatusCell"];
+            cell.selectionStyle = UITableViewCellSelectionStyleNone;
+            UIStackView *stack = [UIStackView new];
+            stack.tag = 701;
+            stack.axis = UILayoutConstraintAxisVertical;
+            stack.alignment = UIStackViewAlignmentCenter;
+            stack.spacing = 10;
+            stack.translatesAutoresizingMaskIntoConstraints = NO;
+            UILabel *status = [UILabel new];
+            status.tag = 702;
+            status.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
+            status.numberOfLines = 0;
+            status.textAlignment = NSTextAlignmentCenter;
+            [stack addArrangedSubview:status];
             UILabel *address = [UILabel new];
+            address.tag = 703;
             address.font = [UIFont monospacedSystemFontOfSize:22 weight:UIFontWeightSemibold];
             address.adjustsFontSizeToFitWidth = YES;
             address.minimumScaleFactor = 0.6;
-            address.text = [_server.address stringByReplacingOccurrencesOfString:@"http://" withString:@""];
             [stack addArrangedSubview:address];
-            if (_qr) {
-                UIImageView *qr = [[UIImageView alloc] initWithImage:_qr];
-                qr.layer.magnificationFilter = kCAFilterNearest;
-                qr.backgroundColor = UIColor.whiteColor;
-                qr.layer.cornerRadius = 12;
-                qr.clipsToBounds = YES;
-                qr.contentMode = UIViewContentModeScaleAspectFit;
-                [qr.widthAnchor constraintEqualToConstant:180].active = YES;
-                [qr.heightAnchor constraintEqualToConstant:180].active = YES;
-                [stack addArrangedSubview:qr];
-            }
+            UIImageView *qr = [[UIImageView alloc] initWithImage:nil];
+            qr.tag = 704;
+            qr.layer.magnificationFilter = kCAFilterNearest;
+            qr.backgroundColor = UIColor.whiteColor;
+            qr.layer.cornerRadius = 12;
+            qr.clipsToBounds = YES;
+            qr.contentMode = UIViewContentModeScaleAspectFit;
+            [qr.widthAnchor constraintEqualToConstant:180].active = YES;
+            [qr.heightAnchor constraintEqualToConstant:180].active = YES;
+            [stack addArrangedSubview:qr];
+            [cell.contentView addSubview:stack];
+            UILayoutGuide *m = cell.contentView.layoutMarginsGuide;
+            [NSLayoutConstraint activateConstraints:@[
+                [stack.leadingAnchor constraintEqualToAnchor:m.leadingAnchor],
+                [stack.trailingAnchor constraintEqualToAnchor:m.trailingAnchor],
+                [stack.topAnchor constraintEqualToAnchor:cell.contentView.topAnchor constant:18],
+                [stack.bottomAnchor constraintEqualToAnchor:cell.contentView.bottomAnchor constant:-18],
+            ]];
         }
-        [cell.contentView addSubview:stack];
-        UILayoutGuide *m = cell.contentView.layoutMarginsGuide;
-        [NSLayoutConstraint activateConstraints:@[
-            [stack.leadingAnchor constraintEqualToAnchor:m.leadingAnchor],
-            [stack.trailingAnchor constraintEqualToAnchor:m.trailingAnchor],
-            [stack.topAnchor constraintEqualToAnchor:cell.contentView.topAnchor constant:18],
-            [stack.bottomAnchor constraintEqualToAnchor:cell.contentView.bottomAnchor constant:-18],
-        ]];
+        UIStackView *stack = (UIStackView *)[cell.contentView viewWithTag:701];
+        UILabel *status = (UILabel *)[stack viewWithTag:702];
+        UILabel *address = (UILabel *)[stack viewWithTag:703];
+        UIImageView *qr = (UIImageView *)[stack viewWithTag:704];
+        BOOL on = _server.running;
+        status.text = on ? WQLocalizedFormat(@"Sharing “%@” on Wi-Fi", _folderTitle) : (_problem ?: WQLocalized(@"Not sharing"));
+        status.textColor = on ? UIColor.systemGreenColor : UIColor.secondaryLabelColor;
+        address.text = [_server.address stringByReplacingOccurrencesOfString:@"http://" withString:@""];
+        address.hidden = !on;
+        qr.image = _qr;
+        qr.hidden = !(on && _qr);
         return cell;
     }
     if (indexPath.section == 1) {
-        c = [UIListContentConfiguration valueCellConfiguration];
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"WQShareDetailCell"];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"WQShareDetailCell"];
+            cell.accessoryView = [[UIImageView alloc] initWithImage:[UIImage systemImageNamed:@"doc.on.doc"]];
+            cell.accessoryView.tintColor = UIColor.tertiaryLabelColor;
+        }
         NSArray *titles = @[@"Address", @"User", @"Password"];
         NSArray *values = @[_server.address ?: @"", _server.user, _server.password];
+        c = [UIListContentConfiguration valueCellConfiguration];
         c.text = WQLocalized(titles[(NSUInteger)indexPath.row]);
         c.secondaryText = values[(NSUInteger)indexPath.row];
         c.secondaryTextProperties.font = [UIFont monospacedSystemFontOfSize:17 weight:indexPath.row == 2 ? UIFontWeightSemibold : UIFontWeightRegular];
         c.secondaryTextProperties.color = UIColor.labelColor;
         c.prefersSideBySideTextAndSecondaryText = YES;
         cell.contentConfiguration = c;
-        cell.accessoryView = [[UIImageView alloc] initWithImage:[UIImage systemImageNamed:@"doc.on.doc"]];
-        cell.accessoryView.tintColor = UIColor.tertiaryLabelColor;
         return cell;
     }
     if (indexPath.section == 2 && _server.running && _uploadable && indexPath.row == 1) {
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"WQShareUploadCell"];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"WQShareUploadCell"];
+            cell.selectionStyle = UITableViewCellSelectionStyleNone;
+            UISwitch *toggle = [UISwitch new];
+            __weak typeof(self) weakSelf = self;
+            [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
+                typeof(self) me = weakSelf;
+                if (!me) return;
+                me->_allowUploads = ((UISwitch *)action.sender).isOn;
+                me->_server.replaceExisting = me->_replaceExisting;
+                me->_server.allowUploads = me->_allowUploads;
+                NSIndexPath *replaceRow = [NSIndexPath indexPathForRow:2 inSection:2];
+                [me.tableView performBatchUpdates:^{
+                    if (me->_allowUploads) [me.tableView insertRowsAtIndexPaths:@[replaceRow] withRowAnimation:UITableViewRowAnimationFade];
+                    else [me.tableView deleteRowsAtIndexPaths:@[replaceRow] withRowAnimation:UITableViewRowAnimationFade];
+                } completion:nil];
+                [me reloadSharingFooter];
+            }] forControlEvents:UIControlEventValueChanged];
+            cell.accessoryView = toggle;
+        }
+        ((UISwitch *)cell.accessoryView).on = _allowUploads;
         c = [UIListContentConfiguration cellConfiguration];
         c.text = WQLocalized(@"Allow Uploads");
         c.image = [UIImage systemImageNamed:@"square.and.arrow.up"];
         cell.contentConfiguration = c;
-        UISwitch *toggle = [UISwitch new];
-        toggle.on = _allowUploads;
-        __weak typeof(self) weakSelf = self;
-        [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
-            typeof(self) me = weakSelf;
-            if (!me) return;
-            me->_allowUploads = ((UISwitch *)action.sender).isOn;
-            me->_server.replaceExisting = me->_replaceExisting;
-            me->_server.allowUploads = me->_allowUploads;
-            NSIndexPath *replaceRow = [NSIndexPath indexPathForRow:2 inSection:2];
-            [me.tableView performBatchUpdates:^{
-                if (me->_allowUploads) [me.tableView insertRowsAtIndexPaths:@[replaceRow] withRowAnimation:UITableViewRowAnimationFade];
-                else [me.tableView deleteRowsAtIndexPaths:@[replaceRow] withRowAnimation:UITableViewRowAnimationFade];
-            } completion:nil];
-            [me reloadSharingFooter];
-        }] forControlEvents:UIControlEventValueChanged];
-        cell.accessoryView = toggle;
-        cell.selectionStyle = UITableViewCellSelectionStyleNone;
         return cell;
     }
     if (indexPath.section == 2 && _server.running && _uploadable && _allowUploads && indexPath.row == 2) {
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"WQShareReplaceCell"];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"WQShareReplaceCell"];
+            cell.selectionStyle = UITableViewCellSelectionStyleNone;
+            UISwitch *toggle = [UISwitch new];
+            __weak typeof(self) weakSelf = self;
+            [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
+                typeof(self) me = weakSelf;
+                if (!me) return;
+                me->_replaceExisting = ((UISwitch *)action.sender).isOn;
+                [NSUserDefaults.standardUserDefaults setBool:me->_replaceExisting forKey:kWQSharingReplacePref];
+                me->_server.replaceExisting = me->_replaceExisting;
+                [me reloadSharingFooter];
+            }] forControlEvents:UIControlEventValueChanged];
+            cell.accessoryView = toggle;
+        }
+        ((UISwitch *)cell.accessoryView).on = _replaceExisting;
         c = [UIListContentConfiguration cellConfiguration];
         c.text = WQLocalized(@"Replace Existing Files");
         c.image = [UIImage systemImageNamed:@"arrow.triangle.2.circlepath.doc.on.clipboard"];
         cell.contentConfiguration = c;
-        UISwitch *toggle = [UISwitch new];
-        toggle.on = _replaceExisting;
-        __weak typeof(self) weakSelf = self;
-        [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
-            typeof(self) me = weakSelf;
-            if (!me) return;
-            me->_replaceExisting = ((UISwitch *)action.sender).isOn;
-            [NSUserDefaults.standardUserDefaults setBool:me->_replaceExisting forKey:kWQSharingReplacePref];
-            me->_server.replaceExisting = me->_replaceExisting;
-            [me reloadSharingFooter];
-        }] forControlEvents:UIControlEventValueChanged];
-        cell.accessoryView = toggle;
-        cell.selectionStyle = UITableViewCellSelectionStyleNone;
         return cell;
     }
     if (indexPath.section == 2) {
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"WQShareActionCell"];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"WQShareActionCell"];
+            cell.accessoryView = nil;
+        }
         c = [UIListContentConfiguration cellConfiguration];
         BOOL stop = _server.running && indexPath.row == [self tableView:tableView numberOfRowsInSection:2] - 1;
         if (_server.running && indexPath.row == 0) {
@@ -2073,13 +2261,9 @@ static NSString *WQWebTone(WQWebItem *item)
         cell.contentConfiguration = c;
         return cell;
     }
-    c = [UIListContentConfiguration cellConfiguration];
-    c.text = _requests.count ? _requests[(NSUInteger)indexPath.row] : WQLocalized(@"No requests yet.");
-    c.textProperties.font = [UIFont monospacedSystemFontOfSize:12 weight:UIFontWeightRegular];
-    c.textProperties.color = _requests.count ? UIColor.labelColor : UIColor.secondaryLabelColor;
-    c.textProperties.numberOfLines = 2;
-    cell.contentConfiguration = c;
-    cell.selectionStyle = UITableViewCellSelectionStyleNone;
+    WQWebShareRequestCell *cell = [tableView dequeueReusableCellWithIdentifier:@"WQShareRequestCell"];
+    if (!cell) cell = [[WQWebShareRequestCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"WQShareRequestCell"];
+    [self configureRequestCell:cell row:indexPath.row];
     return cell;
 }
 
@@ -2092,7 +2276,8 @@ static NSString *WQWebTone(WQWebItem *item)
     } else if (indexPath.section == 2) {
         if (_server.running && indexPath.row == 0) [self copyText:_server.address];
         else if (_server.running && indexPath.row == [self tableView:tableView numberOfRowsInSection:2] - 1) {
-            [self stopSharing]; _problem = nil; [tableView reloadData];
+            _problem = nil;
+            [self stopSharing];
         }
         else if (_server.running) return;   // the Allow Uploads and Replace Existing Files switch rows
         else [self startSharing];

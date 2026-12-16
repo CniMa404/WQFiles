@@ -1,4 +1,4 @@
-# Backup-patched build (based on WQ Files 0.9.72; this build 0.9.73 / 139)
+# Backup-patched build (based on WQ Files 0.9.72; this build 0.9.74 / 140)
 
 This is CniMa404's backup-focused fork for high-volume, read-only backups over Wi-Fi Sharing.
 
@@ -8,14 +8,36 @@ Add this AltStore source URL in AltStore / SideStore:
 
 `https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json`
 
-The source lists **WQ Files 0.9.73 (139)** with download URL
-`https://github.com/CniMa404/WQFiles/releases/download/v0.9.73/WQFiles.ipa`.
+The source lists **WQ Files 0.9.74 (140)** with download URL
+`https://github.com/CniMa404/WQFiles/releases/download/v0.9.74/WQFiles.ipa`.
 The app keeps bundle ID `cz.kolbi.wqfiles`, so it updates an existing WQ Files
 installation in place. Use the same Apple ID to keep the App Group entitlement.
 See `CHANGELOG.md` for the backup fork history; upstream release notes are
 unchanged.
 
-## Changes
+## What changed in 0.9.74 (H3 / H4 memory and render remediation)
+
+The 0.9.72 hang logs showed 6-worker probe traffic causing repeated table
+reloads and a +890 MB footprint jump during Core Animation text rendering.
+0.9.73 only throttled request-history reloads. 0.9.74 attacks the whole path:
+
+- Request callbacks run on connection queues, buffer the newest eight lines
+  under a lock and schedule at most ONE main-thread flush per second. The main
+  queue no longer receives one block per HTTP request.
+- The Requests section is not reloaded. Visible request cells are updated in
+  place; row insert/delete happens only while the eight-line history fills.
+- Every sharing-screen cell uses reuse identifiers. The status cell (stack,
+  labels, QR view and constraints) is created once; switches and detail cells
+  are reused; the QR uses one process-wide CIContext; footer text is cached;
+  deferred footer reloads are generation-checked; stopping is idempotent.
+- /browse/ pages are capped at 5000 entries: bigger folders show a message
+  pointing to /api/list/ or the app instead of building a hundreds-MB HTML
+  page. /api/list/ caches its sorted snapshot while dev/inode/mtime/size of
+  the folder stay unchanged, so paging only slices the cached sorted names.
+- Version 0.9.74 / 140; see RELEASE_NOTES_0.9.74.md and CHANGELOG.md.
+
+## Earlier changes (0.9.73 and the first backup patch)
+
 
 1. **Request-history UI is coalesced** in `WQWebShareViewController`:
    previously every served HTTP request immediately called
@@ -48,7 +70,7 @@ unchanged.
 5. **Persistent backup diagnostics** (0.9.73): sharing writes a small
    timestamped log to `Documents/WQBackupDiagnostics.log` (rotated at 2 MiB)
    and a session state file `Documents/WQBackupSession.txt`. It records
-   session start/stop, slow request-list reloads (>0.25 s), a 1-second
+   session start/stop, slow request-list updates (>0.25 s), a 1-second
    main-thread heartbeat, main-thread stalls (>2 s) and recovery, plus a
    30-second running status snapshot with request count. If a previous
    state file still says `RUNNING` (no clean `STOPPED`), the next session
@@ -67,8 +89,8 @@ unchanged.
    audio and diagnostic session; normal Done still stops sharing. The audio
    session uses `MixWithOthers` and listens for interruption-ended with
    `ShouldResume` to try to restart the silent player.
-7. **Version**: Info.plist is 0.9.73 (build 139); Release Notes include
-   `RELEASE_NOTES_0.9.73.md`.
+7. **Version**: Info.plist is 0.9.74 (build 140); Release Notes include
+   `RELEASE_NOTES_0.9.74.md` (0.9.73 notes are kept in history).
 
 ## Example
 
