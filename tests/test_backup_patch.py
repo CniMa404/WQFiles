@@ -20,19 +20,28 @@ class BackupPatchStaticTests(unittest.TestCase):
         self.assertIn('if (limit > 5000) limit = 5000;', self.source)
 
     def test_request_history_updates_in_place_with_coalescing(self):
-        # H3/H4 regression: request traffic must not dispatch a main-queue block
-        # per request, reload a table section, or rebuild a cell for every line.
+        # Round 2: request traffic must not dispatch a main-queue block per
+        # request, reload a table section, or rebuild a cell for every line.
         self.assertNotIn('dispatch_async(dispatch_get_main_queue(), ^{ log(line); })', self.source)
         self.assertEqual(self.source.count('if (log) log(line);'), 2)
-        start = self.source.index('- (void)appendRequestLine:')
-        block = self.source[start:self.source.index('- (void)applyRequestLines:', start)]
-        self.assertIn('@synchronized (self)', block)
-        self.assertIn('_requestReloadScheduled', block)
-        self.assertIn('_pendingRequests.count > 8', block)
-        self.assertIn('dispatch_after', block)
-        self.assertNotIn('dispatch_async(dispatch_get_main_queue()', block)
-        self.assertNotIn('reloadSections:', block)
-        self.assertIn('generation != me->_requestGeneration', block)
+        hstart = self.source.index('_server.requestHandler = ^(NSString *line)')
+        handler = self.source[hstart:self.source.index('    NSString *error = nil;', hstart)]
+        self.assertIn('[requestBuffer appendRequestLine:line generation:generation];', handler)
+        # Capturing self on the connection thread would allow off-main VC dealloc.
+        self.assertNotIn('weakSelf', handler)
+        self.assertNotIn('typeof(self)', handler)
+        buf = self.source[self.source.index('@implementation WQWebShareRequestBuffer'):]
+        buf = buf[:buf.index('@end')]
+        self.assertIn('@synchronized (self)', buf)
+        self.assertIn('_pending.count > 8', buf)
+        self.assertIn('1.0 * NSEC_PER_SEC', buf)
+        self.assertIn('dispatch_after', buf)
+        self.assertNotIn('dispatch_async(dispatch_get_main_queue()', buf)
+        self.assertNotIn('reloadSections:', buf)
+        self.assertIn('generation != _generation', buf)
+        self.assertIn('flushBlock', buf)
+        self.assertIn('gen != me->_requestGeneration', self.source)
+        self.assertNotIn('_requestReloadScheduled', self.source)
         apply_block = self.source[self.source.index('- (void)applyRequestLines:'):self.source.index('- (void)configureRequestCell:', self.source.index('- (void)applyRequestLines:'))]
         self.assertIn('indexPathsForVisibleRows', apply_block)
         self.assertIn('[merged addObjectsFromArray:_requests]', apply_block)
@@ -54,7 +63,7 @@ class BackupPatchStaticTests(unittest.TestCase):
 
     def test_large_browse_pages_are_bounded_and_list_pages_reuse_a_snapshot(self):
         self.assertIn('kWQWebPageMaxEntries = 5000', self.source)
-        self.assertIn('names.count > kWQWebPageMaxEntries', self.source)
+        self.assertIn('shownCount >= kWQWebPageMaxEntries', self.source)
         self.assertIn('_listCacheSignature', self.source)
         self.assertIn('_listCacheNames', self.source)
         self.assertIn('WQWebDirectorySignature(&st)', self.source)
@@ -62,11 +71,42 @@ class BackupPatchStaticTests(unittest.TestCase):
         self.assertIn('WQWebListingGate', self.source)
         self.assertIn('WQWebBrowseGate', self.source)
 
+    def test_round2_auth_header_zip_and_stop_gate_fixes(self):
+        self.assertIn('BOOL authorized = [self authorized:headers[@"authorization"]];', self.source)
+        self.assertIn('if (attempt && blockedFor > 0) {', self.source)
+        self.assertIn('WQWebAuthLockout(++state.failures)', self.source)
+        self.assertIn('_authStates[address] = state;', self.source)
+        self.assertIn('[_authStates removeObjectForKey:address];', self.source)
+        self.assertIn('NSMutableDictionary<NSString *, WQWebAuthState *> *_authStates', self.source)
+        self.assertIn('end.location + end.length > kWQWebMaxHeader', self.source)
+        # ZIP client-gone detection intentionally still treats EOF (recv==0) as gone
+        # so a closed browser tab cancels a large archive build early.
+        self.assertIn('return n == 0 || (n < 0', self.source)
+        self.assertIn('NSString *downloadName', self.source)
+        self.assertIn('[dir stringByAppendingPathComponent:@"archive.zip"]', self.source)
+        self.assertIn('listsOwnTemp', self.source)
+        self.assertIn('WQWebWaitGate', self.source)
+        self.assertIn('@finally', self.source)
+        self.assertIn('if (shownCount >= kWQWebPageMaxEntries)', self.source)
+        self.assertIn('scaledValueForValue:44', self.source)
+        self.assertIn('root hasSuffix:@"/"', self.source)
+
+    def test_round2_broad_core_hazards(self):
+        apps_support = (ROOT / 'WQAppsSupport.h').read_text(encoding='utf-8')
+        self.assertIn('allSorted = [all sortedArrayUsingSelector:', apps_support)
+        self.assertNotIn('for (NSString *other in all)', apps_support)
+        archive = (ROOT / 'WQArchive.m').read_text(encoding='utf-8')
+        self.assertIn('cdSize > 64ull * 1024 * 1024', archive)
+        sharing = (ROOT / 'WQSharing.m').read_text(encoding='utf-8')
+        self.assertIn('NSDate *launchTime = [NSDate date];', sharing)
+        self.assertIn('[modified compare:launchTime]', sharing)
+
     def test_version_is_bumped_for_backup_build(self):
         with (ROOT / 'Info.plist').open('rb') as plist_file:
             info = plistlib.load(plist_file)
-        self.assertEqual(info['CFBundleShortVersionString'], '0.9.74')
-        self.assertEqual(info['CFBundleVersion'], '140')
+        self.assertEqual(info['CFBundleShortVersionString'], '0.9.75')
+        self.assertEqual(info['CFBundleVersion'], '141')
+        self.assertTrue((ROOT / 'RELEASE_NOTES_0.9.75.md').exists())
         self.assertTrue((ROOT / 'RELEASE_NOTES_0.9.74.md').exists())
         self.assertTrue((ROOT / 'RELEASE_NOTES_0.9.73.md').exists())
 

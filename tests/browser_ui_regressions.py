@@ -110,8 +110,9 @@ require(apps, "BOOL purgeMissing = manifest != nil && WQAppsSupportRestorePurges
 require(apps, "if (_mutating) { [self.refreshControl endRefreshing]; return; }", "pull to refresh waits for a running restore")
 require(apps, "_busy = _scanning || _mutating;", "a scan cannot unlock the list under a running restore")
 webserver = (ROOT / "WQWebServer.m").read_text()
-require(webserver, "NSTimeInterval lockout = WQWebAuthLockout(++_authFailures);", "wrong Wi-Fi passwords lead to a lockout")
-require(webserver, "if (attempt && blockedFor > 0) {", "a locked-out sign-in is refused before the password is looked at")
+require(webserver, "WQWebAuthLockout(++state.failures)", "wrong Wi-Fi passwords lead to a per-address lockout")
+require(webserver, "if (attempt && blockedFor > 0) {", "a locked-out address is refused before the password is looked at")
+require(webserver, "_authStates[address] = state;", "password failures are tracked by source address, not globally")
 for name in ("WQSQLiteViewer.m", "WQSQLiteSave.m"):
     text = (ROOT / name).read_text()
     if "@(sqlite3_errmsg" in text or "@((const char *)" in text:
