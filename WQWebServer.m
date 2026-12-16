@@ -978,9 +978,14 @@ static NSString *WQWebRealPath(NSString *path)
                     extra:@{@"Location": [@"/file/" stringByAppendingString:WQWebEncodePath(components)]}];
             return;
         }
-        [self respond:fd status:200 type:@"text/html; charset=utf-8"
-                 body:[[self pageFor:path components:components] dataUsingEncoding:NSUTF8StringEncoding] head:isHead
+        // Hold the browse gate through construction AND sending: the names
+        // array and the HTML/NSData body remain alive until respond returns.
+        // This makes at most one such large page exist at a time.
+        dispatch_semaphore_wait(WQWebBrowseGate(), DISPATCH_TIME_FOREVER);
+        NSData *pageBody = [[self pageFor:path components:components] dataUsingEncoding:NSUTF8StringEncoding];
+        [self respond:fd status:200 type:@"text/html; charset=utf-8" body:pageBody head:isHead
                 extra:@{@"Content-Security-Policy": @"default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'self'; connect-src 'self'"}];
+        dispatch_semaphore_signal(WQWebBrowseGate());
     } else if ([route isEqualToString:@"/api/list/"]) {
         // Paginated names for large directories. The normal /browse/ page
         // builds every row at once and can consume hundreds of MB on a
@@ -993,6 +998,7 @@ static NSString *WQWebRealPath(NSString *path)
         NSArray<NSString *> *ordered = nil;
         NSDictionary *signature = nil;
         BOOL cacheable = !(!components.count && _entries);
+        NSString *listError = nil;
         if (cacheable) {
             signature = WQWebDirectorySignature(&st);
             @synchronized (_listCacheLock) {
@@ -1002,9 +1008,8 @@ static NSString *WQWebRealPath(NSString *path)
                     NSString *errorText = nil;
                     NSArray<NSString *> *names = [self listShared:path expected:&st error:&errorText];
                     if (!names) {
-                        [self respondError:fd status:500 message:(errorText ?: WQLocalized(@"Cannot list this folder")) head:isHead];
-                        return;
-                    }
+                        listError = errorText ?: WQLocalized(@"Cannot list this folder");
+                    } else {
                     NSMutableArray<NSString *> *visible = [NSMutableArray arrayWithCapacity:names.count];
                     for (NSString *name in names)
                         if (![name.lowercaseString hasPrefix:kWQUploadStagePrefix]) [visible addObject:name];
@@ -1012,6 +1017,7 @@ static NSString *WQWebRealPath(NSString *path)
                     _listCachePath = [path copy];
                     _listCacheSignature = signature;
                     _listCacheNames = ordered;
+                    }
                 }
             }
         } else {
@@ -1019,6 +1025,10 @@ static NSString *WQWebRealPath(NSString *path)
             for (NSString *name in _entries.allKeys)
                 if (![name.lowercaseString hasPrefix:kWQUploadStagePrefix]) [visible addObject:name];
             ordered = [visible sortedArrayUsingSelector:@selector(compare:)];
+        }
+        if (!ordered) {
+            [self respondError:fd status:500 message:(listError ?: WQLocalized(@"Cannot list this folder")) head:isHead];
+            return;
         }
         long long offset = 0, limit = 1000;
         for (NSString *pair in [query componentsSeparatedByString:@"&"]) {
@@ -1258,11 +1268,19 @@ static NSString *WQWebRealPath(NSString *path)
     return NO;
 }
 
-// wq_list materialises every name before the page cap can be applied. Only
-// one directory read runs at a time so concurrent browser/API requests cannot
-// each hold a huge name array at once. (Named arrays are released after a page
-// is built; the /api/list snapshot uses its own lock/cache.)
+// wq_list materialises every name before the page cap can be applied. At most
+// one raw directory read runs at a time. The /browse/ branch additionally holds
+// WQWebBrowseGate through page construction and send; /api/list holds
+// _listCacheLock through its miss path, so neither can multiply big arrays.
 static dispatch_semaphore_t WQWebListingGate(void)
+{
+    static dispatch_semaphore_t gate;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ gate = dispatch_semaphore_create(1); });
+    return gate;
+}
+
+static dispatch_semaphore_t WQWebBrowseGate(void)
 {
     static dispatch_semaphore_t gate;
     static dispatch_once_t once;
