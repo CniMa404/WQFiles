@@ -1306,8 +1306,13 @@ static NSString *WQWebRealPath(NSString *path)
     if (fcntl(fd, F_GETPATH, buffer) != 0) return NO;
     NSString *real = @(buffer);
     if ([real hasPrefix:@"/var/"]) real = [@"/private" stringByAppendingString:real];
-    for (NSString *root in _sharedRoots)
-        if ([real isEqualToString:root] || [real hasPrefix:[root stringByAppendingString:@"/"]]) return YES;
+    for (NSString *root in _sharedRoots) {
+        if ([real isEqualToString:root]) return YES;
+        // A root of "/" must accept all absolute real paths. Blindly adding
+        // another slash would make the prefix "//" and deny every child.
+        NSString *prefix = [root hasSuffix:@"/"] ? root : [root stringByAppendingString:@"/"];
+        if ([real hasPrefix:prefix]) return YES;
+    }
     return NO;
 }
 
