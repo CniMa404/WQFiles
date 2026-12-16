@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "재생 중에 파일이 변경되었습니다";
 "the file is shorter than when it was opened" = "파일이 열었을 때보다 짧습니다";
 "Locations" = "위치";
+"List" = "목록";
+"Icons" = "아이콘";
+"Thumbnails" = "썸네일";
+"Back up, restore and clear are available when the scan is done." = "백업, 복원, 지우기는 스캔이 끝나면 사용할 수 있습니다.";

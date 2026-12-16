@@ -1,4 +1,4 @@
-# Backup-patched build (based on WQ Files 0.9.72; this build 0.9.75 / 141)
+# Backup-patched build (based on upstream WQ Files 0.9.73 + backup fork; this build 0.9.76 / 142)
 
 This is CniMa404's backup-focused fork for high-volume, read-only backups over Wi-Fi Sharing.
 
@@ -15,7 +15,16 @@ installation in place. Use the same Apple ID to keep the App Group entitlement.
 See `CHANGELOG.md` for the backup fork history; upstream release notes are
 unchanged.
 
-## What changed in 0.9.75 (second deep audit)
+## What changed in 0.9.76 (merged upstream 0.9.73)
+
+- Merged original author WQ Files 0.9.73 (139): Icons view; picture/video
+  thumbnails; file kinds in the list; select search results; read-only opens
+  when iOS refuses saving; apps-scan UX; hotd0g setup prompt; system areas
+  hidden without App Group; cache/Flow fixes; all new translations.
+- All fork backup/Wi-Fi sharing fixes from 0.9.73–0.9.75 are preserved.
+- Version 0.9.76 / 142; see RELEASE_NOTES_0.9.76.md.
+
+## Earlier: 0.9.75 (second deep audit)
 
 - Request buffer no longer captures the view controller (no off-main dealloc).
 - Per-source-address auth lockout; blocked address refused before password check.

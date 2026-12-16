@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "el fitxer ha canviat mentre es reproduïa";
 "the file is shorter than when it was opened" = "el fitxer és més curt que quan es va obrir";
 "Locations" = "Ubicacions";
+"List" = "Llista";
+"Icons" = "Icones";
+"Thumbnails" = "Miniatures";
+"Back up, restore and clear are available when the scan is done." = "Fer una còpia, restaurar i esborrar estaran disponibles quan acabi l’anàlisi.";

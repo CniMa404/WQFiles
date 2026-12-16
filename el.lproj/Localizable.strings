@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "το αρχείο άλλαξε κατά την αναπαραγωγή";
 "the file is shorter than when it was opened" = "το αρχείο είναι μικρότερο από όταν άνοιξε";
 "Locations" = "Τοποθεσίες";
+"List" = "Λίστα";
+"Icons" = "Εικονίδια";
+"Thumbnails" = "Μικρογραφίες";
+"Back up, restore and clear are available when the scan is done." = "Η δημιουργία αντιγράφου, η επαναφορά και η εκκαθάριση θα είναι διαθέσιμες όταν ολοκληρωθεί η σάρωση.";

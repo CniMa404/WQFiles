@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "fails mainījās atskaņošanas laikā";
 "the file is shorter than when it was opened" = "fails ir īsāks nekā atverot";
 "Locations" = "Atrašanās vietas";
+"List" = "Saraksts";
+"Icons" = "Ikonas";
+"Thumbnails" = "Sīktēli";
+"Back up, restore and clear are available when the scan is done." = "Dublēšana, atjaunošana un notīrīšana būs pieejama, kad skenēšana būs pabeigta.";

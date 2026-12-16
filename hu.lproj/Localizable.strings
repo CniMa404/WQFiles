@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "a fájl megváltozott lejátszás közben";
 "the file is shorter than when it was opened" = "a fájl rövidebb, mint a megnyitáskor";
 "Locations" = "Helyek";
+"List" = "Lista";
+"Icons" = "Ikonok";
+"Thumbnails" = "Bélyegképek";
+"Back up, restore and clear are available when the scan is done." = "A mentés, a visszaállítás és a törlés a vizsgálat végeztével érhető el.";

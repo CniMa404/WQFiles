@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "filen ändrades medan den spelades upp";
 "the file is shorter than when it was opened" = "filen är kortare än när den öppnades";
 "Locations" = "Platser";
+"List" = "Lista";
+"Icons" = "Symboler";
+"Thumbnails" = "Miniatyrer";
+"Back up, restore and clear are available when the scan is done." = "Säkerhetskopiering, återställning och rensning är tillgängliga när genomsökningen är klar.";

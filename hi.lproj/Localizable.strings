@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "चलते समय फ़ाइल बदल गई";
 "the file is shorter than when it was opened" = "फ़ाइल खोले जाने के समय से छोटी है";
 "Locations" = "स्थान";
+"List" = "सूची";
+"Icons" = "आइकन";
+"Thumbnails" = "थंबनेल";
+"Back up, restore and clear are available when the scan is done." = "स्कैन पूरा होने पर बैकअप, रीस्टोर और साफ़ करना उपलब्ध होगा।";

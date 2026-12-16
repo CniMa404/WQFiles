@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "файлът се промени по време на възпроизвеждане";
 "the file is shorter than when it was opened" = "файлът е по-къс, отколкото при отварянето";
 "Locations" = "Местоположения";
+"List" = "Списък";
+"Icons" = "Икони";
+"Thumbnails" = "Миниатюри";
+"Back up, restore and clear are available when the scan is done." = "Архивирането, възстановяването и изчистването са достъпни след края на сканирането.";

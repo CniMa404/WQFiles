@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "চলানোর সময় ফাইলটি বদলে গেছে";
 "the file is shorter than when it was opened" = "খোলার সময়ের চেয়ে ফাইলটি ছোট";
 "Locations" = "অবস্থান";
+"List" = "তালিকা";
+"Icons" = "আইকন";
+"Thumbnails" = "থাম্বনেইল";
+"Back up, restore and clear are available when the scan is done." = "স্ক্যান শেষ হলে ব্যাকআপ, পুনরুদ্ধার ও মুছে ফেলা উপলব্ধ হবে।";

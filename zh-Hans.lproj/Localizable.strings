@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "播放时文件已更改";
 "the file is shorter than when it was opened" = "文件比打开时更短";
 "Locations" = "位置";
+"List" = "列表";
+"Icons" = "图标";
+"Thumbnails" = "缩略图";
+"Back up, restore and clear are available when the scan is done." = "扫描完成后即可备份、恢复和清除。";

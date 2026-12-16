@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "fail muutus esitamise ajal";
 "the file is shorter than when it was opened" = "fail on lühem kui avamisel";
 "Locations" = "Asukohad";
+"List" = "Loend";
+"Icons" = "Ikoonid";
+"Thumbnails" = "Pisipildid";
+"Back up, restore and clear are available when the scan is done." = "Varundamine, taastamine ja tühjendamine on saadaval, kui skannimine on lõppenud.";

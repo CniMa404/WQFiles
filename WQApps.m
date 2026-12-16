@@ -1629,7 +1629,11 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
         (_scanTask.status.length ? WQLocalized(_scanTask.status) : WQLocalized(@"Scan queued; previous results kept"))) :
         (_scanTask.status.length ? WQLocalized(_scanTask.status) : ([result[@"note"] isKindOfClass:NSString.class] ? result[@"note"] : nil));
     NSString *prompt = nil;
-    if (_scanTask.finishedAt) {
+    // While a scan runs, the date of the last one reads like this scan's:
+    // the status row shows the scan instead. Paused, the old results (and
+    // their date) are what the list shows, so the line comes back.
+    BOOL activelyScanning = _scanning && !_scanTask.paused;
+    if (_scanTask.finishedAt && !activelyScanning) {
         NSString *date = [NSDateFormatter localizedStringFromDate:_scanTask.finishedAt dateStyle:NSDateFormatterShortStyle timeStyle:NSDateFormatterShortStyle];
         prompt = WQLocalizedFormat(@"Last scanned %@ · Pull to refresh", date);
     }
@@ -1638,7 +1642,7 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
     // The iPad's tab bar sits where the prompt is drawn: the list shows it then.
     BOOL covered = wq_tab_bar_covers_prompt(self);
     if (covered) self.navigationItem.prompt = nil;
-    else if (prompt) self.navigationItem.prompt = prompt;
+    else if (prompt || activelyScanning) self.navigationItem.prompt = prompt;
     _listNote = covered ? prompt : nil;
     if (!_scanning) [self.refreshControl endRefreshing];
     [self.tableView reloadData];
@@ -2252,7 +2256,10 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
-    if (_busy || !self.visibleApps.count) return;
+    // While only a scan runs, a tap still opens the app (#109), with what is
+    // safe meanwhile; during a backup, restore or clear it waits.
+    BOOL scanOnly = _scanning && !_mutating;
+    if ((_busy && !scanOnly) || !self.visibleApps.count) return;
     // With the search keyboard up, the app's menu (a popover on the row) was
     // laid out around the keyboard and broke when it went away. Put the
     // keyboard away first and open the menu once it's gone.
@@ -2291,6 +2298,24 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
         }
         [sheet addAction:wq_alert_action(@"Copy Container Path", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
             UIPasteboard.generalPasteboard.string = app.container;
+        })];
+        [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
+        UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+        sheet.popoverPresentationController.sourceView = cell ?: self.view;
+        sheet.popoverPresentationController.sourceRect = (cell ?: self.view).bounds;
+        [self presentViewController:sheet animated:YES completion:nil];
+        return;
+    }
+    if (_busy) {
+        // Backing up, restoring and clearing mark this screen busy, which a
+        // running scan would undo when it ends: they wait for the scan.
+        UIAlertController *sheet = wq_alert_controller(WQVerbatim(app.name), WQVerbatim([NSString stringWithFormat:@"%@\n\n%@", app.bundleID,
+                     WQLocalized(@"Back up, restore and clear are available when the scan is done.")]), UIAlertControllerStyleActionSheet);
+        [sheet addAction:wq_alert_action(@"Open Data Folder", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+            [self.navigationController pushViewController:[[WQDirViewController alloc] initWithPath:app.container title:app.name] animated:YES];
+        })];
+        [sheet addAction:wq_alert_action(@"Copy Bundle ID", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+            UIPasteboard.generalPasteboard.string = app.bundleID;
         })];
         [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
         UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];

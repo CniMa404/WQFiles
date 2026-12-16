@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "datoteka se je med predvajanjem spremenila";
 "the file is shorter than when it was opened" = "datoteka je krajša kot ob odprtju";
 "Locations" = "Lokacije";
+"List" = "Seznam";
+"Icons" = "Ikone";
+"Thumbnails" = "Sličice";
+"Back up, restore and clear are available when the scan is done." = "Varnostno kopiranje, obnovitev in brisanje bodo na voljo, ko se pregled konča.";

@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "filen ble endret mens den ble spilt av";
 "the file is shorter than when it was opened" = "filen er kortere enn da den ble åpnet";
 "Locations" = "Steder";
+"List" = "Liste";
+"Icons" = "Symboler";
+"Thumbnails" = "Miniatyrbilder";
+"Back up, restore and clear are available when the scan is done." = "Sikkerhetskopiering, gjenoppretting og tømming er tilgjengelig når skanningen er ferdig.";

@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "o arquivo mudou enquanto estava sendo reproduzido";
 "the file is shorter than when it was opened" = "o arquivo está menor do que quando foi aberto";
 "Locations" = "Locais";
+"List" = "Lista";
+"Icons" = "Ícones";
+"Thumbnails" = "Miniaturas";
+"Back up, restore and clear are available when the scan is done." = "Fazer backup, restaurar e limpar ficam disponíveis quando a varredura terminar.";

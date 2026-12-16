@@ -1,12 +1,14 @@
 # Worse Query Files
 
 > [!NOTE]
-> **Backup fork (0.9.75, build 141):** this is CniMa404's backup-focused fork of WQ Files
+> **Backup fork (0.9.76, build 142):** this is CniMa404's backup-focused fork of WQ Files
 > by kolbicz. Add the AltStore/SideStore source URL:
 > `https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json`
 > The app keeps the original bundle ID (`cz.kolbi.wqfiles`), so it updates the installed
 > WQ Files in place. See [BACKUP_PATCH.md](BACKUP_PATCH.md) for diagnostics, the quiet
 > header, the paginated listing API, and the experimental background audio keepalive.
+> 0.9.76 merges the upstream 0.9.73 feature update (icons view, thumbnails, file
+> kinds, selectable search results, read-only opens).
 > Original upstream project: https://github.com/kolbicz/WQFiles
 
 **WQ Files** is a file browser, app data manager and cache cleaner for iOS 15
@@ -328,6 +330,10 @@ between them.
   asks first). Long-press a folder to share it as a ZIP.
 - **Sort** by name, date modified, date created or size from the ••• menu.
   Long lists sorted by name get an A–Z sidebar.
+- **List or Icons** (••• menu): the list shows each file's size, kind ("JPEG
+  image") and date; Icons shows a grid. **Thumbnails** (on by default) shows
+  pictures and videos by their content in both, and in search results.
+  Pictures over 40 MB keep their icon.
 - **Select** (top right) several items to move, compress or delete them
   together.
 - **Move** and **Copy to Folder…** work across apps: pick the items, open the
@@ -336,7 +342,8 @@ between them.
 - **Long-press menu**: **Duplicate**, **Copy to Folder…** and **Get Info**
   (size, dates, owner, permissions, inode and a file's SHA-256; tap a row to
   copy it, or tap **Permissions** to change them).
-- **••• menu**: **Search Inside Folders…** (names in all subfolders),
+- **••• menu**: **Search Inside Folders…** (names in all subfolders; tap
+  **Select** in the results to move or delete several at once),
   **Largest Files** (the 100 biggest below the folder) and **Add to
   Favorites**. Favorites are listed on the start screen, at the top on new
   installations; the Favorites header's ••• menu moves them under Tools

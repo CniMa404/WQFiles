@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "fișierul s-a modificat în timpul redării";
 "the file is shorter than when it was opened" = "fișierul este mai scurt decât când a fost deschis";
 "Locations" = "Locații";
+"List" = "Listă";
+"Icons" = "Pictograme";
+"Thumbnails" = "Miniaturi";
+"Back up, restore and clear are available when the scan is done." = "Copierea de rezervă, restaurarea și golirea sunt disponibile după terminarea scanării.";

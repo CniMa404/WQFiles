@@ -104,8 +104,9 @@ class BackupPatchStaticTests(unittest.TestCase):
     def test_version_is_bumped_for_backup_build(self):
         with (ROOT / 'Info.plist').open('rb') as plist_file:
             info = plistlib.load(plist_file)
-        self.assertEqual(info['CFBundleShortVersionString'], '0.9.75')
-        self.assertEqual(info['CFBundleVersion'], '141')
+        self.assertEqual(info['CFBundleShortVersionString'], '0.9.76')
+        self.assertEqual(info['CFBundleVersion'], '142')
+        self.assertTrue((ROOT / 'RELEASE_NOTES_0.9.76.md').exists())
         self.assertTrue((ROOT / 'RELEASE_NOTES_0.9.75.md').exists())
         self.assertTrue((ROOT / 'RELEASE_NOTES_0.9.74.md').exists())
         self.assertTrue((ROOT / 'RELEASE_NOTES_0.9.73.md').exists())

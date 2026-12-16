@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "датотека се променила током репродукције";
 "the file is shorter than when it was opened" = "датотека је краћа него при отварању";
 "Locations" = "Локације";
+"List" = "Листа";
+"Icons" = "Иконе";
+"Thumbnails" = "Сличице";
+"Back up, restore and clear are available when the scan is done." = "Прављење резервне копије, враћање и брисање биће доступни када се скенирање заврши.";

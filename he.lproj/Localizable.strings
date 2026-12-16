@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "הקובץ השתנה בזמן הניגון";
 "the file is shorter than when it was opened" = "הקובץ קצר יותר מאשר כשנפתח";
 "Locations" = "מיקומים";
+"List" = "רשימה";
+"Icons" = "סמלים";
+"Thumbnails" = "תמונות ממוזערות";
+"Back up, restore and clear are available when the scan is done." = "גיבוי, שחזור וניקוי יהיו זמינים בסיום הסריקה.";

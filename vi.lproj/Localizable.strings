@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "tệp đã thay đổi trong khi phát";
 "the file is shorter than when it was opened" = "tệp ngắn hơn so với khi mở";
 "Locations" = "Vị trí";
+"List" = "Danh sách";
+"Icons" = "Biểu tượng";
+"Thumbnails" = "Hình thu nhỏ";
+"Back up, restore and clear are available when the scan is done." = "Sao lưu, khôi phục và xóa sẽ dùng được khi quét xong.";

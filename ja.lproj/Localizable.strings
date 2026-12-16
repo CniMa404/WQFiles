@@ -1383,3 +1383,7 @@
 "the file changed while it was playing" = "再生中にファイルが変更されました";
 "the file is shorter than when it was opened" = "ファイルが開いたときより短くなっています";
 "Locations" = "場所";
+"List" = "リスト";
+"Icons" = "アイコン";
+"Thumbnails" = "サムネール";
+"Back up, restore and clear are available when the scan is done." = "バックアップ、復元、消去はスキャンの完了後に使えます。";

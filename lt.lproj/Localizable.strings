@@ -1383,3 +1383,7 @@
 "the file changed while it was playing" = "failas pasikeitė leidžiant";
 "the file is shorter than when it was opened" = "failas trumpesnis nei atidarius";
 "Locations" = "Vietos";
+"List" = "Sąrašas";
+"Icons" = "Piktogramos";
+"Thumbnails" = "Miniatiūros";
+"Back up, restore and clear are available when the scan is done." = "Atsarginė kopija, atkūrimas ir išvalymas bus pasiekiami, kai nuskaitymas baigsis.";

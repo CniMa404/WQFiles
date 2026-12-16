@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "súbor sa počas prehrávania zmenil";
 "the file is shorter than when it was opened" = "súbor je kratší ako pri otvorení";
 "Locations" = "Umiestnenia";
+"List" = "Zoznam";
+"Icons" = "Ikony";
+"Thumbnails" = "Náhľady";
+"Back up, restore and clear are available when the scan is done." = "Zálohovanie, obnovenie a vymazanie budú dostupné po dokončení skenovania.";

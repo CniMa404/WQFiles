@@ -1387,3 +1387,7 @@
 "the file changed while it was playing" = "இயக்கத்தின் போது கோப்பு மாறியது";
 "the file is shorter than when it was opened" = "திறந்தபோது இருந்ததை விட கோப்பு சிறியது";
 "Locations" = "இருப்பிடங்கள்";
+"List" = "பட்டியல்";
+"Icons" = "ஐகான்கள்";
+"Thumbnails" = "சிறுபடங்கள்";
+"Back up, restore and clear are available when the scan is done." = "ஸ்கேன் முடிந்ததும் காப்புப்பிரதி, மீட்டமைத்தல், அழித்தல் கிடைக்கும்.";

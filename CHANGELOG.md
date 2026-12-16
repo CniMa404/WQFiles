@@ -4,6 +4,20 @@ This fork is based on WQ Files 0.9.72 (138) by kolbicz. The original commit
 history and all upstream release notes are kept. This file records the
 backup-fork changes in addition to those files.
 
+## 0.9.76 — 142 (2026-12-16)
+
+- Merged upstream WQ Files 0.9.73 (139) into the backup fork.
+  Upstream features: List/Icons folder views; picture and video thumbnails;
+  file-kind labels; selecting search results for move/delete; read-only opens
+  when iOS refuses saving (#101); Apps scan/open UX (#109); hotd0g setup prompt
+  (#107); System Data/System Groups hidden without App Group (#103); scan-date,
+  custom-cache count and Flow wave fixes; new translations.
+- Preserved all backup fork changes: diagnostics, quiet header, paginated
+  /api/list, background audio keepalive, request-history fixes, per-address
+  auth, ZIP hardening, HTTP header accounting, Dynamic Type, and CI guards.
+- Version 0.9.76 / 142.
+- Build record: pending Run.
+
 ## 0.9.75 — 141 (2026-12-16)
 
 - Round-2 deep audit follow-up: WQWebShareRequestBuffer decouples connection
