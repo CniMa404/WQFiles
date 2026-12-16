@@ -319,6 +319,10 @@ between them.
   asks first). Long-press a folder to share it as a ZIP.
 - **Sort** by name, date modified, date created or size from the ••• menu.
   Long lists sorted by name get an A–Z sidebar.
+- **List or Icons** (••• menu): the list shows each file's size, kind ("JPEG
+  image") and date; Icons shows a grid. **Thumbnails** (on by default) shows
+  pictures and videos by their content in both, and in search results.
+  Pictures over 40 MB keep their icon.
 - **Select** (top right) several items to move, compress or delete them
   together.
 - **Move** and **Copy to Folder…** work across apps: pick the items, open the
@@ -327,7 +331,8 @@ between them.
 - **Long-press menu**: **Duplicate**, **Copy to Folder…** and **Get Info**
   (size, dates, owner, permissions, inode and a file's SHA-256; tap a row to
   copy it, or tap **Permissions** to change them).
-- **••• menu**: **Search Inside Folders…** (names in all subfolders),
+- **••• menu**: **Search Inside Folders…** (names in all subfolders; tap
+  **Select** in the results to move or delete several at once),
   **Largest Files** (the 100 biggest below the folder) and **Add to
   Favorites**. Favorites are listed on the start screen, at the top on new
   installations; the Favorites header's ••• menu moves them under Tools
