@@ -21,18 +21,11 @@ jobs:
         run: |
           set -euo pipefail
           unzip -o backup-patch-0.9.73.zip -d .
+          git checkout -- .github/workflows/build-backup-patch.yml
           git rm -f backup-patch-0.9.73.zip
-          python3 - <<'PY'
-          from pathlib import Path
-          path = Path('.github/workflows/build-backup-patch.yml')
-          text = path.read_text(encoding='utf-8')
-          start = text.index('      - name: Apply backup patch overlay\n')
-          end = text.index('      - name: Show toolchain\n')
-          path.write_text(text[:start] + text[end:], encoding='utf-8')
-          PY
-          git rm -f .github/workflows/promote-0.9.73.yml
+          git add -A
+          git status --short
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A
           git commit -m 'Release 0.9.73: final source (diagnostics, background audio, source.json, docs)'
           git push
