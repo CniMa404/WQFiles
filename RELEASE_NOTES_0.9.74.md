@@ -31,7 +31,6 @@ validation is still required.
 - Bounded listing concurrency: one large browser page at a time; raw directory
   reads serialised; share-screen request rows have fixed heights.
 - Version bump to 0.9.74 (140).
-- Built by GitHub Actions Run #31 — Success (commit b90e6db); WQFiles.ipa
-  3,996,404 bytes, sha256 594c82558322921800b67e598a9bd120496a4e310bc334d32e0bc63a1b65e1b6.
+- Build verification record (run, commit, artifact digest) lives in CHANGELOG.md.
 
 See BACKUP_PATCH.md and CHANGELOG.md for details.
