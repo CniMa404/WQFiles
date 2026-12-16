@@ -17,10 +17,12 @@ backup-fork changes in addition to those files.
   resume attempt. Removed stop-on-background observer. Device validation is
   required; iOS still does not auto-relaunch after a crash or reboot.
 - 44 localization tables: updated footer copy translated for all languages
-  (old upsteam translations restored before updating the new sentence).
+  (old upstream translations restored before updating the new sentence).
 - AVFoundation added to app and test link commands; test-only inode scanner
   worker floor (2) fixes upstream WQScanInodeCheckpointTests on low-core CI.
 - Version 0.9.73 / 139; RELEASE_NOTES_0.9.73.md.
+- In-app Check for Updates, release/website links and docs source URL now point at the CniMa404 fork instead of upstream.
+- source.json appPermissions.privacy declares NSLocalNetworkUsageDescription (local network permission used by Wi-Fi Sharing).
 - AltStore source.json points at this fork's GitHub Release asset
   (https://github.com/CniMa404/WQFiles/releases/tag/v0.9.73).
 - Final clean source commit 56103ec: GitHub Actions Run #15 success

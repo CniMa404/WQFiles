@@ -771,7 +771,7 @@ https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json
 ```
 
 Or download `WQFiles.ipa` from [this fork's Releases](https://github.com/CniMa404/WQFiles/releases) and sign it yourself.
-With TrollStore or TrollStore Lite, install `WQFiles-trollstore.tipa` instead.
+This backup fork's Release provides only `WQFiles.ipa`; upstream's `WQFiles-trollstore.tipa` is not included.
 
 **[Sideload WQ Files properly](docs/sideloading.md)** compares the tools
 (AltStore, SideStore, Impactor, Sideloadly, LiveContainer, certificate

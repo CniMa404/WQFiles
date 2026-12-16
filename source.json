@@ -403,7 +403,9 @@
         "entitlements": [
           "com.apple.security.application-groups"
         ],
-        "privacy": {}
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
+        }
       }
     }
   ],

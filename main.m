@@ -5472,7 +5472,7 @@ static void wq_open_release_notes(UINavigationController *nav)
         [nav pushViewController:[WQReleaseNotesViewController new] animated:YES];
         return;
     }
-    [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/kolbicz/WQFiles/releases"] options:@{} completionHandler:nil];
+    [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/CniMa404/WQFiles/releases"] options:@{} completionHandler:nil];
 }
 
 #pragma mark - Recent
@@ -6378,7 +6378,7 @@ static void wq_check_for_update(void (^show)(NSString *version))
     NSURLSessionConfiguration *config = NSURLSessionConfiguration.ephemeralSessionConfiguration;
     config.timeoutIntervalForRequest = 15;
     config.HTTPCookieStorage = nil;
-    NSURL *url = [NSURL URLWithString:@"https://raw.githubusercontent.com/kolbicz/WQFiles/main/source.json"];
+    NSURL *url = [NSURL URLWithString:@"https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json"];
     config.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData;   // never an answer kept from before
     config.URLCache = nil;
     NSURLSession *session = [NSURLSession sessionWithConfiguration:config];
@@ -7968,7 +7968,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     cfg.imagePadding = 8;
     cfg.cornerStyle = UIButtonConfigurationCornerStyleLarge;
     UIButton *button = [UIButton buttonWithConfiguration:cfg primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/kolbicz/WQFiles/releases/latest"] options:@{} completionHandler:nil];
+        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/CniMa404/WQFiles/releases/latest"] options:@{} completionHandler:nil];
     }]];
     button.translatesAutoresizingMaskIntoConstraints = NO;
     [button.heightAnchor constraintEqualToConstant:46].active = YES;
@@ -8457,7 +8457,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
         NSString *version = [NSString stringWithFormat:@"%@\n\n%@", wq_app_version_line(), wq_credit_line()];
         UIAlertController *alert = wq_alert_controller(@"WQ Files", WQVerbatim(version), UIAlertControllerStyleAlert);
         [alert addAction:wq_alert_action(@"GitHub", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
-            [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/kolbicz/WQFiles"] options:@{} completionHandler:nil];
+            [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/CniMa404/WQFiles"] options:@{} completionHandler:nil];
         })];
         [alert addAction:wq_alert_action(@"OK", UIAlertActionStyleCancel, nil)];
         [self presentViewController:alert animated:YES completion:nil];
@@ -8791,7 +8791,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     config.imagePadding = 8;
     config.cornerStyle = UIButtonConfigurationCornerStyleLarge;
     UIButton *button = [UIButton buttonWithConfiguration:config primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/kolbicz/WQFiles/releases/latest"]
+        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/CniMa404/WQFiles/releases/latest"]
                                          options:@{} completionHandler:nil];
     }]];
     CGFloat width = self.tableView.bounds.size.width ?: self.view.bounds.size.width;
@@ -9275,7 +9275,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
             [self.navigationController pushViewController:[WQLogViewController new] animated:YES];
             break;
         case 3:
-            [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/kolbicz/WQFiles#signing-the-app-group"]
+            [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/CniMa404/WQFiles#signing-the-app-group"]
                                              options:@{} completionHandler:nil];
             break;
         case 4:
