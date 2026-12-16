@@ -2903,6 +2903,14 @@ static NSArray<NSMutableDictionary<NSString *, NSNumber *> *> *wq_scan_children(
     // short incremental scans stay at half the cores.
     size_t workers = allCores ? (size_t)MAX((NSUInteger)2, MIN((NSUInteger)8, cores > 2 ? cores - 2 : 1))
                               : (size_t)MAX((NSUInteger)1, MIN((NSUInteger)4, cores / 2));
+#ifdef WQ_ACCESS_TESTING
+    // The deterministic checkpoint tests intentionally block one worker on
+    // an inode and rely on another worker completing a later range. Hosted
+    // CI runners can expose fewer than four cores, which used to choose one
+    // worker and deadlock the gap-crash case. Keep the production heuristic
+    // unchanged; only test builds use a floor of two workers.
+    if (workers < 2) workers = 2;
+#endif
     __block _Atomic BOOL abandoned = NO;
     dispatch_apply(workers, dispatch_get_global_queue(qos, 0), ^(size_t __unused w) {
         fsid_t id = fsid;
