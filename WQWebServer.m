@@ -588,7 +588,7 @@ static NSString *WQWebRealPath(NSString *path)
         NSArray<NSString *> *names = (!components.count && _entries) ? _entries.allKeys : nil;
         if (!names) names = [self listShared:path expected:&st error:&errorText];
         if (!names) {
-            [self respondError:fd status:500 message:(errorText ?: WQLocalized(@"Could not read this folder.")) head:isHead];
+            [self respondError:fd status:500 message:(errorText ?: WQLocalized(@"Cannot list this folder")) head:isHead];
             return;
         }
         NSMutableArray<NSString *> *visible = [NSMutableArray arrayWithCapacity:names.count];
@@ -616,7 +616,7 @@ static NSString *WQWebRealPath(NSString *path)
         NSData *body = [NSJSONSerialization dataWithJSONObject:result options:0 error:&jsonError];
         if (!body) {
             wq_log(@"wifi sharing: API list JSON encoding failed: %@", jsonError.localizedDescription);
-            [self respondError:fd status:500 message:WQLocalized(@"Could not encode this folder listing.") head:isHead];
+            [self respondError:fd status:500 message:[NSString stringWithFormat:WQLocalized(@"Cannot encode %@"), jsonError.localizedDescription ?: @"JSON"] head:isHead];
             return;
         }
         [self respond:fd status:200 type:@"application/json; charset=utf-8" body:body head:isHead extra:nil];
