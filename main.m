@@ -9968,6 +9968,31 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     self.tableView.tableHeaderView = wq_device_header(self.view.bounds.size.width);
 }
 
+- (void)viewDidAppear:(BOOL)animated
+{
+    [super viewDidAppear:animated];
+    [self offerHotdogSetupIfNeeded];
+}
+
+// Where hotd0g is the only route and failed for want of a carrier, the fix
+// is one folder pick: ask for it here instead of leaving the user to find
+// hotd0g Local Setup (#107). Once per launch; Cancel leaves the button.
+- (void)offerHotdogSetupIfNeeded
+{
+    static BOOL offered;
+    if (offered || _running || self.presentedViewController || !self.view.window) return;
+    if (wq_worse_query_available() || wq_hotdog_has_carrier()) return;
+    if (wq_hotdog_identity_problem() || wq_hotdog_service_refused()) return;
+    BOOL foldersFailed = NO;
+    for (WQHealthCheck *c in _checks)
+        if ([c.key isEqualToString:@"Other apps' folders"] && c.state == WQHealthFailed) foldersFailed = YES;
+    if (!foldersFailed) return;
+    offered = YES;
+    wq_log(@"health: no hotd0g carrier; offering Local Setup");
+    __weak typeof(self) weakSelf = self;
+    wq_setup_hotdog_carrier(self, nil, ^{ [weakSelf retry]; });
+}
+
 - (void)retry
 {
     if (_running) return;
