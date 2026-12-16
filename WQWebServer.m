@@ -474,6 +474,9 @@ void wq_edit_sharing_password(UIViewController *host, void (^done)(void))
     [host presentViewController:alert animated:YES completion:nil];
 }
 
+static dispatch_semaphore_t WQWebListingGate(void);
+static dispatch_semaphore_t WQWebBrowseGate(void);
+
 static const NSUInteger kWQWebMaxHeader = 16384;
 static const NSUInteger kWQWebMaxConnections = 12;
 static const CFTimeInterval kWQWebHeaderSeconds = 20;
