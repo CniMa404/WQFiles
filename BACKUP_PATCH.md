@@ -17,9 +17,13 @@ unchanged.
 
 ## What changed in 0.9.74 (H3 / H4 memory and render remediation)
 
-The 0.9.72 hang logs showed 6-worker probe traffic causing repeated table
-reloads and a +890 MB footprint jump during Core Animation text rendering.
-0.9.73 only throttled request-history reloads. 0.9.74 attacks the whole path:
+Upstream 0.9.72 hang logs were captured during 6-worker probe traffic. H1/H2/H4
+main-thread samples are in the request-history block -> reloadSections path;
+H3 is a neighbouring Core Animation/UILabel render event whose +890 MB
+footprint jump has no allocation-stack attribution. The 0.9.72 backup patch
+coalesced reloads to 1/s; 0.9.73 added the quiet header; 0.9.74 removes the
+reloads and per-request main-queue blocks entirely and reduces the suspected
+shared-table churn. H3 still needs device Instruments/Allocations validation.
 
 - Request callbacks run on connection queues, buffer the newest eight lines
   under a lock and schedule at most ONE main-thread flush per second. The main

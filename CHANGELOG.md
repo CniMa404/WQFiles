@@ -6,10 +6,15 @@ backup-fork changes in addition to those files.
 
 ## 0.9.74 — 140 (2026-12-16)
 
-- H3/H4 root-cause remediation: requestHandler is called from connection queues
-  and buffers at most eight lines under a lock; one main callback per second.
-  The share screen updates only the visible request cells in place (never
-  reloadSections:3 per request; rows inserted/deleted only while history fills).
+- H1/H2/H4 follow-up (proven request-history reload path): requestHandler is
+  called from connection queues and buffers at most eight lines under a lock;
+  one main callback per second. The share screen updates only the visible
+  request cells in place (never reloadSections:3 per request; rows inserted or
+  deleted only while history fills).
+- H3 is a neighbouring CA/UILabel rendering observation whose +890 MB footprint
+  jump is not proven by allocation stacks. Removing per-request reloads and
+  reusing cells/status views aim at the likely shared-table amplifier; device
+  Instruments/Allocations re-test is still required before claiming H3 fixed.
 - Sharing table cells all use dequeue/reuse identifiers; status stack, labels,
   QR view and constraints built once; QR shares one Core Image context; footer
   string cached; deferred footer reloads generation-checked; stop is idempotent.

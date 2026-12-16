@@ -1,6 +1,9 @@
 # WQ Files 0.9.74 — request-history and H3 memory/render fixes
 
-Fixes the UI work behind the H3/H4 main-thread hang and memory-footprint findings.
+Targets the proven request-history reload storm behind H1/H2/H4 and the suspected
+shared-table/cell churn adjacent to H3. H3's text-render cost and +890 MB
+footprint are not proven to be one cause; device Instruments/Allocations
+validation is still required.
 
 - Request history callbacks now stay on the connection queue: lines are buffered
   (newest eight only) under a lock and at most ONE main-queue callback is
@@ -13,7 +16,7 @@ Fixes the UI work behind the H3/H4 main-thread hang and memory-footprint finding
   labels, QR view and constraints) is built once; UISwitch action objects,
   detail cells and request cells are reused; the QR session shares one
   CIContext; footer text is cached, and deferred footer reloads are generation
-  checked. A stale timer after Stop/Start is ignored.
+  checked so an older toggle timer cannot override a newer toggle.
 - /browse/ browser pages are capped at 5000 entries; larger folders show a
   message and should use /api/list/ or the app. This avoids constructing a
   hundreds-of-MB HTML page for huge folders.
