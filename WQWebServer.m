@@ -537,8 +537,13 @@ static NSString *WQWebRealPath(NSString *path)
         target = [target substringToIndex:q.location];
     }
     NSString *line = [NSString stringWithFormat:@"%@ %@", method, target.stringByRemovingPercentEncoding ?: target];
-    void (^log)(NSString *) = self.requestHandler;
-    if (log) dispatch_async(dispatch_get_main_queue(), ^{ log(line); });
+    // Automated backups can opt out of the request-history UI. Without this
+    // header every HTTP request still schedules a main-thread table reload;
+    // a large backup can issue hundreds of requests per second.
+    if (![headers[@"x-wq-quiet"] isEqualToString:@"1"]) {
+        void (^log)(NSString *) = self.requestHandler;
+        if (log) dispatch_async(dispatch_get_main_queue(), ^{ log(line); });
+    }
 
     if ([target isEqualToString:@"/app.js"]) {
         [self respond:fd status:200 type:@"text/javascript; charset=utf-8" body:[kWQWebScript dataUsingEncoding:NSUTF8StringEncoding]
@@ -550,7 +555,7 @@ static NSString *WQWebRealPath(NSString *path)
         return;
     }
     NSString *route = nil;
-    for (NSString *r in @[@"/browse/", @"/file/", @"/zip/"]) if ([target hasPrefix:r]) { route = r; break; }
+    for (NSString *r in @[@"/browse/", @"/file/", @"/zip/", @"/api/list/"]) if ([target hasPrefix:r]) { route = r; break; }
     NSArray<NSString *> *components = route ? WQWebPathComponents([target substringFromIndex:route.length]) : nil;
     if (!components) {
         [self respondError:fd status:404 message:WQLocalized(@"Not found.") head:isHead];
@@ -571,6 +576,50 @@ static NSString *WQWebRealPath(NSString *path)
         [self respond:fd status:200 type:@"text/html; charset=utf-8"
                  body:[[self pageFor:path components:components] dataUsingEncoding:NSUTF8StringEncoding] head:isHead
                 extra:@{@"Content-Security-Policy": @"default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'self'; connect-src 'self'"}];
+    } else if ([route isEqualToString:@"/api/list/"]) {
+        // Paginated names for large directories. The normal /browse/ page
+        // builds every row at once and can consume hundreds of MB on a
+        // 200k-item folder; this endpoint returns at most 5000 names per page.
+        if (!S_ISDIR(st.st_mode)) {
+            [self respondError:fd status:404 message:WQLocalized(@"Not found.") head:isHead];
+            return;
+        }
+        NSString *errorText = nil;
+        NSArray<NSString *> *names = (!components.count && _entries) ? _entries.allKeys : nil;
+        if (!names) names = [self listShared:path expected:&st error:&errorText];
+        if (!names) {
+            [self respondError:fd status:500 message:(errorText ?: WQLocalized(@"Could not read this folder.")) head:isHead];
+            return;
+        }
+        NSMutableArray<NSString *> *visible = [NSMutableArray arrayWithCapacity:names.count];
+        for (NSString *name in names)
+            if (![name.lowercaseString hasPrefix:kWQUploadStagePrefix]) [visible addObject:name];
+        long long offset = 0, limit = 1000;
+        for (NSString *pair in [query componentsSeparatedByString:@"&"]) {
+            NSRange equals = [pair rangeOfString:@"="];
+            if (equals.location == NSNotFound) continue;
+            NSString *key = [pair substringToIndex:equals.location];
+            NSString *value = [pair substringFromIndex:equals.location + 1];
+            if ([key isEqualToString:@"offset"]) offset = [value longLongValue];
+            else if ([key isEqualToString:@"limit"]) limit = [value longLongValue];
+        }
+        if (offset < 0) offset = 0;
+        if (limit <= 0) limit = 1000;
+        if (limit > 5000) limit = 5000;
+        NSArray<NSString *> *ordered = [visible sortedArrayUsingSelector:@selector(compare:)];
+        NSUInteger total = ordered.count;
+        NSUInteger start = (NSUInteger)MIN((long long)total, offset);
+        NSUInteger count = (NSUInteger)MIN((long long)(total - start), limit);
+        NSArray<NSString *> *page = count ? [ordered subarrayWithRange:NSMakeRange(start, count)] : @[];
+        NSDictionary *result = @{@"total": @(total), @"offset": @(start), @"limit": @(limit), @"names": page};
+        NSError *jsonError = nil;
+        NSData *body = [NSJSONSerialization dataWithJSONObject:result options:0 error:&jsonError];
+        if (!body) {
+            wq_log(@"wifi sharing: API list JSON encoding failed: %@", jsonError.localizedDescription);
+            [self respondError:fd status:500 message:WQLocalized(@"Could not encode this folder listing.") head:isHead];
+            return;
+        }
+        [self respond:fd status:200 type:@"application/json; charset=utf-8" body:body head:isHead extra:nil];
     } else if ([route isEqualToString:@"/file/"]) {
         if (!S_ISREG(st.st_mode)) {
             [self respondError:fd status:404 message:WQLocalized(@"Not found.") head:isHead];
@@ -661,8 +710,10 @@ static NSString *WQWebRealPath(NSString *path)
     void (^succeeded)(NSString *, BOOL) = ^(NSString *finalName, BOOL replaced) {
         wq_log(@"wifi sharing: uploaded %@ (%lld bytes) to %@%@", finalName, length, dir, replaced ? @", replacing the old file" : @"");
         NSString *line = [NSString stringWithFormat:@"PUT %@", [[@"/" stringByAppendingString:[dirComponents componentsJoinedByString:@"/"]] stringByAppendingPathComponent:finalName]];
-        void (^log)(NSString *) = self.requestHandler;
-        if (log) dispatch_async(dispatch_get_main_queue(), ^{ log(line); });
+        if (![headers[@"x-wq-quiet"] isEqualToString:@"1"]) {
+            void (^log)(NSString *) = self.requestHandler;
+            if (log) dispatch_async(dispatch_get_main_queue(), ^{ log(line); });
+        }
         NSData *json = [NSJSONSerialization dataWithJSONObject:@{@"name": finalName, @"replaced": @(replaced)} options:0 error:nil];
         [self respond:fd status:201 type:@"application/json" body:json head:NO extra:nil];
     };
@@ -1335,6 +1386,7 @@ static NSString *WQWebTone(WQWebItem *item)
     WQWebServer *_server;
     NSString *_problem;
     NSMutableArray<NSString *> *_requests;
+    BOOL _requestReloadScheduled;
     UIImage *_qr;
     // Allow Uploads starts off on every visit; Replace Existing Files is
     // remembered (it does nothing until uploads are allowed).
@@ -1409,7 +1461,19 @@ static NSString *WQWebTone(WQWebItem *item)
         if (!me) return;
         [me->_requests insertObject:line atIndex:0];
         if (me->_requests.count > 8) [me->_requests removeLastObject];
-        [me.tableView reloadSections:[NSIndexSet indexSetWithIndex:3] withRowAnimation:UITableViewRowAnimationNone];
+        // Update the request list at most once a second. Previously every
+        // served request reloaded the whole table here; large transfers
+        // queued thousands of reloads on the main thread and froze the app.
+        if (me->_requestReloadScheduled) return;
+        me->_requestReloadScheduled = YES;
+        __weak typeof(me) weakMe = me;
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            typeof(self) strongMe = weakMe;
+            if (!strongMe) return;
+            strongMe->_requestReloadScheduled = NO;
+            if (strongMe.isViewLoaded && strongMe.view.window)
+                [strongMe.tableView reloadSections:[NSIndexSet indexSetWithIndex:3] withRowAnimation:UITableViewRowAnimationNone];
+        });
     };
     NSString *error = nil;
     _problem = [_server start:&error] ? nil : (error ?: WQLocalized(@"Sharing could not start."));
