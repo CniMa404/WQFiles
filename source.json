@@ -15,11 +15,20 @@
       "bundleIdentifier": "cz.kolbi.wqfiles",
       "developerName": "kolbicz (backup fork by CniMa404)",
       "subtitle": "Backup-focused fork of WQ Files for iOS 15 to 27",
-      "localizedDescription": "Backup-focused fork of WQ Files 0.9.72 by kolbicz. Adds persistent diagnostics, paginated listing/quiet automation, coalesced UI updates and experimental background audio keepalive.\n\nFile browser, app data manager and cache cleaner for iOS 15 to 27, built on the worse_query and hotd0g sandbox escapes. No jailbreak and no kernel exploit.\n\n• Browse every app's data container, app groups, extension and daemon containers\n• Plist editor and hex viewer/editor; edits are backed up first\n• Select, move across apps, compress and extract ZIPs; import files and whole folders\n• Syntax highlighting, SQLite viewer and media player\n• Back up, restore and clear app data; AirDrop backups as ZIP\n• Cache cleaner\n• Shortcuts actions for files, cache cleaning and app backups (iOS 16+)\n\niOS 26 and 27 up to 27.3 beta 1 use worse_query, which needs a signer that keeps the App Group entitlement (AltStore, SideStore, Impactor, or Sideloadly with a paid developer account). iOS 15 to 18, iOS 27.3 beta 2 and later, and signatures without an App Group use hotd0g, which needs no special entitlement (a FileProvider carrier on iOS 18 and 27). Shortcuts actions need iOS 16.",
+      "localizedDescription": "Backup-focused fork of WQ Files 0.9.72 by kolbicz. Adds persistent diagnostics, paginated listing/quiet automation, H3/H4 request-history memory/render fixes and experimental background audio keepalive.\n\nFile browser, app data manager and cache cleaner for iOS 15 to 27, built on the worse_query and hotd0g sandbox escapes. No jailbreak and no kernel exploit.\n\n• Browse every app's data container, app groups, extension and daemon containers\n• Plist editor and hex viewer/editor; edits are backed up first\n• Select, move across apps, compress and extract ZIPs; import files and whole folders\n• Syntax highlighting, SQLite viewer and media player\n• Back up, restore and clear app data; AirDrop backups as ZIP\n• Cache cleaner\n• Shortcuts actions for files, cache cleaning and app backups (iOS 16+)\n\niOS 26 and 27 up to 27.3 beta 1 use worse_query, which needs a signer that keeps the App Group entitlement (AltStore, SideStore, Impactor, or Sideloadly with a paid developer account). iOS 15 to 18, iOS 27.3 beta 2 and later, and signatures without an App Group use hotd0g, which needs no special entitlement (a FileProvider carrier on iOS 18 and 27). Shortcuts actions need iOS 16.",
       "iconURL": "https://raw.githubusercontent.com/CniMa404/WQFiles/main/icons/AppIcon1024.png",
       "tintColor": "#1E8FC7",
       "category": "utilities",
       "versions": [
+        {
+          "version": "0.9.74",
+          "buildVersion": "140",
+          "date": "2026-12-16",
+          "size": 3996404,
+          "downloadURL": "https://github.com/CniMa404/WQFiles/releases/download/v0.9.74/WQFiles.ipa",
+          "localizedDescription": "H3/H4 fix: request history is buffered off-main and updated in place (no per-request reloads), all sharing table cells are reused with fixed heights and cached footers, /browse pages are capped at 5000 entries and /api/list reuses a sorted directory snapshot. Includes 0.9.73 backup diagnostics, quiet header and background audio keepalive trial.",
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.9.73",
           "buildVersion": "139",

@@ -32,8 +32,12 @@ reloads and a +890 MB footprint jump during Core Animation text rendering.
   deferred footer reloads are generation-checked; stopping is idempotent.
 - /browse/ pages are capped at 5000 entries: bigger folders show a message
   pointing to /api/list/ or the app instead of building a hundreds-MB HTML
-  page. /api/list/ caches its sorted snapshot while dev/inode/mtime/size of
-  the folder stay unchanged, so paging only slices the cached sorted names.
+  page. /api/list/ caches its sorted snapshot while dev/inode/ctime/mtime
+  (nanosecond) and size of the folder stay unchanged, so paging only slices the cached sorted names.
+- Bounded listing concurrency: WQWebBrowseGate holds through page build and
+  send (one large page at a time); WQWebListingGate serialises raw directory
+  reads; /api/list cache misses serialise on a dedicated lock and never send
+  a response while holding it.
 - Version 0.9.74 / 140; see RELEASE_NOTES_0.9.74.md and CHANGELOG.md.
 
 ## Earlier changes (0.9.73 and the first backup patch)

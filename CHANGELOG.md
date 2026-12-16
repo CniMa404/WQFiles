@@ -15,11 +15,14 @@ backup-fork changes in addition to those files.
   string cached; deferred footer reloads generation-checked; stop is idempotent.
 - /browse browser pages capped at 5000 entries (larger folders link to /api/list/
   or the app), reducing a real hundreds-MB HTML allocation risk.
-- /api/list reuses a sorted snapshot for unchanged directories (dev/inode/mtime/
-  size signature); no full re-list + re-sort for every page.
+- /api/list reuses a sorted snapshot for unchanged directories (dev/inode/ctime/
+  mtime nanosecond + size signature); no full re-list + re-sort for every page.
 - Static regression tests updated for in-place updates, coalescing, cell reuse,
   footers, page cap and list snapshot. Version 0.9.74 / 140.
-- Build record: pending Run; update after green build.
+- Build record: GitHub Actions Run #31 — Success, commit b90e6db
+  (https://github.com/CniMa404/WQFiles/actions/runs/49770128224), outer artifact
+  sha256 dd806ad549f30d4aa5cb81a1aece0f4ba3b89d73114dee0fae13f611549d934d;
+  WQFiles.ipa 3,996,404 bytes sha256 594c82558322921800b67e598a9bd120496a4e310bc334d32e0bc63a1b65e1b6.
 
 ## 0.9.73 — 139 (2026-12-16)
 

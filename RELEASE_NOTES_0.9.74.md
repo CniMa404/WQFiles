@@ -18,12 +18,17 @@ Fixes the UI work behind the H3/H4 main-thread hang and memory-footprint finding
   message and should use /api/list/ or the app. This avoids constructing a
   hundreds-of-MB HTML page for huge folders.
 - /api/list/ reuses a sorted directory snapshot while the folder's dev/inode/
-  mtime/size are unchanged, so fetching many pages no longer re-enumerates and
-  re-sorts the whole folder for every page.
+  mtime/ctime/size are unchanged, so fetching many pages no longer re-enumerates
+  and re-sorts the whole folder for every page. Concurrent pages share a
+  snapshot; cache misses are serialised; an error response never holds the lock.
 - Stop sharing no longer reloads the table twice. Diagnostics keep their slow
   request-list update timing entry.
 - Includes the 0.9.73 backup diagnostics, paginated listing, quiet automation
   header, background audio keepalive trial and local-network privacy declaration.
+- Bounded listing concurrency: one large browser page at a time; raw directory
+  reads serialised; share-screen request rows have fixed heights.
 - Version bump to 0.9.74 (140).
+- Built by GitHub Actions Run #31 — Success (commit b90e6db); WQFiles.ipa
+  3,996,404 bytes, sha256 594c82558322921800b67e598a9bd120496a4e310bc334d32e0bc63a1b65e1b6.
 
 See BACKUP_PATCH.md and CHANGELOG.md for details.
