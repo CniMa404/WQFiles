@@ -37,7 +37,7 @@ jobs:
           grep -q '/api/diagnostics' WQWebServer.m
           grep -q 'UIBackgroundModes' Info.plist
           grep -q '/api/health' WQWebServer.m
-          grep -q '0.9.75' Info.plist
+          grep -q '0.9.76' Info.plist
           grep -q 'AVFoundation' build.sh
 
       - name: Upload IPA artifact
