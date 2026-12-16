@@ -16,7 +16,10 @@ backup-fork changes in addition to those files.
   /api/list, background audio keepalive, request-history fixes, per-address
   auth, ZIP hardening, HTTP header accounting, Dynamic Type, and CI guards.
 - Version 0.9.76 / 142.
-- Build record: pending Run.
+- Build record: GitHub Actions Run #51 — Success, build commit a705835
+  (https://github.com/CniMa404/WQFiles/actions/runs/49803097906),
+  outer artifact sha256 98a682e1561e1e0aca4081c2d5931067a232bf51c562a8cfe3d32a7004d6b49f;
+  WQFiles.ipa 4,027,185 bytes sha256 c9f408ed629d9b156d2d372077fd6baaf5f8461f8e5c82e6bbcdd45ee599621d.
 
 ## 0.9.75 — 141 (2026-12-16)
 
