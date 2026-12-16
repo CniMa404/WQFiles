@@ -75,8 +75,8 @@ Tested by the maintainer on:
 hotd0g was tested with a free certificate, and with TrollStore Lite using
 WQFiles-trollstore.tipa (WQFiles.ipa has no application-identifier, which
 hotd0g needs at least on iOS 16 and 17). Users have also reported WQ Files
-working on iOS 26.5, 26.7.3, 27.2, 27.3 beta 1, and with hotd0g on 27.3 and
-27.4 beta. On iOS 27.3 beta 2 or later,
+working on iOS 26.5, 26.7.3, 27.2 and 27.3 beta 1, and with hotd0g on 27.3
+(per hotd0g's author) and 27.4 beta 1. On iOS 27.3 beta 2 or later,
 and on iOS 15 to 18, hotd0g is used; see [Access routes](#access-routes) for
 its signing requirements.
 
@@ -641,8 +641,8 @@ and only change what you understand.
   patched worse_query there, so WQ Files recognizes these builds by their
   build number and uses hotd0g automatically, as on iOS 15 to 18; no setting
   needs changing. hotd0g needs a FileProvider carrier on iOS 27 (see
-  [Signing: hotd0g](#signing-hotd0g-ios-161718)). Users report it working on
-  27.3 and 27.4 beta: if no folder opens, restart the device, and if it still
+  [Signing: hotd0g](#signing-hotd0g-ios-161718)). hotd0g's author reports it
+  unfixed in 27.3, and users report it working on 27.4 beta 1: if no folder opens, restart the device, and if it still
   fails, please open an issue with the Log.
 
 - **LiveContainer**: inside LiveContainer, iOS reports WQ Files' App Group as
