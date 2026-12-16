@@ -24,7 +24,7 @@
           "version": "0.9.74",
           "buildVersion": "140",
           "date": "2026-12-16",
-          "size": 3996404,
+          "size": 3996591,
           "downloadURL": "https://github.com/CniMa404/WQFiles/releases/download/v0.9.74/WQFiles.ipa",
           "localizedDescription": "H3/H4 follow-up: request history is buffered off-main and updated in place (no per-request reloads); sharing rows reuse cells with fixed request-row heights, cached footer and QR context. /browse pages cap 5000 entries; /api/list reuses a sorted directory snapshot. H3 text-render attribution still needs device validation. Includes 0.9.73 backup diagnostics, quiet header and background audio keepalive trial.",
           "minOSVersion": "15.0"

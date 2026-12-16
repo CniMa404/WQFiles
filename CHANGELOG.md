@@ -24,10 +24,12 @@ backup-fork changes in addition to those files.
   mtime nanosecond + size signature); no full re-list + re-sort for every page.
 - Static regression tests updated for in-place updates, coalescing, cell reuse,
   footers, page cap and list snapshot. Version 0.9.74 / 140.
-- Build record: GitHub Actions Run #31 — Success, commit b90e6db
-  (https://github.com/CniMa404/WQFiles/actions/runs/49770128224), outer artifact
-  sha256 dd806ad549f30d4aa5cb81a1aece0f4ba3b89d73114dee0fae13f611549d934d;
-  WQFiles.ipa 3,996,404 bytes sha256 594c82558322921800b67e598a9bd120496a4e310bc334d32e0bc63a1b65e1b6.
+- Final Release build: GitHub Actions Run #36 attempt 2 — Success, commit c1cfcd9
+  (https://github.com/CniMa404/WQFiles/actions/runs/49778122662), outer artifact
+  sha256 bbf71fe3acdaa203a17e85b8a60d085c3d8a5c60c19e282570dab0ae4e13cc6c;
+  WQFiles.ipa 3,996,591 bytes sha256 86257328971e668d35dd5b468c8e9be07caedbf5b228fb5557df5cc44744fbfd.
+  Run #31 initial build (b90e6db, 594c8255…, 3,996,404 bytes) was superseded after
+  the release notes were made build-agnostic so the embedded copy matches main.
 
 ## 0.9.73 — 139 (2026-12-16)
 
