@@ -278,6 +278,16 @@ static const WQLSLayout kWQLSLayouts[] = {
     { "27.3b", 0x25c, 0x0c, 0x6c, 0x70, 0x78, 0x00, 0x134, 0x04, 0x58 },
     { "27.3c", 0x25c, 0x0c, 0x6c, 0x70, 0x78, 0x00, 0x0f0, 0x00, 0x6c },
     { "27.3d", 0x25c, 0x0c, 0x6c, 0x70, 0x78, 0x00, 0x0f0, 0x04, 0x6c },
+    // iOS 27.3 release (24C69): app records grew to 0x260 bytes, with every
+    // field where 27.2 has it (.app path +0x00, id +0x0c, container +0x6c,
+    // name +0x70, display name +0x78). Confirmed on an iPhone 16 Pro Max:
+    // "27.3s", 0xf4-byte plugin records with the id at +0x0c and the
+    // container at +0x6c, mapped 1659 of 1660 container folders. The store
+    // also has 0x134-byte records (id +0x04, container +0x58) and the other
+    // 0xf4 id position; those stay as fallbacks for other 27.3 builds.
+    { "27.3s", 0x260, 0x0c, 0x6c, 0x70, 0x78, 0x00, 0x0f4, 0x0c, 0x6c },
+    { "27.3r", 0x260, 0x0c, 0x6c, 0x70, 0x78, 0x00, 0x134, 0x04, 0x58 },
+    { "27.3t", 0x260, 0x0c, 0x6c, 0x70, 0x78, 0x00, 0x0f4, 0x04, 0x6c },
     // iOS 18.5 (22F76, worked out from the store on an iPhone 16 Pro Max):
     // 0x230-byte app records (bundle id +0x0c, container +0x60, a name
     // matching Apple's apps at +0x6c) and 0xec-byte plugin records (bundle id
@@ -297,7 +307,7 @@ static const WQLSLayout kWQLSLayouts[] = {
     { "17.7",  0x22c, 0x0c, 0x60, 0x6c, 0x6c, 0x00, 0x0e8, 0x0c, 0x60 },
 };
 static const size_t kWQLSLayoutCount = sizeof(kWQLSLayouts) / sizeof(kWQLSLayouts[0]);
-static const size_t kWQLSMaxRecordSize = 0x25c;
+static const size_t kWQLSMaxRecordSize = 0x260;
 
 static uint32_t wq_rd32(const uint8_t *p) { uint32_t v; memcpy(&v, p, 4); return v; }
 
