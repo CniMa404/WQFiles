@@ -421,12 +421,23 @@ class StagedBuildTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(published)
         self.assertEqual(len(stamps), 1)
-        self.assertIn("-set-build-version ios 15.0 27.0 -replace", stamps[0])
-        self.assertEqual(build, ["15.0", "27.0"])
-        self.assertIn("stamped SDK 27.0", result.stdout)
+        self.assertIn("-set-build-version ios 15.0 27.1 -replace", stamps[0])
+        self.assertEqual(build, ["15.0", "27.1"])
+        self.assertIn("stamped SDK 27.1", result.stdout)
 
-    def test_sdk_27_and_later_are_left_alone(self):
-        for version in ("27.0", "27.3", "28.0"):
+    def test_sdk_27_0_is_stamped_too(self):
+        # SDK 27.0 still leaves the status bar strip on the Duo's open
+        # screen; only 27.1 fills it. Major and minor both count.
+        for version in ("27", "27.0", "27.0.1"):
+            with self.subTest(version=version):
+                result, published, stamps, build = self._build_sdk_case(FAKE_LINKED_SDK=version)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertTrue(published)
+                self.assertEqual(len(stamps), 1)
+                self.assertEqual(build, ["15.0", "27.1"])
+
+    def test_sdk_27_1_and_later_are_left_alone(self):
+        for version in ("27.1", "27.1.2", "27.3", "28.0", "100.0"):
             with self.subTest(version=version):
                 result, published, stamps, build = self._build_sdk_case(FAKE_LINKED_SDK=version)
                 self.assertEqual(result.returncode, 0, result.stderr)
@@ -435,6 +446,12 @@ class StagedBuildTests(unittest.TestCase):
                 self.assertIsNone(build)
 
     def test_unreadable_linked_sdk_fails_without_an_ipa(self):
+        for version in ("unknown", "27.x", "27."):
+            with self.subTest(version=version):
+                result, published, _, _ = self._build_sdk_case(FAKE_LINKED_SDK=version)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("can't read the SDK the binary is linked with", result.stderr)
+                self.assertFalse(published)
         result, published, _, _ = self._build_sdk_case(FAKE_LINKED_SDK="unknown")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("can't read the SDK the binary is linked with", result.stderr)
@@ -443,13 +460,13 @@ class StagedBuildTests(unittest.TestCase):
     def test_failed_stamp_fails_without_an_ipa(self):
         result, published, _, _ = self._build_sdk_case(FAKE_VTOOL_FAIL="1")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("could not stamp SDK 27.0", result.stderr)
+        self.assertIn("could not stamp SDK 27.1", result.stderr)
         self.assertFalse(published)
 
     def test_stamp_that_did_not_take_is_caught_by_validation(self):
         result, published, _, _ = self._build_sdk_case(FAKE_VTOOL_IGNORED="1")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("compatibility mode", result.stderr)
+        self.assertIn("older than 27.1", result.stderr)
         self.assertFalse(published)
 
     def test_missing_shortcuts_metadata_fails_the_build(self):
