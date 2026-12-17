@@ -772,6 +772,30 @@ static void wq_media_copy(NSString *path, void (^done)(NSURL *_Nullable local, W
 // is copied once instead. Types that can't stream that way, and files whose
 // stream fails, are copied to a temporary folder of their own and played from
 // there.
+// The media player borrows the audio session (Playback, so sound plays with
+// the silent switch on) and gives it back when it goes. Left active, iOS kept
+// WQ Files as the last media app: tapping the media controls in the Dynamic
+// Island, on the Lock Screen or in Control Center opened WQ Files, even after
+// it was quit. Tied to the player's lifetime: it ends when the player is
+// popped and released.
+@interface WQMediaSessionLease : NSObject
+@end
+
+@implementation WQMediaSessionLease
+
+- (void)dealloc
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        NSError *error = nil;
+        if (![AVAudioSession.sharedInstance setActive:NO withOptions:AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation error:&error])
+            wq_log(@"media: audio session not released (%@)", error.localizedDescription ?: @"?");
+    });
+}
+
+@end
+
+static char kWQMediaSessionLeaseKey;
+
 static void wq_open_media(UINavigationController *nav, NSString *path, BOOL (^stillWanted)(void))
 {
     UIViewController *host = nav.topViewController;
@@ -783,6 +807,11 @@ static void wq_open_media(UINavigationController *nav, NSString *path, BOOL (^st
             if (!stillWanted()) return;
             [AVAudioSession.sharedInstance setCategory:AVAudioSessionCategoryPlayback error:nil];
             AVPlayerViewController *player = [AVPlayerViewController new];
+            // No background audio, so no Now Playing entry either: it would
+            // only make iOS send media taps to WQ Files.
+            player.updatesNowPlayingInfoCenter = NO;
+            WQMediaSessionLease *lease = [WQMediaSessionLease new];
+            objc_setAssociatedObject(player, &kWQMediaSessionLeaseKey, lease, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
             player.title = path.lastPathComponent;
             __weak AVPlayerViewController *weakPlayer = player;
             // Fallback: copy, then swap the copy into the same player. The
