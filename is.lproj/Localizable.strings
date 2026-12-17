@@ -1397,3 +1397,10 @@
 "On Disk" = "Á diski";
 "Suggestions" = "Tillögur";
 "%lu more: keep typing to narrow them down" = "%lu í viðbót: haltu áfram að skrifa til að þrengja þær";
+"Copy %lu items" = "Afrita %lu atriði";
+"Copying %lu items" = "Afritar %lu atriði";
+"Items not copied: %lu of %lu.\n\n%@" = "Ekki afritað: %lu af %lu.\n\n%@";
+"Only files and folders can be copied." = "Aðeins er hægt að afrita skrár og möppur.";
+"This Folder" = "Þessi mappa";
+"Subfolders" = "Undirmöppur";
+"Search this folder and subfolders" = "Leita í þessari möppu og undirmöppum";

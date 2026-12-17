@@ -1397,3 +1397,10 @@
 "On Disk" = "Kettal";
 "Suggestions" = "Soovitused";
 "%lu more: keep typing to narrow them down" = "Veel %lu: jätkake tippimist, et neid kitsendada";
+"Copy %lu items" = "Kopeeri %lu üksust";
+"Copying %lu items" = "Kopeeritakse %lu üksust";
+"Items not copied: %lu of %lu.\n\n%@" = "Kopeerimata: %lu / %lu.\n\n%@";
+"Only files and folders can be copied." = "Kopeerida saab ainult faile ja kaustu.";
+"This Folder" = "See kaust";
+"Subfolders" = "Alamkaustad";
+"Search this folder and subfolders" = "Otsi sellest kaustast ja alamkaustadest";

@@ -1397,3 +1397,10 @@
 "On Disk" = "வட்டில்";
 "Suggestions" = "பரிந்துரைகள்";
 "%lu more: keep typing to narrow them down" = "மேலும் %lu: குறைக்க தொடர்ந்து தட்டச்சு செய்யவும்";
+"Copy %lu items" = "%lu உருப்படிகளை நகலெடு";
+"Copying %lu items" = "%lu உருப்படிகள் நகலெடுக்கப்படுகின்றன";
+"Items not copied: %lu of %lu.\n\n%@" = "நகலெடுக்கப்படாதவை: %lu / %lu.\n\n%@";
+"Only files and folders can be copied." = "கோப்புகளையும் கோப்புறைகளையும் மட்டுமே நகலெடுக்க முடியும்.";
+"This Folder" = "இந்தக் கோப்புறை";
+"Subfolders" = "துணைக் கோப்புறைகள்";
+"Search this folder and subfolders" = "இந்தக் கோப்புறையிலும் துணைக் கோப்புறைகளிலும் தேடு";

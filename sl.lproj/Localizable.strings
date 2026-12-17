@@ -1397,3 +1397,10 @@
 "On Disk" = "Na disku";
 "Suggestions" = "Predlogi";
 "%lu more: keep typing to narrow them down" = "Še %lu: tipkajte naprej, da jih zožite";
+"Copy %lu items" = "Kopiraj %lu elementov";
+"Copying %lu items" = "Kopiranje %lu elementov";
+"Items not copied: %lu of %lu.\n\n%@" = "Ni kopirano: %lu od %lu.\n\n%@";
+"Only files and folders can be copied." = "Kopirati je mogoče samo datoteke in mape.";
+"This Folder" = "Ta mapa";
+"Subfolders" = "Podmape";
+"Search this folder and subfolders" = "Išči v tej mapi in podmapah";

@@ -1397,3 +1397,10 @@
 "On Disk" = "Diskā";
 "Suggestions" = "Ieteikumi";
 "%lu more: keep typing to narrow them down" = "Vēl %lu: turpiniet rakstīt, lai tos sašaurinātu";
+"Copy %lu items" = "Kopēt %lu vienumus";
+"Copying %lu items" = "Kopē %lu vienumus";
+"Items not copied: %lu of %lu.\n\n%@" = "Nav nokopēts: %lu no %lu.\n\n%@";
+"Only files and folders can be copied." = "Kopēt var tikai failus un mapes.";
+"This Folder" = "Šī mape";
+"Subfolders" = "Apakšmapes";
+"Search this folder and subfolders" = "Meklēt šajā mapē un apakšmapēs";

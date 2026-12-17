@@ -1397,3 +1397,10 @@
 "On Disk" = "ডিস্কে";
 "Suggestions" = "পরামর্শ";
 "%lu more: keep typing to narrow them down" = "আরও %lu টি: সংকুচিত করতে টাইপ করতে থাকুন";
+"Copy %lu items" = "%lu টি আইটেম কপি করুন";
+"Copying %lu items" = "%lu টি আইটেম কপি হচ্ছে";
+"Items not copied: %lu of %lu.\n\n%@" = "কপি হয়নি: %lu / %lu।\n\n%@";
+"Only files and folders can be copied." = "শুধু ফাইল ও ফোল্ডার কপি করা যায়।";
+"This Folder" = "এই ফোল্ডার";
+"Subfolders" = "সাবফোল্ডার";
+"Search this folder and subfolders" = "এই ফোল্ডার ও সাবফোল্ডারে খুঁজুন";

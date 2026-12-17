@@ -1397,3 +1397,10 @@
 "On Disk" = "Sa Disk";
 "Suggestions" = "Mga mungkahi";
 "%lu more: keep typing to narrow them down" = "%lu pa: magpatuloy sa pag-type para paliitin ang mga ito";
+"Copy %lu items" = "Kopyahin ang %lu item";
+"Copying %lu items" = "Kinokopya ang %lu item";
+"Items not copied: %lu of %lu.\n\n%@" = "Hindi nakopya: %lu sa %lu.\n\n%@";
+"Only files and folders can be copied." = "Mga file at folder lang ang puwedeng kopyahin.";
+"This Folder" = "Folder na ito";
+"Subfolders" = "Mga subfolder";
+"Search this folder and subfolders" = "Maghanap sa folder na ito at sa mga subfolder";

@@ -1393,3 +1393,10 @@
 "On Disk" = "ディスク上";
 "Suggestions" = "候補";
 "%lu more: keep typing to narrow them down" = "ほか %lu 件：入力を続けると絞り込めます";
+"Copy %lu items" = "%lu 個の項目をコピー";
+"Copying %lu items" = "%lu 個の項目をコピー中";
+"Items not copied: %lu of %lu.\n\n%@" = "コピーできなかった項目: %lu / %lu。\n\n%@";
+"Only files and folders can be copied." = "コピーできるのはファイルとフォルダだけです。";
+"This Folder" = "このフォルダ";
+"Subfolders" = "サブフォルダ";
+"Search this folder and subfolders" = "このフォルダとサブフォルダを検索";

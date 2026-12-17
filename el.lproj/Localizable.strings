@@ -1397,3 +1397,10 @@
 "On Disk" = "Στον δίσκο";
 "Suggestions" = "Προτάσεις";
 "%lu more: keep typing to narrow them down" = "%lu ακόμη: συνεχίστε να πληκτρολογείτε για περιορισμό";
+"Copy %lu items" = "Αντιγραφή %lu στοιχείων";
+"Copying %lu items" = "Αντιγράφονται %lu στοιχεία";
+"Items not copied: %lu of %lu.\n\n%@" = "Δεν αντιγράφηκαν: %lu από %lu.\n\n%@";
+"Only files and folders can be copied." = "Μόνο αρχεία και φάκελοι μπορούν να αντιγραφούν.";
+"This Folder" = "Αυτός ο φάκελος";
+"Subfolders" = "Υποφάκελοι";
+"Search this folder and subfolders" = "Αναζήτηση σε φάκελο και υποφακέλους";

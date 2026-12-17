@@ -1397,3 +1397,10 @@
 "On Disk" = "På disken";
 "Suggestions" = "Forslag";
 "%lu more: keep typing to narrow them down" = "%lu til: skriv videre for å snevre dem inn";
+"Copy %lu items" = "Kopier %lu objekter";
+"Copying %lu items" = "Kopierer %lu objekter";
+"Items not copied: %lu of %lu.\n\n%@" = "Ikke kopiert: %lu av %lu.\n\n%@";
+"Only files and folders can be copied." = "Bare filer og mapper kan kopieres.";
+"This Folder" = "Denne mappen";
+"Subfolders" = "Undermapper";
+"Search this folder and subfolders" = "Søk i denne mappen og undermapper";

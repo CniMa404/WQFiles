@@ -1397,3 +1397,10 @@
 "On Disk" = "A lemezen";
 "Suggestions" = "Javaslatok";
 "%lu more: keep typing to narrow them down" = "Még %lu: gépeljen tovább a szűkítéshez";
+"Copy %lu items" = "%lu elem másolása";
+"Copying %lu items" = "%lu elem másolása folyamatban";
+"Items not copied: %lu of %lu.\n\n%@" = "Nem másolt elemek: %lu / %lu.\n\n%@";
+"Only files and folders can be copied." = "Csak fájlok és mappák másolhatók.";
+"This Folder" = "Ez a mappa";
+"Subfolders" = "Almappák";
+"Search this folder and subfolders" = "Keresés a mappában és almappáiban";

@@ -1397,3 +1397,10 @@
 "On Disk" = "Na disku";
 "Suggestions" = "Предлози";
 "%lu more: keep typing to narrow them down" = "Још %lu: наставите да куцате да бисте их сузили";
+"Copy %lu items" = "Копирај %lu ставки";
+"Copying %lu items" = "Копира се %lu ставки";
+"Items not copied: %lu of %lu.\n\n%@" = "Није копирано: %lu од %lu.\n\n%@";
+"Only files and folders can be copied." = "Могу се копирати само датотеке и фасцикле.";
+"This Folder" = "Ова фасцикла";
+"Subfolders" = "Потфасцикле";
+"Search this folder and subfolders" = "Претражи фасциклу и потфасцикле";

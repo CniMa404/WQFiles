@@ -1397,3 +1397,10 @@
 "On Disk" = "Pada Cakera";
 "Suggestions" = "Cadangan";
 "%lu more: keep typing to narrow them down" = "%lu lagi: teruskan menaip untuk mengecilkannya";
+"Copy %lu items" = "Salin %lu item";
+"Copying %lu items" = "Menyalin %lu item";
+"Items not copied: %lu of %lu.\n\n%@" = "Tidak disalin: %lu daripada %lu.\n\n%@";
+"Only files and folders can be copied." = "Hanya fail dan folder boleh disalin.";
+"This Folder" = "Folder ini";
+"Subfolders" = "Subfolder";
+"Search this folder and subfolders" = "Cari dalam folder ini dan subfolder";

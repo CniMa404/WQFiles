@@ -1397,3 +1397,10 @@
 "On Disk" = "Di Disk";
 "Suggestions" = "Saran";
 "%lu more: keep typing to narrow them down" = "%lu lagi: terus ketik untuk mempersempitnya";
+"Copy %lu items" = "Salin %lu item";
+"Copying %lu items" = "Menyalin %lu item";
+"Items not copied: %lu of %lu.\n\n%@" = "Tidak tersalin: %lu dari %lu.\n\n%@";
+"Only files and folders can be copied." = "Hanya file dan folder yang dapat disalin.";
+"This Folder" = "Folder ini";
+"Subfolders" = "Subfolder";
+"Search this folder and subfolders" = "Cari di folder ini dan subfolder";

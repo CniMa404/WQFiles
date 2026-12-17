@@ -1397,3 +1397,10 @@
 "On Disk" = "روی دیسک";
 "Suggestions" = "پیشنهادها";
 "%lu more: keep typing to narrow them down" = "%lu مورد دیگر: برای محدود کردن به تایپ ادامه دهید";
+"Copy %lu items" = "کپی %lu مورد";
+"Copying %lu items" = "در حال کپی %lu مورد";
+"Items not copied: %lu of %lu.\n\n%@" = "کپی‌نشده: %lu از %lu.\n\n%@";
+"Only files and folders can be copied." = "فقط فایل‌ها و پوشه‌ها را می‌توان کپی کرد.";
+"This Folder" = "این پوشه";
+"Subfolders" = "زیرپوشه‌ها";
+"Search this folder and subfolders" = "جستجو در این پوشه و زیرپوشه‌ها";

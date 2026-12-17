@@ -1397,3 +1397,10 @@
 "On Disk" = "On Disk";
 "Suggestions" = "Suggestions";
 "%lu more: keep typing to narrow them down" = "%lu more: keep typing to narrow them down";
+"Copy %lu items" = "Copy %lu items";
+"Copying %lu items" = "Copying %lu items";
+"Items not copied: %lu of %lu.\n\n%@" = "Items not copied: %lu of %lu.\n\n%@";
+"Only files and folders can be copied." = "Only files and folders can be copied.";
+"This Folder" = "This Folder";
+"Subfolders" = "Subfolders";
+"Search this folder and subfolders" = "Search this folder and subfolders";

@@ -1397,3 +1397,10 @@
 "On Disk" = "Trên ổ đĩa";
 "Suggestions" = "Gợi ý";
 "%lu more: keep typing to narrow them down" = "Còn %lu: tiếp tục nhập để thu hẹp";
+"Copy %lu items" = "Sao chép %lu mục";
+"Copying %lu items" = "Đang sao chép %lu mục";
+"Items not copied: %lu of %lu.\n\n%@" = "Không sao chép được: %lu / %lu.\n\n%@";
+"Only files and folders can be copied." = "Chỉ có thể sao chép tệp và thư mục.";
+"This Folder" = "Thư mục này";
+"Subfolders" = "Thư mục con";
+"Search this folder and subfolders" = "Tìm trong thư mục này và thư mục con";

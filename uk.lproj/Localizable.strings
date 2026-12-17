@@ -1397,3 +1397,10 @@
 "On Disk" = "На диску";
 "Suggestions" = "Пропозиції";
 "%lu more: keep typing to narrow them down" = "Ще %lu: продовжуйте вводити, щоб звузити список";
+"Copy %lu items" = "Копіювати об’єкти: %lu";
+"Copying %lu items" = "Копіювання об’єктів: %lu";
+"Items not copied: %lu of %lu.\n\n%@" = "Не скопійовано: %lu з %lu.\n\n%@";
+"Only files and folders can be copied." = "Копіювати можна лише файли й папки.";
+"This Folder" = "Ця папка";
+"Subfolders" = "Вкладені папки";
+"Search this folder and subfolders" = "Шукати в папці та вкладених папках";

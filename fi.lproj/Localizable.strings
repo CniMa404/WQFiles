@@ -1397,3 +1397,10 @@
 "On Disk" = "Levyllä";
 "Suggestions" = "Ehdotukset";
 "%lu more: keep typing to narrow them down" = "%lu lisää: jatka kirjoittamista rajataksesi niitä";
+"Copy %lu items" = "Kopioi %lu kohdetta";
+"Copying %lu items" = "Kopioidaan %lu kohdetta";
+"Items not copied: %lu of %lu.\n\n%@" = "Kopioimatta: %lu / %lu.\n\n%@";
+"Only files and folders can be copied." = "Vain tiedostoja ja kansioita voi kopioida.";
+"This Folder" = "Tämä kansio";
+"Subfolders" = "Alikansiot";
+"Search this folder and subfolders" = "Hae tästä kansiosta ja alikansioista";

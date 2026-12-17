@@ -1397,3 +1397,10 @@
 "On Disk" = "Na disku";
 "Suggestions" = "Návrhy";
 "%lu more: keep typing to narrow them down" = "Dalších %lu: pište dál a zužte výběr";
+"Copy %lu items" = "Kopírovat %lu položek";
+"Copying %lu items" = "Kopíruje se %lu položek";
+"Items not copied: %lu of %lu.\n\n%@" = "Nezkopírováno: %lu z %lu.\n\n%@";
+"Only files and folders can be copied." = "Kopírovat lze jen soubory a složky.";
+"This Folder" = "Tato složka";
+"Subfolders" = "Podsložky";
+"Search this folder and subfolders" = "Hledat v této složce a podsložkách";

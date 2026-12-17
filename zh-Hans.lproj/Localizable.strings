@@ -1397,3 +1397,10 @@
 "On Disk" = "占用空间";
 "Suggestions" = "建议";
 "%lu more: keep typing to narrow them down" = "另有 %lu 项：继续输入以缩小范围";
+"Copy %lu items" = "拷贝 %lu 个项目";
+"Copying %lu items" = "正在拷贝 %lu 个项目";
+"Items not copied: %lu of %lu.\n\n%@" = "未拷贝的项目：%lu / %lu。\n\n%@";
+"Only files and folders can be copied." = "只能拷贝文件和文件夹。";
+"This Folder" = "此文件夹";
+"Subfolders" = "子文件夹";
+"Search this folder and subfolders" = "搜索此文件夹及子文件夹";

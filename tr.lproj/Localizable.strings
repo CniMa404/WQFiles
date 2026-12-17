@@ -1397,3 +1397,10 @@
 "On Disk" = "Diskte";
 "Suggestions" = "Öneriler";
 "%lu more: keep typing to narrow them down" = "%lu tane daha: daraltmak için yazmaya devam edin";
+"Copy %lu items" = "%lu öğeyi kopyala";
+"Copying %lu items" = "%lu öğe kopyalanıyor";
+"Items not copied: %lu of %lu.\n\n%@" = "Kopyalanmayan: %lu / %lu.\n\n%@";
+"Only files and folders can be copied." = "Yalnızca dosyalar ve klasörler kopyalanabilir.";
+"This Folder" = "Bu klasör";
+"Subfolders" = "Alt klasörler";
+"Search this folder and subfolders" = "Bu klasörde ve alt klasörlerde ara";

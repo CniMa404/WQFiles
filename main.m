@@ -965,6 +965,49 @@ static NSString *wq_sort_direction_text(WQSortKey key, BOOL ascending)
     }
 }
 
+// ⋯ › Sort By, for folders and search results: the key, then its two
+// directions as choices of their own (A–Z / Z–A, Newest / Oldest first,
+// Largest / Smallest first). Tapping the chosen key again still reverses it.
+// Built when the menu opens, so the checkmarks show the current order.
+static UIMenu *wq_sort_menu(void (^changed)(void))
+{
+    WQSortKey current = wq_sort_key();
+    BOOL ascending = wq_sort_ascending();
+    NSArray *titles = @[@"Name", @"Date Modified", @"Date Created", @"Size"];
+    NSMutableArray<UIMenuElement *> *keys = [NSMutableArray new];
+    for (NSInteger key = WQSortName; key <= WQSortSize; key++) {
+        UIAction *action = [UIAction actionWithTitle:WQLocalizedNullable(titles[(NSUInteger)key]) image:nil identifier:nil handler:^(UIAction *__unused a) {
+            wq_choose_sort((WQSortKey)key);
+            changed();
+        }];
+        action.state = key == current ? UIMenuElementStateOn : UIMenuElementStateOff;
+        [keys addObject:action];
+    }
+    // Dates read best newest first, names A–Z: that one first.
+    NSMutableArray<UIMenuElement *> *directions = [NSMutableArray new];
+    NSArray<NSNumber *> *order = current == WQSortName ? @[@YES, @NO] : @[@NO, @YES];
+    for (NSNumber *up in order) {
+        UIAction *direction = [UIAction actionWithTitle:wq_sort_direction_text(current, up.boolValue) image:nil identifier:nil handler:^(UIAction *__unused a) {
+            [NSUserDefaults.standardUserDefaults setBool:up.boolValue forKey:kWQSortAscendingPref];
+            changed();
+        }];
+        direction.state = up.boolValue == ascending ? UIMenuElementStateOn : UIMenuElementStateOff;
+        [directions addObject:direction];
+    }
+    UIAction *folders = [UIAction actionWithTitle:WQLocalizedNullable(@"Folders on Top") image:nil identifier:nil handler:^(UIAction *__unused a) {
+        [NSUserDefaults.standardUserDefaults setBool:!wq_folders_first() forKey:kWQFoldersFirstPref];
+        changed();
+    }];
+    folders.state = wq_folders_first() ? UIMenuElementStateOn : UIMenuElementStateOff;
+    UIMenu *sort = [UIMenu menuWithTitle:WQLocalizedNullable(@"Sort By") image:[UIImage systemImageNamed:@"arrow.up.arrow.down"] identifier:nil options:0 children:@[
+        [UIMenu menuWithTitle:@"" image:nil identifier:nil options:UIMenuOptionsDisplayInline children:keys],
+        [UIMenu menuWithTitle:@"" image:nil identifier:nil options:UIMenuOptionsDisplayInline children:directions],
+        [UIMenu menuWithTitle:@"" image:nil identifier:nil options:UIMenuOptionsDisplayInline children:@[folders]],
+    ]];
+    sort.subtitle = WQLocalizedFormat(@"%@, %@", WQLocalizedNullable(titles[(NSUInteger)current]), wq_sort_direction_text(current, ascending));
+    return sort;
+}
+
 // An app's backup folder (Documents/AppBackups/<bundle id>): its backups are
 // named by date, and listed newest first like the restore picker.
 static BOOL wq_is_app_backup_folder(NSString *path)
@@ -1971,7 +2014,165 @@ static void wq_confirm_delete_selection(UIViewController *host, NSArray<NSString
     [host presentViewController:alert animated:YES completion:nil];
 }
 
-@interface WQFolderSearchViewController : UITableViewController
+@class WQGridTile;
+
+@protocol WQGridTileOwner <NSObject>
+- (void)gridTileTapped:(WQGridTile *)tile;
+- (nullable UIContextMenuConfiguration *)gridTileMenu:(WQGridTile *)tile;
+@end
+
+// One item in the Icons view: its picture, name and a short detail.
+@interface WQGridTile : UIView <UIContextMenuInteractionDelegate>
+@property (nonatomic) NSUInteger index;
+@property (nonatomic, weak) id<WQGridTileOwner> owner;
+@property (nonatomic, readonly) UIImageView *picture;
+@property (nonatomic, readonly) UILabel *name;
+@property (nonatomic, readonly) UILabel *detail;
+@property (nonatomic, readonly) UIImageView *check;
+@property (nonatomic) BOOL thumbnail;   // the picture is the file's content: fill the square
+@end
+
+@implementation WQGridTile
+
+- (instancetype)initWithFrame:(CGRect)frame
+{
+    if ((self = [super initWithFrame:frame])) {
+        _picture = [UIImageView new];
+        _picture.clipsToBounds = YES;
+        _picture.layer.cornerRadius = 8;
+        _picture.layer.cornerCurve = kCACornerCurveContinuous;
+        _name = [UILabel new];
+        _name.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
+        _name.numberOfLines = 2;
+        _name.lineBreakMode = NSLineBreakByTruncatingMiddle;
+        _name.textAlignment = NSTextAlignmentCenter;
+        _detail = [UILabel new];
+        _detail.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption2];
+        _detail.textColor = UIColor.secondaryLabelColor;
+        _detail.textAlignment = NSTextAlignmentCenter;
+        _check = [UIImageView new];
+        _check.preferredSymbolConfiguration = [UIImageSymbolConfiguration configurationWithPointSize:22 weight:UIImageSymbolWeightSemibold];
+        _check.backgroundColor = UIColor.systemBackgroundColor;
+        _check.layer.cornerRadius = 12;
+        _check.clipsToBounds = YES;
+        for (UIView *view in @[_picture, _name, _detail, _check]) [self addSubview:view];
+        [self addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(tapped)]];
+        [self addInteraction:[[UIContextMenuInteraction alloc] initWithDelegate:self]];
+        self.isAccessibilityElement = YES;
+        self.accessibilityTraits = UIAccessibilityTraitButton;
+    }
+    return self;
+}
+
+- (void)tapped
+{
+    [UIView animateWithDuration:0.08 animations:^{ self.alpha = 0.5; } completion:^(BOOL __unused finished) {
+        [UIView animateWithDuration:0.15 animations:^{ self.alpha = 1; }];
+    }];
+    [self.owner gridTileTapped:self];
+}
+
+- (UIContextMenuConfiguration *)contextMenuInteraction:(UIContextMenuInteraction *)interaction configurationForMenuAtLocation:(CGPoint)location
+{
+    return [self.owner gridTileMenu:self];
+}
+
+- (void)layoutSubviews
+{
+    [super layoutSubviews];
+    CGFloat w = self.bounds.size.width;
+    CGFloat side = floor(w * 0.78);
+    CGRect square = CGRectMake(floor((w - side) / 2), 4, side, side);
+    if (self.thumbnail) {
+        _picture.frame = square;
+        _picture.contentMode = UIViewContentModeScaleAspectFill;
+    } else {
+        // Symbols and app icons sit smaller inside the same square.
+        CGFloat inner = floor(side * 0.72);
+        _picture.frame = CGRectInset(square, (side - inner) / 2, (side - inner) / 2);
+        _picture.contentMode = UIViewContentModeScaleAspectFit;
+    }
+    CGFloat y = CGRectGetMaxY(square) + 6;
+    CGFloat nameHeight = ceil(_name.font.lineHeight * 2);
+    CGSize fit = [_name sizeThatFits:CGSizeMake(w - 4, nameHeight)];
+    _name.frame = CGRectMake(2, y, w - 4, MIN(nameHeight, ceil(fit.height)));
+    _detail.frame = CGRectMake(2, CGRectGetMaxY(_name.frame) + 1, w - 4, ceil(_detail.font.lineHeight));
+    _check.frame = CGRectMake(CGRectGetMaxX(square) - 18, CGRectGetMinY(square) - 2, 24, 24);
+}
+
+// Height of a tile `width` wide, for the row.
++ (CGFloat)heightForWidth:(CGFloat)width
+{
+    CGFloat side = floor(width * 0.78);
+    return 4 + side + 6 + ceil([UIFont preferredFontForTextStyle:UIFontTextStyleFootnote].lineHeight * 2) + 1 +
+           ceil([UIFont preferredFontForTextStyle:UIFontTextStyleCaption2].lineHeight) + 10;
+}
+
+@end
+
+// A row of the Icons view: up to `columns` tiles side by side.
+@interface WQGridRowCell : UITableViewCell
+@property (nonatomic, readonly) NSMutableArray<WQGridTile *> *tiles;
+@property (nonatomic) CGFloat inset, gap;
+@end
+
+@implementation WQGridRowCell
+
+- (instancetype)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier
+{
+    if ((self = [super initWithStyle:style reuseIdentifier:reuseIdentifier])) {
+        _tiles = [NSMutableArray new];
+        self.selectionStyle = UITableViewCellSelectionStyleNone;
+    }
+    return self;
+}
+
+- (void)useColumns:(NSUInteger)columns owner:(id<WQGridTileOwner>)owner
+{
+    while (_tiles.count < columns) {
+        WQGridTile *tile = [WQGridTile new];
+        tile.owner = owner;
+        [self.contentView addSubview:tile];
+        [_tiles addObject:tile];
+    }
+    while (_tiles.count > columns) {
+        [_tiles.lastObject removeFromSuperview];
+        [_tiles removeLastObject];
+    }
+    [self setNeedsLayout];
+}
+
+- (void)layoutSubviews
+{
+    [super layoutSubviews];
+    NSUInteger n = _tiles.count;
+    if (!n) return;
+    CGRect bounds = self.contentView.bounds;
+    CGFloat width = floor((bounds.size.width - 2 * _inset - (n - 1) * _gap) / n);
+    BOOL rtl = self.effectiveUserInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft;
+    for (NSUInteger i = 0; i < n; i++) {
+        CGFloat x = _inset + i * (width + _gap);
+        if (rtl) x = bounds.size.width - x - width;
+        _tiles[i].frame = CGRectMake(x, 0, width, bounds.size.height);
+    }
+}
+
+@end
+
+// The Icons view's spacing: tiles at least kWQGridMinTile wide, three or more a row.
+static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
+
+// Copy to Folder: the items wait while the destination is opened, then Copy
+// Here (#112: several at once, from a folder's or a search's Select).
+static void wq_start_copy(UIViewController *host, NSArray<NSString *> *paths, NSArray *identities)
+{
+    if (!paths.count) return;
+    wq_set_move_paths(paths, identities, YES);
+    wq_alert(host, paths.count == 1 ? @"Copy to Folder…" : WQVerbatim(WQLocalizedFormat(@"Copy %lu items", (unsigned long)paths.count)),
+             @"Open the destination folder, then tap Copy Here.");
+}
+
+@interface WQFolderSearchViewController : UITableViewController <WQGridTileOwner>
 // `query` nil: the largest files under `path` instead of matching names.
 - (instancetype)initWithPath:(NSString *)path query:(nullable NSString *)query readOnly:(BOOL)readOnly;
 @end
@@ -1996,11 +2197,13 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
     BOOL _selecting;
     BOOL _changedSince;          // a Move or Delete started here; results may be gone
     NSMutableOrderedSet<NSString *> *_selected;
+    NSUInteger _gridColumns;     // Icons (#112): tiles per row, worked out with every reload
 }
 
 - (instancetype)initWithPath:(NSString *)path query:(NSString *)query readOnly:(BOOL)readOnly
 {
-    if ((self = [super initWithStyle:UITableViewStyleInsetGrouped])) {
+    // Plain, like a folder: the Icons view's rows of tiles need the full width.
+    if ((self = [super initWithStyle:UITableViewStylePlain])) {
         _root = [path copy];
         _query = [query copy];
         _readOnly = readOnly;
@@ -2012,6 +2215,9 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    // List or Icons and Thumbnails follow the folders' setting (#112).
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(folderViewChanged) name:kWQFolderViewChanged object:nil];
+    self.tableView.separatorStyle = [self grid] ? UITableViewCellSeparatorStyleNone : UITableViewCellSeparatorStyleSingleLine;
     _status = WQLocalized(@"Searching…");
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalized(@"Stop")
         style:UIBarButtonItemStylePlain target:self action:@selector(stopSearch)];
@@ -2075,6 +2281,7 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
                         item.size = (unsigned long long)st.st_size;
                         item.diskSize = wq_allocated_size(&st);
                         item.modified = [NSDate dateWithTimeIntervalSince1970:st.st_mtimespec.tv_sec];   // as folders list it: one cached thumbnail
+                        item.created = [NSDate dateWithTimeIntervalSince1970:st.st_birthtimespec.tv_sec];
                         item.identity = wq_identity_for_stat(&st);
                         [matches addObject:item];
                         // Keep memory bounded: trim to the largest few now and then.
@@ -2099,7 +2306,9 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
             WQFolderSearchViewController *screen = weakSelf;
             if (!screen) return;
             screen->_cancellation = nil;
-            screen->_matches = matches;
+            // Names found: in the folders' order (#112). Largest Files stays
+            // largest first, which is what it is for.
+            screen->_matches = largest ? matches : wq_sorted_items(matches, NO);
             screen.navigationItem.rightBarButtonItem = nil;
             if (cancellation.isCancelled) screen->_status = WQLocalized(@"Search stopped. Results may be incomplete.");
             else if (limited) screen->_status = largest ? WQLocalized(@"Item limit reached: only part of the folder was measured. Try a smaller folder.")
@@ -2125,6 +2334,83 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
     [super viewWillAppear:animated];
     [self updateToolbar];
     if (_changedSince && !_cancellation) [self dropVanishedMatches];
+    // The order may have been changed in a folder meanwhile.
+    if (_query && !_cancellation && _matches.count) [self resort];
+}
+
+#pragma mark List, Icons and order (#112)
+
+- (BOOL)grid
+{
+    return wq_folder_icons();
+}
+
+- (void)folderViewChanged
+{
+    self.tableView.separatorStyle = [self grid] ? UITableViewCellSeparatorStyleNone : UITableViewCellSeparatorStyleSingleLine;
+    [self.tableView reloadData];
+}
+
+- (void)resort
+{
+    _matches = wq_sorted_items(_matches, NO);
+    [self.tableView reloadData];
+}
+
+- (void)viewWillTransitionToSize:(CGSize)size withTransitionCoordinator:(id<UIViewControllerTransitionCoordinator>)coordinator
+{
+    [super viewWillTransitionToSize:size withTransitionCoordinator:coordinator];
+    // Tiles per row follow the width.
+    [coordinator animateAlongsideTransition:nil completion:^(id<UIViewControllerTransitionCoordinatorContext> __unused context) {
+        if ([self grid]) [self.tableView reloadData];
+    }];
+}
+
+- (CGFloat)gridWidth
+{
+    UIEdgeInsets safe = self.tableView.safeAreaInsets;
+    return MAX(0, self.tableView.bounds.size.width - safe.left - safe.right);
+}
+
+- (NSUInteger)gridColumns
+{
+    CGFloat width = [self gridWidth];
+    NSUInteger n = (NSUInteger)floor((width - 2 * kWQGridInset + kWQGridGap) / (kWQGridMinTile + kWQGridGap));
+    return MAX((NSUInteger)3, n);
+}
+
+- (NSIndexPath *)indexPathForMatchIndex:(NSUInteger)index
+{
+    NSUInteger row = [self grid] ? index / MAX((NSUInteger)1, _gridColumns) : index;
+    return [NSIndexPath indexPathForRow:(NSInteger)row inSection:0];
+}
+
+// The ⋯ menu: List or Icons, Thumbnails, and for names found, Sort By, all
+// shared with the folders.
+- (UIBarButtonItem *)viewMenuItem
+{
+    __weak typeof(self) weakSelf = self;
+    UIDeferredMenuElement *view = [UIDeferredMenuElement elementWithUncachedProvider:^(void (^completion)(NSArray<UIMenuElement *> *)) {
+        BOOL icons = wq_folder_icons(), thumbnails = wq_thumbnails_on();
+        UIAction *list = [UIAction actionWithTitle:WQLocalized(@"List") image:[UIImage systemImageNamed:@"list.bullet"] identifier:nil
+                                           handler:^(UIAction *__unused a) { wq_set_folder_view(NO, thumbnails); }];
+        list.state = icons ? UIMenuElementStateOff : UIMenuElementStateOn;
+        UIAction *grid = [UIAction actionWithTitle:WQLocalized(@"Icons") image:[UIImage systemImageNamed:@"square.grid.2x2"] identifier:nil
+                                           handler:^(UIAction *__unused a) { wq_set_folder_view(YES, thumbnails); }];
+        grid.state = icons ? UIMenuElementStateOn : UIMenuElementStateOff;
+        UIAction *pictures = [UIAction actionWithTitle:WQLocalized(@"Thumbnails") image:[UIImage systemImageNamed:@"photo"] identifier:nil
+                                               handler:^(UIAction *__unused a) { wq_set_folder_view(icons, !thumbnails); }];
+        pictures.state = thumbnails ? UIMenuElementStateOn : UIMenuElementStateOff;
+        completion(@[[UIMenu menuWithTitle:@"" image:nil identifier:nil options:UIMenuOptionsDisplayInline children:@[list, grid, pictures]]]);
+    }];
+    NSMutableArray<UIMenuElement *> *children = [NSMutableArray arrayWithObject:view];
+    if (_query) [children addObject:[UIDeferredMenuElement elementWithUncachedProvider:^(void (^completion)(NSArray<UIMenuElement *> *)) {
+        completion(@[wq_sort_menu(^{ [weakSelf resort]; })]);
+    }]];
+    UIBarButtonItem *item = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"ellipsis.circle"]
+                                                              menu:[UIMenu menuWithChildren:children]];
+    item.accessibilityLabel = WQLocalizedNullable(@"More");
+    return item;
 }
 
 - (void)viewWillDisappear:(BOOL)animated
@@ -2160,10 +2446,10 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
         all.enabled = _selected.count < _matches.count;
         self.navigationItem.rightBarButtonItems = @[done, all];
     } else if ([self offersSelection]) {
-        self.navigationItem.rightBarButtonItems = @[[[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Select")
+        self.navigationItem.rightBarButtonItems = @[[self viewMenuItem], [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Select")
             style:UIBarButtonItemStylePlain target:self action:@selector(enterSelection)]];
     } else {
-        self.navigationItem.rightBarButtonItems = nil;
+        self.navigationItem.rightBarButtonItems = _matches.count ? @[[self viewMenuItem]] : nil;
     }
 }
 
@@ -2182,8 +2468,11 @@ static void wq_share_lines(UIViewController *host, NSArray<NSString *> *lines, U
         UIBarButtonItem *names = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"list.bullet"]
                                                                   style:UIBarButtonItemStylePlain target:self action:@selector(shareSelectedPaths:)];
         names.accessibilityLabel = WQLocalizedNullable(@"Share Paths");
-        move.enabled = del.enabled = names.enabled = _selected.count > 0;
-        self.toolbarItems = wq_deleting_allowed() ? @[move, flex, names, flex, del] : @[move, flex, names];
+        UIBarButtonItem *copy = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"doc.on.doc"]
+                                                                 style:UIBarButtonItemStylePlain target:self action:@selector(copySelected)];
+        copy.accessibilityLabel = WQLocalizedNullable(@"Copy");
+        move.enabled = copy.enabled = del.enabled = names.enabled = _selected.count > 0;
+        self.toolbarItems = wq_deleting_allowed() ? @[move, flex, copy, flex, names, flex, del] : @[move, flex, copy, flex, names];
     } else {
         self.toolbarItems = nil;
     }
@@ -2272,6 +2561,20 @@ static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
              @"Open the folder you want to move to, then tap Move Here at the bottom. Any app's folder works.");
 }
 
+// Copy (#112): like Move, the destination is picked by opening it.
+- (void)copySelected
+{
+    NSArray<WQItem *> *items = wq_outermost_items([self selectedMatches]);
+    if (!items.count) return;
+    NSMutableArray *paths = [NSMutableArray new], *identities = [NSMutableArray new];
+    for (WQItem *item in items) {
+        [paths addObject:item.path];
+        [identities addObject:item.identity ?: (id)NSNull.null];
+    }
+    [self exitSelection];
+    wq_start_copy(self, paths, identities);
+}
+
 - (void)deleteSelected
 {
     NSArray<WQItem *> *items = wq_outermost_items([self selectedMatches]);
@@ -2318,7 +2621,19 @@ static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
+    if ([self grid]) {
+        _gridColumns = [self gridColumns];
+        return (NSInteger)((_matches.count + _gridColumns - 1) / _gridColumns);
+    }
     return (NSInteger)_matches.count;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    if (![self grid]) return UITableViewAutomaticDimension;
+    NSUInteger n = MAX((NSUInteger)1, _gridColumns);
+    CGFloat tile = floor(([self gridWidth] - 2 * kWQGridInset - (n - 1) * kWQGridGap) / n);
+    return [WQGridTile heightForWidth:MAX(tile, 40)];
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
@@ -2326,54 +2641,137 @@ static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
     return _status;
 }
 
+// Where a result is, from the folder searched: "." for that folder itself.
+- (NSString *)folderTextFor:(WQItem *)item
+{
+    NSUInteger prefix = [_root hasSuffix:@"/"] ? _root.length : _root.length + 1;
+    NSString *relative = item.path.length > prefix ? [item.path substringFromIndex:prefix] : item.path;
+    NSString *folder = relative.stringByDeletingLastPathComponent;
+    return folder.length ? folder : @".";
+}
+
+- (UIImage *)thumbnailFor:(WQItem *)item
+{
+    if (!wq_thumbnails_on() || wq_thumbnail_kind(item) == WQThumbnailNone) return nil;
+    BOOL known = NO;
+    UIImage *thumbnail = wq_thumbnail_cached(item, &known);
+    if (!known) {
+        __weak typeof(self) weakSelf = self;
+        NSString *path = item.path;
+        wq_thumbnail_request(item, ^{ [weakSelf thumbnailArrivedFor:path]; });
+    }
+    return thumbnail;
+}
+
+- (void)configureTile:(WQGridTile *)tile item:(WQItem *)item
+{
+    tile.name.text = item.name;
+    tile.name.textColor = UIColor.labelColor;
+    tile.detail.text = item.isDir ? nil : wq_file_size_text(item);
+    UIImage *thumbnail = [self thumbnailFor:item];
+    tile.thumbnail = thumbnail != nil;
+    if (thumbnail) {
+        tile.picture.image = thumbnail;
+        tile.picture.backgroundColor = UIColor.secondarySystemFillColor;
+    } else {
+        tile.picture.image = [UIImage systemImageNamed:item.isDir ? @"folder.fill" : @"doc"
+            withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:56 weight:UIImageSymbolWeightLight]];
+        tile.picture.backgroundColor = nil;
+        tile.picture.tintColor = item.isDir ? nil : UIColor.secondaryLabelColor;
+    }
+    tile.picture.alpha = 1;
+    BOOL selected = _selecting && [_selected containsObject:item.path];
+    tile.check.hidden = !_selecting;
+    tile.check.image = [UIImage systemImageNamed:selected ? @"checkmark.circle.fill" : @"circle"];
+    tile.check.tintColor = selected ? nil : UIColor.secondaryLabelColor;
+    tile.accessibilityLabel = item.name;
+    NSString *kind = item.isDir ? WQLocalized(@"Folder") : wq_kind_text(item);
+    NSString *where = [self folderTextFor:item];
+    NSString *detail = tile.detail.text ? WQLocalizedFormat(@"%@ · %@", tile.detail.text, where) : where;
+    tile.accessibilityValue = kind ? WQLocalizedFormat(@"%@ · %@", kind, detail) : detail;
+    tile.accessibilityTraits = UIAccessibilityTraitButton | (selected ? UIAccessibilityTraitSelected : 0);
+    [tile setNeedsLayout];
+}
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
+    if ([self grid]) {
+        WQGridRowCell *row = [tableView dequeueReusableCellWithIdentifier:@"grid"]
+            ?: [[WQGridRowCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"grid"];
+        row.backgroundColor = wq_prism_enabled() ? [UIColor clearColor] : nil;
+        row.inset = kWQGridInset;
+        row.gap = kWQGridGap;
+        NSUInteger n = MAX((NSUInteger)1, _gridColumns);
+        [row useColumns:n owner:self];
+        for (NSUInteger column = 0; column < n; column++) {
+            NSUInteger index = (NSUInteger)indexPath.row * n + column;
+            WQGridTile *tile = row.tiles[column];
+            tile.index = index;
+            tile.hidden = index >= _matches.count;
+            if (!tile.hidden) [self configureTile:tile item:_matches[index]];
+        }
+        return row;
+    }
     WQItem *item = _matches[(NSUInteger)indexPath.row];
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"match"]
         ?: [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"match"];
+    cell.backgroundColor = wq_prism_enabled() ? [UIColor clearColor] : nil;
     UIListContentConfiguration *content = [UIListContentConfiguration subtitleCellConfiguration];
     content.text = item.name;
-    NSUInteger prefix = [_root hasSuffix:@"/"] ? _root.length : _root.length + 1;
-    NSString *relative = item.path.length > prefix ? [item.path substringFromIndex:prefix] : item.path;
-    content.secondaryText = _query ? relative
-        : [NSString stringWithFormat:@"%@ · %@", wq_file_size_text(item), relative.stringByDeletingLastPathComponent.length ? relative.stringByDeletingLastPathComponent : @"."];
-    content.secondaryTextProperties.numberOfLines = 2;
-    UIImage *thumbnail = nil;
-    if (wq_thumbnails_on() && wq_thumbnail_kind(item) != WQThumbnailNone) {
-        BOOL known = NO;
-        thumbnail = wq_thumbnail_cached(item, &known);
-        if (!known) {
-            __weak typeof(self) weakSelf = self;
-            NSString *path = item.path;
-            wq_thumbnail_request(item, ^{ [weakSelf thumbnailArrivedFor:path]; });
-        }
-    }
-    wq_list_row_image(content, thumbnail, [UIImage systemImageNamed:item.isDir ? @"folder" : @"doc"], wq_thumbnails_on());
+    // As a folder shows it (#112): size, kind and date; then where it is.
+    NSString *date = wq_folder_date_text(wq_sort_key() == WQSortCreated ? item.created : item.modified);
+    NSString *kind = wq_kind_text(item);
+    NSString *detail = item.isDir ? date : WQLocalizedFormat(@"%@ · %@", wq_file_size_text(item),
+                                                            kind ? WQLocalizedFormat(@"%@ · %@", kind, date) : date);
+    content.secondaryText = WQLocalizedFormat(@"%@\n%@", detail, [self folderTextFor:item]);
+    content.secondaryTextProperties.color = UIColor.secondaryLabelColor;
+    content.secondaryTextProperties.numberOfLines = 3;
+    content.secondaryTextProperties.lineBreakMode = NSLineBreakByTruncatingMiddle;
+    wq_list_row_image(content, [self thumbnailFor:item], [UIImage systemImageNamed:item.isDir ? @"folder.fill" : @"doc"], wq_thumbnails_on());
     cell.contentConfiguration = content;
     cell.accessoryType = _selecting
         ? ([_selected containsObject:item.path] ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone)
-        : UITableViewCellAccessoryDisclosureIndicator;
+        : (item.isDir ? UITableViewCellAccessoryDisclosureIndicator : UITableViewCellAccessoryNone);
     return cell;
 }
 
 - (void)thumbnailArrivedFor:(NSString *)path
 {
-    for (NSIndexPath *indexPath in self.tableView.indexPathsForVisibleRows)
-        if ((NSUInteger)indexPath.row < _matches.count && [_matches[(NSUInteger)indexPath.row].path isEqualToString:path]) {
-            [self.tableView reconfigureRowsAtIndexPaths:@[indexPath]];
-            return;
-        }
+    NSUInteger index = [_matches indexOfObjectPassingTest:^BOOL(WQItem *item, NSUInteger __unused i, BOOL *__unused stop) {
+        return [item.path isEqualToString:path];
+    }];
+    if (index == NSNotFound) return;
+    NSIndexPath *indexPath = [self indexPathForMatchIndex:index];
+    if ([self.tableView.indexPathsForVisibleRows containsObject:indexPath])
+        [self.tableView reconfigureRowsAtIndexPaths:@[indexPath]];
+}
+
+- (void)gridTileTapped:(WQGridTile *)tile
+{
+    if (![self grid] || tile.index >= _matches.count) return;
+    [self activateMatchAtIndex:tile.index];
+}
+
+- (UIContextMenuConfiguration *)gridTileMenu:(WQGridTile *)tile
+{
+    return nil;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:!_selecting];
-    if ((NSUInteger)indexPath.row >= _matches.count) return;
-    WQItem *item = _matches[(NSUInteger)indexPath.row];
+    if ([self grid]) return;   // tiles take their own taps
+    [self activateMatchAtIndex:(NSUInteger)indexPath.row];
+}
+
+- (void)activateMatchAtIndex:(NSUInteger)index
+{
+    if (index >= _matches.count) return;
+    WQItem *item = _matches[index];
     if (_selecting) {
         if ([_selected containsObject:item.path]) [_selected removeObject:item.path];
         else [_selected addObject:item.path];
-        [tableView reloadRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationNone];
+        [self.tableView reloadRowsAtIndexPaths:@[[self indexPathForMatchIndex:index]] withRowAnimation:UITableViewRowAnimationNone];
         [self updateSelectionTitle];
         return;
     }
@@ -2697,157 +3095,14 @@ static void wq_open_custom_inspector(UIViewController *host, NSString *path, UIV
     [host presentViewController:sheet animated:YES completion:nil];
 }
 
-@class WQGridTile;
+// The folder's search field: This Folder filters the list as you type;
+// Subfolders (#112) searches everything below on Search. Remembered.
+static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
 
-@protocol WQGridTileOwner <NSObject>
-- (void)gridTileTapped:(WQGridTile *)tile;
-- (nullable UIContextMenuConfiguration *)gridTileMenu:(WQGridTile *)tile;
-@end
-
-// One item in the Icons view: its picture, name and a short detail.
-@interface WQGridTile : UIView <UIContextMenuInteractionDelegate>
-@property (nonatomic) NSUInteger index;
-@property (nonatomic, weak) id<WQGridTileOwner> owner;
-@property (nonatomic, readonly) UIImageView *picture;
-@property (nonatomic, readonly) UILabel *name;
-@property (nonatomic, readonly) UILabel *detail;
-@property (nonatomic, readonly) UIImageView *check;
-@property (nonatomic) BOOL thumbnail;   // the picture is the file's content: fill the square
-@end
-
-@implementation WQGridTile
-
-- (instancetype)initWithFrame:(CGRect)frame
-{
-    if ((self = [super initWithFrame:frame])) {
-        _picture = [UIImageView new];
-        _picture.clipsToBounds = YES;
-        _picture.layer.cornerRadius = 8;
-        _picture.layer.cornerCurve = kCACornerCurveContinuous;
-        _name = [UILabel new];
-        _name.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
-        _name.numberOfLines = 2;
-        _name.lineBreakMode = NSLineBreakByTruncatingMiddle;
-        _name.textAlignment = NSTextAlignmentCenter;
-        _detail = [UILabel new];
-        _detail.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption2];
-        _detail.textColor = UIColor.secondaryLabelColor;
-        _detail.textAlignment = NSTextAlignmentCenter;
-        _check = [UIImageView new];
-        _check.preferredSymbolConfiguration = [UIImageSymbolConfiguration configurationWithPointSize:22 weight:UIImageSymbolWeightSemibold];
-        _check.backgroundColor = UIColor.systemBackgroundColor;
-        _check.layer.cornerRadius = 12;
-        _check.clipsToBounds = YES;
-        for (UIView *view in @[_picture, _name, _detail, _check]) [self addSubview:view];
-        [self addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(tapped)]];
-        [self addInteraction:[[UIContextMenuInteraction alloc] initWithDelegate:self]];
-        self.isAccessibilityElement = YES;
-        self.accessibilityTraits = UIAccessibilityTraitButton;
-    }
-    return self;
-}
-
-- (void)tapped
-{
-    [UIView animateWithDuration:0.08 animations:^{ self.alpha = 0.5; } completion:^(BOOL __unused finished) {
-        [UIView animateWithDuration:0.15 animations:^{ self.alpha = 1; }];
-    }];
-    [self.owner gridTileTapped:self];
-}
-
-- (UIContextMenuConfiguration *)contextMenuInteraction:(UIContextMenuInteraction *)interaction configurationForMenuAtLocation:(CGPoint)location
-{
-    return [self.owner gridTileMenu:self];
-}
-
-- (void)layoutSubviews
-{
-    [super layoutSubviews];
-    CGFloat w = self.bounds.size.width;
-    CGFloat side = floor(w * 0.78);
-    CGRect square = CGRectMake(floor((w - side) / 2), 4, side, side);
-    if (self.thumbnail) {
-        _picture.frame = square;
-        _picture.contentMode = UIViewContentModeScaleAspectFill;
-    } else {
-        // Symbols and app icons sit smaller inside the same square.
-        CGFloat inner = floor(side * 0.72);
-        _picture.frame = CGRectInset(square, (side - inner) / 2, (side - inner) / 2);
-        _picture.contentMode = UIViewContentModeScaleAspectFit;
-    }
-    CGFloat y = CGRectGetMaxY(square) + 6;
-    CGFloat nameHeight = ceil(_name.font.lineHeight * 2);
-    CGSize fit = [_name sizeThatFits:CGSizeMake(w - 4, nameHeight)];
-    _name.frame = CGRectMake(2, y, w - 4, MIN(nameHeight, ceil(fit.height)));
-    _detail.frame = CGRectMake(2, CGRectGetMaxY(_name.frame) + 1, w - 4, ceil(_detail.font.lineHeight));
-    _check.frame = CGRectMake(CGRectGetMaxX(square) - 18, CGRectGetMinY(square) - 2, 24, 24);
-}
-
-// Height of a tile `width` wide, for the row.
-+ (CGFloat)heightForWidth:(CGFloat)width
-{
-    CGFloat side = floor(width * 0.78);
-    return 4 + side + 6 + ceil([UIFont preferredFontForTextStyle:UIFontTextStyleFootnote].lineHeight * 2) + 1 +
-           ceil([UIFont preferredFontForTextStyle:UIFontTextStyleCaption2].lineHeight) + 10;
-}
-
-@end
-
-// A row of the Icons view: up to `columns` tiles side by side.
-@interface WQGridRowCell : UITableViewCell
-@property (nonatomic, readonly) NSMutableArray<WQGridTile *> *tiles;
-@property (nonatomic) CGFloat inset, gap;
-@end
-
-@implementation WQGridRowCell
-
-- (instancetype)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier
-{
-    if ((self = [super initWithStyle:style reuseIdentifier:reuseIdentifier])) {
-        _tiles = [NSMutableArray new];
-        self.selectionStyle = UITableViewCellSelectionStyleNone;
-    }
-    return self;
-}
-
-- (void)useColumns:(NSUInteger)columns owner:(id<WQGridTileOwner>)owner
-{
-    while (_tiles.count < columns) {
-        WQGridTile *tile = [WQGridTile new];
-        tile.owner = owner;
-        [self.contentView addSubview:tile];
-        [_tiles addObject:tile];
-    }
-    while (_tiles.count > columns) {
-        [_tiles.lastObject removeFromSuperview];
-        [_tiles removeLastObject];
-    }
-    [self setNeedsLayout];
-}
-
-- (void)layoutSubviews
-{
-    [super layoutSubviews];
-    NSUInteger n = _tiles.count;
-    if (!n) return;
-    CGRect bounds = self.contentView.bounds;
-    CGFloat width = floor((bounds.size.width - 2 * _inset - (n - 1) * _gap) / n);
-    BOOL rtl = self.effectiveUserInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft;
-    for (NSUInteger i = 0; i < n; i++) {
-        CGFloat x = _inset + i * (width + _gap);
-        if (rtl) x = bounds.size.width - x - width;
-        _tiles[i].frame = CGRectMake(x, 0, width, bounds.size.height);
-    }
-}
-
-@end
-
-@interface WQDirViewController () <WQGridTileOwner>
+@interface WQDirViewController () <WQGridTileOwner, UISearchBarDelegate>
 - (BOOL)wq_wantsToolbar;
 @end
 
-// The Icons view's spacing: tiles at least kWQGridMinTile wide, three or more a row.
-static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
 
 @implementation WQDirViewController {
     NSString *_path;
@@ -3148,30 +3403,7 @@ static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
     }]];
     // Built when the menu opens, so the checkmarks show the current order.
     [menuItems addObject:[UIDeferredMenuElement elementWithUncachedProvider:^(void (^completion)(NSArray<UIMenuElement *> *)) {
-        WQSortKey current = wq_sort_key();
-        BOOL ascending = wq_sort_ascending();
-        NSMutableArray *sortActions = [NSMutableArray new];
-        NSArray *titles = @[@"Name", @"Date Modified", @"Date Created", @"Size"];
-        for (NSInteger key = WQSortName; key <= WQSortSize; key++) {
-            UIAction *action = [UIAction actionWithTitle:WQLocalizedNullable(titles[(NSUInteger)key]) image:nil identifier:nil handler:^(UIAction *__unused a) {
-                wq_choose_sort((WQSortKey)key);
-                [weakSelf resortAfterChange];
-            }];
-            if (key == current) {
-                action.state = UIMenuElementStateOn;
-                action.subtitle = wq_sort_direction_text((WQSortKey)key, ascending);
-            }
-            [sortActions addObject:action];
-        }
-        UIAction *folders = [UIAction actionWithTitle:WQLocalizedNullable(@"Folders on Top") image:nil identifier:nil handler:^(UIAction *__unused a) {
-            [NSUserDefaults.standardUserDefaults setBool:!wq_folders_first() forKey:kWQFoldersFirstPref];
-            [weakSelf resortAfterChange];
-        }];
-        folders.state = wq_folders_first() ? UIMenuElementStateOn : UIMenuElementStateOff;
-        UIMenu *order = [UIMenu menuWithTitle:@"" image:nil identifier:nil options:UIMenuOptionsDisplayInline children:@[folders]];
-        UIMenu *sort = [UIMenu menuWithTitle:WQLocalizedNullable(@"Sort By") image:[UIImage systemImageNamed:@"arrow.up.arrow.down"] identifier:nil options:0
-                                    children:[sortActions arrayByAddingObject:order]];
-        sort.subtitle = WQLocalizedFormat(@"%@, %@", WQLocalizedNullable(titles[(NSUInteger)current]), wq_sort_direction_text(current, ascending));
+        UIMenu *sort = wq_sort_menu(^{ [weakSelf resortAfterChange]; });
         WQDirViewController *strongSelf = weakSelf;
         if (!strongSelf || !strongSelf->_labels) { completion(@[sort]); return; }
         // Container lists filter like Apps (issue #44).
@@ -3210,8 +3442,14 @@ static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
     UISearchController *search = [[UISearchController alloc] initWithSearchResultsController:nil];
     search.searchResultsUpdater = self;
     search.obscuresBackgroundDuringPresentation = NO;
-    search.searchBar.placeholder = _labels ? WQLocalized(@"Search names and bundle IDs") : WQLocalized(@"Search this folder");
     search.searchBar.autocapitalizationType = UITextAutocapitalizationTypeNone;
+    // Container lists are searched by name and bundle ID, not their files.
+    if (!_labels) {
+        search.searchBar.scopeButtonTitles = @[WQLocalized(@"This Folder"), WQLocalized(@"Subfolders")];
+        search.searchBar.selectedScopeButtonIndex = [NSUserDefaults.standardUserDefaults boolForKey:kWQSearchSubfoldersPref] ? 1 : 0;
+        search.searchBar.delegate = self;
+    }
+    [self updateSearchPlaceholder:search.searchBar];
     search.searchBar.autocorrectionType = UITextAutocorrectionTypeNo;
     self.navigationItem.searchController = search;
     self.navigationItem.hidesSearchBarWhenScrolling = NO;
@@ -3372,9 +3610,7 @@ static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
     [alert addAction:wq_alert_action(@"Search", UIAlertActionStyleDefault, ^(UIAlertAction *__unused action) {
         NSString *query = [weakAlert.textFields.firstObject.text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
         if (!query.length) return;
-        WQFolderSearchViewController *results = [[WQFolderSearchViewController alloc] initWithPath:self->_path
-            query:query readOnly:self.readOnly || self->_backupStorage];
-        [self.navigationController pushViewController:results animated:YES];
+        [self searchSubfoldersFor:query];
     })];
     alert.preferredAction = alert.actions.lastObject;
     [self presentViewController:alert animated:YES completion:nil];
@@ -3389,6 +3625,36 @@ static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         if ([self->_scanStatus isEqualToString:WQLocalized(@"Path copied")]) { self->_scanStatus = nil; [self updateHeader]; }
     });
+}
+
+- (void)updateSearchPlaceholder:(UISearchBar *)bar
+{
+    bar.placeholder = _labels ? WQLocalized(@"Search names and bundle IDs")
+        : bar.selectedScopeButtonIndex == 1 ? WQLocalized(@"Search this folder and subfolders") : WQLocalized(@"Search this folder");
+}
+
+- (void)searchBar:(UISearchBar *)searchBar selectedScopeButtonIndexDidChange:(NSInteger)selectedScope
+{
+    [NSUserDefaults.standardUserDefaults setBool:selectedScope == 1 forKey:kWQSearchSubfoldersPref];
+    [self updateSearchPlaceholder:searchBar];
+    // Switched with a name typed: search for it right away.
+    if (selectedScope == 1) [self searchSubfoldersFor:searchBar.text];
+}
+
+- (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar
+{
+    if (searchBar.selectedScopeButtonIndex == 1) [self searchSubfoldersFor:searchBar.text];
+    else [searchBar resignFirstResponder];
+}
+
+- (void)searchSubfoldersFor:(NSString *)text
+{
+    NSString *query = [text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    if (!query.length || _labels) return;
+    [self.navigationItem.searchController.searchBar resignFirstResponder];
+    WQFolderSearchViewController *results = [[WQFolderSearchViewController alloc] initWithPath:_path
+        query:query readOnly:self.readOnly || _backupStorage];
+    [self.navigationController pushViewController:results animated:YES];
 }
 
 - (void)updateSearchResultsForSearchController:(UISearchController *)searchController
@@ -3696,17 +3962,20 @@ static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
         del.tintColor = UIColor.systemRedColor;
         UIBarButtonItem *rename = tool(@"pencil", WQLocalizedNullable(@"Rename"), @selector(renameSelectedFile));
         UIBarButtonItem *names = tool(@"list.bullet", WQLocalizedNullable(@"Share Names"), @selector(shareSelectedNames:));
-        move.enabled = zip.enabled = del.enabled = names.enabled = any;
+        UIBarButtonItem *copy = tool(@"doc.on.doc", WQLocalizedNullable(@"Copy"), @selector(copySelectedFiles));
+        move.enabled = copy.enabled = zip.enabled = del.enabled = names.enabled = any;
         rename.enabled = _selectedFiles.count == 1;   // issue #41
-        self.toolbarItems = wq_deleting_allowed() ? @[move, flex, rename, flex, zip, flex, names, flex, del]
-                                                  : @[move, flex, rename, flex, zip, flex, names];
+        self.toolbarItems = wq_deleting_allowed() ? @[move, flex, copy, flex, rename, flex, zip, flex, names, flex, del]
+                                                  : @[move, flex, copy, flex, rename, flex, zip, flex, names];
     } else if (gWQMovePaths.count) {
         UIBarButtonItem *cancel = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Cancel") style:UIBarButtonItemStylePlain
                                                                   target:self action:@selector(cancelMove)];
         UILabel *label = [UILabel new];
         label.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
         label.textColor = UIColor.secondaryLabelColor;
-        label.text = gWQCopyPending ? WQLocalized(@"Copy to Folder…") : gWQMovePaths.count == 1
+        label.text = gWQCopyPending ? (gWQMovePaths.count == 1 ? WQLocalized(@"Copy to Folder…")
+                                                               : WQLocalizedFormat(@"Copying %lu items", (unsigned long)gWQMovePaths.count))
+            : gWQMovePaths.count == 1
             ? WQLocalizedFormat(@"Moving “%@”", gWQMovePaths.firstObject.lastPathComponent)
             : WQLocalizedFormat(@"Moving %lu items", (unsigned long)gWQMovePaths.count);
         label.lineBreakMode = NSLineBreakByTruncatingMiddle;
@@ -3823,30 +4092,59 @@ static const CGFloat kWQGridInset = 12, kWQGridGap = 6, kWQGridMinTile = 96;
 - (void)startCopy:(WQItem *)item
 {
     if (!item.identity || item.isLink || !(item.isRegular || item.isDir)) return;
-    wq_set_move_paths(@[item.path], @[item.identity], YES);
-    wq_alert(self, @"Copy to Folder…", @"Open the destination folder, then tap Copy Here.");
+    wq_start_copy(self, @[item.path], @[item.identity]);
+}
+
+- (void)copySelectedFiles
+{
+    NSArray<NSString *> *paths = [self selectedFilePaths];
+    if (!paths.count) return;
+    NSArray *identities = [self identitiesForPaths:paths];
+    [self exitFileSelection];
+    wq_start_copy(self, paths, identities);
 }
 
 - (void)copyHere
 {
     if (!gWQCopyPending || ![self canMoveHere]) return;
-    NSString *source = gWQMovePaths.firstObject;
-    NSDictionary *identity = wq_identity_at(gWQMoveIdentities, 0);
+    NSArray<NSString *> *sources = gWQMovePaths;
+    NSArray *identities = gWQMoveIdentities;
     NSString *folder = _path;
     wq_set_move_paths(nil, nil, NO);
     [self runBusy:WQLocalized(@"Copy") failure:WQLocalized(@"Copying failed.")
              work:^BOOL(NSString **error, NSString **__unused note) {
-        struct stat st;
-        if (!identity || !wq_stat(source, &st) || ![identity isEqualToDictionary:wq_identity_for_stat(&st)]) {
-            *error = WQLocalized(@"The item was moved, replaced or changed after it was selected. It was left as it is.");
-            return NO;
+        // Each item on its own: one that changed or failed doesn't stop the
+        // others. Names taken here, also by the copies, get "Name 2".
+        NSMutableSet<NSString *> *claimed = [NSMutableSet new];
+        NSUInteger failed = 0;
+        NSString *first = nil;
+        for (NSUInteger i = 0; i < sources.count; i++) {
+            NSString *source = sources[i];
+            NSDictionary *identity = wq_identity_at(identities, i);
+            NSString *problem = nil;
+            struct stat st;
+            BOOL ok = NO;
+            if (!identity || !wq_stat(source, &st) || ![identity isEqualToDictionary:wq_identity_for_stat(&st)]) {
+                problem = WQLocalized(@"The item was moved, replaced or changed after it was selected. It was left as it is.");
+            } else if (!S_ISDIR(st.st_mode) && !S_ISREG(st.st_mode)) {
+                problem = WQLocalized(@"Only files and folders can be copied.");
+            } else {
+                NSString *name = wq_free_name_in(folder, source.lastPathComponent, claimed);
+                if (!name) problem = WQLocalized(@"No free name in this folder");
+                else {
+                    NSString *destination = [folder stringByAppendingPathComponent:name];
+                    ok = S_ISDIR(st.st_mode) ? wq_copy_tree_new(source, destination, nil, &problem)
+                                             : wq_create_file_from(destination, source, &problem);
+                }
+            }
+            if (ok) continue;
+            failed++;
+            if (!first) first = sources.count == 1 ? (problem ?: WQLocalized(@"failed"))
+                : [NSString stringWithFormat:@"%@: %@", source.lastPathComponent, problem ?: WQLocalized(@"failed")];
         }
-        // A same-named item there is kept; the copy gets "Name 2".
-        NSString *name = wq_free_name_in(folder, source.lastPathComponent, [NSMutableSet new]);
-        if (!name) { *error = WQLocalized(@"No free name in this folder"); return NO; }
-        NSString *destination = [folder stringByAppendingPathComponent:name];
-        return S_ISDIR(st.st_mode) ? wq_copy_tree_new(source, destination, nil, error)
-                                  : wq_create_file_from(destination, source, error);
+        if (failed) *error = sources.count == 1 ? first
+            : WQLocalizedFormat(@"Items not copied: %lu of %lu.\n\n%@", (unsigned long)failed, (unsigned long)sources.count, first);
+        return failed == 0;
     }];
 }
 

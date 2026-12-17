@@ -1397,3 +1397,10 @@
 "On Disk" = "บนดิสก์";
 "Suggestions" = "คำแนะนำ";
 "%lu more: keep typing to narrow them down" = "อีก %lu รายการ: พิมพ์ต่อเพื่อจำกัดให้แคบลง";
+"Copy %lu items" = "คัดลอก %lu รายการ";
+"Copying %lu items" = "กำลังคัดลอก %lu รายการ";
+"Items not copied: %lu of %lu.\n\n%@" = "คัดลอกไม่ได้: %lu จาก %lu\n\n%@";
+"Only files and folders can be copied." = "คัดลอกได้เฉพาะไฟล์และโฟลเดอร์";
+"This Folder" = "โฟลเดอร์นี้";
+"Subfolders" = "โฟลเดอร์ย่อย";
+"Search this folder and subfolders" = "ค้นหาในโฟลเดอร์นี้และโฟลเดอร์ย่อย";

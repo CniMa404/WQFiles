@@ -1397,3 +1397,10 @@
 "On Disk" = "Op schijf";
 "Suggestions" = "Suggesties";
 "%lu more: keep typing to narrow them down" = "Nog %lu: typ verder om ze te beperken";
+"Copy %lu items" = "%lu onderdelen kopiëren";
+"Copying %lu items" = "%lu onderdelen kopiëren…";
+"Items not copied: %lu of %lu.\n\n%@" = "Niet gekopieerd: %lu van %lu.\n\n%@";
+"Only files and folders can be copied." = "Alleen bestanden en mappen kunnen worden gekopieerd.";
+"This Folder" = "Deze map";
+"Subfolders" = "Submappen";
+"Search this folder and subfolders" = "Zoek in deze map en submappen";

@@ -1397,3 +1397,10 @@
 "On Disk" = "디스크 사용량";
 "Suggestions" = "제안";
 "%lu more: keep typing to narrow them down" = "%lu개 더: 계속 입력하여 범위를 좁히세요";
+"Copy %lu items" = "항목 %lu개 복사";
+"Copying %lu items" = "항목 %lu개 복사 중";
+"Items not copied: %lu of %lu.\n\n%@" = "복사되지 않음: %lu / %lu.\n\n%@";
+"Only files and folders can be copied." = "파일과 폴더만 복사할 수 있습니다.";
+"This Folder" = "이 폴더";
+"Subfolders" = "하위 폴더";
+"Search this folder and subfolders" = "이 폴더와 하위 폴더 검색";

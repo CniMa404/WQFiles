@@ -1397,3 +1397,10 @@
 "On Disk" = "Pe disc";
 "Suggestions" = "Sugestii";
 "%lu more: keep typing to narrow them down" = "Încă %lu: continuați să tastați pentru a le restrânge";
+"Copy %lu items" = "Copiază %lu elemente";
+"Copying %lu items" = "Se copiază %lu elemente";
+"Items not copied: %lu of %lu.\n\n%@" = "Necopiate: %lu din %lu.\n\n%@";
+"Only files and folders can be copied." = "Se pot copia doar fișiere și dosare.";
+"This Folder" = "Acest dosar";
+"Subfolders" = "Subdosare";
+"Search this folder and subfolders" = "Caută în acest dosar și în subdosare";

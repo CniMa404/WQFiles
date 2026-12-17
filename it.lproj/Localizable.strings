@@ -1393,3 +1393,10 @@
 "On Disk" = "Su disco";
 "Suggestions" = "Suggerimenti";
 "%lu more: keep typing to narrow them down" = "Altri %lu: continua a digitare per restringerli";
+"Copy %lu items" = "Copia %lu elementi";
+"Copying %lu items" = "Copia di %lu elementi";
+"Items not copied: %lu of %lu.\n\n%@" = "Elementi non copiati: %lu di %lu.\n\n%@";
+"Only files and folders can be copied." = "Si possono copiare solo file e cartelle.";
+"This Folder" = "Questa cartella";
+"Subfolders" = "Sottocartelle";
+"Search this folder and subfolders" = "Cerca in questa cartella e nelle sottocartelle";

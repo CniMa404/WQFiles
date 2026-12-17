@@ -1393,3 +1393,10 @@
 "On Disk" = "Diske";
 "Suggestions" = "Pasiūlymai";
 "%lu more: keep typing to narrow them down" = "Dar %lu: rašykite toliau, kad susiaurintumėte";
+"Copy %lu items" = "Kopijuoti %lu elementų";
+"Copying %lu items" = "Kopijuojama %lu elementų";
+"Items not copied: %lu of %lu.\n\n%@" = "Nenukopijuota: %lu iš %lu.\n\n%@";
+"Only files and folders can be copied." = "Kopijuoti galima tik failus ir aplankus.";
+"This Folder" = "Šis aplankas";
+"Subfolders" = "Poaplankiai";
+"Search this folder and subfolders" = "Ieškoti šiame aplanke ir poaplankiuose";

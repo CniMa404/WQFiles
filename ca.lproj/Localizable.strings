@@ -1397,3 +1397,10 @@
 "On Disk" = "Al disc";
 "Suggestions" = "Suggeriments";
 "%lu more: keep typing to narrow them down" = "%lu més: continueu escrivint per filtrar-los";
+"Copy %lu items" = "Copia %lu elements";
+"Copying %lu items" = "S'estan copiant %lu elements";
+"Items not copied: %lu of %lu.\n\n%@" = "Elements no copiats: %lu de %lu.\n\n%@";
+"Only files and folders can be copied." = "Només es poden copiar fitxers i carpetes.";
+"This Folder" = "Aquesta carpeta";
+"Subfolders" = "Subcarpetes";
+"Search this folder and subfolders" = "Cerca en aquesta carpeta i subcarpetes";

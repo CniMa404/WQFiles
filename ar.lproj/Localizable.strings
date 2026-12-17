@@ -1393,3 +1393,10 @@
 "On Disk" = "على القرص";
 "Suggestions" = "اقتراحات";
 "%lu more: keep typing to narrow them down" = "%lu أخرى: تابع الكتابة لتضييق النتائج";
+"Copy %lu items" = "نسخ %lu عنصر";
+"Copying %lu items" = "جارٍ نسخ %lu عنصر";
+"Items not copied: %lu of %lu.\n\n%@" = "عناصر لم تُنسخ: %lu من %lu.\n\n%@";
+"Only files and folders can be copied." = "يمكن نسخ الملفات والمجلدات فقط.";
+"This Folder" = "هذا المجلد";
+"Subfolders" = "المجلدات الفرعية";
+"Search this folder and subfolders" = "البحث في هذا المجلد والمجلدات الفرعية";

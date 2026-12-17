@@ -1397,3 +1397,10 @@
 "On Disk" = "На диска";
 "Suggestions" = "Предложения";
 "%lu more: keep typing to narrow them down" = "Още %lu: продължете да пишете, за да ги стесните";
+"Copy %lu items" = "Копиране на %lu обекта";
+"Copying %lu items" = "Копират се %lu обекта";
+"Items not copied: %lu of %lu.\n\n%@" = "Некопирани: %lu от %lu.\n\n%@";
+"Only files and folders can be copied." = "Могат да се копират само файлове и папки.";
+"This Folder" = "Тази папка";
+"Subfolders" = "Подпапки";
+"Search this folder and subfolders" = "Търсене в папката и подпапките";

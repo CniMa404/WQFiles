@@ -1397,3 +1397,10 @@
 "On Disk" = "Na disku";
 "Suggestions" = "Návrhy";
 "%lu more: keep typing to narrow them down" = "Ďalších %lu: píšte ďalej a zúžte výber";
+"Copy %lu items" = "Kopírovať %lu položiek";
+"Copying %lu items" = "Kopíruje sa %lu položiek";
+"Items not copied: %lu of %lu.\n\n%@" = "Neskopírované: %lu z %lu.\n\n%@";
+"Only files and folders can be copied." = "Kopírovať sa dajú len súbory a priečinky.";
+"This Folder" = "Tento priečinok";
+"Subfolders" = "Podpriečinky";
+"Search this folder and subfolders" = "Hľadať v priečinku a podpriečinkoch";

@@ -1397,3 +1397,10 @@
 "On Disk" = "בדיסק";
 "Suggestions" = "הצעות";
 "%lu more: keep typing to narrow them down" = "עוד %lu: המשיכו להקליד כדי לצמצם";
+"Copy %lu items" = "העתקת %lu פריטים";
+"Copying %lu items" = "מעתיק %lu פריטים";
+"Items not copied: %lu of %lu.\n\n%@" = "לא הועתקו: %lu מתוך %lu.\n\n%@";
+"Only files and folders can be copied." = "ניתן להעתיק רק קבצים ותיקיות.";
+"This Folder" = "תיקייה זו";
+"Subfolders" = "תיקיות משנה";
+"Search this folder and subfolders" = "חיפוש בתיקייה זו ובתיקיות המשנה";

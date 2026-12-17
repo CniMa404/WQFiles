@@ -1397,3 +1397,10 @@
 "On Disk" = "डिस्क पर";
 "Suggestions" = "सुझाव";
 "%lu more: keep typing to narrow them down" = "%lu और: इन्हें सीमित करने के लिए टाइप करते रहें";
+"Copy %lu items" = "%lu आइटम कॉपी करें";
+"Copying %lu items" = "%lu आइटम कॉपी हो रहे हैं";
+"Items not copied: %lu of %lu.\n\n%@" = "कॉपी नहीं हुए: %lu / %lu।\n\n%@";
+"Only files and folders can be copied." = "केवल फ़ाइलें और फ़ोल्डर कॉपी किए जा सकते हैं।";
+"This Folder" = "यह फ़ोल्डर";
+"Subfolders" = "सबफ़ोल्डर";
+"Search this folder and subfolders" = "इस फ़ोल्डर और सबफ़ोल्डर में खोजें";
