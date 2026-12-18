@@ -4,7 +4,7 @@
 
 # Worse Query Files 0.9.75
 
-App names and icons work again on the iOS 27.3 release. You can choose how far a search goes, including No Limit, and jump from a result to its folder. Deleting works in folders where only Rename did before. TrollStore users can update straight from the update banner.
+App names and icons now work on the iOS 27.3 release. You can choose how far a search goes, including No Limit, and jump from a result to its folder. Deleting works in folders where only Rename did before. TrollStore users can update straight from the update banner.
 
 ## New
 
@@ -19,7 +19,7 @@ App names and icons work again on the iOS 27.3 release. You can choose how far a
 
 ## Fixed
 
-- **iOS 27.3 release:** iOS 27.3 (24C69) stores app records in a new layout. Apps showed no names, install state or icons, and folders under Data showed only their UUIDs. All of these are back.
+- **iOS 27.3 release:** iOS 27.3 (24C69) stores app records in a new layout. Apps showed no names, install state or icons, and folders under Data showed only their UUIDs. WQ Files now reads the new layout.
 - **Delete failed where Rename worked:** on iOS 27, deleting some files, for example under /private/var/mobile/Library, failed with "Operation not permitted" even though hotd0g could open the folder. Delete now requests access to the folder and tries again, as Rename and Move already did. This includes files inside a folder that is being deleted.
 - **App icons missing in the app switcher:** after WQ Files went to the background, its preview in the app switcher showed gray tiles, and the icons in Apps took a moment to reappear. Icons now stay loaded until iOS runs low on memory.
 - **Apps menu jumped during a scan (#114):** while Apps measured sizes, an app's menu could jump as rows were re-sorted. It now stays at the row you tapped.

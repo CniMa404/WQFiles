@@ -26,7 +26,7 @@
           "date": "2026-12-18",
           "size": 4056626,
           "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.75/WQFiles.ipa",
-          "localizedDescription": "App names and icons work again on the iOS 27.3 release. Choose the Search Limit, including No Limit, and Show in Folder from a search result. Delete works where only Rename did; icons stay in the app switcher; TrollStore users can update from the banner.",
+          "localizedDescription": "App names and icons now work on the iOS 27.3 release. Choose the Search Limit, including No Limit, and Show in Folder from a search result. Delete works where only Rename did; icons stay in the app switcher; TrollStore users can update from the banner.",
           "minOSVersion": "15.0"
         },
         {
