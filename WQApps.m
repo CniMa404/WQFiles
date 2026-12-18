@@ -537,6 +537,11 @@ static const NSUInteger kWQCompareShown = 300;
     WQAppItem *_importApp;
 }
 
+// Grouped, like the Cache Cleaner: a plain table pins the count header and,
+// on iOS 26 and 27, draws it as a band that reached up over the device line
+// and left a gap above the first app.
+- (instancetype)init { return [super initWithStyle:UITableViewStyleGrouped]; }
+
 - (instancetype)initRestoringBundleID:(NSString *)bundleID
 {
     if ((self = [self init])) _restoreBundleID = [bundleID copy];
@@ -1627,7 +1632,7 @@ static BOOL wq_dir_size_cancellable(NSString *dir, NSString *taskID, WQScanCance
     _fraction = _scanning && !_scanTask.paused ? _scanTask.fraction : -1;
     if (!_mutating) _status = _scanning ? (_scanTask.paused ? WQLocalized(@"Scan paused") :
         (_scanTask.status.length ? WQLocalized(_scanTask.status) : WQLocalized(@"Scan queued; previous results kept"))) :
-        (_scanTask.status.length ? WQLocalized(_scanTask.status) : ([result[@"note"] isKindOfClass:NSString.class] ? result[@"note"] : nil));
+        (_scanTask.status.length ? WQLocalized(_scanTask.status) : ([result[@"note"] isKindOfClass:NSString.class] && [result[@"note"] length] ? result[@"note"] : nil));
     NSString *prompt = nil;
     // While a scan runs, the date of the last one reads like this scan's:
     // the status row shows the scan instead. Paused, the old results (and
