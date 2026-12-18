@@ -7724,37 +7724,60 @@ static void wq_check_for_update(void (^show)(NSString *version))
     [session finishTasksAndInvalidate];   // or the session lives until the app quits
 }
 
-// The update banner's tap. TrollStore writes a marker next to the apps it
-// installs: there it gets the release's .tipa (which keeps the entitlements
-// TrollStore installs need) instead of the release page. Full TrollStore
-// takes it straight through its apps://install link; TrollStore Lite gets
-// the download, to open in it. Every other install goes to the release page:
-// SideStore and AltStore users who added the source see the update there.
+// The update banner's tap. WQFiles-trollstore.tipa is the only build signed
+// as WQFILES000.cz.kolbi.wqfiles (entitlements-trollstore.plist), so that
+// identity says this install came from the .tipa; TrollStore's own marker
+// next to the app can't be checked, because iOS keeps the folder around the
+// app's bundle closed. With full TrollStore on the device the release's
+// .tipa goes straight to its apple-magnifier://install link (TrollStore
+// 1.3+ took over that system scheme so apps can't detect it by its own); with TrollStore Lite, or
+// neither known, it is downloaded to open in the installer. Every other
+// install goes to the release page: SideStore and AltStore users who added
+// the source see the update there.
+typedef struct __SecTask *WQUpdateTaskRef;
+extern WQUpdateTaskRef SecTaskCreateFromSelf(CFAllocatorRef allocator);
+extern CFTypeRef SecTaskCopyValueForEntitlement(WQUpdateTaskRef task, CFStringRef entitlement, CFErrorRef *error);
+
+static NSString *wq_own_application_identifier(void)
+{
+    WQUpdateTaskRef task = SecTaskCreateFromSelf(kCFAllocatorDefault);
+    if (!task) return nil;
+    CFTypeRef value = SecTaskCopyValueForEntitlement(task, CFSTR("application-identifier"), NULL);
+    CFRelease(task);
+    if (!value) return nil;
+    NSString *appID = CFGetTypeID(value) == CFStringGetTypeID() ? [(__bridge NSString *)value copy] : nil;
+    CFRelease(value);
+    return appID;
+}
+
 static void wq_open_update(NSString *version)
 {
-    NSString *container = NSBundle.mainBundle.bundlePath.stringByDeletingLastPathComponent;
-    NSFileManager *fm = NSFileManager.defaultManager;
-    BOOL troll = [fm fileExistsAtPath:[container stringByAppendingPathComponent:@"_TrollStore"]];
-    BOOL lite = !troll && [fm fileExistsAtPath:[container stringByAppendingPathComponent:@"_TrollStoreLite"]];
     NSURL *page = [NSURL URLWithString:@"https://github.com/kolbicz/WQFiles/releases/latest"];
+    NSString *appID = wq_own_application_identifier();
+    BOOL tipa = [appID hasPrefix:@"WQFILES000."];
     NSCharacterSet *allowed = [NSCharacterSet characterSetWithCharactersInString:@"0123456789."];
     BOOL plainVersion = version.length && [version stringByTrimmingCharactersInSet:allowed].length == 0;
-    if (!(troll || lite) || !plainVersion) {
+    if (!tipa || !plainVersion) {
+        wq_log(@"update: opening the release page (%@)", tipa ? @"unexpected version" : [NSString stringWithFormat:@"signed as %@", appID ?: @"(no application-identifier)"]);
         [UIApplication.sharedApplication openURL:page options:@{} completionHandler:nil];
         return;
     }
-    NSURL *tipa = [NSURL URLWithString:[NSString stringWithFormat:
+    NSURL *tipaURL = [NSURL URLWithString:[NSString stringWithFormat:
         @"https://github.com/kolbicz/WQFiles/releases/download/v%@/WQFiles-trollstore.tipa", version]];
-    if (lite) {
-        wq_log(@"update: TrollStore Lite install; downloading %@", tipa.lastPathComponent);
-        [UIApplication.sharedApplication openURL:tipa options:@{} completionHandler:nil];
+    BOOL trollStore = wq_bundle_path_for_id(@"com.opa334.TrollStore") != nil;
+    BOOL lite = wq_bundle_path_for_id(@"com.opa334.TrollStoreLite") != nil;
+    if (!trollStore || lite) {
+        wq_log(@"update: .tipa install, %@; downloading %@", lite ? @"TrollStore Lite installed" : @"TrollStore not found", tipaURL.lastPathComponent);
+        [UIApplication.sharedApplication openURL:tipaURL options:@{} completionHandler:nil];
         return;
     }
-    NSURLComponents *install = [NSURLComponents componentsWithString:@"apps://install"];
-    install.queryItems = @[[NSURLQueryItem queryItemWithName:@"url" value:tipa.absoluteString]];
-    wq_log(@"update: TrollStore install; asking TrollStore to install %@ %@", version, tipa.lastPathComponent);
+    NSURLComponents *install = [NSURLComponents componentsWithString:@"apple-magnifier://install"];
+    install.queryItems = @[[NSURLQueryItem queryItemWithName:@"url" value:tipaURL.absoluteString]];
+    wq_log(@"update: .tipa install with TrollStore; asking it to install %@ %@", version, tipaURL.lastPathComponent);
     [UIApplication.sharedApplication openURL:install.URL options:@{} completionHandler:^(BOOL success) {
-        if (!success) [UIApplication.sharedApplication openURL:tipa options:@{} completionHandler:nil];
+        if (success) return;
+        wq_log(@"update: TrollStore didn't take the install link; downloading %@", tipaURL.lastPathComponent);
+        [UIApplication.sharedApplication openURL:tipaURL options:@{} completionHandler:nil];
     }];
 }
 
