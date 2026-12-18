@@ -1219,6 +1219,72 @@ static void wq_alert_not_shown(NSString *title, NSString *message, NSString *why
            title.length && message.length ? @": " : @"", WQLocalizedNullable(message) ?: @"");
 }
 
+static void wq_alert_attempt(UIViewController *host, NSString *title, NSString *message, int retries);
+
+// The front screen of the app's active window: where a kept message goes
+// when the screen that asked for it is gone or covered.
+static UIViewController *wq_front_controller(void)
+{
+    for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
+        if (![scene isKindOfClass:UIWindowScene.class] || scene.activationState != UISceneActivationStateForegroundActive) continue;
+        for (UIWindow *window in ((UIWindowScene *)scene).windows) {
+            if (!window.isKeyWindow) continue;
+            UIViewController *front = window.rootViewController;
+            for (;;) {
+                if (front.presentedViewController && !front.presentedViewController.isBeingDismissed) front = front.presentedViewController;
+                else if ([front isKindOfClass:UITabBarController.class] && ((UITabBarController *)front).selectedViewController)
+                    front = ((UITabBarController *)front).selectedViewController;
+                else if ([front isKindOfClass:UINavigationController.class] && ((UINavigationController *)front).topViewController)
+                    front = ((UINavigationController *)front).topViewController;
+                else break;
+            }
+            return front;
+        }
+    }
+    return nil;
+}
+
+// A message that must not be lost (a restore's outcome, launch recovery):
+// while the app is in the background or another message is up, it waits
+// and is shown once it can be, on whatever screen is then in front.
+static void wq_alert_kept_attempt(UIViewController *host, NSString *title, NSString *message, int waits)
+{
+    UIApplicationState state = UIApplication.sharedApplication.applicationState;
+    UIViewController *target = (host.isViewLoaded && host.view.window &&
+                                (!host.navigationController || host.navigationController.topViewController == host)) ? host : wq_front_controller();
+    UIViewController *presenter = target ? wq_presentation_host(target) : nil;
+    BOOL blocked = state != UIApplicationStateActive || !presenter ||
+        (presenter.presentedViewController && !presenter.presentedViewController.isBeingDismissed) ||
+        presenter.presentedViewController.isBeingDismissed;
+    if (!blocked) { wq_alert_attempt(target, title, message, 3); return; }
+    if (waits <= 0) { wq_alert_not_shown(title, message, @"it waited too long"); return; }
+    if (state != UIApplicationStateActive) {
+        // Back in front: try again then (once).
+        __block id observer = [NSNotificationCenter.defaultCenter addObserverForName:UIApplicationDidBecomeActiveNotification
+                                                                               object:nil queue:NSOperationQueue.mainQueue
+                                                                           usingBlock:^(NSNotification *__unused note) {
+            [NSNotificationCenter.defaultCenter removeObserver:observer];
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                wq_alert_kept_attempt(host, title, message, waits - 1);
+            });
+        }];
+        return;
+    }
+    __weak UIViewController *weakHost = host;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        wq_alert_kept_attempt(weakHost, title, message, waits - 1);
+    });
+}
+
+void wq_alert_kept(UIViewController *host, NSString *title, NSString *message)
+{
+    if (!NSThread.isMainThread) {
+        dispatch_async(dispatch_get_main_queue(), ^{ wq_alert_kept(host, title, message); });
+        return;
+    }
+    wq_alert_kept_attempt(host, title, message, 1800);   // about half an hour of other messages
+}
+
 static void wq_alert_attempt(UIViewController *host, NSString *title, NSString *message, int retries)
 {
     if (!host || !host.isViewLoaded || !host.view.window) { wq_alert_not_shown(title, message, @"its screen is gone"); return; }
@@ -1688,7 +1754,7 @@ void wq_set_app_excluded(NSString *bundleID, NSString *name, BOOL excluded)
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
 {
     return WQLocalized(_apps.count
-        ? @"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again."
+        ? @"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again."
         : @"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude.");
 }
 

@@ -5962,7 +5962,7 @@ static void wq_trace_navigation_bar(UINavigationController *nav, NSString *when)
 
 // Adds a Home button next to Back on screens two or more levels deep. Editors
 // guard Back, Home and the interactive edge swipe through WQUnsavedEditing.
-@interface WQNavigationController : UINavigationController <UINavigationControllerDelegate, UIGestureRecognizerDelegate>
+@interface WQNavigationController : UINavigationController <UINavigationControllerDelegate, UIGestureRecognizerDelegate, UIAdaptivePresentationControllerDelegate>
 - (void)goHome;
 - (BOOL)wq_isOtherTab;
 - (BOOL)wq_confirmLeavingEditorForHome;
@@ -6119,6 +6119,32 @@ static void wq_pass_through_edge_effects(UIView *root)
 // Each screen that has something to lose is brought to the front and asks,
 // from the top down; Home happens once none is left. A screen is asked once,
 // so one that still reports changes after "Discard" can't loop.
+// Presented as a sheet (Settings): swiping it down would close every screen
+// on it, an editor with unsaved changes or a save under way included.
+- (BOOL)presentationControllerShouldDismiss:(UIPresentationController *)presentationController
+{
+    return ![self wq_editorToAskBeforeHomeSkipping:nil];
+}
+
+- (void)presentationControllerDidAttemptToDismiss:(UIPresentationController *)presentationController
+{
+    [self wq_dismissSheetHavingAsked:[NSHashTable weakObjectsHashTable]];
+}
+
+- (void)wq_dismissSheetHavingAsked:(NSHashTable *)asked
+{
+    UIViewController<WQUnsavedEditing> *editor = [self wq_editorToAskBeforeHomeSkipping:asked];
+    if (!editor) { [self dismissViewControllerAnimated:YES completion:nil]; return; }
+    [asked addObject:editor];
+    __weak typeof(self) weakSelf = self;
+    void (^ask)(void) = ^{
+        [editor confirmLeaveThen:^{ [weakSelf wq_dismissSheetHavingAsked:asked]; }];
+    };
+    if (self.topViewController == editor) { ask(); return; }
+    [self popToViewController:editor animated:NO];
+    dispatch_async(dispatch_get_main_queue(), ask);
+}
+
 - (void)wq_goHomeHavingAsked:(NSHashTable *)asked
 {
     UIViewController<WQUnsavedEditing> *editor = [self wq_editorToAskBeforeHomeSkipping:asked];
@@ -8505,7 +8531,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
         NSString *recovery = wq_recover_interrupted_restore();
         if (recovery) {
             dispatch_async(dispatch_get_main_queue(), ^{
-                wq_alert(weakSelf, @"Restore recovery", recovery);
+                wq_alert_kept(weakSelf, @"Restore recovery", recovery);
             });
         }
         NSString *group = wq_app_group();   // resolves (and logs) the group off the main thread
@@ -9371,6 +9397,8 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
         sheet.prefersGrabberVisible = YES;
         sheet.preferredCornerRadius = 32;
     }
+    // Asks before a swipe closes an editor with unsaved changes.
+    nav.presentationController.delegate = nav;
     [self presentViewController:nav animated:YES completion:nil];
 }
 
@@ -10279,7 +10307,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
         NSString *recovery = wq_recover_interrupted_restore();
         if (recovery) {
             dispatch_async(dispatch_get_main_queue(), ^{
-                wq_alert(self, @"Restore recovery", recovery);
+                wq_alert_kept(self, @"Restore recovery", recovery);
             });
         }
         (void)wq_app_group();   // resolves (and logs) the group off the main thread

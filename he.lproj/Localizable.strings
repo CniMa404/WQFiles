@@ -1319,7 +1319,7 @@
 "Exclude" = "החרג";
 "Include" = "כלול";
 "Hide in Apps and the Cache Cleaner" = "הסתר באפליקציות ובמנקה המטמון";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "אפליקציות שהוחרגו אינן מופיעות באפליקציות או במנקה המטמון, ולכן לעולם אינן מנוקות. הקש על אפליקציה או החלק עליה כדי לכלול אותה שוב.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "יישומים שהוחרגו אינם מופיעים ביישומים ובמנקה המטמון, ו„ניקוי המטמון של כל היישומים” בקיצורים מדלג עליהם. „ניקוי המטמון של יישום” עדיין מנקה יישום שאתם מציינים. הקישו על יישום או החליקו עליו כדי לכלול אותו שוב.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "אין אפליקציות שהוחרגו. כדי להוציא אפליקציה מאפליקציות וממנקה המטמון, גע בה שם והחזק ובחר ״החרג״.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„התקנה עם TrollStore” דורשת שסכמת URL תהיה מופעלת בהגדרות של TrollStore; אחרת iOS פותח את היישום זכוכית מגדלת. „הורדה בדפדפן” שומרת את קובץ ה-‎.tipa לפתיחה ב-TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "לא הועתק: %@ מכיל שינויים של אותו מסד נתונים SQLite שעדיין אינם ב-%@, ולכן העתק יחסיר אותם. נסו שוב אחרי שהיישום שלו ישמור אותם, בדרך כלל אחרי שהוא נסגר.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "לא הועתק: %@ שייך למסד הנתונים SQLite ‏%@ ומועתק רק יחד איתו.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "נמצא שחזור שנקטע, אבל לא ניתן לקרוא את יומן השחזור שלו. הוא הועבר הצידה כדי ששחזורים חדשים יעבדו שוב. הנתונים מלפני אותו שחזור נשמרים בגיבויים.";

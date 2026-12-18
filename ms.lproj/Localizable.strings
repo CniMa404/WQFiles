@@ -1319,7 +1319,7 @@
 "Exclude" = "Kecualikan";
 "Include" = "Sertakan";
 "Hide in Apps and the Cache Cleaner" = "Sembunyikan dalam Aplikasi dan Pembersih Cache";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Aplikasi yang dikecualikan tidak muncul dalam Aplikasi atau Pembersih Cache, jadi ia tidak pernah dibersihkan. Ketik aplikasi atau leret padanya untuk menyertakannya semula.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Apl yang dikecualikan tidak muncul dalam Apl atau Pembersih Cache, dan “Bersihkan Cache Semua Aplikasi” dalam Pintasan melangkaunya. “Bersihkan Cache Aplikasi” masih membersihkan apl yang anda namakan. Ketik apl atau leret padanya untuk memasukkannya semula.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Tiada aplikasi dikecualikan. Untuk mengecualikan aplikasi daripada Aplikasi dan Pembersih Cache, sentuh dan tahan aplikasi itu di sana dan pilih Kecualikan.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Pasang dengan TrollStore” memerlukan Skema URL dihidupkan dalam tetapan TrollStore; jika tidak, iOS membuka app Pembesar. “Muat turun dalam Pelayar” menyimpan fail .tipa untuk dibuka dalam TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Tidak disalin: %@ menyimpan perubahan pangkalan data SQLite yang sama yang belum ada dalam %@, jadi salinan akan terlepas perubahan itu. Cuba lagi selepas apnya menyimpannya, biasanya selepas ditutup.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Tidak disalin: %@ milik pangkalan data SQLite %@ dan hanya disalin bersamanya.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Pemulihan yang terganggu ditemui, tetapi jurnal pemulihannya tidak boleh dibaca. Ia telah diketepikan supaya pemulihan baharu berfungsi semula. Data dari sebelum pemulihan itu disimpan dalam Sandaran.";

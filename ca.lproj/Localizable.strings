@@ -1319,7 +1319,7 @@
 "Exclude" = "Excloure";
 "Include" = "Incloure";
 "Hide in Apps and the Cache Cleaner" = "Amagar a Apps i al Netejador de memòria cau";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Les apps excloses no apareixen a Apps ni al Netejador de memòria cau, així que mai no es netegen. Toca una app o fes-hi lliscar el dit per tornar-la a incloure.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Les apps excloses no apareixen a Apps ni al Netejador de memòria cau, i «Netejar les memòries cau de totes les apps» a Dreceres les omet. «Neteja les memòries cau d’una app» encara neteja una app que indiquis. Toca una app o llisca-hi per tornar-la a incloure.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "No hi ha cap app exclosa. Per deixar una app fora d’Apps i del Netejador de memòria cau, mantén-la premuda i tria Excloure.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "«Instal·la amb TrollStore» necessita l’esquema d’URL activat a la configuració de TrollStore; si no, l’iOS obre l’app Lupa. «Baixa al navegador» desa el .tipa per obrir-lo al TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "No copiat: %@ conté canvis de la mateixa base de dades SQLite que encara no són a %@, així que una còpia no els tindria. Torna-ho a provar quan la seva app els hagi desat, normalment en tancar-se.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "No copiat: %@ pertany a la base de dades SQLite %@ i només es copia juntament amb ella.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "S’ha trobat una restauració interrompuda, però el seu registre de recuperació no es pot llegir. S’ha apartat perquè les noves restauracions tornin a funcionar. Les dades d’abans d’aquesta restauració es conserven a Còpies.";

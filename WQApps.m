@@ -1398,7 +1398,7 @@ WQShortcutResult *wq_shortcut_clean_all_caches(void)
         NSString *home = [NSHomeDirectory() stringByResolvingSymlinksInPath];
         NSString *ownID = NSBundle.mainBundle.bundleIdentifier;
         unsigned long long freed = 0;
-        NSUInteger cleaned = 0, skipped = 0, roots = 0;
+        NSUInteger cleaned = 0, skipped = 0, roots = 0, excluded = 0;
         // Every app and extension container on disk, as the Cache Cleaner
         // finds them. One that can't be cleaned is left out, not the end of
         // the action: a shortcut should not stop at the first odd app.
@@ -1416,6 +1416,9 @@ WQShortcutResult *wq_shortcut_clean_all_caches(void)
                 NSString *bundleID = wq_container_label(container);
                 if (!bundleID.length) { skipped++; continue; }
                 if ([bundleID isEqualToString:ownID]) continue;
+                // Settings → Excluded Apps: never cleaned in bulk. Clean App
+                // Cache with the app named still cleans it.
+                if (wq_app_excluded(bundleID)) { excluded++; continue; }
                 BOOL allRemoved = YES;
                 for (NSString *relative in @[@"Library/Caches", @"tmp"]) {
                     if (!wq_validate_container(container, bundleID, st.st_dev, st.st_ino, NULL)) { allRemoved = NO; break; }
@@ -1426,8 +1429,8 @@ WQShortcutResult *wq_shortcut_clean_all_caches(void)
             } }
         }
         if (!roots) return wq_shortcut_failure(WQLocalized(@"The app containers can't be listed on this device"));
-        wq_log(@"shortcut: clean all caches: %lu containers cleaned, %lu not or only partly, %llu bytes freed",
-               (unsigned long)cleaned, (unsigned long)skipped, freed);
+        wq_log(@"shortcut: clean all caches: %lu containers cleaned, %lu not or only partly, %lu excluded, %llu bytes freed",
+               (unsigned long)cleaned, (unsigned long)skipped, (unsigned long)excluded, freed);
         WQShortcutResult *result = [WQShortcutResult new];
         result.ok = YES;
         result.bytes = freed;
@@ -2406,8 +2409,10 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
 - (void)finish:(NSString *)title message:(NSString *)message dataChanged:(BOOL)dataChanged
 {
     [self setBusy:NO status:nil];
-    // finish: callers already localize their title and message.
-    wq_alert(self, WQVerbatim(title), WQVerbatim(message));
+    // finish: callers already localize their title and message. Kept: the
+    // outcome of a restore, backup or clear must not be lost because the app
+    // was in the background or another message was up when it finished.
+    wq_alert_kept(self, WQVerbatim(title), WQVerbatim(message));
     if (dataChanged) [self scan];
     else [self refreshBackups];
 }
@@ -3433,8 +3438,21 @@ static BOOL wq_rollback_safety(NSString *container, NSString *bundleID, NSString
 NSString *wq_recover_interrupted_restore(void)
 {
     NSString *path = wq_restore_journal_path();
-    NSDictionary *journal = [NSDictionary dictionaryWithContentsOfFile:path];
-    if (!journal) return nil;
+    // The same checked reader that admits new restores: a journal that is
+    // there but can't be read was treated as none here, while every new
+    // restore was refused because of it, with nothing said at launch.
+    BOOL exists = NO;
+    NSMutableDictionary *journal = nil;
+    NSString *readError = nil;
+    if (!wq_read_restore_journal(&journal, &exists, &readError)) {
+        wq_log(@"restore recovery: the journal at %@ can't be read", path);
+        // Kept under another name for manual recovery; the safety backup it
+        // points at stays in Backups.
+        if (wq_set_restore_journal_aside())
+            return WQLocalized(@"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups.");
+        return readError;
+    }
+    if (!exists) return nil;
     NSString *state = [journal[@"State"] isKindOfClass:NSString.class] ? journal[@"State"] : nil;
     if ([state isEqualToString:@"Committed"]) {
         NSString *removeError = nil;

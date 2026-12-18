@@ -4459,6 +4459,8 @@ static const NSTimeInterval kWQMeasureSlice = 0;
 static const NSTimeInterval kWQMeasureSlice = 0.05;
 #endif
 
+static const NSInteger kWQMeasureUnits = 2;
+
 WQMeasureResult wq_measure_tree_resumable(NSString *dir, NSString *scope, NSString *taskID,
     WQScanCancellation *cancellation, unsigned long long *bytes, void (^performIO)(void (^work)(void)))
 {
@@ -4471,7 +4473,10 @@ WQMeasureResult wq_measure_tree_resumable(NSString *dir, NSString *scope, NSStri
     NSString *key = [NSString stringWithFormat:@"measure:%@:%@", scope, dir];
     NSDictionary *saved = WQScanJournalLoad(key);
     NSArray *pendingSaved = saved[@"pending"];
-    BOOL valid = [saved[@"task"] isEqual:taskID] && [saved[@"identity"] isEqual:identity] &&
+    // Units of the saved subtotal: 2 is space on disk (#110). A checkpoint
+    // from before counted file lengths; resuming it mixed both (review Dec 19).
+    BOOL valid = [saved[@"units"] isEqual:@(kWQMeasureUnits)] &&
+        [saved[@"task"] isEqual:taskID] && [saved[@"identity"] isEqual:identity] &&
         [pendingSaved isKindOfClass:NSArray.class] && [saved[@"bytes"] isKindOfClass:NSNumber.class] &&
         [saved[@"bytes"] longLongValue] >= 0 && [saved[@"limited"] isKindOfClass:NSNumber.class];
     NSString *prefix = [dir stringByAppendingString:@"/"];
@@ -4520,7 +4525,7 @@ WQMeasureResult wq_measure_tree_resumable(NSString *dir, NSString *scope, NSStri
         NSTimeInterval now = NSDate.date.timeIntervalSinceReferenceDate;
         if (pending.count && now - lastSave >= kWQMeasureSaveInterval) {
             if (!WQScanJournalSave(key, @{@"task": taskID, @"identity": identity, @"pending": pending,
-                                         @"bytes": @(total), @"limited": @(limited)}))
+                                         @"bytes": @(total), @"limited": @(limited), @"units": @(kWQMeasureUnits)}))
                 wq_log(@"measure: cannot save progress for %@", dir.lastPathComponent);
             lastSave = now;
         }

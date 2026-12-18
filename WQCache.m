@@ -1514,6 +1514,12 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
         for (WQCacheItem *item in selected) {
             if (cancellation.isCancelled) { cancelled = YES; break; }
             i++;
+            // Excluded after it was selected (Settings → Excluded Apps while
+            // this clean waited): never cleaned.
+            if (!item.crashLogs && wq_app_excluded(item.bundleID)) {
+                wq_log(@"clean: skipping %@, excluded since it was selected", item.name);
+                continue;
+            }
             dispatch_async(dispatch_get_main_queue(), ^{
                 [self setStatus:WQLocalizedFormat(@"Cleaning %lu of %lu: %@", (unsigned long)i, (unsigned long)selected.count, item.name)];
             });

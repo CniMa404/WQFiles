@@ -1319,7 +1319,7 @@
 "Exclude" = "排除";
 "Include" = "包含";
 "Hide in Apps and the Cache Cleaner" = "在 App 和缓存清理中隐藏";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "已排除的 App 不会出现在 App 和缓存清理中，因此永远不会被清理。轻点 App 或在其上轻扫即可重新包含。";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "已排除的 App 不会出现在 App 和缓存清理中，快捷指令中的“清理所有应用的缓存”也会跳过它们。“清理应用缓存”仍会清理你指定的 App。轻点 App 或在其上轻扫即可重新包含。";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "没有已排除的 App。要在 App 和缓存清理中排除某个 App，请在那里长按它并选择“排除”。";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“用 TrollStore 安装”需要在 TrollStore 设置中打开 URL Scheme，否则 iOS 会打开“放大器”App。“在浏览器中下载”会保存 .tipa 文件，以便在 TrollStore 中打开。";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "未拷贝：%@ 含有同一 SQLite 数据库中尚未写入 %@ 的更改，拷贝会丢失这些更改。请在其 App 保存后（通常是关闭后）再试。";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "未拷贝：%@ 属于 SQLite 数据库 %@，只能与它一起拷贝。";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "发现一次中断的恢复，但其恢复日志无法读取。它已被移到一旁，新的恢复可以再次进行。该次恢复之前的数据保留在备份中。";

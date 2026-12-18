@@ -1319,7 +1319,7 @@
 "Exclude" = "Útiloka";
 "Include" = "Taka með";
 "Hide in Apps and the Cache Cleaner" = "Fela í Forritum og Skyndiminnishreinsi";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Útilokuð forrit birtast hvorki í Forritum né Skyndiminnishreinsi og eru því aldrei hreinsuð. Ýttu á forrit eða strjúktu yfir það til að taka það með aftur.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Útilokuð forrit birtast hvorki í Forritum né Skyndiminnishreinsun, og „Hreinsa skyndiminni allra forrita“ í Flýtileiðum sleppir þeim. „Hreinsa skyndiminni forrits“ hreinsar samt forrit sem þú nefnir. Ýttu á forrit eða strjúktu yfir það til að taka það aftur með.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Engin útilokuð forrit. Til að halda forriti utan Forrita og Skyndiminnishreinsis skaltu halda fingri á því þar og velja Útiloka.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Setja upp með TrollStore“ krefst þess að kveikt sé á URL-skema í stillingum TrollStore; annars opnar iOS Stækkunargler-appið. „Sækja í vafra“ vistar .tipa-skrána til að opna í TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ekki afritað: %@ geymir breytingar á sama SQLite-gagnagrunni sem eru ekki enn í %@, svo afrit myndi missa þær. Reyndu aftur þegar forritið hefur vistað þær, yfirleitt eftir að því er lokað.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ekki afritað: %@ tilheyrir SQLite-gagnagrunninum %@ og er aðeins afritað með honum.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Rofin endurheimt fannst, en ekki er hægt að lesa endurheimtarskrá hennar. Hún var lögð til hliðar svo nýjar endurheimtir virki aftur. Gögnin frá því fyrir endurheimtina eru geymd í Afritum.";

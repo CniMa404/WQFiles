@@ -1319,7 +1319,7 @@
 "Exclude" = "ยกเว้น";
 "Include" = "รวม";
 "Hide in Apps and the Cache Cleaner" = "ซ่อนในแอปและตัวล้างแคช";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "แอปที่ยกเว้นจะไม่แสดงในแอปหรือตัวล้างแคช จึงไม่ถูกล้างเลย แตะแอปหรือปัดบนแอปเพื่อรวมกลับมาอีกครั้ง";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "แอปที่ยกเว้นจะไม่แสดงในแอปและตัวล้างแคช และ “ล้างแคชของทุกแอป” ในคำสั่งลัดจะข้ามแอปเหล่านั้น “ล้างแคชของแอป” ยังล้างแอปที่คุณระบุได้ แตะแอปหรือปัดบนแอปเพื่อรวมกลับเข้ามา";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "ไม่มีแอปที่ยกเว้น หากต้องการไม่ให้แอปอยู่ในแอปและตัวล้างแคช ให้แตะค้างที่แอปนั้นแล้วเลือก ยกเว้น";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“ติดตั้งด้วย TrollStore” ต้องเปิดรูปแบบ URL ในการตั้งค่าของ TrollStore มิฉะนั้น iOS จะเปิดแอปแว่นขยาย “ดาวน์โหลดในเบราว์เซอร์” จะบันทึกไฟล์ .tipa เพื่อเปิดใน TrollStore";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "ไม่ได้คัดลอก: %@ มีการเปลี่ยนแปลงของฐานข้อมูล SQLite เดียวกันที่ยังไม่อยู่ใน %@ สำเนาจึงจะขาดข้อมูลเหล่านั้น ลองอีกครั้งเมื่อแอปบันทึกแล้ว โดยปกติหลังจากปิดแอป";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "ไม่ได้คัดลอก: %@ เป็นส่วนหนึ่งของฐานข้อมูล SQLite %@ และจะคัดลอกพร้อมกับฐานข้อมูลนั้นเท่านั้น";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "พบการกู้คืนที่ถูกขัดจังหวะ แต่ไม่สามารถอ่านบันทึกการกู้คืนได้ จึงย้ายบันทึกนั้นไปเก็บแยกไว้เพื่อให้การกู้คืนใหม่ทำงานได้อีกครั้ง ข้อมูลก่อนการกู้คืนครั้งนั้นยังเก็บไว้ในข้อมูลสำรอง";

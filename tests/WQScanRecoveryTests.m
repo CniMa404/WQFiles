@@ -106,6 +106,24 @@ int main(int argc, const char *argv[])
         check(wq_measure_tree_resumable(base, @"recovery", @"job2", nil, &size, ^(void (^work)(void)) { work(); }) == WQMeasureResultKnown &&
               size == wq_allocated_size(&replacement),
               @"replaced root rejects saved identity and byte count");
+        // A checkpoint from before sizes counted space on disk (no units): its
+        // subtotal is in file lengths and must not be resumed (review Dec 19).
+        NSString *upgrade = [base stringByAppendingString:@"-upgrade"];
+        [fm createDirectoryAtPath:[upgrade stringByAppendingPathComponent:@"sub"] withIntermediateDirectories:YES attributes:nil error:nil];
+        [@"a" writeToFile:[upgrade stringByAppendingPathComponent:@"top"] atomically:YES encoding:NSUTF8StringEncoding error:nil];
+        [@"b" writeToFile:[upgrade stringByAppendingPathComponent:@"sub/inner"] atomically:YES encoding:NSUTF8StringEncoding error:nil];
+        struct stat upgradeRoot, top, inner;
+        lstat(upgrade.fileSystemRepresentation, &upgradeRoot);
+        lstat([upgrade stringByAppendingPathComponent:@"top"].fileSystemRepresentation, &top);
+        lstat([upgrade stringByAppendingPathComponent:@"sub/inner"].fileSystemRepresentation, &inner);
+        check(WQScanJournalSave([NSString stringWithFormat:@"measure:upgrade:%@", upgrade],
+                                @{@"task": @"job3", @"identity": wq_measure_identity(&upgradeRoot),
+                                  @"pending": @[[upgrade stringByAppendingPathComponent:@"sub"]],
+                                  @"bytes": @1, @"limited": @NO}), @"seed an old-format checkpoint");
+        size = 0;
+        check(wq_measure_tree_resumable(upgrade, @"upgrade", @"job3", nil, &size, ^(void (^work)(void)) { work(); }) == WQMeasureResultKnown &&
+              size == wq_allocated_size(&top) + wq_allocated_size(&inner),
+              @"an old-format checkpoint is measured again, not mixed with space on disk");
         child(@"task-crash", base, 24);
         child(@"task-resume", base, 0);
         child(@"task-completed", base, 0);

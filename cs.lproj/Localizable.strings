@@ -1319,7 +1319,7 @@
 "Exclude" = "Vyloučit";
 "Include" = "Zahrnout";
 "Hide in Apps and the Cache Cleaner" = "Skrýt v Aplikacích a Čištění mezipaměti";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Vyloučené aplikace se nezobrazují v Aplikacích ani v Čištění mezipaměti, takže se nikdy nečistí. Klepnutím na aplikaci nebo přejetím po ní ji znovu zahrnete.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Vyloučené aplikace se nezobrazují v Aplikacích ani v Čištění mezipaměti a „Vymazat mezipaměti všech aplikací“ ve Zkratkách je přeskočí. „Vyčistit mezipaměti aplikace“ stále vyčistí aplikaci, kterou zadáte. Klepněte na aplikaci nebo po ní přejeďte, abyste ji znovu zahrnuli.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Žádné vyloučené aplikace. Chcete-li aplikaci vynechat z Aplikací a Čištění mezipaměti, podržte na ní prst a zvolte Vyloučit.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Instalovat přes TrollStore“ vyžaduje zapnuté schéma URL v nastavení TrollStore; jinak iOS otevře aplikaci Lupa. „Stáhnout v prohlížeči“ uloží soubor .tipa k otevření v TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Nezkopírováno: %@ obsahuje změny téže databáze SQLite, které ještě nejsou v %@, takže by v kopii chyběly. Zkuste to znovu, až je aplikace uloží, obvykle po zavření.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Nezkopírováno: %@ patří k databázi SQLite %@ a kopíruje se jen spolu s ní.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Bylo nalezeno přerušené obnovení, ale jeho deník obnovy nelze přečíst. Byl odložen stranou, aby nová obnovení znovu fungovala. Data z doby před tímto obnovením zůstávají v Zálohách.";

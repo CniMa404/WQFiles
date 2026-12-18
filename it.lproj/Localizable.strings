@@ -1315,7 +1315,7 @@
 "Exclude" = "Escludi";
 "Include" = "Includi";
 "Hide in Apps and the Cache Cleaner" = "Nascondi in App e in Pulizia cache";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Le app escluse non compaiono in App né in Pulizia cache, quindi non vengono mai pulite. Tocca un’app o scorri su di essa per includerla di nuovo.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Le app escluse non compaiono in App né nella Pulizia cache, e «Svuota le cache di tutte le app» in Comandi Rapidi le salta. «Svuota la cache dell’app» pulisce comunque un’app che indichi. Tocca un’app o scorri su di essa per includerla di nuovo.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nessuna app esclusa. Per escludere un’app da App e da Pulizia cache, tienila premuta lì e scegli Escludi.";
 
 /* hotd0g */
@@ -1410,3 +1410,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "«Installa con TrollStore» richiede lo schema URL attivo nelle impostazioni di TrollStore; altrimenti iOS apre l’app Lente d’ingrandimento. «Scarica nel browser» salva il .tipa da aprire in TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Non copiato: %@ contiene modifiche dello stesso database SQLite non ancora in %@, quindi una copia non le avrebbe. Riprova quando la sua app le avrà salvate, di solito dopo la chiusura.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Non copiato: %@ appartiene al database SQLite %@ e viene copiato solo insieme a esso.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "È stato trovato un ripristino interrotto, ma il suo registro di recupero non è leggibile. È stato messo da parte, così i nuovi ripristini funzionano di nuovo. I dati di prima di quel ripristino restano nei Backup.";

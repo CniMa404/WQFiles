@@ -458,7 +458,7 @@ builds a shortcut that cleans the apps you choose, by tap or every night.
 | New Folder | name, folder path | the new path |
 | Delete File or Folder | item path | nothing |
 | Clean App Caches | bundle ID of an app or extension | bytes freed |
-| Clean All App Caches | nothing (every app and extension) | bytes freed |
+| Clean All App Caches | nothing (every app and extension, except those in Settings → Excluded Apps) | bytes freed |
 | Back Up App Data | bundle ID of an app | the backup folder |
 | Back Up App Group | identifier of an App Group | the backup folder |
 | List App Backups | bundle ID of an app, or identifier of an App Group | the backup folders that Restore App Backup takes, newest first |

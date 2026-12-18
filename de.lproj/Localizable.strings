@@ -1315,7 +1315,7 @@
 "Exclude" = "Ausschließen";
 "Include" = "Einschließen";
 "Hide in Apps and the Cache Cleaner" = "In Apps und der Cache-Bereinigung ausblenden";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Ausgeschlossene Apps erscheinen weder in Apps noch in der Cache-Bereinigung und werden daher nie bereinigt. Tippe auf eine App oder streiche über sie, um sie wieder einzuschließen.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Ausgeschlossene Apps erscheinen weder in Apps noch in der Cache-Bereinigung, und „Caches aller Apps leeren“ in Kurzbefehlen überspringt sie. „App-Caches leeren“ bereinigt weiterhin eine App, die du angibst. Tippe auf eine App oder streiche über sie, um sie wieder einzuschließen.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Keine ausgeschlossenen Apps. Um eine App aus Apps und der Cache-Bereinigung herauszunehmen, halte sie dort gedrückt und wähle „Ausschließen“.";
 
 /* hotd0g */
@@ -1410,3 +1410,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Mit TrollStore installieren“ braucht das eingeschaltete URL-Schema in den TrollStore-Einstellungen, sonst öffnet iOS die Lupe. „Im Browser laden“ speichert die .tipa zum Öffnen in TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Nicht kopiert: %@ enthält Änderungen derselben SQLite-Datenbank, die noch nicht in %@ stehen; einer Kopie würden sie fehlen. Versuch es erneut, sobald die App sie gespeichert hat, meist nachdem sie geschlossen wurde.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Nicht kopiert: %@ gehört zur SQLite-Datenbank %@ und wird nur zusammen mit ihr kopiert.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Eine unterbrochene Wiederherstellung wurde gefunden, aber ihr Wiederherstellungsprotokoll ist nicht lesbar. Es wurde beiseitegelegt, damit neue Wiederherstellungen wieder funktionieren. Die Daten von vor dieser Wiederherstellung bleiben unter Backups erhalten.";

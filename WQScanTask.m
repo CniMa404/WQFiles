@@ -4,6 +4,9 @@
 NSString *const WQScanTaskChangedNotification = @"WQScanTaskChanged";
 static NSMutableDictionary *gTasks;
 static BOOL gTasksPaused;
+// Size units of saved results: 2 is space on disk (#110).
+static const NSInteger kWQScanTaskUnits = 2;
+
 @implementation WQScanTask {
     void (^_cancel)(void);
 }
@@ -29,6 +32,12 @@ static BOOL gTasksPaused;
     task = [WQScanTask new];
     task->_name = [name copy];
     NSDictionary *saved = WQScanJournalLoad([@"task:" stringByAppendingString:name]);
+    // Results and checkpoints from before sizes counted space on disk (#110)
+    // are not resumed or shown: a scan from scratch starts instead.
+    if (saved && ![saved[@"units"] isEqual:@(kWQScanTaskUnits)]) {
+        NSLog(@"[wqfiles] scan task %@: saved with older size units; starting fresh", name);
+        saved = nil;
+    }
     task->_identifier = [saved[@"identifier"] isKindOfClass:NSString.class] ? saved[@"identifier"] : NSUUID.UUID.UUIDString;
     task->_result = [saved[@"result"] isKindOfClass:NSDictionary.class] ? saved[@"result"] : nil;
     task->_finishedAt = [saved[@"finishedAt"] isKindOfClass:NSDate.class] ? saved[@"finishedAt"] : nil;
@@ -48,7 +57,7 @@ static BOOL gTasksPaused;
 }
 - (void)save
 {
-    NSMutableDictionary *saved = [@{@"identifier": _identifier, @"unfinished": @(_running || _interrupted || _userPaused), @"userPaused": @(_userPaused), @"status": _status ?: @""} mutableCopy];
+    NSMutableDictionary *saved = [@{@"identifier": _identifier, @"unfinished": @(_running || _interrupted || _userPaused), @"userPaused": @(_userPaused), @"status": _status ?: @"", @"units": @(kWQScanTaskUnits)} mutableCopy];
     if (_result) saved[@"result"] = _result;
     if (_finishedAt) saved[@"finishedAt"] = _finishedAt;
     if (!WQScanJournalSave([@"task:" stringByAppendingString:_name], saved)) {

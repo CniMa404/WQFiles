@@ -1319,7 +1319,7 @@
 "Exclude" = "Loại trừ";
 "Include" = "Bao gồm";
 "Hide in Apps and the Cache Cleaner" = "Ẩn trong Ứng dụng và Dọn dẹp Bộ đệm";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Ứng dụng bị loại trừ không xuất hiện trong Ứng dụng hay Dọn dẹp Bộ đệm, nên không bao giờ bị dọn dẹp. Chạm vào một ứng dụng hoặc vuốt trên nó để bao gồm lại.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Các ứng dụng bị loại trừ không xuất hiện trong Ứng dụng hay Trình dọn bộ nhớ đệm, và “Dọn bộ nhớ đệm của mọi ứng dụng” trong Phím tắt sẽ bỏ qua chúng. “Dọn bộ nhớ đệm của ứng dụng” vẫn dọn một ứng dụng bạn chỉ định. Chạm vào ứng dụng hoặc vuốt trên nó để bao gồm lại.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Không có ứng dụng bị loại trừ. Để loại một ứng dụng khỏi Ứng dụng và Dọn dẹp Bộ đệm, hãy chạm và giữ ứng dụng đó rồi chọn Loại trừ.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Cài bằng TrollStore” cần bật Lược đồ URL trong cài đặt của TrollStore; nếu không iOS sẽ mở ứng dụng Kính lúp. “Tải trong trình duyệt” lưu tệp .tipa để mở trong TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Không sao chép: %@ chứa các thay đổi của cùng cơ sở dữ liệu SQLite chưa có trong %@, nên bản sao sẽ thiếu chúng. Hãy thử lại khi ứng dụng đã lưu chúng, thường là sau khi đóng.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Không sao chép: %@ thuộc cơ sở dữ liệu SQLite %@ và chỉ được sao chép cùng với nó.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Đã tìm thấy một lần khôi phục bị gián đoạn, nhưng không đọc được nhật ký phục hồi của nó. Nhật ký đã được để riêng để các lần khôi phục mới hoạt động lại. Dữ liệu trước lần khôi phục đó được giữ trong Bản sao lưu.";

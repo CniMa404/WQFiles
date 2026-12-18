@@ -1319,7 +1319,7 @@
 "Exclude" = "Udelad";
 "Include" = "Medtag";
 "Hide in Apps and the Cache Cleaner" = "Skjul i Apps og Cacheoprydning";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Udelukkede apps vises ikke i Apps eller Cacheoprydning og bliver derfor aldrig ryddet. Tryk på en app, eller skub på den for at medtage den igen.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Udelukkede apps vises hverken i Apps eller Cacherens, og “Ryd alle apps’ cacher” i Genveje springer dem over. “Ryd appcache” renser stadig en app, du angiver. Tryk på en app, eller skub over den for at medtage den igen.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Ingen udelukkede apps. Hvis du vil holde en app ude af Apps og Cacheoprydning, skal du holde fingeren på den der og vælge Udelad.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Installer med TrollStore” kræver, at URL-skema er slået til i TrollStores indstillinger; ellers åbner iOS appen Lup. “Hent i browser” gemmer .tipa-filen, så den kan åbnes i TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ikke kopieret: %@ indeholder ændringer i den samme SQLite-database, som endnu ikke er i %@, så en kopi ville mangle dem. Prøv igen, når appen har gemt dem, som regel når den lukkes.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ikke kopieret: %@ hører til SQLite-databasen %@ og kopieres kun sammen med den.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Der blev fundet en afbrudt gendannelse, men dens gendannelseslog kan ikke læses. Den er lagt til side, så nye gendannelser virker igen. Dataene fra før gendannelsen er gemt i Sikkerhedskopier.";

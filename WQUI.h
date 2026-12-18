@@ -16,6 +16,10 @@ static inline UIBarButtonItemStyle wq_primary_button_style(void)
 
 dispatch_queue_t wq_io(void);
 void wq_alert(UIViewController *host, NSString *title, NSString *_Nullable message);
+// For outcomes that must not be lost (a restore, launch recovery): waits
+// while the app is in the background or another message is up, and then
+// shows it on the screen in front if `host` is gone or covered.
+void wq_alert_kept(UIViewController *_Nullable host, NSString *title, NSString *_Nullable message);
 // Runs `handler` instead of going back (to ask about unsaved changes first).
 // iOS 16+: the navigation item's backAction. iOS 15: a Back button in its
 // place that runs the same handler (the swipe-back gesture isn't covered).

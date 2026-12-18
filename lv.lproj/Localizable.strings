@@ -1319,7 +1319,7 @@
 "Exclude" = "Izslēgt";
 "Include" = "Iekļaut";
 "Hide in Apps and the Cache Cleaner" = "Paslēpt sadaļā Lietotnes un Kešatmiņas tīrītājā";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Izslēgtās lietotnes netiek rādītas sadaļā Lietotnes un Kešatmiņas tīrītājā, tāpēc tās nekad netiek tīrītas. Pieskarieties lietotnei vai pavelciet pār to, lai to atkal iekļautu.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Izslēgtās lietotnes netiek rādītas ne sadaļā Lietotnes, ne Kešatmiņas tīrītājā, un īsceļu “Notīrīt visu lietotņu kešatmiņas” tās izlaiž. “Notīrīt lietotnes kešatmiņu” joprojām iztīra lietotni, ko norādāt. Pieskarieties lietotnei vai pārvelciet to, lai to atkal iekļautu.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nav izslēgtu lietotņu. Lai lietotni neiekļautu sadaļā Lietotnes un Kešatmiņas tīrītājā, turiet uz tās pirkstu un izvēlieties Izslēgt.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Instalēt ar TrollStore” prasa TrollStore iestatījumos ieslēgtu URL shēmu; citādi iOS atver lietotni Lupa. “Lejupielādēt pārlūkā” saglabā .tipa failu atvēršanai TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Nav kopēts: %@ satur tās pašas SQLite datubāzes izmaiņas, kuru vēl nav failā %@, tāpēc kopijā to nebūtu. Mēģiniet vēlreiz, kad lietotne tās būs saglabājusi, parasti pēc aizvēršanas.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Nav kopēts: %@ pieder SQLite datubāzei %@ un tiek kopēts tikai kopā ar to.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Tika atrasta pārtraukta atjaunošana, bet tās atkopšanas žurnālu nevar nolasīt. Tas tika nolikts malā, lai jaunas atjaunošanas atkal darbotos. Dati no laika pirms šīs atjaunošanas ir saglabāti sadaļā Dublējumi.";

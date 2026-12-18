@@ -1319,7 +1319,7 @@
 "Exclude" = "Kizárás";
 "Include" = "Bevonás";
 "Hide in Apps and the Cache Cleaner" = "Elrejtés az Alkalmazásokban és a Gyorsítótár-tisztítóban";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "A kizárt alkalmazások nem jelennek meg az Alkalmazásokban és a Gyorsítótár-tisztítóban, így soha nem lesznek tisztítva. Koppints egy alkalmazásra, vagy húzd el rajta az ujjad, hogy újra bevond.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "A kizárt appok nem jelennek meg az Appokban és a Gyorsítótár-tisztítóban, és a Parancsok „Minden app gyorsítótárának ürítése” művelete kihagyja őket. A „Alkalmazás gyorsítótárának ürítése” továbbra is megtisztítja a megnevezett appot. Koppints egy appra vagy húzd el rajta az ujjad, hogy újra belevedd.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nincsenek kizárt alkalmazások. Ha egy alkalmazást ki szeretnél hagyni az Alkalmazásokból és a Gyorsítótár-tisztítóból, tartsd rajta az ujjad, és válaszd a Kizárás lehetőséget.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "A „Telepítés TrollStore-ral” működéséhez be kell kapcsolni az URL-sémát a TrollStore beállításaiban; különben az iOS a Nagyító appot nyitja meg. A „Letöltés böngészőben” elmenti a .tipa fájlt, amelyet a TrollStore-ban lehet megnyitni.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Nincs másolva: %@ ugyanannak az SQLite-adatbázisnak olyan módosításait tartalmazza, amelyek még nincsenek benne ebben: %@, így a másolatból hiányoznának. Próbáld újra, ha az app már elmentette őket, általában bezárás után.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Nincs másolva: %@ a(z) %@ SQLite-adatbázishoz tartozik, és csak azzal együtt másolható.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Megszakadt visszaállítás található, de a helyreállítási naplója nem olvasható. Félre lett téve, így az új visszaállítások újra működnek. A visszaállítás előtti adatok megmaradnak a Mentésekben.";

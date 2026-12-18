@@ -1319,7 +1319,7 @@
 "Exclude" = "مستثنا کردن";
 "Include" = "گنجاندن";
 "Hide in Apps and the Cache Cleaner" = "پنهان کردن در برنامه‌ها و پاک‌سازی حافظه نهان";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "برنامه‌های مستثنا در برنامه‌ها و پاک‌سازی حافظه نهان نمایش داده نمی‌شوند، بنابراین هرگز پاک نمی‌شوند. برای گنجاندن دوباره، روی برنامه ضربه بزنید یا آن را بکشید.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "برنامه‌های مستثنی در «برنامه‌ها» و «پاک‌کنندهٔ حافظهٔ پنهان» نشان داده نمی‌شوند و «پاک کردن حافظهٔ نهان همهٔ برنامه‌ها» در میان‌برها از آن‌ها رد می‌شود. «پاک کردن حافظه‌های پنهان برنامه» همچنان برنامه‌ای را که نام می‌برید پاک می‌کند. برای گنجاندن دوباره، روی برنامه ضربه بزنید یا روی آن بکشید.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "هیچ برنامه‌ای مستثنا نشده است. برای کنار گذاشتن یک برنامه از برنامه‌ها و پاک‌سازی حافظه نهان، آن را در همان‌جا لمس کرده و نگه دارید و «مستثنا کردن» را انتخاب کنید.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "«نصب با TrollStore» نیاز دارد طرح URL در تنظیمات TrollStore روشن باشد؛ وگرنه iOS برنامهٔ ذره‌بین را باز می‌کند. «بارگیری در مرورگر» فایل ‎.tipa را برای باز کردن در TrollStore ذخیره می‌کند.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "کپی نشد: %@ تغییراتی از همان پایگاه دادهٔ SQLite دارد که هنوز در %@ نیستند، پس کپی آن‌ها را نخواهد داشت. وقتی برنامه‌اش آن‌ها را ذخیره کرد، معمولاً پس از بسته شدن، دوباره امتحان کنید.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "کپی نشد: %@ به پایگاه دادهٔ SQLite ‏%@ تعلق دارد و فقط همراه با آن کپی می‌شود.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "یک بازیابی نیمه‌کاره پیدا شد، اما گزارش بازیابی آن خواندنی نیست. کنار گذاشته شد تا بازیابی‌های جدید دوباره کار کنند. داده‌های پیش از آن بازیابی در «پشتیبان‌ها» نگه داشته شده‌اند.";

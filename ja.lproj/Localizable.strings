@@ -1315,7 +1315,7 @@
 "Exclude" = "除外";
 "Include" = "含める";
 "Hide in Apps and the Cache Cleaner" = "アプリとキャッシュクリーナーで非表示";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "除外したアプリはアプリとキャッシュクリーナーに表示されないため、クリーンされることはありません。アプリをタップするかスワイプすると、再び含めます。";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "除外したアプリはアプリとキャッシュクリーナーに表示されず、ショートカットの「すべてのアプリのキャッシュを消去」もスキップします。「アプリのキャッシュを消去」は指定したアプリを引き続きクリーンします。アプリをタップするかスワイプすると、再び含めます。";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "除外したアプリはありません。アプリとキャッシュクリーナーからアプリを外すには、そこでアプリを長押しして「除外」を選びます。";
 
 /* hotd0g */
@@ -1410,3 +1410,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "「TrollStoreでインストール」には、TrollStoreの設定でURLスキームをオンにする必要があります。オフの場合、iOSは拡大鏡アプリを開きます。「ブラウザでダウンロード」は、TrollStoreで開く.tipaを保存します。";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "コピーしませんでした: %@ には同じ SQLite データベースの、まだ %@ に入っていない変更があり、コピーではそれが欠けます。アプリが保存した後（通常は閉じた後）にもう一度お試しください。";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "コピーしませんでした: %@ は SQLite データベース %@ の一部で、それと一緒にのみコピーされます。";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "中断された復元が見つかりましたが、その復元ジャーナルを読み取れません。新しい復元が再び行えるよう、別の場所に移しました。その復元より前のデータはバックアップに残っています。";

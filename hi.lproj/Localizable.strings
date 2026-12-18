@@ -1319,7 +1319,7 @@
 "Exclude" = "बाहर रखें";
 "Include" = "शामिल करें";
 "Hide in Apps and the Cache Cleaner" = "ऐप्स और कैश क्लीनर में छिपाएँ";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "बाहर रखे गए ऐप्स, ऐप्स और कैश क्लीनर में नहीं दिखते, इसलिए वे कभी साफ़ नहीं होते। किसी ऐप को फिर से शामिल करने के लिए उस पर टैप या स्वाइप करें।";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "बाहर रखी गई ऐप्स न ऐप्स में दिखती हैं न कैश क्लीनर में, और शॉर्टकट्स का “सभी ऐप्स का कैश साफ़ करें” उन्हें छोड़ देता है। “ऐप का कैश साफ़ करें” अब भी वह ऐप साफ़ करता है जिसका आप नाम देते हैं। फिर से शामिल करने के लिए किसी ऐप पर टैप करें या उस पर स्वाइप करें।";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "कोई ऐप बाहर नहीं रखा गया है। किसी ऐप को ऐप्स और कैश क्लीनर से बाहर रखने के लिए, वहाँ उसे दबाकर रखें और बाहर रखें चुनें।";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“TrollStore से इंस्टॉल करें” के लिए TrollStore की सेटिंग्स में URL स्कीम चालू होनी चाहिए; वरना iOS मैग्निफ़ायर ऐप खोलता है। “ब्राउज़र में डाउनलोड करें” .tipa फ़ाइल सहेजता है ताकि उसे TrollStore में खोला जा सके।";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "कॉपी नहीं हुआ: %@ में उसी SQLite डेटाबेस के ऐसे बदलाव हैं जो अभी %@ में नहीं हैं, इसलिए कॉपी में वे नहीं होंगे। उसकी ऐप के उन्हें सहेजने के बाद, आमतौर पर बंद होने के बाद, फिर कोशिश करें।";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "कॉपी नहीं हुआ: %@ SQLite डेटाबेस %@ का हिस्सा है और केवल उसके साथ ही कॉपी होता है।";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "एक अधूरा रिस्टोर मिला, लेकिन उसका रिकवरी जर्नल पढ़ा नहीं जा सकता। उसे अलग रख दिया गया ताकि नए रिस्टोर फिर से काम करें। उस रिस्टोर से पहले का डेटा बैकअप में रखा है।";

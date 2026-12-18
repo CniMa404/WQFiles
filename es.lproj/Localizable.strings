@@ -1319,7 +1319,7 @@
 "Exclude" = "Excluir";
 "Include" = "Incluir";
 "Hide in Apps and the Cache Cleaner" = "Ocultar en Apps y en el Limpiador de caché";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Las apps excluidas no aparecen en Apps ni en el Limpiador de caché, así que nunca se limpian. Toca una app o desliza sobre ella para volver a incluirla.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Las apps excluidas no aparecen en Apps ni en el Limpiador de caché, y «Limpiar cachés de todas las apps» en Atajos las omite. «Limpiar la caché de una app» sigue limpiando una app que indiques. Toca una app o desliza sobre ella para incluirla de nuevo.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "No hay apps excluidas. Para dejar una app fuera de Apps y del Limpiador de caché, mantenla pulsada allí y elige Excluir.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "«Instalar con TrollStore» requiere activar el esquema de URL en los ajustes de TrollStore; si no, iOS abre la app Lupa. «Descargar en el navegador» guarda el .tipa para abrirlo en TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "No copiado: %@ contiene cambios de la misma base de datos SQLite que aún no están en %@, así que una copia no los tendría. Vuelve a intentarlo cuando su app los haya guardado, normalmente al cerrarse.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "No copiado: %@ pertenece a la base de datos SQLite %@ y solo se copia junto con ella.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Se encontró una restauración interrumpida, pero su registro de recuperación no se puede leer. Se apartó para que las nuevas restauraciones vuelvan a funcionar. Los datos de antes de esa restauración se conservan en Copias.";

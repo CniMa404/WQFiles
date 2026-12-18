@@ -1319,7 +1319,7 @@
 "Exclude" = "விலக்கு";
 "Include" = "சேர்";
 "Hide in Apps and the Cache Cleaner" = "செயலிகள் மற்றும் கேச் துப்புரவாளரில் மறை";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "விலக்கப்பட்ட செயலிகள் செயலிகள் அல்லது கேச் துப்புரவாளரில் தோன்றாது, எனவே அவை ஒருபோதும் சுத்தம் செய்யப்படாது. மீண்டும் சேர்க்க ஒரு செயலியைத் தட்டவும் அல்லது அதன் மீது ஸ்வைப் செய்யவும்.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "விலக்கப்பட்ட செயலிகள் செயலிகளிலும் தற்காலிகச் சேமிப்பு சுத்திகரிப்பிலும் தோன்றாது, குறுக்குவழிகளின் “அனைத்து செயலிகளின் தற்காலிக சேமிப்பையும் சுத்தம் செய்” அவற்றைத் தவிர்க்கும். “செயலியின் தற்காலிகச் சேமிப்பை அழி” நீங்கள் குறிப்பிடும் செயலியை இன்னும் சுத்தம் செய்யும். மீண்டும் சேர்க்க ஒரு செயலியைத் தட்டவும் அல்லது அதன் மேல் ஸ்வைப் செய்யவும்.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "விலக்கப்பட்ட செயலிகள் இல்லை. ஒரு செயலியை செயலிகள் மற்றும் கேச் துப்புரவாளரிலிருந்து விலக்க, அங்கே அதைத் தொட்டுப் பிடித்து விலக்கு என்பதைத் தேர்வுசெய்யவும்.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“TrollStore மூலம் நிறுவு” என்பதற்கு TrollStore அமைப்புகளில் URL திட்டம் இயக்கப்பட்டிருக்க வேண்டும்; இல்லையெனில் iOS உருப்பெருக்கி செயலியைத் திறக்கும். “உலாவியில் பதிவிறக்கு” .tipa கோப்பை TrollStore இல் திறக்கச் சேமிக்கும்.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "நகலெடுக்கப்படவில்லை: %@ இல் அதே SQLite தரவுத்தளத்தின் மாற்றங்கள் உள்ளன, அவை இன்னும் %@ இல் இல்லை, எனவே நகலில் அவை இருக்காது. அதன் செயலி அவற்றைச் சேமித்த பிறகு, பொதுவாக மூடிய பிறகு, மீண்டும் முயலவும்.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "நகலெடுக்கப்படவில்லை: %@ SQLite தரவுத்தளம் %@ க்குச் சொந்தமானது, அதனுடன் சேர்ந்து மட்டுமே நகலெடுக்கப்படும்.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "இடையில் நின்ற மீட்டமைப்பு ஒன்று கண்டறியப்பட்டது, ஆனால் அதன் மீட்புப் பதிவைப் படிக்க முடியவில்லை. புதிய மீட்டமைப்புகள் மீண்டும் வேலை செய்ய அது ஒதுக்கி வைக்கப்பட்டது. அந்த மீட்டமைப்புக்கு முந்தைய தரவு காப்புப்பிரதிகளில் வைக்கப்பட்டுள்ளது.";

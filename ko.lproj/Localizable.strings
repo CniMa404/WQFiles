@@ -1319,7 +1319,7 @@
 "Exclude" = "제외";
 "Include" = "포함";
 "Hide in Apps and the Cache Cleaner" = "앱 및 캐시 정리기에서 숨기기";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "제외된 앱은 앱과 캐시 정리기에 나타나지 않으므로 정리되지 않습니다. 다시 포함하려면 앱을 탭하거나 앱을 쓸어넘기세요.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "제외된 앱은 앱과 캐시 클리너에 나타나지 않으며, 단축어의 '모든 앱 캐시 비우기'도 이를 건너뜁니다. '앱 캐시 정리'은(는) 지정한 앱을 계속 정리합니다. 앱을 탭하거나 스와이프하면 다시 포함됩니다.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "제외된 앱이 없습니다. 앱과 캐시 정리기에서 앱을 빼려면 해당 앱을 길게 누른 다음 제외를 선택하세요.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "‘TrollStore로 설치’를 사용하려면 TrollStore 설정에서 URL 스킴을 켜야 합니다. 꺼져 있으면 iOS가 돋보기 앱을 엽니다. ‘브라우저에서 다운로드’는 TrollStore에서 열 .tipa 파일을 저장합니다.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "복사하지 않음: %@에 같은 SQLite 데이터베이스의 변경 사항 중 아직 %@에 없는 내용이 있어 사본에서 빠지게 됩니다. 앱이 이를 저장한 후(보통 앱을 닫은 후) 다시 시도하십시오.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "복사하지 않음: %@은(는) SQLite 데이터베이스 %@에 속하며 그것과 함께만 복사됩니다.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "중단된 복원이 발견되었지만 해당 복구 저널을 읽을 수 없습니다. 새 복원이 다시 작동하도록 따로 보관했습니다. 그 복원 이전의 데이터는 백업에 남아 있습니다.";

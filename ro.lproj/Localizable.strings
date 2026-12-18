@@ -1319,7 +1319,7 @@
 "Exclude" = "Exclude";
 "Include" = "Include";
 "Hide in Apps and the Cache Cleaner" = "Ascunde în Aplicații și în Curățare cache";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Aplicațiile excluse nu apar în Aplicații sau în Curățare cache, deci nu sunt curățate niciodată. Atinge o aplicație sau glisează pe ea pentru a o include din nou.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Aplicațiile excluse nu apar în Aplicații sau în Curățătorul de cache, iar „Curăță memoria cache a tuturor aplicațiilor” din Scurtături le omite. „Curăță memoria cache a aplicației” curăță în continuare o aplicație pe care o indici. Atinge o aplicație sau glisează peste ea pentru a o include din nou.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nicio aplicație exclusă. Ca să lași o aplicație în afara Aplicațiilor și a Curățării cache, ține apăsat pe ea acolo și alege Exclude.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Instalează cu TrollStore” necesită schema URL activată în setările TrollStore; altfel iOS deschide aplicația Lupă. „Descarcă în browser” salvează fișierul .tipa pentru a-l deschide în TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Necopiat: %@ conține modificări ale aceleiași baze de date SQLite care nu sunt încă în %@, deci o copie nu le-ar avea. Încearcă din nou după ce aplicația le-a salvat, de obicei după ce se închide.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Necopiat: %@ aparține bazei de date SQLite %@ și se copiază doar împreună cu ea.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "A fost găsită o restaurare întreruptă, dar jurnalul ei de recuperare nu poate fi citit. A fost pus deoparte, astfel încât restaurările noi funcționează din nou. Datele de dinainte de acea restaurare sunt păstrate în Copii de rezervă.";

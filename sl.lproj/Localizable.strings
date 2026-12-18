@@ -1319,7 +1319,7 @@
 "Exclude" = "Izključi";
 "Include" = "Vključi";
 "Hide in Apps and the Cache Cleaner" = "Skrij v Aplikacijah in Čistilcu predpomnilnika";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Izključene aplikacije se ne prikažejo v Aplikacijah ali Čistilcu predpomnilnika, zato se nikoli ne očistijo. Tapnite aplikacijo ali podrsajte po njej, da jo znova vključite.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Izključene aplikacije se ne prikažejo v Aplikacijah ne v Čistilniku predpomnilnika, »Počisti predpomnilnike vseh aplikacij« v Bližnjicah pa jih preskoči. »Počisti predpomnilnik aplikacije« še vedno počisti aplikacijo, ki jo navedete. Tapnite aplikacijo ali podrsajte po njej, da jo spet vključite.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Ni izključenih aplikacij. Če želite aplikacijo izpustiti iz Aplikacij in Čistilca predpomnilnika, jo tam pridržite in izberite Izključi.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "»Namesti s TrollStore« zahteva vklopljeno shemo URL v nastavitvah TrollStore; sicer iOS odpre aplikacijo Povečevalno steklo. »Prenesi v brskalniku« shrani datoteko .tipa za odpiranje v TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ni kopirano: %@ vsebuje spremembe iste zbirke podatkov SQLite, ki še niso v %@, zato bi jih v kopiji manjkalo. Poskusite znova, ko jih aplikacija shrani, običajno po zaprtju.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ni kopirano: %@ spada k zbirki podatkov SQLite %@ in se kopira le skupaj z njo.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Najdena je bila prekinjena obnovitev, vendar njenega dnevnika obnovitve ni mogoče prebrati. Odložen je bil na stran, da nove obnovitve spet delujejo. Podatki izpred te obnovitve ostanejo v Varnostnih kopijah.";

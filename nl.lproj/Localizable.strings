@@ -1319,7 +1319,7 @@
 "Exclude" = "Uitsluiten";
 "Include" = "Opnemen";
 "Hide in Apps and the Cache Cleaner" = "Verbergen in Apps en Cache opschonen";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Uitgesloten apps verschijnen niet in Apps of Cache opschonen en worden dus nooit opgeschoond. Tik op een app of veeg erover om hem weer op te nemen.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Uitgesloten apps verschijnen niet in Apps of de Cache-opschoner, en ‘Caches van alle apps wissen’ in Opdrachten slaat ze over. ‘Wis appcaches’ schoont nog steeds een app op die je opgeeft. Tik op een app of veeg erover om hem weer op te nemen.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Geen uitgesloten apps. Om een app buiten Apps en Cache opschonen te houden, houd je hem daar ingedrukt en kies je Uitsluiten.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "‘Installeer met TrollStore’ vereist dat het URL-schema in de instellingen van TrollStore aanstaat; anders opent iOS de Vergrootglas-app. ‘Download in browser’ bewaart de .tipa om in TrollStore te openen.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Niet gekopieerd: %@ bevat wijzigingen van dezelfde SQLite-database die nog niet in %@ staan; een kopie zou ze missen. Probeer het opnieuw zodra de app ze heeft bewaard, meestal nadat hij sluit.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Niet gekopieerd: %@ hoort bij de SQLite-database %@ en wordt alleen samen ermee gekopieerd.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Er is een onderbroken herstel gevonden, maar het herstellogboek ervan is onleesbaar. Het is opzijgezet, zodat nieuw herstel weer werkt. De gegevens van vóór dat herstel blijven bewaard in Back-ups.";

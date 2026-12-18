@@ -1319,7 +1319,7 @@
 "Exclude" = "Uteslut";
 "Include" = "Inkludera";
 "Hide in Apps and the Cache Cleaner" = "Dölj i Appar och Cache-rensare";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Uteslutna appar visas inte i Appar eller Cache-rensare och rensas därför aldrig. Tryck på en app eller svep på den för att inkludera den igen.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Undantagna appar visas varken i Appar eller Cacherensaren, och ”Töm alla appars cacheminnen” i Genvägar hoppar över dem. ”Rensa appcacher” rensar fortfarande en app du anger. Tryck på en app eller svep över den för att ta med den igen.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Inga uteslutna appar. Om du vill hålla en app utanför Appar och Cache-rensare håller du fingret på den där och väljer Uteslut.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "”Installera med TrollStore” kräver att URL-schema är påslaget i TrollStores inställningar; annars öppnar iOS appen Förstoringsglas. ”Hämta i webbläsaren” sparar .tipa-filen för att öppna i TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Inte kopierad: %@ innehåller ändringar i samma SQLite-databas som ännu inte finns i %@, så en kopia skulle sakna dem. Försök igen när appen har sparat dem, oftast när den stängs.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Inte kopierad: %@ hör till SQLite-databasen %@ och kopieras bara tillsammans med den.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "En avbruten återställning hittades, men dess återställningslogg kan inte läsas. Den har lagts åt sidan så att nya återställningar fungerar igen. Data från före återställningen finns kvar i Säkerhetskopior.";

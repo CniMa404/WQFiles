@@ -1319,7 +1319,7 @@
 "Exclude" = "Hariç tut";
 "Include" = "Dahil et";
 "Hide in Apps and the Cache Cleaner" = "Uygulamalar’da ve Önbellek Temizleyici’de gizle";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Hariç tutulan uygulamalar Uygulamalar’da ve Önbellek Temizleyici’de görünmez, bu yüzden hiç temizlenmez. Yeniden dahil etmek için bir uygulamaya dokunun veya üzerinde kaydırın.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Hariç tutulan uygulamalar Uygulamalar'da ve Önbellek Temizleyici'de görünmez, Kestirmeler'deki “Tüm Uygulama Önbelleklerini Temizle” da onları atlar. “Uygulama önbelleğini temizle” belirttiğiniz bir uygulamayı yine de temizler. Yeniden dahil etmek için bir uygulamaya dokunun veya üzerinde kaydırın.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Hariç tutulan uygulama yok. Bir uygulamayı Uygulamalar’ın ve Önbellek Temizleyici’nin dışında tutmak için orada uygulamaya dokunup basılı tutun ve Hariç tut’u seçin.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“TrollStore ile yükle” için TrollStore ayarlarında URL Şeması açık olmalı; aksi halde iOS Büyüteç uygulamasını açar. “Tarayıcıda indir” .tipa dosyasını TrollStore’da açmak üzere kaydeder.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Kopyalanmadı: %@, aynı SQLite veritabanının henüz %@ içinde olmayan değişikliklerini tutuyor; bir kopyada bunlar eksik olurdu. Uygulaması bunları kaydettikten sonra, genelde kapandıktan sonra yeniden deneyin.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Kopyalanmadı: %@, %@ SQLite veritabanına ait ve yalnızca onunla birlikte kopyalanır.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Yarıda kalmış bir geri yükleme bulundu ancak kurtarma günlüğü okunamıyor. Yeni geri yüklemelerin yeniden çalışması için kenara alındı. O geri yüklemeden önceki veriler Yedekler'de saklanıyor.";

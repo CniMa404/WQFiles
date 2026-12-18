@@ -1319,7 +1319,7 @@
 "Exclude" = "Exclure";
 "Include" = "Inclure";
 "Hide in Apps and the Cache Cleaner" = "Masquer dans Apps et le Nettoyeur de cache";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Les apps exclues n’apparaissent ni dans Apps ni dans le Nettoyeur de cache : elles ne sont donc jamais nettoyées. Touchez une app ou balayez-la pour l’inclure à nouveau.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Les apps exclues n’apparaissent ni dans Apps ni dans le Nettoyeur de cache, et « Vider les caches de toutes les apps » dans Raccourcis les ignore. « Vider les caches d’une app » nettoie toujours une app que vous indiquez. Touchez une app ou balayez-la pour l’inclure à nouveau.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Aucune app exclue. Pour retirer une app d’Apps et du Nettoyeur de cache, maintenez-la enfoncée et choisissez Exclure.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "« Installer avec TrollStore » nécessite que le schéma d’URL soit activé dans les réglages de TrollStore ; sinon iOS ouvre l’app Loupe. « Télécharger dans le navigateur » enregistre le .tipa à ouvrir dans TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Non copié : %@ contient des modifications de la même base SQLite qui ne sont pas encore dans %@ ; une copie ne les aurait pas. Réessayez quand son app les aura enregistrées, généralement après sa fermeture.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Non copié : %@ appartient à la base SQLite %@ et n’est copié qu’avec elle.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Une restauration interrompue a été trouvée, mais son journal de récupération est illisible. Il a été mis de côté pour que les nouvelles restaurations fonctionnent à nouveau. Les données d’avant cette restauration sont conservées dans Sauvegardes.";

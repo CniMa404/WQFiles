@@ -1319,7 +1319,7 @@
 "Exclude" = "Välista";
 "Include" = "Kaasa";
 "Hide in Apps and the Cache Cleaner" = "Peida Rakendustes ja Vahemälu puhastajas";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Välistatud rakendusi ei näidata Rakendustes ega Vahemälu puhastajas, seega neid ei puhastata kunagi. Rakenduse uuesti kaasamiseks puuduta seda või libista sellel.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Välistatud rakendusi ei kuvata rakendustes ega vahemälu puhastajas ning otseteede „Tühjenda kõigi rakenduste vahemälud“ jätab need vahele. „Tühjenda rakenduse vahemälud“ puhastab endiselt rakenduse, mille nimetad. Puuduta rakendust või libista sellel, et see uuesti kaasata.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Välistatud rakendusi pole. Rakenduse jätmiseks Rakendustest ja Vahemälu puhastajast välja hoia sellel sõrme ja vali Välista.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Paigalda TrollStore’iga“ vajab TrollStore’i seadetes sisse lülitatud URL-skeemi; muidu avab iOS rakenduse Luup. „Laadi alla brauseris“ salvestab .tipa faili TrollStore’is avamiseks.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ei kopeeritud: %@ sisaldab sama SQLite’i andmebaasi muudatusi, mida %@ veel ei sisalda, seega koopiast need puuduksid. Proovi uuesti, kui rakendus on need salvestanud, tavaliselt pärast sulgemist.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ei kopeeritud: %@ kuulub SQLite’i andmebaasi %@ juurde ja kopeeritakse ainult koos sellega.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Leiti katkenud taastamine, kuid selle taastelogi ei saa lugeda. See pandi kõrvale, et uued taastamised taas töötaksid. Enne seda taastamist olnud andmed on alles varukoopiates.";

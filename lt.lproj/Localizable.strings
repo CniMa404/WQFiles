@@ -1315,7 +1315,7 @@
 "Exclude" = "Neįtraukti";
 "Include" = "Įtraukti";
 "Hide in Apps and the Cache Cleaner" = "Slėpti Programose ir Talpyklos valyme";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Neįtrauktos programos nerodomos Programose ir Talpyklos valyme, todėl niekada nevalomos. Bakstelėkite programą arba perbraukite per ją, kad vėl ją įtrauktumėte.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Neįtrauktos programos nerodomos nei Programose, nei Talpyklos valytuve, o sparčiųjų komandų „Išvalyti visų programų talpyklas“ jas praleidžia. „Išvalyti programos podėlį“ vis tiek išvalo programą, kurią nurodote. Bakstelėkite programą arba perbraukite ją, kad vėl įtrauktumėte.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Neįtrauktų programų nėra. Norėdami palikti programą už Programų ir Talpyklos valymo ribų, ten palaikykite ją nuspaudę ir pasirinkite Neįtraukti.";
 
 /* hotd0g */
@@ -1410,3 +1410,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Įdiegti su TrollStore“ reikia TrollStore nustatymuose įjungtos URL schemos; kitaip iOS atidaro programą Didinamasis stiklas. „Atsisiųsti naršyklėje“ išsaugo .tipa failą, kurį galima atidaryti TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Nenukopijuota: %@ yra tos pačios SQLite duomenų bazės pakeitimų, kurių dar nėra %@, todėl kopijoje jų trūktų. Bandykite dar kartą, kai programa juos išsaugos, dažniausiai ją uždarius.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Nenukopijuota: %@ priklauso SQLite duomenų bazei %@ ir kopijuojamas tik kartu su ja.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Rastas nutrauktas atkūrimas, bet jo atkūrimo žurnalo neįmanoma perskaityti. Jis atidėtas į šalį, kad nauji atkūrimai vėl veiktų. Duomenys iš laiko prieš tą atkūrimą išsaugoti Atsarginėse kopijose.";

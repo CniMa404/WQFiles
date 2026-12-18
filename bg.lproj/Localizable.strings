@@ -1319,7 +1319,7 @@
 "Exclude" = "Изключване";
 "Include" = "Включване";
 "Hide in Apps and the Cache Cleaner" = "Скриване в Приложения и Почистване на кеша";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Изключените приложения не се показват в Приложения и в Почистване на кеша, затова никога не се почистват. Докоснете приложение или плъзнете върху него, за да го включите отново.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Изключените приложения не се показват в Приложения и в Почистване на кеша, а „Изчистване на кеша на всички приложения“ в Бързи команди ги пропуска. „Изчистване на кеша на приложение“ все още почиства приложение, което посочите. Докоснете приложение или плъзнете по него, за да го включите отново.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Няма изключени приложения. За да оставите приложение извън Приложения и Почистване на кеша, задръжте върху него и изберете Изключване.";
 
 /* hotd0g */
@@ -1414,3 +1414,4 @@
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Инсталиране с TrollStore“ изисква включена URL схема в настройките на TrollStore; иначе iOS отваря приложението Лупа. „Изтегляне в браузъра“ запазва .tipa файла за отваряне в TrollStore.";
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Не е копирано: %@ съдържа промени на същата SQLite база данни, които още не са в %@, така че копието няма да ги има. Опитайте отново, след като приложението ги запише, обикновено след затварянето му.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Не е копирано: %@ принадлежи към SQLite базата данни %@ и се копира само заедно с нея.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Открито е прекъснато възстановяване, но дневникът му за възстановяване не може да бъде прочетен. Той е оставен настрана, за да работят отново новите възстановявания. Данните отпреди това възстановяване се пазят в Резервни копия.";
