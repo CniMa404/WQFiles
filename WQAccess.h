@@ -175,6 +175,38 @@ NSString *_Nullable wq_sqlite_family_refusal(NSString *path);
 NSString *_Nullable wq_sqlite_family_pending_refusal(NSString *path);
 // Why a file is skipped after `failedName` of its set could not be changed.
 NSString *wq_sqlite_family_skipped_text(NSString *failedName);
+// Why a file of a SQLite set is not copied: its set has rows in a -wal or a
+// hot -journal that aren't in the database yet (a copy would miss them or
+// carry them without it). nil when copying it is fine. Grants as needed.
+NSString *_Nullable wq_sqlite_copy_refusal(NSString *path);
+
+// A name in dir that nothing uses yet: "Name", "Name 2", … (keeps the
+// extension), not in `claimed` (lowercased), which it is added to.
+NSString *_Nullable wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSString *> *claimed);
+// The same, for a file that may be a SQLite database: its -wal, -shm and
+// -journal names must be free too, and are claimed with it.
+NSString *_Nullable wq_free_family_name_in(NSString *dir, NSString *name, NSMutableSet<NSString *> *claimed);
+// Copies files and folders into destDir, each under a free name ("Name 2").
+// A SQLite database goes first and its selected -wal/-shm follow under its
+// new name; a database with pending rows is refused, and so is a -wal/-shm
+// selected without its database (it could attach to another one there).
+// `identities` (same order, may be nil) must still match each source.
+// Returns how many failed; firstError is the first problem ("name: why"
+// for several sources, just "why" for one).
+// Replaces `path` with `data` so that it survives a power loss: a temporary
+// file is written and fully synced (F_FULLFSYNC), renamed over `path`, and
+// the folder synced. NO when any step fails; then `path` may hold either
+// version and the caller must treat the write as not done. Because the
+// full sync flushes the drive, everything fsynced before is on disk too.
+BOOL wq_write_data_durably(NSData *data, NSString *path, NSString *_Nullable *_Nullable errorText);
+// Fully syncs a folder's entries (after a rename into it).
+BOOL wq_sync_folder(NSString *path);
+// Removes a file this operation itself just created, without a backup, if
+// `path` is still that file (identity from right after it was created).
+// For taking back part of a SQLite set whose other files failed.
+BOOL wq_withdraw_created(NSString *path, NSDictionary<NSString *, NSNumber *> *_Nullable identity);
+NSUInteger wq_copy_batch(NSArray<NSString *> *sources, NSArray *_Nullable identities, NSString *destDir,
+                         NSMutableSet<NSString *> *_Nullable claimed, NSString *_Nullable *_Nullable firstError);
 
 // Deletes a file (backed up first) or an empty folder.
 BOOL wq_delete(NSString *path, NSString *_Nullable *_Nullable errorText);

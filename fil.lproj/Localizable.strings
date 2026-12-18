@@ -1412,3 +1412,5 @@
 "Install with TrollStore" = "I-install gamit ang TrollStore";
 "Download in Browser" = "I-download sa Browser";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Kailangang naka-on ang URL Scheme sa settings ng TrollStore para sa “I-install gamit ang TrollStore”; kung hindi, bubuksan ng iOS ang Magnifier app. Sine-save ng “I-download sa Browser” ang .tipa para buksan sa TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Hindi nakopya: may hawak ang %@ na mga pagbabago ng parehong SQLite database na wala pa sa %@, kaya mawawala ang mga ito sa kopya. Subukan ulit kapag na-save na ng app nito, kadalasan pagkatapos itong isara.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Hindi nakopya: bahagi ang %@ ng SQLite database na %@ at kinokopya lang kasama nito.";

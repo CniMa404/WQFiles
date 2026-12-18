@@ -1408,3 +1408,5 @@
 "Install with TrollStore" = "Įdiegti su TrollStore";
 "Download in Browser" = "Atsisiųsti naršyklėje";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Įdiegti su TrollStore“ reikia TrollStore nustatymuose įjungtos URL schemos; kitaip iOS atidaro programą Didinamasis stiklas. „Atsisiųsti naršyklėje“ išsaugo .tipa failą, kurį galima atidaryti TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Nenukopijuota: %@ yra tos pačios SQLite duomenų bazės pakeitimų, kurių dar nėra %@, todėl kopijoje jų trūktų. Bandykite dar kartą, kai programa juos išsaugos, dažniausiai ją uždarius.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Nenukopijuota: %@ priklauso SQLite duomenų bazei %@ ir kopijuojamas tik kartu su ja.";

@@ -1412,3 +1412,5 @@
 "Install with TrollStore" = "نصب با TrollStore";
 "Download in Browser" = "بارگیری در مرورگر";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "«نصب با TrollStore» نیاز دارد طرح URL در تنظیمات TrollStore روشن باشد؛ وگرنه iOS برنامهٔ ذره‌بین را باز می‌کند. «بارگیری در مرورگر» فایل ‎.tipa را برای باز کردن در TrollStore ذخیره می‌کند.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "کپی نشد: %@ تغییراتی از همان پایگاه دادهٔ SQLite دارد که هنوز در %@ نیستند، پس کپی آن‌ها را نخواهد داشت. وقتی برنامه‌اش آن‌ها را ذخیره کرد، معمولاً پس از بسته شدن، دوباره امتحان کنید.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "کپی نشد: %@ به پایگاه دادهٔ SQLite ‏%@ تعلق دارد و فقط همراه با آن کپی می‌شود.";

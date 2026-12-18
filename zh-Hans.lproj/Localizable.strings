@@ -1412,3 +1412,5 @@
 "Install with TrollStore" = "用 TrollStore 安装";
 "Download in Browser" = "在浏览器中下载";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“用 TrollStore 安装”需要在 TrollStore 设置中打开 URL Scheme，否则 iOS 会打开“放大器”App。“在浏览器中下载”会保存 .tipa 文件，以便在 TrollStore 中打开。";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "未拷贝：%@ 含有同一 SQLite 数据库中尚未写入 %@ 的更改，拷贝会丢失这些更改。请在其 App 保存后（通常是关闭后）再试。";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "未拷贝：%@ 属于 SQLite 数据库 %@，只能与它一起拷贝。";

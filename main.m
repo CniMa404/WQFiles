@@ -4274,34 +4274,10 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     [self runBusy:WQLocalized(@"Copy") failure:WQLocalized(@"Copying failed.")
              work:^BOOL(NSString **error, NSString **__unused note) {
         // Each item on its own: one that changed or failed doesn't stop the
-        // others. Names taken here, also by the copies, get "Name 2".
-        NSMutableSet<NSString *> *claimed = [NSMutableSet new];
-        NSUInteger failed = 0;
+        // others. Names taken here, also by the copies, get "Name 2"; a SQLite
+        // database keeps its -wal/-shm under its new name (wq_copy_batch).
         NSString *first = nil;
-        for (NSUInteger i = 0; i < sources.count; i++) {
-            NSString *source = sources[i];
-            NSDictionary *identity = wq_identity_at(identities, i);
-            NSString *problem = nil;
-            struct stat st;
-            BOOL ok = NO;
-            if (!identity || !wq_stat(source, &st) || ![identity isEqualToDictionary:wq_identity_for_stat(&st)]) {
-                problem = WQLocalized(@"The item was moved, replaced or changed after it was selected. It was left as it is.");
-            } else if (!S_ISDIR(st.st_mode) && !S_ISREG(st.st_mode)) {
-                problem = WQLocalized(@"Only files and folders can be copied.");
-            } else {
-                NSString *name = wq_free_name_in(folder, source.lastPathComponent, claimed);
-                if (!name) problem = WQLocalized(@"No free name in this folder");
-                else {
-                    NSString *destination = [folder stringByAppendingPathComponent:name];
-                    ok = S_ISDIR(st.st_mode) ? wq_copy_tree_new(source, destination, nil, &problem)
-                                             : wq_create_file_from(destination, source, &problem);
-                }
-            }
-            if (ok) continue;
-            failed++;
-            if (!first) first = sources.count == 1 ? (problem ?: WQLocalized(@"failed"))
-                : [NSString stringWithFormat:@"%@: %@", source.lastPathComponent, problem ?: WQLocalized(@"failed")];
-        }
+        NSUInteger failed = wq_copy_batch(sources, identities ?: @[], folder, nil, &first);
         if (failed) *error = sources.count == 1 ? first
             : WQLocalizedFormat(@"Items not copied: %lu of %lu.\n\n%@", (unsigned long)failed, (unsigned long)sources.count, first);
         return failed == 0;
@@ -5488,23 +5464,6 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     [self presentViewController:picker animated:YES completion:nil];
 }
 
-// A name in dir that nothing uses yet: "Name", "Name 2", … (keeps the extension).
-static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSString *> *claimed)
-{
-    NSString *ext = name.pathExtension, *stem = name.stringByDeletingPathExtension;
-    if (!stem.length) { stem = name; ext = @""; }
-    for (NSUInteger n = 1; n < 10000; n++) {
-        NSString *candidate = n == 1 ? name : [NSString stringWithFormat:@"%@ %lu", stem, (unsigned long)n];
-        if (n > 1 && ext.length) candidate = [candidate stringByAppendingPathExtension:ext];
-        struct stat st;
-        if ([claimed containsObject:candidate.lowercaseString] ||
-            wq_stat([dir stringByAppendingPathComponent:candidate], &st)) continue;
-        [claimed addObject:candidate.lowercaseString];
-        return candidate;
-    }
-    return nil;
-}
-
 // Shows a progress alert while work runs on the IO queue, then reports.
 - (void)runBusy:(NSString *)title failure:(NSString *)failureTitle
            work:(BOOL (^)(NSString **error, NSString **note))work
@@ -5531,7 +5490,6 @@ static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSS
     NSString *source = item.path;
     NSString *directory = source.stringByDeletingLastPathComponent;
     NSDictionary *identity = item.identity;
-    BOOL isDirectory = item.isDir;
     [self runBusy:WQLocalized(@"Duplicating…") failure:WQLocalized(@"Copying failed.")
              work:^BOOL(NSString **error, NSString **__unused note) {
         if (!identity || ![identity isEqualToDictionary:wq_item_identity(source)]) {
@@ -5540,11 +5498,9 @@ static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSS
         }
         // Reserve the original name even if it disappears after the identity check.
         NSMutableSet *claimed = [NSMutableSet setWithObject:source.lastPathComponent.lowercaseString];
-        NSString *name = wq_free_name_in(directory, source.lastPathComponent, claimed);
-        if (!name) { *error = WQLocalized(@"No free name in this folder"); return NO; }
-        NSString *destination = [directory stringByAppendingPathComponent:name];
-        return isDirectory ? wq_copy_tree_new(source, destination, nil, error)
-                           : wq_create_file_from(destination, source, error);
+        // Same rules as Copy: a SQLite database with pending rows isn't
+        // duplicated without them, and a -wal/-shm not on its own.
+        return wq_copy_batch(@[source], @[identity], directory, claimed, error) == 0;
     }];
 }
 
@@ -5595,51 +5551,76 @@ static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSS
         // An imported SQLite database goes in before its -wal/-shm, which are
         // skipped when it fails: a -wal on top of another database corrupts it.
         NSMutableDictionary<NSString *, NSString *> *failedSets = [NSMutableDictionary new];
-        // A database that got another name ("db 2.sqlite") takes its -wal/-shm
-        // along: under their own names they would sit beside the database
-        // that was already here, which then replays a foreign -wal.
-        NSMutableDictionary<NSString *, NSString *> *movedSets = [NSMutableDictionary new];
+        // The name each database went in under. Its -wal/-shm take that name
+        // ("db 2.sqlite-wal"): under their own names they would sit beside the
+        // database that was already here, which then replays a foreign -wal.
+        // A new name is chosen with its companion names free, so they fit.
+        NSMutableDictionary<NSString *, NSString *> *importedAs = [NSMutableDictionary new];
+        // Files of a set this import created, to take back if one of its
+        // companions fails: a database without its -wal lacks committed rows.
+        NSMutableDictionary<NSString *, NSMutableArray<NSArray *> *> *created = [NSMutableDictionary new];
+        NSUInteger withdrawn = 0;
         for (NSNumber *index in wq_sqlite_family_order(sources)) {
             NSString *source = sources[index.unsignedIntegerValue];
             NSString *e = nil;
-            NSString *existing = [dir stringByAppendingPathComponent:source.lastPathComponent];
             NSDictionary *expected = versions[source];
-            BOOL ok;
+            BOOL ok = NO, isNew = NO;
             NSString *name = source.lastPathComponent;
             NSString *set = wq_sqlite_family_base(name).lowercaseString;
+            BOOL companion = wq_sqlite_is_companion(name);
             if (failedSets[set]) {
                 e = wq_sqlite_family_skipped_text(failedSets[set]);
-                ok = NO;
-            } else if (WQSQLiteCompanionNameForMoved(name, set, movedSets[set])) {
-                name = WQSQLiteCompanionNameForMoved(name, set, movedSets[set]);
-                struct stat taken;
-                if ([claimed containsObject:name.lowercaseString] || wq_stat([dir stringByAppendingPathComponent:name], &taken)) {
-                    e = wq_sqlite_family_skipped_text(movedSets[set]);
-                    ok = NO;
+            } else if (companion && importedAs[set]) {
+                NSString *target = WQSQLiteCompanionNameForMoved(name, set, importedAs[set]) ?: name;
+                if ([target isEqualToString:name] && expected && ![claimed containsObject:name.lowercaseString]) {
+                    // The database was replaced under its own name, and so is this file.
+                    ok = wq_write_from_file_if_unchanged([dir stringByAppendingPathComponent:name], source, expected, &e);
+                    if (ok) replaced++;
                 } else {
-                    [claimed addObject:name.lowercaseString];
-                    ok = wq_create_file_from([dir stringByAppendingPathComponent:name], source, &e);
-                    if (ok) renamed++;
+                    struct stat taken;
+                    name = target;
+                    if (wq_stat([dir stringByAppendingPathComponent:name], &taken)) {
+                        e = wq_sqlite_family_skipped_text(importedAs[set]);
+                    } else {
+                        ok = wq_create_file_from([dir stringByAppendingPathComponent:name], source, &e);
+                        isNew = ok;
+                        if (ok && ![name isEqualToString:source.lastPathComponent]) renamed++;
+                    }
                 }
+                [claimed addObject:name.lowercaseString];
             } else if (expected && ![claimed containsObject:name.lowercaseString]) {
-                ok = wq_write_from_file_if_unchanged(existing, source, expected, &e);
+                ok = wq_write_from_file_if_unchanged([dir stringByAppendingPathComponent:name], source, expected, &e);
                 [claimed addObject:name.lowercaseString];
                 if (ok) replaced++;
+                if (ok && !companion) importedAs[set] = name;
             } else {
-                name = wq_free_name_in(dir, source.lastPathComponent, claimed);
+                name = companion ? wq_free_name_in(dir, source.lastPathComponent, claimed)
+                                 : wq_free_family_name_in(dir, source.lastPathComponent, claimed);
                 ok = name && wq_create_file_from([dir stringByAppendingPathComponent:name], source, &e);
-                if (ok && ![name isEqualToString:source.lastPathComponent]) {
-                    renamed++;
-                    if ([source.lastPathComponent.lowercaseString isEqualToString:set]) movedSets[set] = name;
-                }
+                isNew = ok;
+                if (ok && ![name isEqualToString:source.lastPathComponent]) renamed++;
+                if (ok && !companion) importedAs[set] = name;
+            }
+            if (isNew) {
+                NSString *path = [dir stringByAppendingPathComponent:name];
+                if (!created[set]) created[set] = [NSMutableArray new];
+                [created[set] addObject:@[path, wq_item_identity(path) ?: @{}]];
             }
             [NSFileManager.defaultManager removeItemAtPath:source error:nil];
-            if (ok) done++;
-            else {
-                if (!failedSets[set]) failedSets[set] = name;
-                if (!first) first = [NSString stringWithFormat:@"%@: %@", source.lastPathComponent, e ?: @"no free name"];
+            if (ok) { done++; continue; }
+            if (!failedSets[set]) failedSets[set] = name ?: source.lastPathComponent;
+            if (!first) first = [NSString stringWithFormat:@"%@: %@", source.lastPathComponent, e ?: @"no free name"];
+            // A companion failed after its database went in as a new file:
+            // take the set's new files back rather than leave a database
+            // that looks complete but lacks the rows in this file.
+            if (companion && created[set].count) {
+                for (NSArray *entry in created[set].reverseObjectEnumerator) {
+                    if (wq_withdraw_created(entry[0], [entry[1] count] ? entry[1] : nil)) { withdrawn++; done--; }
+                }
+                [created removeObjectForKey:set];
             }
         }
+        if (withdrawn) wq_log(@"import: %lu files of incomplete SQLite sets taken back", (unsigned long)withdrawn);
         wq_log(@"import: %lu of %lu files into %@ (%lu replaced, %lu renamed)", (unsigned long)done, (unsigned long)sources.count,
                dir, (unsigned long)replaced, (unsigned long)renamed);
         if (done < sources.count) {

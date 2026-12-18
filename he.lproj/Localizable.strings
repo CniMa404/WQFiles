@@ -1412,3 +1412,5 @@
 "Install with TrollStore" = "התקנה עם TrollStore";
 "Download in Browser" = "הורדה בדפדפן";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„התקנה עם TrollStore” דורשת שסכמת URL תהיה מופעלת בהגדרות של TrollStore; אחרת iOS פותח את היישום זכוכית מגדלת. „הורדה בדפדפן” שומרת את קובץ ה-‎.tipa לפתיחה ב-TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "לא הועתק: %@ מכיל שינויים של אותו מסד נתונים SQLite שעדיין אינם ב-%@, ולכן העתק יחסיר אותם. נסו שוב אחרי שהיישום שלו ישמור אותם, בדרך כלל אחרי שהוא נסגר.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "לא הועתק: %@ שייך למסד הנתונים SQLite ‏%@ ומועתק רק יחד איתו.";

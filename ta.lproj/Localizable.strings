@@ -1412,3 +1412,5 @@
 "Install with TrollStore" = "TrollStore மூலம் நிறுவு";
 "Download in Browser" = "உலாவியில் பதிவிறக்கு";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“TrollStore மூலம் நிறுவு” என்பதற்கு TrollStore அமைப்புகளில் URL திட்டம் இயக்கப்பட்டிருக்க வேண்டும்; இல்லையெனில் iOS உருப்பெருக்கி செயலியைத் திறக்கும். “உலாவியில் பதிவிறக்கு” .tipa கோப்பை TrollStore இல் திறக்கச் சேமிக்கும்.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "நகலெடுக்கப்படவில்லை: %@ இல் அதே SQLite தரவுத்தளத்தின் மாற்றங்கள் உள்ளன, அவை இன்னும் %@ இல் இல்லை, எனவே நகலில் அவை இருக்காது. அதன் செயலி அவற்றைச் சேமித்த பிறகு, பொதுவாக மூடிய பிறகு, மீண்டும் முயலவும்.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "நகலெடுக்கப்படவில்லை: %@ SQLite தரவுத்தளம் %@ க்குச் சொந்தமானது, அதனுடன் சேர்ந்து மட்டுமே நகலெடுக்கப்படும்.";

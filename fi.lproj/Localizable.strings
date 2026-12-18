@@ -1412,3 +1412,5 @@
 "Install with TrollStore" = "Asenna TrollStorella";
 "Download in Browser" = "Lataa selaimessa";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "”Asenna TrollStorella” vaatii, että URL-skeema on päällä TrollStoren asetuksissa; muuten iOS avaa Suurennuslasi-apin. ”Lataa selaimessa” tallentaa .tipa-tiedoston avattavaksi TrollStoressa.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ei kopioitu: %@ sisältää saman SQLite-tietokannan muutoksia, jotka eivät vielä ole tiedostossa %@, joten kopiosta ne puuttuisivat. Yritä uudelleen, kun apin on tallentanut ne, yleensä sen sulkeuduttua.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ei kopioitu: %@ kuuluu SQLite-tietokantaan %@ ja kopioidaan vain yhdessä sen kanssa.";

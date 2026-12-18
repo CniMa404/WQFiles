@@ -1412,3 +1412,5 @@
 "Install with TrollStore" = "Εγκατάσταση με TrollStore";
 "Download in Browser" = "Λήψη στο πρόγραμμα περιήγησης";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Η «Εγκατάσταση με TrollStore» απαιτεί ενεργό σχήμα URL στις ρυθμίσεις του TrollStore· αλλιώς το iOS ανοίγει την εφαρμογή Μεγεθυντικός φακός. Η «Λήψη στο πρόγραμμα περιήγησης» αποθηκεύει το .tipa για άνοιγμα στο TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Δεν αντιγράφηκε: το %@ περιέχει αλλαγές της ίδιας βάσης SQLite που δεν είναι ακόμα στο %@, οπότε ένα αντίγραφο δεν θα τις είχε. Δοκιμάστε ξανά όταν η εφαρμογή τις αποθηκεύσει, συνήθως αφού κλείσει.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Δεν αντιγράφηκε: το %@ ανήκει στη βάση SQLite %@ και αντιγράφεται μόνο μαζί της.";

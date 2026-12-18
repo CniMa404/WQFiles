@@ -1412,3 +1412,5 @@
 "Install with TrollStore" = "Telepítés TrollStore-ral";
 "Download in Browser" = "Letöltés böngészőben";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "A „Telepítés TrollStore-ral” működéséhez be kell kapcsolni az URL-sémát a TrollStore beállításaiban; különben az iOS a Nagyító appot nyitja meg. A „Letöltés böngészőben” elmenti a .tipa fájlt, amelyet a TrollStore-ban lehet megnyitni.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Nincs másolva: %@ ugyanannak az SQLite-adatbázisnak olyan módosításait tartalmazza, amelyek még nincsenek benne ebben: %@, így a másolatból hiányoznának. Próbáld újra, ha az app már elmentette őket, általában bezárás után.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Nincs másolva: %@ a(z) %@ SQLite-adatbázishoz tartozik, és csak azzal együtt másolható.";

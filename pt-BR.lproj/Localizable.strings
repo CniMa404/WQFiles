@@ -1412,3 +1412,5 @@
 "Install with TrollStore" = "Instalar com TrollStore";
 "Download in Browser" = "Baixar no navegador";
 "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Instalar com TrollStore” exige o esquema de URL ativado nos ajustes do TrollStore; caso contrário, o iOS abre o app Lupa. “Baixar no navegador” salva o .tipa para abrir no TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Não copiado: %@ contém alterações do mesmo banco de dados SQLite que ainda não estão em %@, então uma cópia não as teria. Tente de novo quando o app as tiver salvado, geralmente depois de fechar.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Não copiado: %@ pertence ao banco de dados SQLite %@ e só é copiado junto com ele.";

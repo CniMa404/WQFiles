@@ -83,7 +83,7 @@ compile_run() {
 compile_run WQCoreTests WQCore.m tests/WQCoreTests.m
 compile_run WQAccessSafetyTests tests/WQAccessSafetyTests.m
 compile_run WQHotdogTests tests/WQHotdogTests.m
-compile_run WQAccessMutationTests WQLocalization.m tests/WQAccessMutationTests.m WQCore.m WQHotdog.m
+compile_run WQAccessMutationTests WQLocalization.m tests/WQAccessMutationTests.m WQCore.m WQHotdog.m -lsqlite3
 compile_run WQAccessTreeTests WQLocalization.m tests/WQAccessTreeTests.m WQCore.m WQHotdog.m
 compile_run WQAccessMeasureTests WQLocalization.m tests/WQAccessMeasureTests.m WQCore.m WQHotdog.m
 compile_run WQAccessCopyTests WQLocalization.m tests/WQAccessCopyTests.m WQCore.m WQHotdog.m

@@ -1153,7 +1153,11 @@ static NSString *wq_make_backup_tolerating(NSString *bundleID, NSString *contain
                                               options:NSDataWritingAtomic error:&listingError])
             wq_log(@"app backup %@: file listing not written (%@)", bundleID, listingError.localizedDescription ?: @"?");
     }
-    if (ok && ![manifest writeToFile:[staging stringByAppendingPathComponent:kBackupManifest] atomically:YES]) {
+    // Synced: a backup that a restore relies on must still be complete after
+    // a power loss (its files were synced as they were copied).
+    NSData *manifestData = ok ? [NSPropertyListSerialization dataWithPropertyList:manifest format:NSPropertyListXMLFormat_v1_0
+                                                                         options:0 error:NULL] : nil;
+    if (ok && (!manifestData || !wq_write_data_durably(manifestData, [staging stringByAppendingPathComponent:kBackupManifest], NULL))) {
         ok = NO;
         if (error) *error = WQLocalized(@"Cannot write the backup manifest");
     }
@@ -1167,9 +1171,13 @@ static NSString *wq_make_backup_tolerating(NSString *bundleID, NSString *contain
             if (error) *error = WQLocalizedFormat(@"Cannot finish the backup (errno %d)", errno);
         } else {
             published = YES;
+            if (!wq_sync_folder(final.stringByDeletingLastPathComponent)) {
+                ok = NO;
+                if (error) *error = WQLocalized(@"Cannot write the backup manifest");
+            }
             NSString *validationError = nil;
-            if (!wq_validate_backup(final, bundleID, NO, NULL, NULL, NULL, &validationError) ||
-                (stillValid && !stillValid(&validationError))) {
+            if (ok && (!wq_validate_backup(final, bundleID, NO, NULL, NULL, NULL, &validationError) ||
+                       (stillValid && !stillValid(&validationError)))) {
                 ok = NO;
                 if (error) *error = validationError ?: WQLocalized(@"The app container changed while the backup was being finalized");
             }
@@ -3096,7 +3104,15 @@ static BOOL wq_write_restore_journal(NSDictionary *journal, NSString **error)
         if (error) *error = WQLocalized(@"Cannot create the restore recovery folder");
         return NO;
     }
-    if (![journal writeToFile:path atomically:YES]) {
+    // Durable, and a barrier: Active must be on disk after the safety backup
+    // and before the first change to the app; Committed after the restored
+    // files and before the safety backup can go. A failed sync counts as a
+    // failed write, so the restore stops (or rolls back) instead.
+    NSData *data = [NSPropertyListSerialization dataWithPropertyList:journal format:NSPropertyListXMLFormat_v1_0
+                                                             options:0 error:NULL];
+    NSString *writeError = nil;
+    if (!data || !wq_write_data_durably(data, path, &writeError)) {
+        wq_log(@"restore journal: not written (%@)", writeError ?: @"not serializable");
         if (error) *error = WQLocalized(@"Cannot write the restore recovery journal");
         return NO;
     }
