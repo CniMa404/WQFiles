@@ -633,6 +633,7 @@ static int64_t wq_hotdog_grant_handle(NSString *key)
 // Default "available" keeps every older scan fixture on its original path.
 static int wq_test_worse_query_available_override = 1;
 static NSArray<NSString *> *(^wq_test_hotdog_enumerator)(NSString *);
+static BOOL (^wq_test_grant_hook)(NSString *path);
 
 void wq_test_set_worse_query_available(BOOL available)
 {
@@ -711,6 +712,13 @@ static NSArray<NSString *> *wq_direct_container_children(NSString *base)
 BOOL wq_grant(NSString *path)
 {
     int saved = errno;
+#ifdef WQ_ACCESS_TESTING
+    if (wq_test_grant_hook) {
+        BOOL granted = wq_test_grant_hook(path);
+        errno = saved;
+        return granted;
+    }
+#endif
     BOOL granted = wq_grant_unchecked(path);
     errno = saved;
     return granted;
@@ -2038,6 +2046,18 @@ static BOOL wq_entry_is(int dir, const char *name, const struct stat *st)
         (now.st_mode & S_IFMT) == (st->st_mode & S_IFMT);
 }
 
+// unlinkat, asking for a grant on the entry's folder once when the sandbox
+// denies it. A file anyone may read opens without a token, so a delete can be
+// the first call that needs one, and like rename it must retry after granting.
+static int wq_unlinkat_granted(int dir, const char *name, int flags, NSString *path)
+{
+    int rc = unlinkat(dir, name, flags);
+    if (rc != 0 && wq_is_denied(errno) && wq_grant(path.stringByDeletingLastPathComponent)) {
+        rc = unlinkat(dir, name, flags);
+    }
+    return rc;
+}
+
 // Backs a regular file up (into `unitStamp`, or a new unit) and removes it.
 static BOOL wq_delete_regular(NSString *path, const struct stat *st, NSString *unitStamp, NSString **errorText)
 {
@@ -2048,7 +2068,7 @@ static BOOL wq_delete_regular(NSString *path, const struct stat *st, NSString *u
     const char *name = path.lastPathComponent.fileSystemRepresentation;
     // The name must still be the backed-up file right before it is unlinked.
     if (!wq_entry_is(mutation.parent, name, &mutation.before)) { wq_mutation_close(&mutation); return wq_selection_changed(errorText); }
-    int rc = unlinkat(mutation.parent, name, 0);
+    int rc = wq_unlinkat_granted(mutation.parent, name, 0, path);
     int err = errno;
     wq_mutation_close(&mutation);
     if (rc != 0 && errorText) *errorText = wq_errno(err);
@@ -2104,7 +2124,7 @@ static BOOL wq_delete_regular_at(int dir, NSString *path, const struct stat *st,
         wq_mutation_close(&mutation);
         return wq_selection_changed(errorText);
     }
-    int rc = unlinkat(dir, name, 0);
+    int rc = wq_unlinkat_granted(dir, name, 0, path);
     int err = errno;
     wq_mutation_close(&mutation);
     if (rc != 0 && errorText) *errorText = wq_errno(err);
@@ -2238,7 +2258,7 @@ static BOOL wq_tree_remove_leaf(int dir, NSString *dirPath, const struct stat *d
         const char *name = path.lastPathComponent.fileSystemRepresentation;
         WQ_TREE_HOOK(@"deleteTreeUnlink", path);
         if (!wq_tree_frame_current(dirPath, dirSt) || !wq_entry_is(dir, name, st)) return wq_tree_changed(ctx, path);
-        ok = unlinkat(dir, name, 0) == 0;
+        ok = wq_unlinkat_granted(dir, name, 0, path) == 0;
         if (!ok) error = wq_errno(errno);
     }
     if (!ok) return wq_tree_fail(ctx, path, error);

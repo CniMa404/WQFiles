@@ -480,7 +480,61 @@ int main(void)
             error = nil;
             check(!wq_replace_file_from(database, upload, &replaceable, &error) && replaceable && error.length &&
                   has(database, @"db"), @"replace refuses a database with pending -wal changes");
+
+            // A regular file the sandbox lets us read without a token: the
+            // first unlink is denied, so delete must ask for the entry's
+            // folder and retry (as rename does). A user-immutable flag gives
+            // the same EPERM the sandbox would; the test grant clears it.
+            NSString *grantDir = [base stringByAppendingPathComponent:@"grant-delete"];
+            check([fm createDirectoryAtPath:grantDir withIntermediateDirectories:NO attributes:nil error:nil], @"create grant delete fixture");
+            NSString *lockedFile = [grantDir stringByAppendingPathComponent:@"locked.plist"];
+            put(lockedFile, @"overlay");
+            check(chflags(lockedFile.fileSystemRepresentation, UF_IMMUTABLE) == 0, @"lock file to simulate a sandbox-denied unlink");
+            NSMutableArray<NSString *> *grantedPaths = [NSMutableArray new];
+            wq_test_grant_hook = ^BOOL(NSString *path) {
+                [grantedPaths addObject:path];
+                if (![path isEqualToString:grantDir]) return NO;
+                chflags(lockedFile.fileSystemRepresentation, 0);   // the grant now lets the unlink through
+                return YES;
+            };
+            error = nil;
+            BOOL deleted = wq_delete(lockedFile, &error);
+            wq_test_grant_hook = nil;
+            check(deleted && ![fm fileExistsAtPath:lockedFile], @"regular delete asks for the folder grant and retries");
+            check(grantedPaths.count == 1 && [grantedPaths.firstObject isEqualToString:grantDir], @"... for the file's own folder");
+
+            NSString *grantTree = [base stringByAppendingPathComponent:@"grant-tree"];
+            check([fm createDirectoryAtPath:grantTree withIntermediateDirectories:NO attributes:nil error:nil], @"create grant tree fixture");
+            NSString *treeFile = [grantTree stringByAppendingPathComponent:@"locked2.plist"];
+            put(treeFile, @"overlay2");
+            check(chflags(treeFile.fileSystemRepresentation, UF_IMMUTABLE) == 0, @"lock tree file to simulate a sandbox-denied unlink");
+            [grantedPaths removeAllObjects];
+            wq_test_grant_hook = ^BOOL(NSString *path) {
+                [grantedPaths addObject:path];
+                if (![path isEqualToString:grantTree]) return NO;
+                chflags(treeFile.fileSystemRepresentation, 0);
+                return YES;
+            };
+            error = nil;
+            deleted = wq_delete_tree(grantTree, nil, nil, NULL, NULL, &error);
+            wq_test_grant_hook = nil;
+            check(deleted && ![fm fileExistsAtPath:grantTree], @"folder delete asks for the file's folder grant and retries");
+            check(grantedPaths.count == 1 && [grantedPaths.firstObject isEqualToString:grantTree], @"... for the deleted tree folder");
+
+            NSString *refusedFile = [grantDir stringByAppendingPathComponent:@"refused.plist"];
+            put(refusedFile, @"overlay3");
+            check(chflags(refusedFile.fileSystemRepresentation, UF_IMMUTABLE) == 0, @"lock refused fixture");
+            [grantedPaths removeAllObjects];
+            wq_test_grant_hook = ^BOOL(NSString *path) { [grantedPaths addObject:path]; return NO; };
+            error = nil;
+            check(!wq_delete(refusedFile, &error) && [fm fileExistsAtPath:refusedFile] && error.length,
+                  @"a refused grant still reports the unlink failure");
+            check(grantedPaths.count == 1 && [grantedPaths.firstObject isEqualToString:grantDir], @"... after asking the folder once");
+            wq_test_grant_hook = nil;
+            chflags(refusedFile.fileSystemRepresentation, 0);
+            [fm removeItemAtPath:refusedFile error:nil];
         } @finally {
+            wq_test_grant_hook = nil;
             wq_test_mutation_hook = nil;
             wq_test_stream_hook = nil;
             wq_test_backup_root = nil;
