@@ -2253,6 +2253,25 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
     return cell;
 }
 
+// An app's menu points at where its row was when tapped, not at the row
+// itself: a running scan redraws and re-sorts the list for every app it
+// measures, and a menu anchored to the row's cell jumped with each redraw
+// (#114).
+- (void)anchorAppSheet:(UIAlertController *)sheet atRow:(NSIndexPath *)indexPath
+{
+    UIPopoverPresentationController *popover = sheet.popoverPresentationController;
+    if (!popover) return;
+    UITableView *table = self.tableView;
+    CGRect rect = indexPath.row < [table numberOfRowsInSection:indexPath.section] ? [table rectForRowAtIndexPath:indexPath] : CGRectNull;
+    if (CGRectIsNull(rect) || CGRectIsEmpty(rect)) {
+        popover.sourceView = self.view;
+        popover.sourceRect = self.view.bounds;
+        return;
+    }
+    popover.sourceView = table;
+    popover.sourceRect = rect;
+}
+
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
@@ -2300,9 +2319,7 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
             UIPasteboard.generalPasteboard.string = app.container;
         })];
         [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
-        UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-        sheet.popoverPresentationController.sourceView = cell ?: self.view;
-        sheet.popoverPresentationController.sourceRect = (cell ?: self.view).bounds;
+        [self anchorAppSheet:sheet atRow:indexPath];
         [self presentViewController:sheet animated:YES completion:nil];
         return;
     }
@@ -2318,9 +2335,7 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
             UIPasteboard.generalPasteboard.string = app.bundleID;
         })];
         [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
-        UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-        sheet.popoverPresentationController.sourceView = cell ?: self.view;
-        sheet.popoverPresentationController.sourceRect = (cell ?: self.view).bounds;
+        [self anchorAppSheet:sheet atRow:indexPath];
         [self presentViewController:sheet animated:YES completion:nil];
         return;
     }
@@ -2362,9 +2377,7 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
         UIPasteboard.generalPasteboard.string = app.bundleID;
     })];
     [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
-    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-    sheet.popoverPresentationController.sourceView = cell ?: self.view;
-    sheet.popoverPresentationController.sourceRect = (cell ?: self.view).bounds;
+    [self anchorAppSheet:sheet atRow:indexPath];
     [self presentViewController:sheet animated:YES completion:nil];
 }
 

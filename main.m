@@ -2845,7 +2845,49 @@ static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
 
 - (UIContextMenuConfiguration *)gridTileMenu:(WQGridTile *)tile
 {
-    return nil;
+    if (![self grid] || tile.index >= _matches.count) return nil;
+    return [self menuForMatch:_matches[tile.index] source:tile];
+}
+
+- (UIContextMenuConfiguration *)tableView:(UITableView *)tableView
+    contextMenuConfigurationForRowAtIndexPath:(NSIndexPath *)indexPath point:(CGPoint __unused)point
+{
+    if ([self grid] || (NSUInteger)indexPath.row >= _matches.count) return nil;   // tiles have their own menus
+    return [self menuForMatch:_matches[(NSUInteger)indexPath.row] source:[tableView cellForRowAtIndexPath:indexPath]];
+}
+
+// Long-press on a result (#114): Show in Folder opens the folder it is in,
+// scrolled to it; Share and Copy Path as in a folder.
+- (UIContextMenuConfiguration *)menuForMatch:(WQItem *)item source:(UIView *)source
+{
+    if (_selecting) return nil;
+    __weak typeof(self) weakSelf = self;
+    __weak UIView *weakSource = source;
+    BOOL readOnly = _readOnly;
+    return [UIContextMenuConfiguration configurationWithIdentifier:nil previewProvider:nil
+                                                    actionProvider:^UIMenu *(NSArray<UIMenuElement *> *__unused suggested) {
+        NSMutableArray<UIMenuElement *> *actions = [NSMutableArray new];
+        [actions addObject:[UIAction actionWithTitle:WQLocalized(@"Show in Folder") image:[UIImage systemImageNamed:@"folder"]
+                                          identifier:nil handler:^(UIAction *__unused a) {
+            NSString *parent = item.path.stringByDeletingLastPathComponent;
+            WQDirViewController *folder = [[WQDirViewController alloc] initWithPath:parent
+                                                                               title:parent.lastPathComponent.length ? parent.lastPathComponent : @"/"];
+            folder.readOnly = readOnly;
+            folder.revealName = item.name;
+            [weakSelf.navigationController pushViewController:folder animated:YES];
+        }]];
+        if (!item.isDir && item.isRegular && !item.isLink) {
+            [actions addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"Share") image:[UIImage systemImageNamed:@"square.and.arrow.up"]
+                                              identifier:nil handler:^(UIAction *__unused a) {
+                if (weakSelf) wq_share(weakSelf, item.path, weakSource);
+            }]];
+        }
+        [actions addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"Copy Path") image:[UIImage systemImageNamed:@"doc.on.doc"]
+                                          identifier:nil handler:^(UIAction *__unused a) {
+            UIPasteboard.generalPasteboard.string = item.path;
+        }]];
+        return [UIMenu menuWithTitle:WQVerbatim(item.name) children:actions];
+    }];
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
@@ -3318,6 +3360,33 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
         for (NSUInteger i = first; i < first + count && i < _items.count; i++) [indexes addIndex:i];
     }
     return indexes;
+}
+
+// Show in Folder (#114): scroll to the item a search result named and
+// highlight it for a moment. Once: a later refresh leaves the list alone.
+- (void)revealPendingItem
+{
+    NSString *name = self.revealName;
+    if (!name.length) return;
+    self.revealName = nil;
+    NSUInteger index = [_items indexOfObjectPassingTest:^BOOL(WQItem *item, NSUInteger __unused i, BOOL *__unused stop) {
+        return [item.name isEqualToString:name];
+    }];
+    if (index == NSNotFound) return;
+    NSIndexPath *indexPath = [self indexPathForItemIndex:index];
+    if (indexPath.row >= [self.tableView numberOfRowsInSection:0]) return;
+    [self.tableView layoutIfNeeded];
+    [self.tableView scrollToRowAtIndexPath:indexPath atScrollPosition:UITableViewScrollPositionMiddle animated:NO];
+    UIView *view = [self viewForItemPath:_items[index].path];
+    if (!view) return;
+    UIView *flash = [[UIView alloc] initWithFrame:view.bounds];
+    flash.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    flash.userInteractionEnabled = NO;
+    flash.backgroundColor = [self.view.tintColor colorWithAlphaComponent:0.25];
+    flash.layer.cornerRadius = [view isKindOfClass:WQGridTile.class] ? 12 : 0;
+    [view addSubview:flash];
+    [UIView animateWithDuration:0.6 delay:1.2 options:UIViewAnimationOptionCurveEaseOut
+                     animations:^{ flash.alpha = 0; } completion:^(BOOL __unused finished) { [flash removeFromSuperview]; }];
 }
 
 - (void)reloadItemAtIndex:(NSUInteger)index
@@ -4673,6 +4742,7 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
             [self updateHeader];
             [self updateEmptyState];
             [self.tableView reloadData];
+            [self revealPendingItem];
             // After _error is current and the rows are on screen: an error
             // just cleared no longer stops it, and visible rows go first.
             [self measureFolderSizesOf:items generation:generation];
