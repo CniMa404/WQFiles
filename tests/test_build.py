@@ -80,6 +80,11 @@ if [ "$1" = "vtool" ]; then
         if [ -f "$3.fake-build" ]; then read -r minos sdk < "$3.fake-build"
         else minos=15.0; sdk=${FAKE_LINKED_SDK:-26.2}; fi
         printf '%s:\nLoad command 9\n      cmd LC_BUILD_VERSION\n platform IOS\n    minos %s\n      sdk %s\n' "$3" "$minos" "$sdk"
+        # More output after the fields, like vtool's tool entries: a reader
+        # that stops early makes this writer fail with SIGPIPE.
+        if [ "${FAKE_VTOOL_TRAILER:-0}" = 1 ]; then
+            i=0; while [ $i -lt 20000 ]; do printf '     tool LD version 1100.0.%s\n' "$i"; i=$((i + 1)); done
+        fi
         exit 0
     fi
     if [ "$2" = "-set-build-version" ]; then
@@ -413,6 +418,14 @@ class StagedBuildTests(unittest.TestCase):
                     build = archive.read("Payload/WQFiles.app/WQFiles.fake-build").decode().split() \
                         if "Payload/WQFiles.app/WQFiles.fake-build" in archive.namelist() else None
             return result, final.exists(), stamps, build
+
+    def test_sdk_reader_survives_output_after_the_fields(self):
+        # The reader keeps reading after the match: stopping early made the
+        # writer die of SIGPIPE, and pipefail turned that into exit 141.
+        result, published, stamps, build = self._build_sdk_case(FAKE_LINKED_SDK="26.2", FAKE_VTOOL_TRAILER="1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(published)
+        self.assertEqual(build, ["15.0", "27.1"])
 
     def test_older_sdk_is_stamped_27_keeping_ios_15(self):
         # Xcode 26 on macOS 26 links with SDK 26.2; iOS 27 would letterbox it

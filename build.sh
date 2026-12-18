@@ -57,7 +57,9 @@ plist_value() {
 
 # "sdk" or "minos" from the binary's LC_BUILD_VERSION.
 build_version_field() {
-    xcrun vtool -show-build "$2" 2>/dev/null | awk -v field="$1" '$1 == field { print $2; exit }'
+    # awk reads to the end: stopping at the first match lets vtool die of
+    # SIGPIPE, which pipefail reports as a failure (exit 141).
+    xcrun vtool -show-build "$2" 2>/dev/null | awk -v field="$1" '$1 == field && !found { print $2; found = 1 }'
 }
 
 # An SDK version as one number to compare, major and minor: 27.1 -> 2701,

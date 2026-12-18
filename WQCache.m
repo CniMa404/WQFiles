@@ -1145,7 +1145,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
         if (crashState == WQCacheMeasurementLimited || crash > 0) {
             WQCacheItem *logs = [WQCacheItem new];
             logs.name = WQLocalized(@"Crash Logs");
-            NSArray<NSString *> *folders = safeCrashPath ? crashPaths : @[crashPath];
+            NSArray<NSString *> *folders = safeCrashPath ? crashPaths : crashPath ? @[crashPath] : @[];
             logs.targets = folders;
             logs.cacheBytes = crash;
             logs.cacheKnown = crashState != WQCacheMeasurementLimited;

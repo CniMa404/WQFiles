@@ -4250,9 +4250,14 @@ static NSArray *wq_measure_identity(const struct stat *st)
 // without a queue hop for every directory.
 #ifdef WQ_ACCESS_TESTING
 static const NSTimeInterval kWQMeasureSaveInterval = 0;
-static const NSTimeInterval kWQMeasureSlice = 0;
 #else
 static const NSTimeInterval kWQMeasureSaveInterval = 20.0;
+#endif
+// WQ_SCAN_UI_TESTING: the simulator fixture needs several trips to see
+// foreground work run in between, whatever the machine's speed.
+#if defined(WQ_ACCESS_TESTING) || defined(WQ_SCAN_UI_TESTING)
+static const NSTimeInterval kWQMeasureSlice = 0;
+#else
 static const NSTimeInterval kWQMeasureSlice = 0.05;
 #endif
 

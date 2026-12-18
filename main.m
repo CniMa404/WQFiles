@@ -7281,7 +7281,7 @@ static UIColor *WQCardShade(UIColor *color, CGFloat strength)
 
 // Flow's wave lines, for a w × h card (left to right; mirror for RTL).
 // The caller owns the returned path and releases it after assigning it to a layer.
-static CGPathRef WQFlowWavesPath(CGFloat w, CGFloat h)
+static CGPathRef WQCreateFlowWavesPath(CGFloat w, CGFloat h)
 {
     UIBezierPath *lines = [UIBezierPath bezierPath];
     for (NSInteger i = 0; i < 14; i++) {
@@ -7428,7 +7428,7 @@ static BOOL gWQTallHome;
     _waves.bounds = self.bounds;
     _waves.position = CGPointMake(w / 2, h / 2);
     _waves.transform = CATransform3DMakeScale(rtl ? -1 : 1, 1, 1);
-    CGPathRef path = WQFlowWavesPath(w, h);
+    CGPathRef path = WQCreateFlowWavesPath(w, h);
     _waves.path = path;
     CGPathRelease(path);
 }
@@ -8770,7 +8770,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
         _heroWaves.bounds = bounds;
         _heroWaves.position = CGPointMake(CGRectGetMidX(bounds), CGRectGetMidY(bounds));
         _heroWaves.transform = CATransform3DMakeScale(rtl ? -1 : 1, 1, 1);
-        CGPathRef path = WQFlowWavesPath(CGRectGetWidth(bounds), CGRectGetHeight(bounds));
+        CGPathRef path = WQCreateFlowWavesPath(CGRectGetWidth(bounds), CGRectGetHeight(bounds));
         _heroWaves.path = path;
         CGPathRelease(path);
     }

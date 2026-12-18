@@ -6,6 +6,7 @@
 #import "../WQScanTask.h"
 #import "../WQUI.h"
 #import "../WQAccess.h"
+#include <sys/stat.h>
 
 static void mark(NSString *name)
 {
@@ -37,6 +38,8 @@ static NSDictionary *result(void)
     (void)session; (void)options;
     self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
     (void)wq_scan_queue();
+    // The app's own entry point installs this; the fixture has its own main.
+    wq_scan_lifecycle_install(NULL);
     self.appsTask = [WQScanTask taskNamed:@"apps"];
     self.cleanTask = [WQScanTask taskNamed:@"clean"];
     BOOL recovery = [NSProcessInfo.processInfo.arguments containsObject:@"recover"];
@@ -88,10 +91,17 @@ static NSDictionary *result(void)
 - (void)checkIOYield
 {
     NSString *base = [NSTemporaryDirectory() stringByAppendingPathComponent:@"yield-fixture"];
+    [NSFileManager.defaultManager removeItemAtPath:base error:nil];
+    // Sizes count space on disk (#110): the expectation is what the files
+    // take, as the filesystem reports it, not their 20 bytes of content.
+    unsigned long long expected = 0;
     for (int i = 0; i < 20; i++) {
         NSString *dir = [base stringByAppendingPathComponent:[NSString stringWithFormat:@"%d", i]];
         [NSFileManager.defaultManager createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
-        [@"x" writeToFile:[dir stringByAppendingPathComponent:@"file"] atomically:YES encoding:NSUTF8StringEncoding error:nil];
+        NSString *file = [dir stringByAppendingPathComponent:@"file"];
+        [@"x" writeToFile:file atomically:YES encoding:NSUTF8StringEncoding error:nil];
+        struct stat st;
+        if (lstat(file.fileSystemRepresentation, &st) == 0) expected += (unsigned long long)st.st_blocks * 512;
     }
     dispatch_async(wq_scan_queue(), ^{
         __block NSUInteger steps = 0;
@@ -106,7 +116,8 @@ static NSDictionary *result(void)
             if (steps == 2) dispatch_async(wq_io(), ^{ foregroundRan = YES; });
         });
         dispatch_async(dispatch_get_main_queue(), ^{
-            require(measured == WQMeasureResultKnown && bytes == 20, @"real-resumable-measurement-finishes");
+            if (bytes != expected) NSLog(@"measured %llu bytes, expected %llu", bytes, expected);
+            require(measured == WQMeasureResultKnown && bytes == expected, @"real-resumable-measurement-finishes");
             require(yielded, @"foreground-io-runs-between-scan-directories");
             [self switchTab:0];
         });
