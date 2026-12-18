@@ -7724,6 +7724,40 @@ static void wq_check_for_update(void (^show)(NSString *version))
     [session finishTasksAndInvalidate];   // or the session lives until the app quits
 }
 
+// The update banner's tap. TrollStore writes a marker next to the apps it
+// installs: there it gets the release's .tipa (which keeps the entitlements
+// TrollStore installs need) instead of the release page. Full TrollStore
+// takes it straight through its apps://install link; TrollStore Lite gets
+// the download, to open in it. Every other install goes to the release page:
+// SideStore and AltStore users who added the source see the update there.
+static void wq_open_update(NSString *version)
+{
+    NSString *container = NSBundle.mainBundle.bundlePath.stringByDeletingLastPathComponent;
+    NSFileManager *fm = NSFileManager.defaultManager;
+    BOOL troll = [fm fileExistsAtPath:[container stringByAppendingPathComponent:@"_TrollStore"]];
+    BOOL lite = !troll && [fm fileExistsAtPath:[container stringByAppendingPathComponent:@"_TrollStoreLite"]];
+    NSURL *page = [NSURL URLWithString:@"https://github.com/kolbicz/WQFiles/releases/latest"];
+    NSCharacterSet *allowed = [NSCharacterSet characterSetWithCharactersInString:@"0123456789."];
+    BOOL plainVersion = version.length && [version stringByTrimmingCharactersInSet:allowed].length == 0;
+    if (!(troll || lite) || !plainVersion) {
+        [UIApplication.sharedApplication openURL:page options:@{} completionHandler:nil];
+        return;
+    }
+    NSURL *tipa = [NSURL URLWithString:[NSString stringWithFormat:
+        @"https://github.com/kolbicz/WQFiles/releases/download/v%@/WQFiles-trollstore.tipa", version]];
+    if (lite) {
+        wq_log(@"update: TrollStore Lite install; downloading %@", tipa.lastPathComponent);
+        [UIApplication.sharedApplication openURL:tipa options:@{} completionHandler:nil];
+        return;
+    }
+    NSURLComponents *install = [NSURLComponents componentsWithString:@"apps://install"];
+    install.queryItems = @[[NSURLQueryItem queryItemWithName:@"url" value:tipa.absoluteString]];
+    wq_log(@"update: TrollStore install; asking TrollStore to install %@ %@", version, tipa.lastPathComponent);
+    [UIApplication.sharedApplication openURL:install.URL options:@{} completionHandler:^(BOOL success) {
+        if (!success) [UIApplication.sharedApplication openURL:tipa options:@{} completionHandler:nil];
+    }];
+}
+
 // Shared by both start screens (new design in a tab bar, classic without).
 
 // Whether the start screen is in front with nothing over it, so an alert or
@@ -9478,7 +9512,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     cfg.imagePadding = 8;
     cfg.cornerStyle = UIButtonConfigurationCornerStyleLarge;
     UIButton *button = [UIButton buttonWithConfiguration:cfg primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/kolbicz/WQFiles/releases/latest"] options:@{} completionHandler:nil];
+        wq_open_update(version);
     }]];
     button.translatesAutoresizingMaskIntoConstraints = NO;
     [button.heightAnchor constraintEqualToConstant:46].active = YES;
@@ -10327,8 +10361,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     config.imagePadding = 8;
     config.cornerStyle = UIButtonConfigurationCornerStyleLarge;
     UIButton *button = [UIButton buttonWithConfiguration:config primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/kolbicz/WQFiles/releases/latest"]
-                                         options:@{} completionHandler:nil];
+        wq_open_update(version);
     }]];
     CGFloat width = self.tableView.bounds.size.width ?: self.view.bounds.size.width;
     UIView *box = [[UIView alloc] initWithFrame:CGRectMake(0, 0, width, 60)];
