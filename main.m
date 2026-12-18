@@ -8586,6 +8586,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     quickCfg.imagePadding = 5;
     quickCfg.cornerStyle = UIButtonConfigurationCornerStyleCapsule;
     quickCfg.buttonSize = UIButtonConfigurationSizeSmall;
+    quickCfg.titleLineBreakMode = NSLineBreakByTruncatingTail;   // one line, whatever the language
     __weak typeof(self) weakSelf = self;
     _quickButton = [UIButton buttonWithConfiguration:quickCfg primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
         [weakSelf runHealthCheck];
@@ -9387,8 +9388,18 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
         : [NSString stringWithFormat:@"%@\n%@", wq_device_line(), WQLocalizedNullable(@"No App Group")];
     _quickButton.enabled = !_checkingAccess;
     UIButtonConfiguration *cfg = _quickButton.configuration;
-    cfg.attributedTitle = WQPrismButtonTitle(_checkingAccess ? WQLocalizedNullable(@"Checking access…") : WQLocalizedNullable(@"Quick Check"));
+    // Title and icon stay as they are: "Checking access…" took two lines in
+    // this narrow column, and the activity indicator is a different size
+    // than the arrow, so the card jumped while the check ran. The status
+    // pill above says it is checking; the arrow turns meanwhile (iOS 18+).
+    cfg.attributedTitle = WQPrismButtonTitle(WQLocalizedNullable(@"Quick Check"));
     _quickButton.configuration = cfg;
+    if (@available(iOS 18.0, *)) {
+        UIImageView *arrow = _quickButton.imageView;
+        [arrow removeAllSymbolEffects];
+        if (_checkingAccess)
+            [arrow addSymbolEffect:[NSSymbolRotateEffect effect] options:[NSSymbolEffectOptions optionsWithRepeating] animated:YES];
+    }
 }
 
 - (BOOL)healthFailureCanPresent
