@@ -1404,3 +1404,7 @@
 "Subfolders" = "المجلدات الفرعية";
 "Search this folder and subfolders" = "البحث في هذا المجلد والمجلدات الفرعية";
 "Show in Folder" = "إظهار في المجلد";
+"Update to WQ Files %@" = "التحديث إلى WQ Files %@";
+"Install with TrollStore" = "التثبيت باستخدام TrollStore";
+"Download in Browser" = "التنزيل في المتصفح";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "يتطلب «التثبيت باستخدام TrollStore» تشغيل مخطط URL في إعدادات TrollStore، وإلا يفتح iOS تطبيق المكبّر. يحفظ «التنزيل في المتصفح» ملف ‎.tipa لفتحه في TrollStore.";

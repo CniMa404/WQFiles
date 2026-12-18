@@ -1408,3 +1408,7 @@
 "Subfolders" = "Mga subfolder";
 "Search this folder and subfolders" = "Maghanap sa folder na ito at sa mga subfolder";
 "Show in Folder" = "Ipakita sa Folder";
+"Update to WQ Files %@" = "Mag-update sa WQ Files %@";
+"Install with TrollStore" = "I-install gamit ang TrollStore";
+"Download in Browser" = "I-download sa Browser";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Kailangang naka-on ang URL Scheme sa settings ng TrollStore para sa “I-install gamit ang TrollStore”; kung hindi, bubuksan ng iOS ang Magnifier app. Sine-save ng “I-download sa Browser” ang .tipa para buksan sa TrollStore.";

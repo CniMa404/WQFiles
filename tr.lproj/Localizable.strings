@@ -1408,3 +1408,7 @@
 "Subfolders" = "Alt klasörler";
 "Search this folder and subfolders" = "Bu klasörde ve alt klasörlerde ara";
 "Show in Folder" = "Klasörde Göster";
+"Update to WQ Files %@" = "WQ Files %@ sürümüne güncelle";
+"Install with TrollStore" = "TrollStore ile yükle";
+"Download in Browser" = "Tarayıcıda indir";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“TrollStore ile yükle” için TrollStore ayarlarında URL Şeması açık olmalı; aksi halde iOS Büyüteç uygulamasını açar. “Tarayıcıda indir” .tipa dosyasını TrollStore’da açmak üzere kaydeder.";

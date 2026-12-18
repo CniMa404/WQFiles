@@ -1408,3 +1408,7 @@
 "Subfolders" = "Subfolder";
 "Search this folder and subfolders" = "Cari di folder ini dan subfolder";
 "Show in Folder" = "Tampilkan di Folder";
+"Update to WQ Files %@" = "Perbarui ke WQ Files %@";
+"Install with TrollStore" = "Instal dengan TrollStore";
+"Download in Browser" = "Unduh di Browser";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Instal dengan TrollStore” memerlukan Skema URL diaktifkan di pengaturan TrollStore; jika tidak, iOS membuka app Kaca Pembesar. “Unduh di Browser” menyimpan file .tipa untuk dibuka di TrollStore.";

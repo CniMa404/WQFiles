@@ -7750,7 +7750,7 @@ static NSString *wq_own_application_identifier(void)
     return appID;
 }
 
-static void wq_open_update(NSString *version)
+static void wq_open_update(UIViewController *host, UIView *source, NSString *version)
 {
     NSURL *page = [NSURL URLWithString:@"https://github.com/kolbicz/WQFiles/releases/latest"];
     NSString *appID = wq_own_application_identifier();
@@ -7771,14 +7771,30 @@ static void wq_open_update(NSString *version)
         [UIApplication.sharedApplication openURL:tipaURL options:@{} completionHandler:nil];
         return;
     }
+    // The link only reaches TrollStore while its URL Scheme setting is on;
+    // off, iOS opens Magnifier and reports success, and a sandboxed app
+    // can't read which app holds the scheme. So the user picks.
     NSURLComponents *install = [NSURLComponents componentsWithString:@"apple-magnifier://install"];
     install.queryItems = @[[NSURLQueryItem queryItemWithName:@"url" value:tipaURL.absoluteString]];
-    wq_log(@"update: .tipa install with TrollStore; asking it to install %@ %@", version, tipaURL.lastPathComponent);
-    [UIApplication.sharedApplication openURL:install.URL options:@{} completionHandler:^(BOOL success) {
-        if (success) return;
-        wq_log(@"update: TrollStore didn't take the install link; downloading %@", tipaURL.lastPathComponent);
+    UIAlertController *sheet = wq_alert_controller(WQVerbatim(WQLocalizedFormat(@"Update to WQ Files %@", version)),
+        @"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore.",
+        UIAlertControllerStyleActionSheet);
+    [sheet addAction:wq_alert_action(@"Install with TrollStore", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+        wq_log(@"update: .tipa install with TrollStore; asking it to install %@ %@", version, tipaURL.lastPathComponent);
+        [UIApplication.sharedApplication openURL:install.URL options:@{} completionHandler:^(BOOL success) {
+            if (success) return;
+            wq_log(@"update: TrollStore didn't take the install link; downloading %@", tipaURL.lastPathComponent);
+            [UIApplication.sharedApplication openURL:tipaURL options:@{} completionHandler:nil];
+        }];
+    })];
+    [sheet addAction:wq_alert_action(@"Download in Browser", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+        wq_log(@"update: .tipa install with TrollStore; downloading %@ in the browser", tipaURL.lastPathComponent);
         [UIApplication.sharedApplication openURL:tipaURL options:@{} completionHandler:nil];
-    }];
+    })];
+    [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
+    sheet.popoverPresentationController.sourceView = source ?: host.view;
+    sheet.popoverPresentationController.sourceRect = (source ?: host.view).bounds;
+    [host presentViewController:sheet animated:YES completion:nil];
 }
 
 // Shared by both start screens (new design in a tab bar, classic without).
@@ -9534,8 +9550,10 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     cfg.image = [UIImage systemImageNamed:@"arrow.down.circle"];
     cfg.imagePadding = 8;
     cfg.cornerStyle = UIButtonConfigurationCornerStyleLarge;
-    UIButton *button = [UIButton buttonWithConfiguration:cfg primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        wq_open_update(version);
+    __weak typeof(self) weakSelf = self;
+    UIButton *button = [UIButton buttonWithConfiguration:cfg primaryAction:[UIAction actionWithHandler:^(UIAction *a) {
+        typeof(self) me = weakSelf;
+        if (me) wq_open_update(me, [a.sender isKindOfClass:UIView.class] ? a.sender : nil, version);
     }]];
     button.translatesAutoresizingMaskIntoConstraints = NO;
     [button.heightAnchor constraintEqualToConstant:46].active = YES;
@@ -10383,8 +10401,10 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     config.image = [UIImage systemImageNamed:@"arrow.down.circle"];
     config.imagePadding = 8;
     config.cornerStyle = UIButtonConfigurationCornerStyleLarge;
-    UIButton *button = [UIButton buttonWithConfiguration:config primaryAction:[UIAction actionWithHandler:^(UIAction *__unused a) {
-        wq_open_update(version);
+    __weak typeof(self) weakSelf = self;
+    UIButton *button = [UIButton buttonWithConfiguration:config primaryAction:[UIAction actionWithHandler:^(UIAction *a) {
+        typeof(self) me = weakSelf;
+        if (me) wq_open_update(me, [a.sender isKindOfClass:UIView.class] ? a.sender : nil, version);
     }]];
     CGFloat width = self.tableView.bounds.size.width ?: self.view.bounds.size.width;
     UIView *box = [[UIView alloc] initWithFrame:CGRectMake(0, 0, width, 60)];

@@ -1408,3 +1408,7 @@
 "Subfolders" = "Подпапки";
 "Search this folder and subfolders" = "Търсене в папката и подпапките";
 "Show in Folder" = "Покажи в папката";
+"Update to WQ Files %@" = "Обновяване до WQ Files %@";
+"Install with TrollStore" = "Инсталиране с TrollStore";
+"Download in Browser" = "Изтегляне в браузъра";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Инсталиране с TrollStore“ изисква включена URL схема в настройките на TrollStore; иначе iOS отваря приложението Лупа. „Изтегляне в браузъра“ запазва .tipa файла за отваряне в TrollStore.";

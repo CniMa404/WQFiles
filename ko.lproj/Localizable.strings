@@ -1408,3 +1408,7 @@
 "Subfolders" = "하위 폴더";
 "Search this folder and subfolders" = "이 폴더와 하위 폴더 검색";
 "Show in Folder" = "폴더에서 보기";
+"Update to WQ Files %@" = "WQ Files %@(으)로 업데이트";
+"Install with TrollStore" = "TrollStore로 설치";
+"Download in Browser" = "브라우저에서 다운로드";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "‘TrollStore로 설치’를 사용하려면 TrollStore 설정에서 URL 스킴을 켜야 합니다. 꺼져 있으면 iOS가 돋보기 앱을 엽니다. ‘브라우저에서 다운로드’는 TrollStore에서 열 .tipa 파일을 저장합니다.";

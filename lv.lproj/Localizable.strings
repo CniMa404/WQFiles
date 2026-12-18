@@ -1408,3 +1408,7 @@
 "Subfolders" = "Apakšmapes";
 "Search this folder and subfolders" = "Meklēt šajā mapē un apakšmapēs";
 "Show in Folder" = "Rādīt mapē";
+"Update to WQ Files %@" = "Atjaunināt uz WQ Files %@";
+"Install with TrollStore" = "Instalēt ar TrollStore";
+"Download in Browser" = "Lejupielādēt pārlūkā";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Instalēt ar TrollStore” prasa TrollStore iestatījumos ieslēgtu URL shēmu; citādi iOS atver lietotni Lupa. “Lejupielādēt pārlūkā” saglabā .tipa failu atvēršanai TrollStore.";

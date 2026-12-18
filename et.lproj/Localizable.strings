@@ -1408,3 +1408,7 @@
 "Subfolders" = "Alamkaustad";
 "Search this folder and subfolders" = "Otsi sellest kaustast ja alamkaustadest";
 "Show in Folder" = "Näita kaustas";
+"Update to WQ Files %@" = "Uuenda versioonile WQ Files %@";
+"Install with TrollStore" = "Paigalda TrollStore’iga";
+"Download in Browser" = "Laadi alla brauseris";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Paigalda TrollStore’iga“ vajab TrollStore’i seadetes sisse lülitatud URL-skeemi; muidu avab iOS rakenduse Luup. „Laadi alla brauseris“ salvestab .tipa faili TrollStore’is avamiseks.";

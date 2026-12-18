@@ -1408,3 +1408,7 @@
 "Subfolders" = "Undirmöppur";
 "Search this folder and subfolders" = "Leita í þessari möppu og undirmöppum";
 "Show in Folder" = "Sýna í möppu";
+"Update to WQ Files %@" = "Uppfæra í WQ Files %@";
+"Install with TrollStore" = "Setja upp með TrollStore";
+"Download in Browser" = "Sækja í vafra";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Setja upp með TrollStore“ krefst þess að kveikt sé á URL-skema í stillingum TrollStore; annars opnar iOS Stækkunargler-appið. „Sækja í vafra“ vistar .tipa-skrána til að opna í TrollStore.";

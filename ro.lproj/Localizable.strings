@@ -1408,3 +1408,7 @@
 "Subfolders" = "Subdosare";
 "Search this folder and subfolders" = "Caută în acest dosar și în subdosare";
 "Show in Folder" = "Afișează în dosar";
+"Update to WQ Files %@" = "Actualizează la WQ Files %@";
+"Install with TrollStore" = "Instalează cu TrollStore";
+"Download in Browser" = "Descarcă în browser";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Instalează cu TrollStore” necesită schema URL activată în setările TrollStore; altfel iOS deschide aplicația Lupă. „Descarcă în browser” salvează fișierul .tipa pentru a-l deschide în TrollStore.";

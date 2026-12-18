@@ -1408,3 +1408,7 @@
 "Subfolders" = "সাবফোল্ডার";
 "Search this folder and subfolders" = "এই ফোল্ডার ও সাবফোল্ডারে খুঁজুন";
 "Show in Folder" = "ফোল্ডারে দেখান";
+"Update to WQ Files %@" = "WQ Files %@-এ আপডেট করুন";
+"Install with TrollStore" = "TrollStore দিয়ে ইনস্টল করুন";
+"Download in Browser" = "ব্রাউজারে ডাউনলোড করুন";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“TrollStore দিয়ে ইনস্টল করুন”-এর জন্য TrollStore-এর সেটিংসে URL স্কিম চালু থাকতে হবে; নইলে iOS ম্যাগনিফায়ার অ্যাপ খোলে। “ব্রাউজারে ডাউনলোড করুন” .tipa ফাইলটি TrollStore-এ খোলার জন্য সংরক্ষণ করে।";

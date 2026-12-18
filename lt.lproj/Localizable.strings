@@ -1404,3 +1404,7 @@
 "Subfolders" = "Poaplankiai";
 "Search this folder and subfolders" = "Ieškoti šiame aplanke ir poaplankiuose";
 "Show in Folder" = "Rodyti aplanke";
+"Update to WQ Files %@" = "Atnaujinti į WQ Files %@";
+"Install with TrollStore" = "Įdiegti su TrollStore";
+"Download in Browser" = "Atsisiųsti naršyklėje";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Įdiegti su TrollStore“ reikia TrollStore nustatymuose įjungtos URL schemos; kitaip iOS atidaro programą Didinamasis stiklas. „Atsisiųsti naršyklėje“ išsaugo .tipa failą, kurį galima atidaryti TrollStore.";

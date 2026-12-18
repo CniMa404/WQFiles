@@ -1408,3 +1408,7 @@
 "Subfolders" = "โฟลเดอร์ย่อย";
 "Search this folder and subfolders" = "ค้นหาในโฟลเดอร์นี้และโฟลเดอร์ย่อย";
 "Show in Folder" = "แสดงในโฟลเดอร์";
+"Update to WQ Files %@" = "อัปเดตเป็น WQ Files %@";
+"Install with TrollStore" = "ติดตั้งด้วย TrollStore";
+"Download in Browser" = "ดาวน์โหลดในเบราว์เซอร์";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“ติดตั้งด้วย TrollStore” ต้องเปิดรูปแบบ URL ในการตั้งค่าของ TrollStore มิฉะนั้น iOS จะเปิดแอปแว่นขยาย “ดาวน์โหลดในเบราว์เซอร์” จะบันทึกไฟล์ .tipa เพื่อเปิดใน TrollStore";

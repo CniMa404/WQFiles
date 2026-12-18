@@ -1408,3 +1408,7 @@
 "Subfolders" = "Υποφάκελοι";
 "Search this folder and subfolders" = "Αναζήτηση σε φάκελο και υποφακέλους";
 "Show in Folder" = "Εμφάνιση στον φάκελο";
+"Update to WQ Files %@" = "Ενημέρωση σε WQ Files %@";
+"Install with TrollStore" = "Εγκατάσταση με TrollStore";
+"Download in Browser" = "Λήψη στο πρόγραμμα περιήγησης";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Η «Εγκατάσταση με TrollStore» απαιτεί ενεργό σχήμα URL στις ρυθμίσεις του TrollStore· αλλιώς το iOS ανοίγει την εφαρμογή Μεγεθυντικός φακός. Η «Λήψη στο πρόγραμμα περιήγησης» αποθηκεύει το .tipa για άνοιγμα στο TrollStore.";

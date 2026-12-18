@@ -1408,3 +1408,7 @@
 "Subfolders" = "Podmape";
 "Search this folder and subfolders" = "Pretraži ovu mapu i podmape";
 "Show in Folder" = "Prikaži u mapi";
+"Update to WQ Files %@" = "Ažuriraj na WQ Files %@";
+"Install with TrollStore" = "Instaliraj putem TrollStorea";
+"Download in Browser" = "Preuzmi u pregledniku";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Instaliraj putem TrollStorea” zahtijeva uključenu URL shemu u postavkama TrollStorea; inače iOS otvara aplikaciju Povećalo. „Preuzmi u pregledniku” sprema .tipa datoteku za otvaranje u TrollStoreu.";

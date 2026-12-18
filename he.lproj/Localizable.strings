@@ -1408,3 +1408,7 @@
 "Subfolders" = "תיקיות משנה";
 "Search this folder and subfolders" = "חיפוש בתיקייה זו ובתיקיות המשנה";
 "Show in Folder" = "הצג בתיקייה";
+"Update to WQ Files %@" = "עדכון ל-WQ Files %@";
+"Install with TrollStore" = "התקנה עם TrollStore";
+"Download in Browser" = "הורדה בדפדפן";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„התקנה עם TrollStore” דורשת שסכמת URL תהיה מופעלת בהגדרות של TrollStore; אחרת iOS פותח את היישום זכוכית מגדלת. „הורדה בדפדפן” שומרת את קובץ ה-‎.tipa לפתיחה ב-TrollStore.";

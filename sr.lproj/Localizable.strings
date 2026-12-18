@@ -1408,3 +1408,7 @@
 "Subfolders" = "Потфасцикле";
 "Search this folder and subfolders" = "Претражи фасциклу и потфасцикле";
 "Show in Folder" = "Прикажи у фасцикли";
+"Update to WQ Files %@" = "Ажурирај на WQ Files %@";
+"Install with TrollStore" = "Инсталирај преко TrollStore-а";
+"Download in Browser" = "Преузми у прегледачу";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Инсталирај преко TrollStore-а“ захтева укључену URL шему у подешавањима TrollStore-а; иначе iOS отвара апликацију Лупа. „Преузми у прегледачу“ чува .tipa датотеку за отварање у TrollStore-у.";

@@ -1408,3 +1408,7 @@
 "Subfolders" = "Thư mục con";
 "Search this folder and subfolders" = "Tìm trong thư mục này và thư mục con";
 "Show in Folder" = "Hiển thị trong thư mục";
+"Update to WQ Files %@" = "Cập nhật lên WQ Files %@";
+"Install with TrollStore" = "Cài bằng TrollStore";
+"Download in Browser" = "Tải trong trình duyệt";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Cài bằng TrollStore” cần bật Lược đồ URL trong cài đặt của TrollStore; nếu không iOS sẽ mở ứng dụng Kính lúp. “Tải trong trình duyệt” lưu tệp .tipa để mở trong TrollStore.";

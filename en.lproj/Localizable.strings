@@ -1408,3 +1408,7 @@
 "Subfolders" = "Subfolders";
 "Search this folder and subfolders" = "Search this folder and subfolders";
 "Show in Folder" = "Show in Folder";
+"Update to WQ Files %@" = "Update to WQ Files %@";
+"Install with TrollStore" = "Install with TrollStore";
+"Download in Browser" = "Download in Browser";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore.";

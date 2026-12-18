@@ -1408,3 +1408,7 @@
 "Subfolders" = "Undermapper";
 "Search this folder and subfolders" = "Søg i denne mappe og undermapper";
 "Show in Folder" = "Vis i mappe";
+"Update to WQ Files %@" = "Opdater til WQ Files %@";
+"Install with TrollStore" = "Installer med TrollStore";
+"Download in Browser" = "Hent i browser";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Installer med TrollStore” kræver, at URL-skema er slået til i TrollStores indstillinger; ellers åbner iOS appen Lup. “Hent i browser” gemmer .tipa-filen, så den kan åbnes i TrollStore.";

@@ -1408,3 +1408,7 @@
 "Subfolders" = "Almappák";
 "Search this folder and subfolders" = "Keresés a mappában és almappáiban";
 "Show in Folder" = "Megjelenítés a mappában";
+"Update to WQ Files %@" = "Frissítés erre: WQ Files %@";
+"Install with TrollStore" = "Telepítés TrollStore-ral";
+"Download in Browser" = "Letöltés böngészőben";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "A „Telepítés TrollStore-ral” működéséhez be kell kapcsolni az URL-sémát a TrollStore beállításaiban; különben az iOS a Nagyító appot nyitja meg. A „Letöltés böngészőben” elmenti a .tipa fájlt, amelyet a TrollStore-ban lehet megnyitni.";

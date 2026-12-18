@@ -1408,3 +1408,7 @@
 "Subfolders" = "Submappen";
 "Search this folder and subfolders" = "Zoek in deze map en submappen";
 "Show in Folder" = "Toon in map";
+"Update to WQ Files %@" = "Bijwerken naar WQ Files %@";
+"Install with TrollStore" = "Installeer met TrollStore";
+"Download in Browser" = "Download in browser";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "‘Installeer met TrollStore’ vereist dat het URL-schema in de instellingen van TrollStore aanstaat; anders opent iOS de Vergrootglas-app. ‘Download in browser’ bewaart de .tipa om in TrollStore te openen.";

@@ -1408,3 +1408,7 @@
 "Subfolders" = "Podsložky";
 "Search this folder and subfolders" = "Hledat v této složce a podsložkách";
 "Show in Folder" = "Zobrazit ve složce";
+"Update to WQ Files %@" = "Aktualizovat na WQ Files %@";
+"Install with TrollStore" = "Instalovat přes TrollStore";
+"Download in Browser" = "Stáhnout v prohlížeči";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Instalovat přes TrollStore“ vyžaduje zapnuté schéma URL v nastavení TrollStore; jinak iOS otevře aplikaci Lupa. „Stáhnout v prohlížeči“ uloží soubor .tipa k otevření v TrollStore.";
