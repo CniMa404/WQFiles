@@ -378,6 +378,64 @@ static UIImage *wq_service_tile(NSString *bundleID)
     return tile;
 }
 
+#pragma mark - Icon memory
+
+// Icons kept in memory for the lists. Not an NSCache: iOS empties those when
+// the app goes to the background, so the app switcher's snapshot (taken
+// after that) and the first look at Apps afterwards showed the gray tile
+// until every icon had been looked up again. Small rounded icons and 120 px
+// App Store icons: emptied only on a memory warning, or past `limit`.
+@interface WQIconMemory : NSObject
+- (instancetype)initWithLimit:(NSUInteger)limit;
+- (nullable UIImage *)objectForKey:(NSString *)key;
+- (void)setObject:(UIImage *)image forKey:(NSString *)key;
+- (void)removeObjectForKey:(NSString *)key;
+- (void)removeAllObjects;
+@end
+
+@implementation WQIconMemory {
+    NSMutableDictionary<NSString *, UIImage *> *_images;
+    NSUInteger _limit;
+}
+
+- (instancetype)initWithLimit:(NSUInteger)limit
+{
+    if ((self = [super init])) {
+        _images = [NSMutableDictionary new];
+        _limit = limit;
+        [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(removeAllObjects)
+                                                   name:UIApplicationDidReceiveMemoryWarningNotification object:nil];
+    }
+    return self;
+}
+
+- (UIImage *)objectForKey:(NSString *)key
+{
+    if (!key) return nil;
+    @synchronized (self) { return _images[key]; }
+}
+
+- (void)setObject:(UIImage *)image forKey:(NSString *)key
+{
+    if (!image || !key) return;
+    @synchronized (self) {
+        if (!_images[key] && _images.count >= _limit) [_images removeAllObjects];
+        _images[key] = image;
+    }
+}
+
+- (void)removeObjectForKey:(NSString *)key
+{
+    if (!key) return;
+    @synchronized (self) { [_images removeObjectForKey:key]; }
+}
+
+- (void)removeAllObjects
+{
+    @synchronized (self) { [_images removeAllObjects]; }
+}
+@end
+
 #pragma mark - App Store icons
 
 // Settings → App Store Icons (off by default; see WQStoreIconsSupport.h).
@@ -404,11 +462,11 @@ static dispatch_queue_t wq_store_fetch_queue(void)
     return queue;
 }
 
-static NSCache<NSString *, UIImage *> *wq_store_images(void)
+static WQIconMemory *wq_store_images(void)
 {
-    static NSCache *cache;
+    static WQIconMemory *cache;
     static dispatch_once_t once;
-    dispatch_once(&once, ^{ cache = [NSCache new]; cache.countLimit = 400; });
+    dispatch_once(&once, ^{ cache = [[WQIconMemory alloc] initWithLimit:3000]; });
     return cache;
 }
 
@@ -437,7 +495,7 @@ BOOL wq_store_icons_enabled(void)
     return [NSUserDefaults.standardUserDefaults boolForKey:WQStoreIconsPref];
 }
 
-static NSCache<NSString *, UIImage *> *wq_icon_cache(void);
+static WQIconMemory *wq_icon_cache(void);
 
 static void wq_store_announce(NSArray<NSString *> *_Nullable ids)
 {
@@ -446,7 +504,7 @@ static void wq_store_announce(NSArray<NSString *> *_Nullable ids)
         // observes the notification reloads its rows at once, and the order
         // observers run in isn't ours to choose. (A cache observer registered
         // after the Apps list kept the old icon on screen until a relaunch.)
-        NSCache *cache = wq_icon_cache();
+        WQIconMemory *cache = wq_icon_cache();
         if (ids) for (NSString *bid in ids) [cache removeObjectForKey:bid];
         else [cache removeAllObjects];
         [NSNotificationCenter.defaultCenter postNotificationName:WQStoreIconsChangedNotification object:nil
@@ -481,6 +539,15 @@ static UIImage *_Nullable wq_store_load_file(NSString *bundleID)
 // thread (which never reads files) show them too.
 static void wq_store_preload(void)
 {
+    // A memory warning empties the icons in memory: the next list read
+    // loads them from disk again in one go.
+    static dispatch_once_t observing;
+    dispatch_once(&observing, ^{
+        [NSNotificationCenter.defaultCenter addObserverForName:UIApplicationDidReceiveMemoryWarningNotification object:nil
+                                                         queue:nil usingBlock:^(NSNotification *__unused note) {
+            dispatch_async(wq_store_state(), ^{ gStorePreloaded = NO; });
+        }];
+    });
     if (gStorePreloaded) return;
     gStorePreloaded = YES;
     dispatch_async(wq_store_fetch_queue(), ^{
@@ -890,11 +957,11 @@ UIImage *wq_app_icon(NSString *bundleID) { return wq_app_icon_found(bundleID, NU
 
 // Bundle id -> the rounded icon (or tile) shown in lists. wq_store_announce
 // empties the entries that changed before it tells the lists.
-static NSCache<NSString *, UIImage *> *wq_icon_cache(void)
+static WQIconMemory *wq_icon_cache(void)
 {
-    static NSCache *cache;
+    static WQIconMemory *cache;
     static dispatch_once_t once;
-    dispatch_once(&once, ^{ cache = [NSCache new]; });
+    dispatch_once(&once, ^{ cache = [[WQIconMemory alloc] initWithLimit:3000]; });
     return cache;
 }
 
@@ -903,7 +970,7 @@ static UIImage *wq_app_icon_found(NSString *bundleID, BOOL *found)
 {
     if (found) *found = NO;
     if (!bundleID.length) return nil;
-    NSCache *cache = wq_icon_cache();
+    WQIconMemory *cache = wq_icon_cache();
     UIImage *cached = [cache objectForKey:bundleID];
     if (cached) return cached;
     // The bundle fallback reads files and may ask for access: never on the
