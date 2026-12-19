@@ -767,7 +767,7 @@ static UIImage *wq_downsampled_image(NSString *path, NSData *head, NSDictionary 
 
 - (void)share:(UIBarButtonItem *)sender
 {
-    wq_share(self, _path, sender);
+    wq_share(self, _path, nil);
 }
 
 - (void)webView:(WKWebView *)webView didStartProvisionalNavigation:(WKNavigation *)navigation
