@@ -49,7 +49,10 @@ class ReleaseFixesTests(unittest.TestCase):
             self.assertIn(marker, self.access, marker)
         # Missing a field must take the fstat fallback rather than count garbage.
         self.assertIn("type == kWQObjectRegular && (!sized || !hasLinkCount || !hasFileID || !hasDevice)", self.access)
-        self.assertIn("if (linkCount <= 1 || wq_measure_first_hard_link(seenLinks, device, fileID))", self.access)
+        self.assertIn("if (linkCount <= 1 || wq_measure_first_hard_link(bulkSeenLinks, device, fileID))", self.access)
+        self.assertIn("NSMutableSet<NSString *> *bulkSeenLinks = bulk ? [seenLinks mutableCopy] : nil;", self.access)
+        self.assertIn("if (bulkSeenLinks) [seenLinks unionSet:bulkSeenLinks];", self.access)
+        self.assertIn("&bulkSkipped, noteLimit, bulkSeenLinks);", self.access)
 
     def test_stat_and_resumable_paths_dedupe_hardlinks(self):
         for marker in ("static BOOL wq_measure_first_hard_link(", "wq_measure_link_key(device, inode)",
@@ -64,8 +67,10 @@ class ReleaseFixesTests(unittest.TestCase):
                 self.assertIn(marker.split("(")[0], self.access, marker)
             else:
                 self.assertIn(marker, self.access, marker)
-        self.assertGreaterEqual(self.access.count(", seenLinks);"), 4)
+        self.assertGreaterEqual(self.access.count(", seenLinks);"), 3)
+        self.assertEqual(self.access.count(", bulkSeenLinks);"), 1)
         self.assertIn("resumable walk counts a hard link once", self.mtests)
+        self.assertIn("hard-link alias in many-file folder", self.mtests)
         self.assertIn("hard-linked file counted once", self.mtests)
         self.assertIn("hardStat.st_nlink == 2", self.mtests)
 

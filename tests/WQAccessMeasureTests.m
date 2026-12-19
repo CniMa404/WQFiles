@@ -76,6 +76,15 @@ int main(void)
                 check([bytes(text) writeToFile:file atomically:NO], @"write one of many files");
                 expected += disk(file);
             }
+            // Give every one of those files a second hard-link name. If a
+            // partial bulk pass polluted the seen-inode set, the readdir
+            // fallback would skip these inodes entirely (r6-size finding).
+            for (int i = 0; i < 4000; i++) {
+                NSString *name = [NSString stringWithFormat:@"file-with-a-fairly-long-name-to-fill-the-buffer-%04d-äöü-文件.dat", i];
+                NSString *alias = [many stringByAppendingPathComponent:[NSString stringWithFormat:@"hard-link-alias-%04d.dat", i]];
+                check(link([many stringByAppendingPathComponent:name].fileSystemRepresentation, alias.fileSystemRepresentation) == 0,
+                      @"create hard-link alias in many-file folder");
+            }
             put([many stringByAppendingPathComponent:@"sub/deeper/last"], @"123");
             expected += disk([many stringByAppendingPathComponent:@"sub/deeper/last"]);
             const unsigned long long hidden = disk([secret stringByAppendingPathComponent:@"hidden"]);
@@ -90,7 +99,7 @@ int main(void)
                 NSString *which = @[@"bulk reader", @"readdir reader", @"bulk call failing halfway", @"bulk entries failing"][reader];
                 size = 0;
                 check(wq_measure_tree(many, nil, &size) == WQMeasureResultKnown && size == expected,
-                      [which stringByAppendingString:@": 4000 files, a subfolder, a folder link and a pipe"]);
+                      [which stringByAppendingString:@": 4000 hard-linked files, a subfolder, a folder link and a pipe"]);
                 size = 0;
                 check(wq_measure_tree(base, nil, &size) == WQMeasureResultKnown && size == expected + small + hidden,
                       [which stringByAppendingString:@": the whole tree"]);

@@ -4567,6 +4567,10 @@ static void wq_measure_directory(int fd, NSString *path, WQScanCancellation *can
     static const size_t kBufferSize = kWQMeasureBufferSize;
     char *buffer = bulk && scratch.length >= kBufferSize ? scratch.mutableBytes : NULL;
     if (!buffer) bulk = NO;
+    // Bulk results are provisional until its whole directory was read: keep
+    // link keys in a copy, commit them only when bulkTotal is committed, and
+    // discard them if readdir has to start the folder again.
+    NSMutableSet<NSString *> *bulkSeenLinks = bulk ? [seenLinks mutableCopy] : nil;
     while (bulk) {
         if (cancellation.isCancelled) break;
         int count = getattrlistbulk(fd, &wanted, buffer, kBufferSize, 0);
@@ -4647,11 +4651,11 @@ static void wq_measure_directory(int fd, NSString *path, WQScanCancellation *can
                 // Not answered in bulk: ask for this entry alone.
                 if (entryError && entryError != ENOENT)
                     wq_measure_note_bulk_failure([path stringByAppendingPathComponent:@(name)], (int)entryError);
-                wq_measure_stat_entry(fd, name, path, &bulkTotal, bulkFolders, &bulkSkipped, noteLimit, seenLinks);
+                wq_measure_stat_entry(fd, name, path, &bulkTotal, bulkFolders, &bulkSkipped, noteLimit, bulkSeenLinks);
                 continue;
             }
             if (type == kWQObjectRegular) {
-                if (linkCount <= 1 || wq_measure_first_hard_link(seenLinks, device, fileID))
+                if (linkCount <= 1 || wq_measure_first_hard_link(bulkSeenLinks, device, fileID))
                     bulkTotal += (unsigned long long)MAX((off_t)0, allocated);
             } else if (type == kWQObjectDirectory) {
                 NSString *child = [NSFileManager.defaultManager stringWithFileSystemRepresentation:name length:strlen(name)];
@@ -4660,6 +4664,7 @@ static void wq_measure_directory(int fd, NSString *path, WQScanCancellation *can
         }
     }
     if (bulk || cancellation.isCancelled) {
+        if (bulkSeenLinks) [seenLinks unionSet:bulkSeenLinks];
         *total += bulkTotal;
         *skipped += bulkSkipped;
         [pending addObjectsFromArray:bulkFolders];

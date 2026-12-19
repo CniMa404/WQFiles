@@ -29,6 +29,9 @@ HTML Preview and the merged upstream 0.9.74/0.9.75/post-0.9.75 changes.
 - Both the `getattrlistbulk` path and the `readdir`/`stat` fallback do this.
   Resumable measurements save the seen-link set in their checkpoint, and a
   checkpoint from 0.9.77 or earlier is measured afresh to avoid mixing rules.
+  Link keys found during a provisional bulk pass are committed only when the
+  final directory total is committed; a mid-directory bulk failure discards them
+  before readdir starts the folder again.
 - This is still the space-on-disk measurement from 0.9.74 (`st_blocks` or
   `ATTR_FILE_ALLOCSIZE`), not logical length. Sparse files stay correct.
 

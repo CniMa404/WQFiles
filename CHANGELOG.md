@@ -21,7 +21,9 @@ to those files.
   DEVID/FILEID/LINKCOUNT and parses them in documented order, while the stat
   fallback uses `st_dev`/`st_ino`; a regular-file inode is counted once across
   folders. Resumable checkpoints persist the set; pre-0.9.78 checkpoints are
-  measured again. Added hard-link fixtures for all readers and the resumable walk.
+  measured again. Link keys from a partial bulk pass are provisional and are
+  discarded if that pass fails before readdir starts the folder again. Added
+  hard-link fixtures for all readers and the resumable walk.
 - Clarified limits: APFS clone shared blocks, hidden/Trash contents and the
   ten-minute folder-size cache still mean the displayed “On Disk” total can be
   higher than a Files app view. 0.9.77 HTML Preview + upstream merge are retained.
