@@ -1,3 +1,4 @@
+#include <stdatomic.h>
 // Real process interruption and recovery with disposable filesystem fixtures.
 #define WQ_ACCESS_TESTING 1
 #import "../WQAccess.m"
@@ -124,6 +125,18 @@ int main(int argc, const char *argv[])
         check(wq_measure_tree_resumable(upgrade, @"upgrade", @"job3", nil, &size, ^(void (^work)(void)) { work(); }) == WQMeasureResultKnown &&
               size == wq_allocated_size(&top) + wq_allocated_size(&inner),
               @"an old-format checkpoint is measured again, not mixed with space on disk");
+        // Journal saves from many threads at once all land; a journal
+        // folder removed under a running app is set up again (review Dec 19).
+        __block _Atomic int saved = 0;
+        dispatch_apply(16, dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^(size_t i) {
+            if (WQScanJournalSave([NSString stringWithFormat:@"concurrent:%zu", i], @{@"i": @(i)})) atomic_fetch_add(&saved, 1);
+        });
+        check(atomic_load(&saved) == 16, @"concurrent journal saves all land");
+        check([fm removeItemAtPath:WQScanJournalDirectory() error:nil], @"remove the journal folder");
+        check(WQScanJournalSave(@"after-removal", @{@"x": @1}) && [WQScanJournalLoad(@"after-removal")[@"x"] isEqual:@1],
+              @"a removed journal folder is set up again on the next save");
+        for (size_t i = 0; i < 16; i++) WQScanJournalRemove([NSString stringWithFormat:@"concurrent:%zu", i]);
+        WQScanJournalRemove(@"after-removal");
         child(@"task-crash", base, 24);
         child(@"task-resume", base, 0);
         child(@"task-completed", base, 0);

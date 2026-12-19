@@ -297,6 +297,29 @@ static __attribute__((unused)) NSString *wq_hd_photos_item(NSString *canonical)
 // Directory children as full paths. Kept separate so the host fixtures can
 // check that a listing is never returned as bare names (the bug that made
 // every app-container grant fail with "no token" on iOS 18.5).
+// The entries of an open folder, without "." and "..". Names are converted
+// as wq_list_each does; one that can't be (not valid UTF-8) is counted in
+// *skipped, not dropped without a word (review Dec 19). A readdir error is
+// reported in *readError instead of looking like the end of the folder.
+static __attribute__((unused)) NSArray<NSString *> *wq_hd_read_names(DIR *dir, NSUInteger *skipped, int *readError)
+{
+    NSMutableArray<NSString *> *names = [NSMutableArray array];
+    NSFileManager *fm = NSFileManager.defaultManager;
+    *skipped = 0;
+    *readError = 0;
+    for (;;) {
+        errno = 0;
+        struct dirent *entry = readdir(dir);
+        if (!entry) { *readError = errno; break; }
+        if ((entry->d_namlen == 1 && entry->d_name[0] == '.') ||
+            (entry->d_namlen == 2 && entry->d_name[0] == '.' && entry->d_name[1] == '.')) continue;
+        NSString *name = [fm stringWithFileSystemRepresentation:entry->d_name length:entry->d_namlen];
+        if (name.length) [names addObject:name];
+        else (*skipped)++;
+    }
+    return names;
+}
+
 static __attribute__((unused)) NSArray<NSString *> *wq_hd_child_paths(NSString *dir, NSArray<NSString *> *names)
 {
     NSMutableArray<NSString *> *children = [NSMutableArray arrayWithCapacity:names.count];
@@ -1693,15 +1716,17 @@ NSArray<NSString *> *wq_hotdog_list_dir(NSString *path)
         dir = opendir(canonical.fileSystemRepresentation);
         if (!dir) { wq_hd_release(handle); return nil; }
     }
-    NSMutableArray<NSString *> *names = [NSMutableArray array];
-    struct dirent *entry;
-    while ((entry = readdir(dir))) {
-        if (!strcmp(entry->d_name, ".") || !strcmp(entry->d_name, "..")) continue;
-        NSString *name = [NSString stringWithUTF8String:entry->d_name];
-        if (name.length) [names addObject:name];
-    }
+    NSUInteger skipped = 0;
+    int readError = 0;
+    NSArray<NSString *> *names = wq_hd_read_names(dir, &skipped, &readError);
     closedir(dir);
     if (handle >= 0) wq_hd_release(handle);
+    if (skipped) wq_log(@"hotdog: %lu name(s) in %@ aren't valid UTF-8 and are not listed", (unsigned long)skipped, canonical);
+    if (readError) {
+        // A partial listing would look complete: report it as failed.
+        wq_log(@"hotdog: listing %@ stopped: %s", canonical, strerror(readError));
+        return nil;
+    }
     return wq_hd_child_paths(canonical, names);
 }
 

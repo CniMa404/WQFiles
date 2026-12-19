@@ -187,6 +187,29 @@ static void TestCarrierState(void)
     WQCheck(wq_hotdog_carrier_state() != WQHotdogCarrierReady);
 }
 
+// Review Dec 19: listing names are read like wq_list_each reads them, and
+// "." and ".." are left out.
+static void TestReadNames(void)
+{
+    NSString *dir = [NSTemporaryDirectory() stringByAppendingPathComponent:NSUUID.UUID.UUIDString];
+    [NSFileManager.defaultManager createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
+    NSArray *made = @[@"plain", @"Cafe\u0301 decomposed", @"日本語", @".hidden"];
+    for (NSString *name in made) [@"x" writeToFile:[dir stringByAppendingPathComponent:name] atomically:NO encoding:NSUTF8StringEncoding error:nil];
+    DIR *d = opendir(dir.fileSystemRepresentation);
+    WQCheck(d != NULL);
+    NSUInteger skipped = 99;
+    int readError = 99;
+    NSArray *names = d ? wq_hd_read_names(d, &skipped, &readError) : @[];
+    if (d) closedir(d);
+    WQCheck(skipped == 0 && readError == 0);
+    WQCheck(names.count == made.count);
+    for (NSString *name in made) WQCheck([names containsObject:name] ||
+                                         [names containsObject:name.decomposedStringWithCanonicalMapping] ||
+                                         [names containsObject:name.precomposedStringWithCanonicalMapping]);
+    WQCheck(![names containsObject:@"."] && ![names containsObject:@".."]);
+    [NSFileManager.defaultManager removeItemAtPath:dir error:nil];
+}
+
 int main(void)
 {
     @autoreleasepool {
@@ -196,6 +219,7 @@ int main(void)
         TestListingReturnsFullPaths();
         TestRoutes();
         TestCarrierState();
+        TestReadNames();
         if (failures) {
             fprintf(stderr, "WQHotdogTests: %d failure(s)\n", failures);
             return 1;
