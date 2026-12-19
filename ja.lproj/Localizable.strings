@@ -1345,7 +1345,7 @@
 "Access Route" = "アクセス経路";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "ファイルに到達するサンドボックス回避方式を選択します。自動は worse_query を使用し、失敗時は hotd0g にフォールバックします。hotd0g を優先は hotd0g を先に試します。worse_query のみはそれを使用しません。iOS 16/17/18 では worse_query が存在しないため、常に hotd0g が使用されます（iOS 18 では FileProvider のキャリアが必要、iOS 16/17 では不要）。worse_query が機能する環境では、hotd0g にキャリアがなければ hotd0g を優先は worse_query を使い続けるため、フォルダを求められることはありません。";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "ファイルに到達するサンドボックス回避方式を選択します。自動は worse_query を使用し、失敗時は hotd0g にフォールバックします。hotd0g を優先は hotd0g を先に試します。worse_query のみはそれを使用しません。iOS 15/16/17/18 では worse_query が存在しないため、常に hotd0g が使用されます（iOS 18 では FileProvider のキャリアが必要、iOS 15/16/17 では不要）。worse_query が機能する環境では、hotd0g にキャリアがなければ hotd0g を優先は worse_query を使い続けるため、フォルダを求められることはありません。";
 "hotd0g Can't Connect" = "hotd0g が接続できません";
 "%@\n\nSee Log for details." = "%@\n\n詳細は Log を参照してください。";
 "Using worse_query" = "worse_query を使用中";
@@ -1359,7 +1359,7 @@
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "選択した項目は FileProvider ブックマークを提供しませんでした。On My iPhone または別のファイルプロバイダ内のフォルダを選択してください。詳細は Log を参照してください。";
 "hotd0g Still Can't Connect" = "hotd0g がまだ接続できません";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "キャリアは保存されましたが、hotd0g はフォルダを一覧表示できませんでした：%@\n\n詳細は Log を参照してください。";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g のローカル設定：iOS 18 と iOS 27 では hotd0g に FileProvider ブックマークが必要で、iOS 16/17 では不要です。iCloud Drive がオフの場合、On My iPhone 内のフォルダを一度選択してください。選択したフォルダは読み取られません。worse_query が既に機能する環境ではこれは任意で、hotd0g のより高速な直接一覧表示のためだけのものです。iOS 18 およびパッチ適用済みの iOS 27.3 では、WQ Files はすべてのファイルをスキャンする代わりに hotd0g 経由でアプリのフォルダを一覧表示します。";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g のローカル設定：iOS 18 と iOS 27 では hotd0g に FileProvider ブックマークが必要で、iOS 15/16/17 では不要です。iCloud Drive がオフの場合、On My iPhone 内のフォルダを一度選択してください。選択したフォルダは読み取られません。worse_query が既に機能する環境ではこれは任意で、hotd0g のより高速な直接一覧表示のためだけのものです。iOS 18 およびパッチ適用済みの iOS 27.3 では、WQ Files はすべてのファイルをスキャンする代わりに hotd0g 経由でアプリのフォルダを一覧表示します。";
 "%@. The previous data was put back.%@" = "%@。以前のデータは元に戻されました。%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@。また、以前のデータを元に戻すことにも失敗しました（%@）。データはバックアップ %@ にあります。ログを参照してください。%@";
 "%@ Some selected backups may still exist." = "%@ 選択されたバックアップの一部がまだ存在する可能性があります。";
@@ -1421,3 +1421,4 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "リンクまたは特殊ファイル %lu 個は ZIP に含まれていません。ZIP には保存できません。";
 "%@ (%lu items left out)" = "%@（%lu 項目を除外）";
 "The property list was too large to pass to the script whole; it saw part of it." = "プロパティリストが大きすぎてスクリプトに全体を渡せませんでした。スクリプトはその一部だけを見ました。";
+"No folder needed" = "フォルダは不要です";

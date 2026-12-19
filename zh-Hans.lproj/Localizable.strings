@@ -1349,7 +1349,7 @@
 "Access Route" = "访问途径";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "选择用于访问文件的沙盒逃逸方式。自动会使用 worse_query，失败时回退到 hotd0g；优先 hotd0g 会先尝试 hotd0g；仅 worse_query 则从不使用它。在 iOS 16/17/18 上不存在 worse_query，因此始终使用 hotd0g（在 iOS 18 上需要 FileProvider 载体；iOS 16/17 不需要）。在 worse_query 可用的地方，如果 hotd0g 没有载体，优先 hotd0g 会继续使用 worse_query，因此它从不要求选择文件夹。";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "选择用于访问文件的沙盒逃逸方式。自动会使用 worse_query，失败时回退到 hotd0g；优先 hotd0g 会先尝试 hotd0g；仅 worse_query 则从不使用它。在 iOS 15/16/17/18 上不存在 worse_query，因此始终使用 hotd0g（在 iOS 18 上需要 FileProvider 载体；iOS 15/16/17 不需要）。在 worse_query 可用的地方，如果 hotd0g 没有载体，优先 hotd0g 会继续使用 worse_query，因此它从不要求选择文件夹。";
 "hotd0g Can't Connect" = "hotd0g 无法连接";
 "%@\n\nSee Log for details." = "%@\n\n详情请查看 Log。";
 "Using worse_query" = "正在使用 worse_query";
@@ -1363,7 +1363,7 @@
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "所选项目未提供 FileProvider 书签。请在 On My iPhone 或其他文件提供程序下选择一个文件夹。详情请查看 Log。";
 "hotd0g Still Can't Connect" = "hotd0g 仍无法连接";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "载体已保存，但 hotd0g 无法列出文件夹：%@\n\n详情请查看 Log。";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g 本地设置：在 iOS 18 和 iOS 27 上，hotd0g 需要 FileProvider 书签；iOS 16/17 不需要。关闭 iCloud 云盘时，请在 On My iPhone 下选择一个文件夹，只需一次；所选文件夹不会被读取。在 worse_query 已可用的地方，这是可选的——仅用于 hotd0g 更快的直接列表。在 iOS 18 和已修补的 iOS 27.3 上，WQ Files 通过 hotd0g 列出应用文件夹，而不是扫描所有文件。";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g 本地设置：在 iOS 18 和 iOS 27 上，hotd0g 需要 FileProvider 书签；iOS 15/16/17 不需要。关闭 iCloud 云盘时，请在 On My iPhone 下选择一个文件夹，只需一次；所选文件夹不会被读取。在 worse_query 已可用的地方，这是可选的——仅用于 hotd0g 更快的直接列表。在 iOS 18 和已修补的 iOS 27.3 上，WQ Files 通过 hotd0g 列出应用文件夹，而不是扫描所有文件。";
 "%@. The previous data was put back.%@" = "%@。之前的数据已放回。%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@，并且放回之前的数据也失败了（%@）。它位于备份 %@ 中；请查看日志。%@";
 "%@ Some selected backups may still exist." = "%@ 部分所选备份可能仍然存在。";
@@ -1425,3 +1425,4 @@
 "%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu 个链接或特殊文件不在 ZIP 中；ZIP 无法保存它们。";
 "%@ (%lu items left out)" = "%@（%lu 项未包含）";
 "The property list was too large to pass to the script whole; it saw part of it." = "属性列表太大，无法完整传给脚本；脚本只看到了其中一部分。";
+"No folder needed" = "不需要文件夹";

@@ -9694,7 +9694,7 @@ static void wq_confirm_reset_access_cache(UIViewController *host, void (^done)(v
 }
 
 static NSString *const kWQTroubleshootingHotdogFooter =
-    @"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files.";
+    @"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files.";
 static NSString *const kWQTroubleshootingResetFooter =
     @"Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted.";
 
@@ -9716,7 +9716,7 @@ static NSString *wq_access_route_name(WQAccessRoute route)
 }
 
 static UIViewController *wq_top_view_controller(void);
-// On iOS 16/17/18 worse_query does not exist, so a persisted "worse_query only"
+// On iOS 15/16/17/18 worse_query does not exist, so a persisted "worse_query only"
 // preference is shown (and treated) as Automatic: hotd0g is the only route.
 static WQAccessRoute wq_effective_access_route(void)
 {
@@ -9735,7 +9735,7 @@ static void wq_test_hotdog_carrier(UIViewController *host, void (^finish)(BOOL o
 static void wq_choose_access_route(UIViewController *host, UIView *source, void (^done)(void))
 {
     UIAlertController *sheet = wq_alert_controller(@"Access Route",
-        @"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder.",
+        @"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder.",
         UIAlertControllerStyleActionSheet);
     WQAccessRoute current = wq_effective_access_route();
     BOOL canUseWorseQuery = wq_worse_query_available();
@@ -9770,7 +9770,8 @@ static void wq_choose_access_route(UIViewController *host, UIView *source, void 
                     if (ok) {
                         // Success is silent: the folder lists refreshing is
                         // confirmation enough. Only failures need an alert.
-                    } else if (essential && wq_hotdog_carrier_state() == WQHotdogCarrierMissing) {
+                    } else if (essential && !wq_hotdog_plain_bookmark_available() &&
+                               wq_hotdog_carrier_state() == WQHotdogCarrierMissing) {
                         wq_setup_hotdog_carrier(presenter, nil, done);
                     } else if (essential) {
                         wq_alert(presenter, @"hotd0g Can't Connect",
@@ -9831,12 +9832,20 @@ static void wq_configure_hotdog_carrier_row(UITableViewCell *cell)
     // No signature check here: hotd0g connected with development and
     // distribution signatures, with and without com.apple.developer.siri
     // (iPadOS 27.0.1), so only a real connection attempt can tell.
-    switch (wq_hotdog_carrier_state()) {
-        case WQHotdogCarrierReady: v.secondaryText = WQLocalized(@"Ready"); break;
-        // Mobile Documents has entries; whether one is a carrier only the
-        // full search tells (a grant, the Health check or Test Connection).
-        case WQHotdogCarrierUnchecked: v.secondaryText = WQLocalized(@"Not checked yet"); break;
-        case WQHotdogCarrierMissing: v.secondaryText = WQLocalized(@"Choose On My iPhone folder"); break;
+    if (wq_hotdog_plain_bookmark_available()) {
+        // iOS 15-17 resolve a plain bookmark without a carrier (README and
+        // device tests); asking for a folder there is wrong. Checking this
+        // before the carrier state also avoids bookmark I/O on the main thread.
+        v.secondaryText = WQLocalized(@"No folder needed");
+    } else {
+        WQHotdogCarrierState carrier = wq_hotdog_carrier_state();
+        switch (carrier) {
+            case WQHotdogCarrierReady: v.secondaryText = WQLocalized(@"Ready"); break;
+            // Mobile Documents has entries; whether one is a carrier only the
+            // full search tells (a grant, the Health check or Test Connection).
+            case WQHotdogCarrierUnchecked: v.secondaryText = WQLocalized(@"Not checked yet"); break;
+            case WQHotdogCarrierMissing: v.secondaryText = WQLocalized(@"Choose On My iPhone folder"); break;
+        }
     }
     cell.contentConfiguration = v;
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
@@ -10891,7 +10900,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
 {
     static BOOL offered;
     if (offered || _running || self.presentedViewController || !self.view.window) return;
-    if (wq_worse_query_available() || wq_hotdog_has_carrier()) return;
+    if (wq_worse_query_available() || wq_hotdog_has_carrier() || wq_hotdog_plain_bookmark_available()) return;
     if (wq_hotdog_identity_problem() || wq_hotdog_service_refused()) return;
     BOOL foldersFailed = NO;
     for (WQHealthCheck *c in _checks)

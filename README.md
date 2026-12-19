@@ -38,9 +38,9 @@ be listed directly after hotd0g grants them, so App Data, Extension Data,
 Internal Daemons and App Groups appear without the hours-long
 "Scan all files?" pass. App names come from the LaunchServices database, which
 hotd0g can read on these releases. This support is experimental: it needs,
-on iOS 18, a FileProvider carrier (iOS 16/17
+on iOS 18, a FileProvider carrier (iOS 15/16/17
 reach the folders without one). It was tested with a free certificate on
-iOS 16, 17 and 18; on iOS 16 and 17 apps also show their own icons.
+iOS 16, 17 and 18; on iOS 15, 16 and 17 apps also show their own icons.
 
 **iOS 15:** supported the same way; hotd0g was tested on an iPad (iPad5,3)
 with iOS 15.8.8. lsd keeps the app database under `/private/var/containers`
@@ -805,7 +805,8 @@ of **Log** shows the group it got, or "No App Group" when it got none.
   profile for that App ID. Sign the IPA with that profile, keeping the App
   Group entitlement.
 
-### Signing: hotd0g (iOS 16/17/18)
+<a id="signing-hotd0g-ios-161718"></a>
+### Signing: hotd0g (iOS 15/16/17/18)
 
 hotd0g needs no special entitlement. A build with neither
 `com.apple.developer.siri` nor an App Group reached every app with each of:

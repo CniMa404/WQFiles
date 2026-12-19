@@ -1677,7 +1677,8 @@ static int64_t wq_hd_try_fid(NSString *canonical, NSString **outError)
 }
 
 // The daemon can resolve a plain bookmark of a path it can reach even when we
-// cannot make a FileProvider identifier for it.
+// cannot make a FileProvider identifier for it. On iOS 15-17 this needs no
+// carrier at all; from iOS 18 it is refused for the container paths.
 static int64_t wq_hd_try_plain(NSString *canonical, NSString **outError)
 {
     NSData *bm = nil;
@@ -1750,6 +1751,11 @@ WQHotdogServiceState wq_hotdog_probe_service(NSTimeInterval *seconds, NSString *
     return WQHotdogServiceUnknown;
 }
 
+BOOL wq_hotdog_plain_bookmark_available(void)
+{
+    return WQHotdogPlainBookmarkAvailableForVersion(NSProcessInfo.processInfo.operatingSystemVersion.majorVersion);
+}
+
 BOOL wq_hotdog_available(void)
 {
     NSRecursiveLock *lock = wq_hd_lock();
@@ -1775,7 +1781,7 @@ int64_t wq_hotdog_token(NSString *path)
         return -2;
     }
     // The forged routes (Photos "../", LocalStorage fid=) need a carrier. The
-    // plain bookmark doesn't: on iOS 16/17 the daemon resolves it with no
+    // plain bookmark doesn't: on iOS 15/16/17 the daemon resolves it with no
     // carrier at all, so it is always tried. Without a carrier, skip the
     // forged routes instead of failing each one per folder (a device log on
     // iOS 27.0.1 showed 1,154 such failures with Prefer hotd0g).
@@ -1856,6 +1862,11 @@ static id wq_hd_take_connection(void) { return nil; }
 static void wq_hd_close_connection(id connection) { (void)connection; }
 
 BOOL wq_hotdog_entitled(void) { return NO; }
+
+BOOL wq_hotdog_plain_bookmark_available(void)
+{
+    return WQHotdogPlainBookmarkAvailableForVersion(NSProcessInfo.processInfo.operatingSystemVersion.majorVersion);
+}
 
 BOOL wq_hotdog_available(void) { return NO; }
 BOOL wq_hotdog_service_refused(void) { return gHDServiceRefused; }

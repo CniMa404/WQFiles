@@ -140,6 +140,18 @@ static void TestListingReturnsFullPaths(void)
     WQCheck([wq_hd_child_paths(@"/x", @[]) isEqualToArray:@[]]);
 }
 
+static void TestPlainRouteByVersion(void)
+{
+    // iOS 15/16/17 resolve a plain bookmark without a carrier; from 18 the
+    // forged routes need one, so the UI must not ask for a folder there.
+    WQCheck(WQHotdogPlainBookmarkAvailableForVersion(15));
+    WQCheck(WQHotdogPlainBookmarkAvailableForVersion(16));
+    WQCheck(WQHotdogPlainBookmarkAvailableForVersion(17));
+    WQCheck(!WQHotdogPlainBookmarkAvailableForVersion(18));
+    WQCheck(!WQHotdogPlainBookmarkAvailableForVersion(26));
+    WQCheck(!WQHotdogPlainBookmarkAvailableForVersion(27));
+}
+
 static void TestRoutes(void)
 {
     WQCheck(wq_hotdog_supports(@"/private/var/mobile/Containers/Data/Application"));
@@ -267,6 +279,7 @@ int main(void)
         TestMalformedBookmarks();
         TestFpIdentifierParsing();
         TestListingReturnsFullPaths();
+        TestPlainRouteByVersion();
         TestRoutes();
         TestCarrierState();
         TestReadNames();
