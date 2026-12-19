@@ -141,6 +141,24 @@ int main(void)
         NSData *got = [NSData dataWithContentsOfFile:csv2];
         NSData *wantData = [NSData dataWithBytes:want length:sizeof want - 1];
         check([got isEqualToData:wantData], @"values exact: doubles round-trip, quotes doubled, blob base64, raw text bytes kept");
+        // A blob over several 48 KB pieces encodes as one Base64 text, and
+        // an empty blob as "base64:" (review de650ed).
+        for (NSNumber *size in @[@0, @1, @49152, @49153, @200000]) {
+            NSMutableData *blob = [NSMutableData dataWithLength:size.unsignedIntegerValue];
+            for (NSUInteger i = 0; i < blob.length; i++) ((uint8_t *)blob.mutableBytes)[i] = (uint8_t)(i * 31 + 7);
+            sqlite3_stmt *ins = NULL;
+            exec(db, "DROP TABLE IF EXISTS big; CREATE TABLE big(b BLOB)");
+            sqlite3_prepare_v2(db, "INSERT INTO big VALUES (?)", -1, &ins, NULL);
+            sqlite3_bind_blob(ins, 1, blob.bytes, (int)blob.length, SQLITE_TRANSIENT);
+            sqlite3_step(ins);
+            sqlite3_finalize(ins);
+            NSString *bigCSV = [base stringByAppendingPathComponent:[NSString stringWithFormat:@"big-%@.csv", size]];
+            error = nil;
+            check(wq_sqlite_export_csv(db, @"SELECT b FROM big", bigCSV, nil, &error), @"export a blob");
+            NSString *line = [NSString stringWithFormat:@"b\r\nbase64:%@\r\n", [blob base64EncodedStringWithOptions:0]];
+            check([[NSData dataWithContentsOfFile:bigCSV] isEqualToData:[line dataUsingEncoding:NSUTF8StringEncoding]],
+                  [NSString stringWithFormat:@"a %@-byte blob encodes like one Base64 text", size]);
+        }
 
         // --- Failures leave nothing behind ---
         exec(db, "CREATE TABLE w(x INTEGER)");

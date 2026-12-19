@@ -205,11 +205,20 @@ static inline void wq_sqlite_csv_value(NSMutableData *line, sqlite3_stmt *stmt, 
             return;
         }
         case SQLITE_BLOB: {
-            const void *bytes = sqlite3_column_blob(stmt, column);
+            const uint8_t *bytes = sqlite3_column_blob(stmt, column);
             int length = sqlite3_column_bytes(stmt, column);
-            NSData *data = bytes && length > 0 ? [NSData dataWithBytes:bytes length:(NSUInteger)length] : [NSData data];
-            NSData *encoded = [[@"base64:" stringByAppendingString:[data base64EncodedStringWithOptions:0]] dataUsingEncoding:NSUTF8StringEncoding];
-            [line appendData:encoded];
+            [line appendBytes:"base64:" length:7];
+            // In pieces of 48 KB (a multiple of 3, so they join into one
+            // Base64 text), straight from SQLite's buffer: no copy of the
+            // blob and no text form of all of it (review de650ed).
+            const NSUInteger piece = 3 * 16384;
+            for (NSUInteger offset = 0; bytes && offset < (NSUInteger)MAX(length, 0); offset += piece) {
+                @autoreleasepool {
+                    NSUInteger size = MIN(piece, (NSUInteger)length - offset);
+                    NSData *chunk = [NSData dataWithBytesNoCopy:(void *)(bytes + offset) length:size freeWhenDone:NO];
+                    [line appendData:[chunk base64EncodedDataWithOptions:0]];
+                }
+            }
             return;
         }
         default: {

@@ -88,6 +88,9 @@ static BOOL wq_regular_file_for_ui(NSString *path)
 @property (nonatomic) BOOL folderSizeLimited;
 // Device, inode and type when listed: delete/rename/move act only on this object.
 @property (nonatomic, copy, nullable) NSDictionary<NSString *, NSNumber *> *identity;
+// wq_thumbnail_kind, worked out once per item (a type lookup by extension):
+// 0 not yet, 1 none, 2 a picture or video.
+@property (nonatomic) uint8_t thumbnailState;
 @end
 
 @implementation WQItem
@@ -1080,9 +1083,13 @@ static NSArray<WQItem *> *wq_sorted_items(NSArray<WQItem *> *items, BOOL newestF
                 break;
             }
         }
-        NSComparisonResult byName = [(a.label ?: a.name ?: @"") localizedStandardCompare:(b.label ?: b.name ?: @"")];
-        if (key == WQSortName) r = byName;
-        if (r == NSOrderedSame) return byName;
+        // The localized name comparison is the slow part (review de650ed):
+        // only when the name sorts, or breaks a tie.
+        if (key == WQSortName || r == NSOrderedSame) {
+            NSComparisonResult byName = [(a.label ?: a.name ?: @"") localizedStandardCompare:(b.label ?: b.name ?: @"")];
+            if (key != WQSortName) return byName;
+            r = byName;
+        }
         return ascending ? r : (NSComparisonResult)-r;
     }];
 }
@@ -3360,6 +3367,7 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     NSArray<NSString *> *_backupUnitPaths;   // deletable backup units among _items
     NSArray<WQItem *> *_backupUnitsFor;      // the _items they were computed for
     NSSet<NSString *> *_backedUpIDs;         // apps with a backup (Backed Up filter); nil = not read yet
+    BOOL _readingBackedUp;
     BOOL _allEnumerated;         // _all came from container enumeration (the folder itself can't be listed)
     BOOL _recordedRecent;        // added to Recent when it first appeared
     NSArray<WQItem *> *_items;   // what the search lets through (shown)
@@ -3958,6 +3966,38 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     [self.tableView reloadData];
 }
 
+// Apps that have a backup in App Backups (the Backed Up filter). Reads
+// folders: call it off the main thread.
+static NSSet<NSString *> *wq_backed_up_bundle_ids(void)
+{
+    NSMutableSet *ids = [NSMutableSet new];
+    NSString *root = wq_app_backup_root();
+    for (NSString *bid in [NSFileManager.defaultManager contentsOfDirectoryAtPath:root error:nil]) {
+        if ([bid hasPrefix:@"."]) continue;
+        NSArray *units = [NSFileManager.defaultManager contentsOfDirectoryAtPath:[root stringByAppendingPathComponent:bid] error:nil];
+        for (NSString *u in units) if (![u hasPrefix:@"."]) { [ids addObject:bid]; break; }
+    }
+    return ids;
+}
+
+- (void)readBackedUpIDs
+{
+    if (_readingBackedUp) return;
+    _readingBackedUp = YES;
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(wq_io(), ^{
+        NSSet *ids = wq_backed_up_bundle_ids();
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) strongSelf = weakSelf;
+            if (!strongSelf) return;
+            strongSelf->_readingBackedUp = NO;
+            strongSelf->_backedUpIDs = ids;
+            [strongSelf applyFilter];
+            [strongSelf.tableView reloadData];
+        });
+    });
+}
+
 // App name, bundle or group ID, or file name; case and accents ignored.
 - (BOOL)offersBackedUpFilter { return [_path.lastPathComponent isEqualToString:@"Application"]; }
 
@@ -3986,14 +4026,10 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     if (filter) {
         NSSet *backedUp = _backedUpIDs;
         if (filter == 3 && !backedUp) {
-            NSMutableSet *ids = [NSMutableSet new];
-            NSString *root = wq_app_backup_root();
-            for (NSString *bid in [NSFileManager.defaultManager contentsOfDirectoryAtPath:root error:nil]) {
-                if ([bid hasPrefix:@"."]) continue;
-                NSArray *units = [NSFileManager.defaultManager contentsOfDirectoryAtPath:[root stringByAppendingPathComponent:bid] error:nil];
-                for (NSString *u in units) if (![u hasPrefix:@"."]) { [ids addObject:bid]; break; }
-            }
-            backedUp = _backedUpIDs = ids;
+            // Normally read with the listing; until then on the IO queue,
+            // never here on the main thread (review de650ed).
+            [self readBackedUpIDs];
+            backedUp = [NSSet set];
         }
         shown = [shown filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(WQItem *item, NSDictionary *__unused b) {
             NSString *identifier = item.bundleID ?: item.label ?: @"";
@@ -4012,8 +4048,11 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
         }]];
     }
     _items = shown;
-    _mayHaveThumbnails = [shown indexOfObjectPassingTest:^BOOL(WQItem *item, NSUInteger __unused i, BOOL *__unused stop) {
-        return wq_thumbnail_kind(item) != WQThumbnailNone;
+    // Each item's type is looked up once, not on every keystroke, and not
+    // at all with Thumbnails off (review de650ed).
+    _mayHaveThumbnails = wq_thumbnails_on() && [shown indexOfObjectPassingTest:^BOOL(WQItem *item, NSUInteger __unused i, BOOL *__unused stop) {
+        if (!item.thumbnailState) item.thumbnailState = wq_thumbnail_kind(item) != WQThumbnailNone ? 2 : 1;
+        return item.thumbnailState == 2;
     }] != NSNotFound;
     // Alphabet sidebar: only for longer lists sorted by name.
     NSMutableArray *titles = [NSMutableArray new];
@@ -4820,6 +4859,8 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
             }
             [items addObject:item];
         }
+        // The Backed Up filter's list, read here with the listing.
+        NSSet *backedUp = [path.lastPathComponent isEqualToString:@"Application"] ? wq_backed_up_bundle_ids() : nil;
         dispatch_async(dispatch_get_main_queue(), ^{
             if (generation != self->_scanGeneration) return;
             self->_scanInFlight = NO;
@@ -4832,7 +4873,7 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
             }
             self->_all = items;
             self->_sortedAll = nil;
-            self->_backedUpIDs = nil;   // read again with the new listing
+            self->_backedUpIDs = backedUp;   // read again with the new listing
             self->_allEnumerated = haveFullPaths;
             [self applyFilter];
             [self countChildrenOf:items generation:generation cancellation:cancellation];

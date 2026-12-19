@@ -142,6 +142,33 @@ int main(int argc, const char *argv[])
         child(@"task-completed", base, 0);
         child(@"task-pause", base, 0);
         child(@"task-paused-reopen", base, 0);
+        // Review de650ed: start and pause save only the small state; the
+        // result is written when a scan finishes.
+        NSString *splitName = [base stringByAppendingString:@"-split"];
+        WQScanTask *split = [WQScanTask taskNamed:splitName];
+        NSUInteger splitGeneration = [split beginFresh:YES cancel:^{}];
+        [split finish:@{@"rows": @[@"kept"]} generation:splitGeneration];
+        NSString *resultPath = WQScanJournalPath([@"task-result:" stringByAppendingString:splitName]);
+        NSDictionary *resultFile = [fm attributesOfItemAtPath:resultPath error:nil];
+        NSData *resultBytes = [NSData dataWithContentsOfFile:resultPath];
+        usleep(20000);
+        [split beginFresh:YES cancel:^{}];
+        [split pause];
+        check([[NSData dataWithContentsOfFile:resultPath] isEqualToData:resultBytes] &&
+              [[fm attributesOfItemAtPath:resultPath error:nil].fileModificationDate isEqualToDate:resultFile.fileModificationDate],
+              @"start and pause leave the saved result alone");
+        NSDictionary *state = WQScanJournalLoad([@"task:" stringByAppendingString:splitName]);
+        check(state && !state[@"result"] && [state[@"userPaused"] isEqual:@YES], @"the state entry holds no rows");
+        // A result saved inside the state (before the split) is still read,
+        // and moved to its own entry.
+        NSString *legacyName = [base stringByAppendingString:@"-legacy"];
+        check(WQScanJournalSave([@"task:" stringByAppendingString:legacyName],
+                                @{@"identifier": @"legacy", @"unfinished": @NO, @"userPaused": @NO, @"status": @"", @"units": @2,
+                                  @"result": @{@"rows": @[@"old format"]}, @"finishedAt": NSDate.date}), @"legacy fixture");
+        WQScanTask *legacy = [WQScanTask taskNamed:legacyName];
+        check([legacy.result[@"rows"] isEqual:@[@"old format"]] && legacy.finishedAt, @"a result in the old format is read");
+        check([WQScanJournalLoad([@"task-result:" stringByAppendingString:legacyName])[@"result"][@"rows"] isEqual:@[@"old format"]],
+              @"and kept in the new entry, so the next save doesn't drop it");
         WQScanTask *task = [WQScanTask taskNamed:[base stringByAppendingString:@"-generation"]];
         __block BOOL cancelled = NO;
         NSUInteger first = [task beginFresh:YES cancel:^{ cancelled = YES; }];
