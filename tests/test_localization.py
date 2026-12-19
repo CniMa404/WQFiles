@@ -347,6 +347,39 @@ class LocalizationTests(unittest.TestCase):
                 if key in table:
                     self.assertEqual(expected, sorted(versions.findall(table[key])), f"{language}: {key[:60]}")
 
+    def test_plural_tables(self):
+        """Localizable.stringsdict (review de650ed): every entry replaces a
+        key of Localizable.strings, keeps its arguments, and has the forms
+        its language's plural rules ask for (whole numbers)."""
+        required = {"zero one two few many other": {"ar"}, "one few many other": {"ru", "uk", "pl", "cs", "sk", "lt"},
+                    "one few other": {"hr", "sr", "ro"}, "one two few other": {"sl"}, "one two other": {"he"},
+                    "zero one other": {"lv"}}
+        english = read_table(ROOT / "en.lproj/Localizable.strings")
+        tables = sorted(ROOT.glob("*.lproj/Localizable.stringsdict"))
+        self.assertIn(ROOT / "en.lproj/Localizable.stringsdict", tables)
+        for path in tables:
+            language = path.parent.stem
+            needed = next((set(c.split()) for c, langs in required.items() if language in langs), {"one", "other"})
+            with path.open("rb") as handle:
+                table = plistlib.load(handle)
+            for key, entry in table.items():
+                where = f"{language}: {key}"
+                self.assertIn(key, english, where)
+                fmt, variable = entry["NSStringLocalizedFormatKey"], entry["n"]
+                self.assertEqual(set(entry), {"NSStringLocalizedFormatKey", "n"}, where)
+                self.assertEqual(fmt.count("%#@"), 1, where)
+                self.assertEqual(variable["NSStringFormatSpecTypeKey"], "NSStringPluralRuleType", where)
+                spec = variable["NSStringFormatValueTypeKey"]
+                self.assertIn("%" + spec, key, where)
+                self.assertEqual(argument_types(fmt.replace("%#@n@", "%" + spec), where), PLACEHOLDER.findall(key), where)
+                forms = {k: v for k, v in variable.items() if not k.startswith("NSString")}
+                self.assertLessEqual(set(forms), {"zero", "one", "two", "few", "many", "other"}, where)
+                self.assertLessEqual(needed, set(forms), where)
+                for category, form in forms.items():
+                    self.assertEqual([p for p in PLACEHOLDER.findall(form) if p != "%" + spec], [], f"{where} [{category}]")
+                    self.assertLessEqual(form.count("%" + spec), 1, f"{where} [{category}]")
+                    self.assertIsNone(BIDI_CONTROLS.search(form), f"{where} [{category}]")
+
     def test_bundle_and_build_declare_localizations(self):
         info = plistlib.loads((ROOT / "Info.plist").read_bytes())
         self.assertEqual(set(info["CFBundleLocalizations"]), {"en", *LANGUAGES})
