@@ -157,6 +157,19 @@ int main(void)
         error = nil;
         check(!wq_sqlite_export_csv(db, @"SELECT x FROM w", csv3, ^BOOL { return YES; }, &error) && ![fm fileExistsAtPath:csv3],
               @"a cancelled export removes the partial file");
+        // A cancel ends one long step, not only between rows (review
+        // de650ed): this query needs a billion steps before its one row.
+        error = nil;
+        __block int polls = 0;
+        NSDate *started = NSDate.date;
+        check(!wq_sqlite_export_csv(db, @"WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 1000000000) SELECT count(*) FROM n",
+                                    csv3, ^BOOL { return ++polls > 50; }, &error) &&
+              [error isEqualToString:@"Cancelled"] && ![fm fileExistsAtPath:csv3] && -started.timeIntervalSinceNow < 5,
+              @"a cancel interrupts a long step");
+        sqlite3_stmt *after = NULL;
+        check(sqlite3_prepare_v2(db, "SELECT count(*) FROM w", -1, &after, NULL) == SQLITE_OK && sqlite3_step(after) == SQLITE_ROW,
+              @"the connection works after the cancel (no progress handler left)");
+        sqlite3_finalize(after);
         error = nil;
         check(!wq_sqlite_export_csv(db, @"DELETE FROM w", csv3, nil, &error) && ![fm fileExistsAtPath:csv3] &&
               [[NSData dataWithContentsOfFile:csv] isEqualToData:expected] == YES, @"writing statements are refused");

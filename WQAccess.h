@@ -163,6 +163,11 @@ BOOL wq_create_dir(NSString *path, NSString *_Nullable *_Nullable errorText);
 // fail with a "changed" error when the path no longer names that object.
 NSDictionary<NSString *, NSNumber *> *_Nullable wq_item_identity(NSString *path);
 NSDictionary<NSString *, NSNumber *> *wq_identity_for_stat(const struct stat *st);
+// A file time with its nanoseconds, as listings show and compare it.
+static inline NSDate *wq_date_for_timespec(struct timespec t)
+{
+    return [NSDate dateWithTimeIntervalSince1970:(double)t.tv_sec + (double)t.tv_nsec / 1e9];
+}
 
 // SQLite database sets: "x", "x-wal", "x-shm" and "x-journal" belong together.
 // An app with the database open locks x and x-shm but not x-wal, so changing

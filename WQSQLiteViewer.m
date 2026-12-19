@@ -516,6 +516,8 @@ static const int kWQSQLiteWholeLimit = 8 * 1024 * 1024;
 
 #pragma mark - Rows (a table, a view or a query)
 
+static int wq_sqlite_cancel_query(void *context);
+
 @interface WQSQLiteRowsViewController : UITableViewController <WQUnsavedEditing>
 - (instancetype)initWithSnapshot:(WQSQLiteSnapshot *)snapshot sql:(NSString *)sql title:(NSString *)title
                      exportName:(nullable NSString *)exportName limit:(NSUInteger)limit;
@@ -544,6 +546,11 @@ static const int kWQSQLiteWholeLimit = 8 * 1024 * 1024;
     NSString *_error;
     NSMutableArray<NSString *> *_exportDirs;
     BOOL _exporting;
+    // A page or a CSV export that runs: Stop (shown after a second) and
+    // leaving the screen end it, also inside one long sqlite3_step (review
+    // de650ed: a slow SELECT held the database queue for counts and saves).
+    WQScanCancellation *_pageCancel, *_exportCancel;
+    UIBarButtonItem *_csvItem;
 }
 
 - (void)dealloc
@@ -564,6 +571,40 @@ static const int kWQSQLiteWholeLimit = 8 * 1024 * 1024;
 {
     if (_snapshot.owner) [_snapshot.owner confirmLeaveThen:proceed];
     else proceed();
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+    [super viewWillDisappear:animated];
+    if (self.isMovingFromParentViewController || self.navigationController.isBeingDismissed) [self stopWork];
+}
+
+- (void)stopWork
+{
+    [_pageCancel cancel];
+    [_exportCancel cancel];
+}
+
+// Stop replaces CSV while a page or an export takes longer than a second.
+- (void)showStopAfterDelay
+{
+    __weak typeof(self) weakSelf = self;
+    WQScanCancellation *page = _pageCancel, *export = _exportCancel;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        typeof(self) strongSelf = weakSelf;
+        if (!strongSelf || (strongSelf->_pageCancel != page && strongSelf->_exportCancel != export) ||
+            (!strongSelf->_loading && !strongSelf->_exporting)) return;
+        strongSelf.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Stop")
+            style:UIBarButtonItemStylePlain target:strongSelf action:@selector(stopWork)];
+    });
+}
+
+- (void)workEnded
+{
+    if (_loading || _exporting) return;
+    _pageCancel = nil;
+    _exportCancel = nil;
+    self.navigationItem.rightBarButtonItem = _csvItem;
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -616,8 +657,9 @@ static const int kWQSQLiteWholeLimit = 8 * 1024 * 1024;
 {
     [super viewDidLoad];
     if (_exportName) {
-        self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"CSV") style:UIBarButtonItemStylePlain
-                                                                                 target:self action:@selector(exportCSV:)];
+        _csvItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"CSV") style:UIBarButtonItemStylePlain
+                                                   target:self action:@selector(exportCSV:)];
+        self.navigationItem.rightBarButtonItem = _csvItem;
     }
     [self loadMore];
 }
@@ -626,6 +668,9 @@ static const int kWQSQLiteWholeLimit = 8 * 1024 * 1024;
 {
     if (_loading || _done) return;
     _loading = YES;
+    WQScanCancellation *cancellation = [WQScanCancellation new];
+    _pageCancel = cancellation;
+    [self showStopAfterDelay];
     NSUInteger offset = _rows.count;
     NSUInteger previousCost = _resultCost;
     NSUInteger page = _limit ? _limit
@@ -672,6 +717,7 @@ static const int kWQSQLiteWholeLimit = 8 * 1024 * 1024;
         NSMutableArray *rows = [NSMutableArray new], *types = [NSMutableArray new], *rowids = [NSMutableArray new];
         NSString *error = nil;
         sqlite3_stmt *stmt = NULL;
+        sqlite3_progress_handler(snapshot.db, 1000, wq_sqlite_cancel_query, (__bridge void *)cancellation);
         if (sqlite3_prepare_v2(snapshot.db, sql.UTF8String, -1, &stmt, NULL) != SQLITE_OK) {
             error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
         } else if (!sqlite3_stmt_readonly(stmt)) {
@@ -724,8 +770,12 @@ static const int kWQSQLiteWholeLimit = 8 * 1024 * 1024;
             if (!budgetReached && rows.count < page && rc != SQLITE_DONE) error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
         }
         sqlite3_finalize(stmt);
+        sqlite3_progress_handler(snapshot.db, 0, NULL, NULL);
+        BOOL stopped = cancellation.isCancelled;
+        if (stopped) error = WQLocalized(@"Stopped");
         dispatch_async(dispatch_get_main_queue(), ^{
             self->_loading = NO;
+            [self workEnded];
             if (epoch != self->_loadEpoch || generation != self->_generation || snapshot != self->_snapshot) {
                 [self loadMore];
                 return;
@@ -876,17 +926,22 @@ static const int kWQSQLiteWholeLimit = 8 * 1024 * 1024;
     NSString *out = [dir stringByAppendingPathComponent:name];
     _exporting = YES;
     sender.enabled = NO;
+    WQScanCancellation *cancellation = [WQScanCancellation new];
+    _exportCancel = cancellation;
+    [self showStopAfterDelay];
     __weak typeof(self) weakSelf = self;
     dispatch_async(snapshot.queue, ^{
         NSString *error = nil;
-        // Leaving the screen stops the export.
-        BOOL ok = wq_sqlite_export_csv(snapshot.db, sql, out, ^BOOL { return weakSelf == nil; }, &error);
+        // Stop, or leaving the screen, ends the export.
+        BOOL ok = wq_sqlite_export_csv(snapshot.db, sql, out, ^BOOL { return cancellation.isCancelled || weakSelf == nil; }, &error);
         dispatch_async(dispatch_get_main_queue(), ^{
             typeof(self) strongSelf = weakSelf;
             if (!ok) [NSFileManager.defaultManager removeItemAtPath:dir error:nil];
             if (!strongSelf) return;
             strongSelf->_exporting = NO;
             sender.enabled = YES;
+            [strongSelf workEnded];
+            if (!ok && cancellation.isCancelled) return;   // stopped on purpose
             if (!ok) { wq_alert(strongSelf, @"Cannot export", error ?: @"?"); return; }
             wq_share(strongSelf, out, nil);
         });

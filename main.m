@@ -259,6 +259,12 @@ static NSString *wq_file_hex_dump(NSData *data, BOOL truncated)
     NSDictionary<NSString *, NSNumber *> *_version;
     NSString *_syntaxLanguage;
     NSUInteger _syntaxGeneration;
+    WQScanCancellation *_syntaxRun;   // the tokenizer run going on, cancelled by the next
+}
+
+- (void)dealloc
+{
+    [_syntaxRun cancel];   // a closed viewer stops coloring its text
 }
 
 static UIColor *wq_syntax_color(WQSyntaxKind kind)
@@ -288,11 +294,14 @@ static UIColor *wq_syntax_color(WQSyntaxKind kind)
         if (!strongSelf || generation != strongSelf->_syntaxGeneration) return;
         NSString *text = [strongSelf->_textView.text copy];
         if (text.length > kWQSyntaxMaxLength) return;
+        // The tokenizer polls its own flag, made here on the main thread:
+        // it never reads this controller off the main thread (review de650ed),
+        // and never holds the last reference to it there.
+        [strongSelf->_syntaxRun cancel];
+        WQScanCancellation *run = [WQScanCancellation new];
+        strongSelf->_syntaxRun = run;
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-            NSData *tokens = wq_syntax_tokens(text, language, ^BOOL {
-                WQFileViewController *s = weakSelf;
-                return !s || generation != s->_syntaxGeneration;
-            });
+            NSData *tokens = wq_syntax_tokens(text, language, ^BOOL { return run.isCancelled; });
             if (!tokens) return;
             dispatch_async(dispatch_get_main_queue(), ^{
                 WQFileViewController *s = weakSelf;
@@ -1730,9 +1739,13 @@ static WQThumbnailKind wq_thumbnail_kind(WQItem *item)
 }
 
 // Same path, size and date: the same picture.
+// Path, size, change time to the nanosecond and inode (review de650ed): a
+// file replaced within the same second by one of the same size (a new
+// picture saved over the old) is not shown with the old picture.
 static NSString *wq_thumbnail_key(WQItem *item)
 {
-    return [NSString stringWithFormat:@"%@\n%llu\n%.3f", item.path, item.size, item.modified.timeIntervalSinceReferenceDate];
+    return [NSString stringWithFormat:@"%@\n%llu\n%.9f\n%@", item.path, item.size,
+            item.modified.timeIntervalSince1970, item.identity[@"inode"] ?: @0];
 }
 
 static NSCache<NSString *, id> *wq_thumbnail_cache(void)
@@ -2419,7 +2432,7 @@ static NSString *wq_search_limit_text(NSUInteger limit)
                         item.isRegular = S_ISREG(st.st_mode);
                         item.size = (unsigned long long)st.st_size;
                         item.diskSize = wq_allocated_size(&st);
-                        item.modified = [NSDate dateWithTimeIntervalSince1970:st.st_mtimespec.tv_sec];   // as folders list it: one cached thumbnail
+                        item.modified = wq_date_for_timespec(st.st_mtimespec);   // as folders list it: one cached thumbnail
                         item.created = [NSDate dateWithTimeIntervalSince1970:st.st_birthtimespec.tv_sec];
                         item.identity = wq_identity_for_stat(&st);
                         [matches addObject:item];
@@ -4778,7 +4791,7 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
                 item.mode = st.st_mode;
                 item.uid = st.st_uid;
                 item.unreadable = !item.isLink && (item.isDir || item.isRegular) && !wq_stat_readable(&st);
-                item.modified = [NSDate dateWithTimeIntervalSince1970:st.st_mtimespec.tv_sec];
+                item.modified = wq_date_for_timespec(st.st_mtimespec);
                 item.created = [NSDate dateWithTimeIntervalSince1970:st.st_birthtimespec.tv_sec];
             }
             if (!haveFullPaths && labels && item.isDir && wq_looks_like_uuid(name)) {

@@ -1067,7 +1067,7 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
         item.isDir = S_ISDIR(st.st_mode);
         item.readable = !item.isLink && wq_stat_readable(&st);
         item.size = (unsigned long long)st.st_size;
-        item.modified = [NSDate dateWithTimeIntervalSince1970:st.st_mtimespec.tv_sec];
+        item.modified = wq_date_for_timespec(st.st_mtimespec);
         if (!item.label && containers && item.isDir && WQWebLooksLikeUUID(name)) {
             NSString *bid = wq_container_label(item.path);
             item.label = bid ? (wq_display_name(bid) ?: bid) : nil;

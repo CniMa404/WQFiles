@@ -239,6 +239,13 @@ static inline BOOL wq_sqlite_csv_flush(int fd, NSMutableData *buffer)
     return YES;
 }
 
+// SQLite calls this while a statement runs: non-zero interrupts it.
+static int wq_sqlite_csv_progress(void *context)
+{
+    BOOL (^cancelled)(void) = (__bridge BOOL (^)(void))context;
+    return cancelled() ? 1 : 0;
+}
+
 // Writes the result of the read-only statement `sql` as CSV to `path`, which
 // must not exist yet: a header row with the column names, then one CRLF line
 // per row. Succeeds only when every row was read (SQLITE_DONE) and written
@@ -269,13 +276,24 @@ static inline BOOL wq_sqlite_export_csv(sqlite3 *db, NSString *sql, NSString *pa
             wq_sqlite_csv_append(buffer, name, strlen(name));
         }
         [buffer appendBytes:"\r\n" length:2];
-        int rc;
+        // A cancel also ends one long step (a sort, a join), not only
+        // between rows (review de650ed).
+        if (cancelled) sqlite3_progress_handler(db, 1000, wq_sqlite_csv_progress, (__bridge void *)cancelled);
+        int rc = SQLITE_DONE;
         while (!failure && (rc = sqlite3_step(stmt)) == SQLITE_ROW) {
             @autoreleasepool {
-                for (int i = 0; i < count; i++) {
+                for (int i = 0; i < count && !failure; i++) {
                     if (i) [buffer appendBytes:"," length:1];
                     wq_sqlite_csv_value(buffer, stmt, i);
+                    // Wide rows are written and checked cell by cell.
+                    if (buffer.length >= (1 << 16) && i + 1 < count) {
+                        if (!wq_sqlite_csv_flush(fd, buffer))
+                            failure = [WQLocalized(@"write failed") stringByAppendingFormat:@" (%s)", strerror(errno)];
+                        else if (cancelled && cancelled())
+                            failure = WQLocalized(@"Cancelled");
+                    }
                 }
+                if (failure) break;
                 [buffer appendBytes:"\r\n" length:2];
                 if (buffer.length >= (1 << 16) && !wq_sqlite_csv_flush(fd, buffer))
                     failure = [WQLocalized(@"write failed") stringByAppendingFormat:@" (%s)", strerror(errno)];
@@ -283,7 +301,9 @@ static inline BOOL wq_sqlite_export_csv(sqlite3 *db, NSString *sql, NSString *pa
                     failure = WQLocalized(@"Cancelled");
             }
         }
-        if (!failure && rc != SQLITE_DONE) failure = WQSQLiteString(sqlite3_errmsg(db));
+        if (cancelled) sqlite3_progress_handler(db, 0, NULL, NULL);
+        if (!failure && rc != SQLITE_DONE)
+            failure = cancelled && cancelled() ? WQLocalized(@"Cancelled") : WQSQLiteString(sqlite3_errmsg(db));
         if (!failure && !wq_sqlite_csv_flush(fd, buffer))
             failure = [WQLocalized(@"write failed") stringByAppendingFormat:@" (%s)", strerror(errno)];
     }
