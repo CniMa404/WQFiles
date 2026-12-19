@@ -25,7 +25,13 @@ to those files.
 - Clarified limits: APFS clone shared blocks, hidden/Trash contents and the
   ten-minute folder-size cache still mean the displayed “On Disk” total can be
   higher than a Files app view. 0.9.77 HTML Preview + upstream merge are retained.
-- Build record: PENDING-BUILD.
+- Build record: GitHub Actions Run #79 — Success, build commit e6dfe9d756de734c8db3fdb94bc2f3a04d630fd2
+  (https://github.com/CniMa404/WQFiles/actions/runs/50515714982). WQFiles.ipa
+  4,252,731 bytes sha256 6347be54fc1bb07685dc9e2c866407827999256ef531bce202f760d8c8f7e521;
+  artifact ZIP 4,223,915 bytes sha256 1456b414c901ca6df9b4e85be0e2be789475a73a0b5c2d705f05de03155acb54.
+- Compile verification: Run #79 succeeded. The macOS preflight built the app, checked
+  the new update-cache and hard-link markers, ran the host regression suites and
+  uploaded the IPA artifact.
 
 ## 0.9.77 — 143 (2026-12-19)
 

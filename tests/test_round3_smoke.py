@@ -16,8 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_VERSION = '0.9.78'
 EXPECTED_BUILD = '144'
-EXPECTED_SIZE = 0
-EXPECTED_SHA256 = 'PENDING-BUILD'
+EXPECTED_SIZE = 4252731
+EXPECTED_SHA256 = '6347be54fc1bb07685dc9e2c866407827999256ef531bce202f760d8c8f7e521'
 
 
 class Round3MergeSmokeTests(unittest.TestCase):
@@ -106,7 +106,7 @@ class Round3MergeSmokeTests(unittest.TestCase):
             info = plistlib.loads(archive.read('Payload/WQFiles.app/Info.plist'))
             self.assertEqual(info['CFBundleShortVersionString'], EXPECTED_VERSION)
             self.assertEqual(info['CFBundleVersion'], EXPECTED_BUILD)
-            self.assertEqual(info.get('WQBuildCommit'), 'PENDING-COMMIT')
+            self.assertEqual(info.get('WQBuildCommit'), 'e6dfe9d')
             self.assertEqual(info.get('UIBackgroundModes'), ['audio'])
             names = archive.namelist()
             languages = {n.split('/')[2] for n in names if n.startswith('Payload/WQFiles.app/') and len(n.split('/')) > 2 and n.split('/')[2].endswith('.lproj')}

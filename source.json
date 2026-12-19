@@ -24,7 +24,7 @@
           "version": "0.9.78",
           "buildVersion": "144",
           "date": "2026-12-20",
-          "size": 0,
+          "size": 4252731,
           "downloadURL": "https://github.com/CniMa404/WQFiles/releases/download/v0.9.78/WQFiles.ipa",
           "localizedDescription": "Fixes update checks that could show a stale 0.9.76 banner after switching between the fork and upstream, and counts hard-linked files once in folder and app-size totals. Built on 0.9.77: built-in WKWebView HTML Preview for .html/.htm/.xhtml, upstream WQ Files 0.9.74/0.9.75 and post-0.9.75 features, plus backup-fork diagnostics, /api/list/, X-WQ-Quiet, background audio keepalive and Wi-Fi/HTTP/ZIP hardening.",
           "minOSVersion": "15.0"
