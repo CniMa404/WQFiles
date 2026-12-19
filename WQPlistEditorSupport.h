@@ -73,15 +73,31 @@ static inline NSString *WQPlistFormatName(NSPropertyListFormat format)
     }
 }
 
-static inline NSString *WQPBoundedStringPreview(NSString *value)
+// `suffixFormat` is " … (%lu chars)" in the user's language (the editor
+// passes WQLocalized of it; this header has no translations). The cut leaves
+// room for the translated suffix, so the preview stays within the limit.
+static inline NSString *WQPBoundedStringPreviewLocalized(NSString *value, NSString *empty, NSString *suffixFormat)
 {
-    if (value.length == 0) return @"(empty)";
+    if (value.length == 0) return empty;
     if (value.length <= WQPMaxDisplayedStringCharacters) return value;
 
-    NSString *suffix = [NSString stringWithFormat:@" … (%lu chars)", (unsigned long)value.length];
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wformat-nonliteral"
+    NSString *suffix = [NSString stringWithFormat:suffixFormat, (unsigned long)value.length];
+#pragma clang diagnostic pop
     NSUInteger prefixLength = suffix.length < WQPMaxDisplayedStringCharacters
         ? WQPMaxDisplayedStringCharacters - suffix.length : 0;
+    // Not inside a surrogate pair or a composed character.
+    if (prefixLength) {
+        NSRange last = [value rangeOfComposedCharacterSequenceAtIndex:prefixLength - 1];
+        if (NSMaxRange(last) > prefixLength) prefixLength = last.location;
+    }
     return [[value substringToIndex:prefixLength] stringByAppendingString:suffix];
+}
+
+static inline NSString *WQPBoundedStringPreview(NSString *value)
+{
+    return WQPBoundedStringPreviewLocalized(value, @"(empty)", @" … (%lu chars)");
 }
 
 // NSKeyedArchiver stores object references as CFKeyedArchiverUID values. They

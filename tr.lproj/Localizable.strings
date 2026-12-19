@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ silindi, ancak aynı SQLite veritabanının %@ dosyası silinemedi: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "İçe aktarılmadı: %@, burada zaten bulunan SQLite veritabanı %@ parçası olurdu. Veritabanıyla birlikte içe aktarın.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Değiştirilmedi: %@, SQLite veritabanı %@ içinde henüz bulunmayan değişiklikleri tutuyor ve bunlar içe aktarılan dosyaya uygulanırdı. Önce %@ dosyasını silin (dosyaları birlikte silinir), sonra içe aktarın.";
+"%@ appeared after the scan" = "%@ taramadan sonra ortaya çıktı";
+"%@ changed after the scan" = "%@ taramadan sonra değişti";
+"%@ no longer has the scanned container identity" = "%@ artık taranan kapsayıcı kimliğine sahip değil";
+"%@ has unsafe path ancestry" = "%@ güvenli olmayan bir üst yola sahip";
+"identity changed" = "kimlik değişti";

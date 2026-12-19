@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ a été supprimé, mais %@ de la même base SQLite n’a pas pu l’être : %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Non importé : %@ ferait partie de la base SQLite %@ déjà présente ici. Importez-le avec sa base de données.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Non remplacé : %@ contient des modifications de la base SQLite %@ qui n’y sont pas encore, et elles seraient appliquées au fichier importé. Supprimez d’abord %@ (ses fichiers sont supprimés ensemble), puis importez.";
+"%@ appeared after the scan" = "%@ est apparu après l’analyse";
+"%@ changed after the scan" = "%@ a changé après l’analyse";
+"%@ no longer has the scanned container identity" = "%@ n’a plus l’identité de conteneur analysée";
+"%@ has unsafe path ancestry" = "%@ a un chemin parent non sûr";
+"identity changed" = "identité modifiée";

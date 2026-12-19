@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ törölve, de a(z) %@ ugyanabból az SQLite-adatbázisból nem törölhető: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Nincs importálva: %@ a(z) %@ SQLite-adatbázis része lenne, amely már itt van. Importálja az adatbázisával együtt.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Nincs lecserélve: %@ a(z) %@ SQLite-adatbázis olyan módosításait tárolja, amelyek még nincsenek benne, és ezek az importált fájlra kerülnének. Először törölje a(z) %@ fájlt (a fájljai együtt törlődnek), majd importáljon.";
+"%@ appeared after the scan" = "%@ a vizsgálat után jelent meg";
+"%@ changed after the scan" = "%@ a vizsgálat után megváltozott";
+"%@ no longer has the scanned container identity" = "%@ már nem a vizsgált tárolóhoz tartozik";
+"%@ has unsafe path ancestry" = "%@ szülőútvonala nem biztonságos";
+"identity changed" = "az azonosító megváltozott";

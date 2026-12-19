@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ حذف ہو گیا، لیکن اسی SQLite ڈیٹابیس کا %@ حذف نہیں ہو سکا: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "درآمد نہیں ہوا: %@ اس SQLite ڈیٹابیس %@ کا حصہ بن جاتا جو پہلے سے یہاں ہے۔ اسے اس کے ڈیٹابیس کے ساتھ درآمد کریں۔";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "تبدیل نہیں ہوا: %@ میں SQLite ڈیٹابیس %@ کی ایسی تبدیلیاں ہیں جو ابھی اس میں نہیں ہیں، اور وہ درآمد شدہ فائل پر لاگو ہو جاتیں۔ پہلے %@ حذف کریں (اس کی فائلیں ایک ساتھ حذف ہوتی ہیں)، پھر درآمد کریں۔";
+"%@ appeared after the scan" = "%@ اسکین کے بعد ظاہر ہوا";
+"%@ changed after the scan" = "%@ اسکین کے بعد بدل گیا";
+"%@ no longer has the scanned container identity" = "%@ کی اب اسکین شدہ کنٹینر شناخت نہیں رہی";
+"%@ has unsafe path ancestry" = "%@ کا بالائی راستہ غیر محفوظ ہے";
+"identity changed" = "شناخت بدل گئی";

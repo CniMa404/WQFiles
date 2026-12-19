@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ poistettiin, mutta saman SQLite-tietokannan tiedostoa %@ ei voitu poistaa: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Ei tuotu: %@ tulisi osaksi SQLite-tietokantaa %@, joka on jo täällä. Tuo se yhdessä tietokantansa kanssa.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Ei korvattu: %@ sisältää SQLite-tietokannan %@ muutoksia, joita ei ole vielä siinä, ja ne sovellettaisiin tuotuun tiedostoon. Poista ensin %@ (sen tiedostot poistetaan yhdessä) ja tuo sitten.";
+"%@ appeared after the scan" = "%@ ilmestyi tarkistuksen jälkeen";
+"%@ changed after the scan" = "%@ muuttui tarkistuksen jälkeen";
+"%@ no longer has the scanned container identity" = "%@ ei enää vastaa tarkistettua säilöä";
+"%@ has unsafe path ancestry" = "kohteen %@ ylempi polku ei ole turvallinen";
+"identity changed" = "tunniste muuttui";

@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%1$@ நீக்கப்பட்டது, ஆனால் அதே SQLite தரவுத்தளத்தின் %2$@ ஐ நீக்க முடியவில்லை: %3$@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "இறக்குமதி செய்யப்படவில்லை: %1$@ ஏற்கனவே இங்குள்ள SQLite தரவுத்தளம் %2$@ இன் பகுதியாகிவிடும். அதை அதன் தரவுத்தளத்துடன் சேர்த்து இறக்குமதி செய்யவும்.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "மாற்றப்படவில்லை: SQLite தரவுத்தளம் %2$@ இல் இன்னும் இல்லாத மாற்றங்கள் %1$@ இல் உள்ளன, அவை இறக்குமதி செய்த கோப்பில் பயன்படுத்தப்படும். முதலில் %3$@ ஐ நீக்கவும் (அதன் கோப்புகள் ஒன்றாக நீக்கப்படும்), பிறகு இறக்குமதி செய்யவும்.";
+"%@ appeared after the scan" = "ஸ்கேனுக்குப் பிறகு %@ தோன்றியது";
+"%@ changed after the scan" = "ஸ்கேனுக்குப் பிறகு %@ மாறியது";
+"%@ no longer has the scanned container identity" = "%@ இனி ஸ்கேன் செய்த கொள்கலன் அடையாளத்தைக் கொண்டிருக்கவில்லை";
+"%@ has unsafe path ancestry" = "%@ இன் மேல்நிலைப் பாதை பாதுகாப்பற்றது";
+"identity changed" = "அடையாளம் மாறியது";

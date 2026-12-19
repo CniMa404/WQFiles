@@ -223,13 +223,13 @@ static BOOL WQCacheRecordIdentityMatches(WQCacheTargetRecord *record, NSString *
     WQCachePathState state = WQCacheInspectPath(record.path, &st);
     if (!record.existed) {
         if (state == WQCachePathMissing) return YES;
-        if (reason) *reason = [NSString stringWithFormat:@"%@ appeared after the scan", record.path];
+        if (reason) *reason = WQLocalizedFormat(@"%@ appeared after the scan", record.path);
         return NO;
     }
     if (state != WQCachePathExisting || !record.identityKnown ||
         st.st_dev != record.device || st.st_ino != record.inode ||
         (st.st_mode & S_IFMT) != record.mode) {
-        if (reason) *reason = [NSString stringWithFormat:@"%@ changed after the scan", record.path];
+        if (reason) *reason = WQLocalizedFormat(@"%@ changed after the scan", record.path);
         return NO;
     }
     return YES;
@@ -431,17 +431,17 @@ static BOOL WQCacheValidateItem(WQCacheItem *item, NSString **reason)
     if (WQCacheInspectPath(item.containerPath, &container) != WQCachePathExisting ||
         !S_ISDIR(container.st_mode) || container.st_dev != item.containerDevice ||
         container.st_ino != item.containerInode || (container.st_mode & S_IFMT) != item.containerMode) {
-        if (reason) *reason = [NSString stringWithFormat:@"%@ changed after the scan", item.name];
+        if (reason) *reason = WQLocalizedFormat(@"%@ changed after the scan", item.name);
         return NO;
     }
     NSString *label = wq_container_label(item.containerPath);
     if (!item.bundleID.length || ![label isEqualToString:item.bundleID]) {
-        if (reason) *reason = [NSString stringWithFormat:@"%@ no longer has the scanned container identity", item.name];
+        if (reason) *reason = WQLocalizedFormat(@"%@ no longer has the scanned container identity", item.name);
         return NO;
     }
     for (WQCacheTargetRecord *record in item.targetRecords) {
         if (!WQCacheSafetyTargetMatchesContainer(record.path, item.containerPath, record.relativePath)) {
-            if (reason) *reason = [NSString stringWithFormat:@"%@ has unsafe path ancestry", record.path];
+            if (reason) *reason = WQLocalizedFormat(@"%@ has unsafe path ancestry", record.path);
             return NO;
         }
         if (!WQCacheRecordIdentityMatches(record, reason)) return NO;
@@ -1558,7 +1558,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
             NSString *reason = nil;
             if (!WQCacheValidateItem(item, &reason)) {
                 allOk = NO;
-                validationFailure = validationFailure ?: [NSString stringWithFormat:@"%@ (%@)", item.name, reason ?: @"identity changed"];
+                validationFailure = validationFailure ?: [NSString stringWithFormat:@"%@ (%@)", item.name, reason ?: WQLocalized(@"identity changed")];
                 wq_log(@"clean: refusing %@ because %@", item.name, reason ?: @"identity validation failed");
             }
         }
@@ -1594,7 +1594,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
                 NSString *reason = nil;
                 if (!WQCacheValidateItem(item, &reason)) {
                     allOk = NO;
-                    validationFailure = [NSString stringWithFormat:@"%@ (%@)", item.name, reason ?: @"identity changed"];
+                    validationFailure = [NSString stringWithFormat:@"%@ (%@)", item.name, reason ?: WQLocalized(@"identity changed")];
                     wq_log(@"clean: stopped before %@ because %@", record.path, reason ?: @"identity validation failed");
                     break;
                 }

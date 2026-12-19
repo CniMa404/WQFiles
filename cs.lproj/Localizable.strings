@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ bylo smazáno, ale %@ téže databáze SQLite smazat nešlo: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Neimportováno: %@ by se stal součástí databáze SQLite %@, která tu už je. Importujte jej spolu s jeho databází.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Nenahrazeno: %@ obsahuje změny databáze SQLite %@, které v ní ještě nejsou, a ty by se použily na importovaný soubor. Nejprve smažte %@ (její soubory se mažou společně), pak importujte.";
+"%@ appeared after the scan" = "%@ se objevilo po skenování";
+"%@ changed after the scan" = "%@ se po skenování změnilo";
+"%@ no longer has the scanned container identity" = "%@ už nemá naskenovanou identitu kontejneru";
+"%@ has unsafe path ancestry" = "%@ má nebezpečnou nadřazenou cestu";
+"identity changed" = "identita se změnila";

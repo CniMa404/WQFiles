@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "ลบ %@ แล้ว แต่ลบ %@ ของฐานข้อมูล SQLite เดียวกันไม่ได้: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "ไม่ได้นำเข้า: %@ จะกลายเป็นส่วนหนึ่งของฐานข้อมูล SQLite %@ ที่อยู่ที่นี่แล้ว ให้นำเข้าพร้อมกับฐานข้อมูลของไฟล์นั้น";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "ไม่ได้แทนที่: %@ มีการเปลี่ยนแปลงของฐานข้อมูล SQLite %@ ที่ยังไม่อยู่ในฐานข้อมูล และจะถูกนำไปใช้กับไฟล์ที่นำเข้า ให้ลบ %@ ก่อน (ไฟล์ของฐานข้อมูลจะถูกลบพร้อมกัน) แล้วจึงนำเข้า";
+"%@ appeared after the scan" = "%@ ปรากฏขึ้นหลังการสแกน";
+"%@ changed after the scan" = "%@ เปลี่ยนไปหลังการสแกน";
+"%@ no longer has the scanned container identity" = "%@ ไม่มีตัวตนคอนเทนเนอร์ที่สแกนไว้แล้ว";
+"%@ has unsafe path ancestry" = "%@ มีเส้นทางระดับบนที่ไม่ปลอดภัย";
+"identity changed" = "ตัวตนเปลี่ยนไป";

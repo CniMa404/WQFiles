@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ tika dzēsts, bet tās pašas SQLite datubāzes failu %@ nevarēja dzēst: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Nav importēts: %@ kļūtu par daļu no SQLite datubāzes %@, kas jau ir šeit. Importējiet to kopā ar tās datubāzi.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Nav aizstāts: %@ satur SQLite datubāzes %@ izmaiņas, kas tajā vēl nav, un tās tiktu piemērotas importētajam failam. Vispirms dzēsiet %@ (tās faili tiek dzēsti kopā), tad importējiet.";
+"%@ appeared after the scan" = "%@ parādījās pēc skenēšanas";
+"%@ changed after the scan" = "%@ mainījās pēc skenēšanas";
+"%@ no longer has the scanned container identity" = "%@ vairs nav skenētās konteinera identitātes";
+"%@ has unsafe path ancestry" = "%@ ir nedrošs augstākā līmeņa ceļš";
+"identity changed" = "identitāte mainījās";

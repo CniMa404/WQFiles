@@ -334,6 +334,19 @@ class LocalizationTests(unittest.TestCase):
         self.assertIn('WQLocalized(@"Flow")', theme)
         self.assertIn('WQLocalized(@"Minimal")', theme)
 
+    def test_version_lists_match_english(self):
+        # "iOS 15/16/17/18": a translation lists the same versions (review
+        # de650ed: Croatian and Serbian had dropped iOS 15).
+        versions = re.compile(r"(?<!\d)\d+(?:/\d+)+(?!\d)")
+        english = read_table(ROOT / "en.lproj/Localizable.strings")
+        lists = {key: sorted(versions.findall(key)) for key in english if versions.search(key)}
+        self.assertTrue(lists)
+        for language in LANGUAGES:
+            table = read_table(ROOT / f"{language}.lproj/Localizable.strings")
+            for key, expected in lists.items():
+                if key in table:
+                    self.assertEqual(expected, sorted(versions.findall(table[key])), f"{language}: {key[:60]}")
+
     def test_bundle_and_build_declare_localizations(self):
         info = plistlib.loads((ROOT / "Info.plist").read_bytes())
         self.assertEqual(set(info["CFBundleLocalizations"]), {"en", *LANGUAGES})

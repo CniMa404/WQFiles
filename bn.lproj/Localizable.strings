@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ মোছা হয়েছে, কিন্তু একই SQLite ডেটাবেসের %@ মোছা যায়নি: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "ইমপোর্ট হয়নি: %@ এখানে আগে থেকে থাকা SQLite ডেটাবেস %@-এর অংশ হয়ে যেত। এটিকে এর ডেটাবেসের সাথে ইমপোর্ট করুন।";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "প্রতিস্থাপন হয়নি: %@-এ SQLite ডেটাবেস %@-এর এমন পরিবর্তন আছে যা এখনও তাতে নেই, এবং সেগুলো ইমপোর্ট করা ফাইলে প্রয়োগ হতো। আগে %@ মুছুন (এর ফাইলগুলো একসাথে মোছা হয়), তারপর ইমপোর্ট করুন।";
+"%@ appeared after the scan" = "স্ক্যানের পরে %@ দেখা দিয়েছে";
+"%@ changed after the scan" = "স্ক্যানের পরে %@ বদলে গেছে";
+"%@ no longer has the scanned container identity" = "%@-এর আর স্ক্যান করা কন্টেইনার পরিচয় নেই";
+"%@ has unsafe path ancestry" = "%@-এর প্যারেন্ট পাথ অনিরাপদ";
+"identity changed" = "পরিচয় বদলে গেছে";

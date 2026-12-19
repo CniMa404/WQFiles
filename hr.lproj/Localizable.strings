@@ -1349,7 +1349,7 @@
 "Access Route" = "Put pristupa";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Koji primitiv za bijeg iz pješčanika doseže datoteke. Automatski koristi worse_query i vraća se na hotd0g; Preferiraj hotd0g prvo pokušava hotd0g; samo worse_query ga nikad ne koristi. U iOS-u 16/17/18 worse_query ne postoji, pa se hotd0g uvijek koristi (na iOS-u 18 potreban mu je nositelj FileProvider; iOS 15/16/17 ne trebaju nijedan). Gdje worse_query radi, Preferiraj hotd0g nastavlja koristiti worse_query ako hotd0g nema nositelja, pa nikad ne traži mapu.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Koji primitiv za bijeg iz pješčanika doseže datoteke. Automatski koristi worse_query i vraća se na hotd0g; Preferiraj hotd0g prvo pokušava hotd0g; samo worse_query ga nikad ne koristi. U iOS-u 15/16/17/18 worse_query ne postoji, pa se hotd0g uvijek koristi (na iOS-u 18 potreban mu je nositelj FileProvider; iOS 15/16/17 ne trebaju nijedan). Gdje worse_query radi, Preferiraj hotd0g nastavlja koristiti worse_query ako hotd0g nema nositelja, pa nikad ne traži mapu.";
 "hotd0g Can't Connect" = "hotd0g se ne može povezati";
 "%@\n\nSee Log for details." = "%@\n\nPojedinosti su u Log.";
 "Using worse_query" = "Koristi se worse_query";
@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ je izbrisano, ali %@ iste SQLite baze podataka nije bilo moguće izbrisati: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Nije uvezeno: %@ bi postao dio SQLite baze podataka %@ koja je već ovdje. Uvezite ga zajedno s njegovom bazom podataka.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Nije zamijenjeno: %@ sadrži promjene SQLite baze podataka %@ koje još nisu u njoj, a primijenile bi se na uvezenu datoteku. Najprije izbrišite %@ (njezine se datoteke brišu zajedno), a zatim uvezite.";
+"%@ appeared after the scan" = "%@ se pojavilo nakon skeniranja";
+"%@ changed after the scan" = "%@ se promijenilo nakon skeniranja";
+"%@ no longer has the scanned container identity" = "%@ više nema skenirani identitet spremnika";
+"%@ has unsafe path ancestry" = "%@ ima nesigurnu nadređenu putanju";
+"identity changed" = "identitet se promijenio";

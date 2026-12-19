@@ -1432,3 +1432,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%1$@ は削除しましたが、同じSQLiteデータベースの %2$@ を削除できませんでした：%3$@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "読み込みませんでした：%1$@ は、すでにここにあるSQLiteデータベース %2$@ の一部になってしまいます。データベースと一緒に読み込んでください。";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "置き換えませんでした：%1$@ には、SQLiteデータベース %2$@ にまだ反映されていない変更があり、読み込んだファイルに適用されてしまいます。先に %3$@ を削除して（ファイルはまとめて削除されます）から読み込んでください。";
+"%@ appeared after the scan" = "%@ はスキャン後に現れました";
+"%@ changed after the scan" = "%@ はスキャン後に変更されました";
+"%@ no longer has the scanned container identity" = "%@ はスキャンしたコンテナと一致しなくなりました";
+"%@ has unsafe path ancestry" = "%@ の親パスが安全ではありません";
+"identity changed" = "識別情報が変わりました";

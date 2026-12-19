@@ -419,8 +419,8 @@ static UIImage *wq_downsampled_image(NSString *path, NSData *head, NSDictionary 
         NSDictionary *version = wq_file_version(path);
         if (data && (!before || !version || ![before isEqualToDictionary:version])) {
             data = nil;
-            error = version ? @"The file changed while it was being read. Open it again."
-                            : @"Could not establish a stable file version. Open it again.";
+            error = version ? WQLocalized(@"The file changed while it was being read. Open it again.")
+                            : WQLocalized(@"Could not establish a stable file version. Open it again.");
         }
         WQFileDisplay *display = nil;
         if (data) {

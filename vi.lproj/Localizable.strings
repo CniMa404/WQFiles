@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "Đã xóa %@, nhưng không thể xóa %@ của cùng cơ sở dữ liệu SQLite: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Không nhập: %@ sẽ trở thành một phần của cơ sở dữ liệu SQLite %@ đã có ở đây. Hãy nhập nó cùng với cơ sở dữ liệu của nó.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Không thay thế: %@ chứa thay đổi của cơ sở dữ liệu SQLite %@ chưa có trong đó, và chúng sẽ được áp dụng cho tệp được nhập. Hãy xóa %@ trước (các tệp của nó được xóa cùng nhau), rồi nhập.";
+"%@ appeared after the scan" = "%@ xuất hiện sau khi quét";
+"%@ changed after the scan" = "%@ đã thay đổi sau khi quét";
+"%@ no longer has the scanned container identity" = "%@ không còn danh tính vùng chứa đã quét";
+"%@ has unsafe path ancestry" = "%@ có đường dẫn cha không an toàn";
+"identity changed" = "danh tính đã thay đổi";

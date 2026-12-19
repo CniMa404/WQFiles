@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ dihapus, tetapi %@ dari database SQLite yang sama tidak dapat dihapus: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Tidak diimpor: %@ akan menjadi bagian dari database SQLite %@ yang sudah ada di sini. Impor bersama database-nya.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Tidak diganti: %@ berisi perubahan database SQLite %@ yang belum ada di dalamnya, dan perubahan itu akan diterapkan ke file yang diimpor. Hapus %@ dulu (file-filenya dihapus bersama), lalu impor.";
+"%@ appeared after the scan" = "%@ muncul setelah pemindaian";
+"%@ changed after the scan" = "%@ berubah setelah pemindaian";
+"%@ no longer has the scanned container identity" = "%@ tidak lagi memiliki identitas kontainer yang dipindai";
+"%@ has unsafe path ancestry" = "%@ memiliki jalur induk yang tidak aman";
+"identity changed" = "identitas berubah";

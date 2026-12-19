@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "S'ha eliminat %@, però %@ de la mateixa base de dades SQLite no s'ha pogut eliminar: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "No s'ha importat: %@ passaria a formar part de la base de dades SQLite %@ que ja és aquí. Importa'l juntament amb la seva base de dades.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "No s'ha substituït: %@ conté canvis de la base de dades SQLite %@ que encara no hi són, i s'aplicarien al fitxer importat. Elimina primer %@ (els seus fitxers s'eliminen junts) i després importa.";
+"%@ appeared after the scan" = "%@ ha aparegut després de l'anàlisi";
+"%@ changed after the scan" = "%@ ha canviat després de l'anàlisi";
+"%@ no longer has the scanned container identity" = "%@ ja no té la identitat de contenidor analitzada";
+"%@ has unsafe path ancestry" = "%@ té un camí superior no segur";
+"identity changed" = "identitat canviada";

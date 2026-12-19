@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ a fost șters, dar %@ din aceeași bază de date SQLite nu a putut fi șters: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Neimportat: %@ ar deveni parte din baza de date SQLite %@ care este deja aici. Importați-l împreună cu baza lui de date.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Neînlocuit: %@ conține modificări ale bazei de date SQLite %@ care nu sunt încă în ea și ar fi aplicate fișierului importat. Ștergeți mai întâi %@ (fișierele ei se șterg împreună), apoi importați.";
+"%@ appeared after the scan" = "%@ a apărut după scanare";
+"%@ changed after the scan" = "%@ s-a schimbat după scanare";
+"%@ no longer has the scanned container identity" = "%@ nu mai are identitatea containerului scanat";
+"%@ has unsafe path ancestry" = "%@ are o cale părinte nesigură";
+"identity changed" = "identitate schimbată";

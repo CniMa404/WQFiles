@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ je izbrisano, vendar %@ iste zbirke podatkov SQLite ni bilo mogoče izbrisati: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Ni uvoženo: %@ bi postal del zbirke podatkov SQLite %@, ki je že tukaj. Uvozite ga skupaj z njegovo zbirko podatkov.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Ni zamenjano: %@ vsebuje spremembe zbirke podatkov SQLite %@, ki še niso v njej, in bile bi uporabljene na uvoženi datoteki. Najprej izbrišite %@ (njene datoteke se izbrišejo skupaj), nato uvozite.";
+"%@ appeared after the scan" = "%@ se je pojavilo po pregledu";
+"%@ changed after the scan" = "%@ se je po pregledu spremenilo";
+"%@ no longer has the scanned container identity" = "%@ nima več pregledane identitete vsebnika";
+"%@ has unsafe path ancestry" = "%@ ima nevarno nadrejeno pot";
+"identity changed" = "identiteta se je spremenila";

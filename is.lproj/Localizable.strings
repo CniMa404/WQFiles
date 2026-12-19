@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ var eytt, en ekki var hægt að eyða %@ úr sama SQLite-gagnagrunni: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Ekki flutt inn: %@ yrði hluti af SQLite-gagnagrunninum %@ sem er þegar hér. Fluttu það inn ásamt gagnagrunni sínum.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Ekki skipt út: %@ geymir breytingar á SQLite-gagnagrunninum %@ sem eru ekki komnar í hann enn, og þær yrðu notaðar á innfluttu skrána. Eyddu %@ fyrst (skrám hans er eytt saman) og fluttu svo inn.";
+"%@ appeared after the scan" = "%@ birtist eftir skönnunina";
+"%@ changed after the scan" = "%@ breyttist eftir skönnunina";
+"%@ no longer has the scanned container identity" = "%@ hefur ekki lengur skannað auðkenni gámsins";
+"%@ has unsafe path ancestry" = "%@ hefur óörugga yfirslóð";
+"identity changed" = "auðkenni breyttist";

@@ -1432,3 +1432,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ ištrinta, bet tos pačios SQLite duomenų bazės failo %@ ištrinti nepavyko: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Neimportuota: %@ taptų jau čia esančios SQLite duomenų bazės %@ dalimi. Importuokite kartu su jo duomenų baze.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Nepakeista: %@ saugo SQLite duomenų bazės %@ pakeitimus, kurių joje dar nėra, ir jie būtų pritaikyti importuotam failui. Pirmiausia ištrinkite %@ (jos failai ištrinami kartu), tada importuokite.";
+"%@ appeared after the scan" = "%@ atsirado po nuskaitymo";
+"%@ changed after the scan" = "%@ pasikeitė po nuskaitymo";
+"%@ no longer has the scanned container identity" = "%@ nebeturi nuskaitytos konteinerio tapatybės";
+"%@ has unsafe path ancestry" = "%@ turi nesaugų aukštesnio lygio kelią";
+"identity changed" = "tapatybė pasikeitė";

@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ was deleted, but %@ of the same SQLite database could not be: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import.";
+"%@ appeared after the scan" = "%@ appeared after the scan";
+"%@ changed after the scan" = "%@ changed after the scan";
+"%@ no longer has the scanned container identity" = "%@ no longer has the scanned container identity";
+"%@ has unsafe path ancestry" = "%@ has unsafe path ancestry";
+"identity changed" = "identity changed";

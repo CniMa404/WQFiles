@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ is verwijderd, maar %@ van dezelfde SQLite-database kon niet worden verwijderd: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Niet geïmporteerd: %@ zou deel worden van de SQLite-database %@ die hier al staat. Importeer het samen met de database.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Niet vervangen: %@ bevat wijzigingen van de SQLite-database %@ die er nog niet in staan, en die zouden op het geïmporteerde bestand worden toegepast. Verwijder eerst %@ (de bestanden ervan worden samen verwijderd) en importeer dan.";
+"%@ appeared after the scan" = "%@ is na de scan verschenen";
+"%@ changed after the scan" = "%@ is na de scan gewijzigd";
+"%@ no longer has the scanned container identity" = "%@ heeft niet meer de gescande containeridentiteit";
+"%@ has unsafe path ancestry" = "%@ heeft een onveilig bovenliggend pad";
+"identity changed" = "identiteit gewijzigd";

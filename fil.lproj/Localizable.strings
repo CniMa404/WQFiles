@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "Nabura ang %@, pero hindi nabura ang %@ ng parehong SQLite database: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Hindi na-import: magiging bahagi ang %@ ng SQLite database na %@ na narito na. I-import ito kasama ang database nito.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Hindi pinalitan: may hawak ang %@ na mga pagbabago ng SQLite database na %@ na wala pa rito, at ilalapat ang mga iyon sa na-import na file. Burahin muna ang %@ (sabay na binubura ang mga file nito), saka mag-import.";
+"%@ appeared after the scan" = "lumitaw ang %@ pagkatapos ng scan";
+"%@ changed after the scan" = "nagbago ang %@ pagkatapos ng scan";
+"%@ no longer has the scanned container identity" = "wala na sa %@ ang na-scan na identity ng container";
+"%@ has unsafe path ancestry" = "may hindi ligtas na parent path ang %@";
+"identity changed" = "nagbago ang identity";

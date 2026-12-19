@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ удалено, но %@ той же базы данных SQLite удалить не удалось: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Не импортировано: %@ стал бы частью базы данных SQLite %@, которая уже здесь. Импортируйте его вместе с его базой данных.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Не заменено: %@ содержит изменения базы данных SQLite %@, которых в ней ещё нет, и они применились бы к импортированному файлу. Сначала удалите %@ (её файлы удаляются вместе), затем импортируйте.";
+"%@ appeared after the scan" = "%@ появилось после сканирования";
+"%@ changed after the scan" = "%@ изменилось после сканирования";
+"%@ no longer has the scanned container identity" = "%@ больше не соответствует отсканированному контейнеру";
+"%@ has unsafe path ancestry" = "у %@ небезопасный родительский путь";
+"identity changed" = "идентичность изменилась";

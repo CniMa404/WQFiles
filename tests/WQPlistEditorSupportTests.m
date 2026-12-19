@@ -64,6 +64,15 @@ static void TestPreviewAndSerializedLimits(void)
     WQCheck(preview.length <= WQPMaxDisplayedStringCharacters);
     WQCheck([preview containsString:@"…"]);
     WQCheck([WQPBoundedStringPreview(@"") isEqualToString:@"(empty)"]);
+    // A translated suffix (review de650ed) is used and fits the limit.
+    NSString *german = WQPBoundedStringPreviewLocalized(longString, @"(leer)", @" … (%lu Zeichen)");
+    WQCheck(german.length <= WQPMaxDisplayedStringCharacters && [german hasSuffix:@"Zeichen)"]);
+    WQCheck([WQPBoundedStringPreviewLocalized(@"", @"(leer)", @"%lu") isEqualToString:@"(leer)"]);
+    // The cut never splits a character made of two UTF-16 units.
+    NSMutableString *emoji = [NSMutableString new];
+    for (int i = 0; i < 400; i++) [emoji appendString:@"😀"];
+    NSString *cut = WQPBoundedStringPreview(emoji);
+    WQCheck([cut dataUsingEncoding:NSUTF8StringEncoding] != nil && cut.length <= WQPMaxDisplayedStringCharacters);
     WQCheck(WQPBoundedStringPreview(@"short").length == 5);
 
     NSData *atLimit = [NSMutableData dataWithLength:WQPMaxSerializedBytes];

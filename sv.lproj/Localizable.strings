@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ raderades, men %@ i samma SQLite-databas kunde inte raderas: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Inte importerad: %@ skulle bli en del av SQLite-databasen %@ som redan finns här. Importera den tillsammans med sin databas.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Inte ersatt: %@ innehåller ändringar i SQLite-databasen %@ som inte finns i den än, och de skulle tillämpas på den importerade filen. Radera %@ först (dess filer raderas tillsammans) och importera sedan.";
+"%@ appeared after the scan" = "%@ dök upp efter genomsökningen";
+"%@ changed after the scan" = "%@ ändrades efter genomsökningen";
+"%@ no longer has the scanned container identity" = "%@ har inte längre den genomsökta containeridentiteten";
+"%@ has unsafe path ancestry" = "%@ har en osäker överordnad sökväg";
+"identity changed" = "identiteten har ändrats";

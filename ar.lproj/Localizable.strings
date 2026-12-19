@@ -1432,3 +1432,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "حُذف %@، لكن تعذّر حذف %@ من قاعدة بيانات SQLite نفسها: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "لم يُستورد: سيصبح %@ جزءًا من قاعدة بيانات SQLite ‏%@ الموجودة هنا بالفعل. استورده مع قاعدة بياناته.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "لم يُستبدل: يحتوي %@ على تغييرات لقاعدة بيانات SQLite ‏%@ ليست فيها بعد، وستُطبَّق على الملف المستورد. احذف %@ أولًا (تُحذف ملفاتها معًا)، ثم استورد.";
+"%@ appeared after the scan" = "ظهر %@ بعد الفحص";
+"%@ changed after the scan" = "تغيّر %@ بعد الفحص";
+"%@ no longer has the scanned container identity" = "لم يعد لـ %@ هوية الحاوية التي فُحصت";
+"%@ has unsafe path ancestry" = "لدى %@ مسار أعلى غير آمن";
+"identity changed" = "تغيّرت الهوية";

@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "已删除 %@，但无法删除同一 SQLite 数据库的 %@：%@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "未导入：%@ 会成为此处已有的 SQLite 数据库 %@ 的一部分。请将它与其数据库一起导入。";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "未替换：%@ 包含 SQLite 数据库 %@ 中尚未写入的更改，这些更改会应用到导入的文件。请先删除 %@（其文件会一起删除），然后再导入。";
+"%@ appeared after the scan" = "%@ 在扫描后出现";
+"%@ changed after the scan" = "%@ 在扫描后已更改";
+"%@ no longer has the scanned container identity" = "%@ 已不再是扫描时的容器";
+"%@ has unsafe path ancestry" = "%@ 的上级路径不安全";
+"identity changed" = "身份已更改";

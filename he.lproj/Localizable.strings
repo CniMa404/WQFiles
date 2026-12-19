@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "‏%@ נמחק, אבל לא ניתן היה למחוק את %@ של אותו מסד נתונים SQLite: ‏%@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "לא יובא: ‏%@ היה הופך לחלק ממסד הנתונים SQLite ‏%@ שכבר נמצא כאן. ייבאו אותו יחד עם מסד הנתונים שלו.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "לא הוחלף: ‏%@ מכיל שינויים של מסד הנתונים SQLite ‏%@ שעדיין אינם בו, והם היו מוחלים על הקובץ המיובא. מחקו קודם את %@ (הקבצים שלו נמחקים יחד), ואז ייבאו.";
+"%@ appeared after the scan" = "‏%@ הופיע אחרי הסריקה";
+"%@ changed after the scan" = "‏%@ השתנה אחרי הסריקה";
+"%@ no longer has the scanned container identity" = "ל־%@ כבר אין את זהות המכל שנסרקה";
+"%@ has unsafe path ancestry" = "ל־%@ יש נתיב הורה לא בטוח";
+"identity changed" = "הזהות השתנתה";

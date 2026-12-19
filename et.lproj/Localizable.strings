@@ -1436,3 +1436,8 @@
 "%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ kustutati, kuid sama SQLite'i andmebaasi faili %@ ei saanud kustutada: %@";
 "Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Ei imporditud: %@ muutuks juba siin oleva SQLite'i andmebaasi %@ osaks. Impordi see koos andmebaasiga.";
 "Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Ei asendatud: %@ sisaldab SQLite'i andmebaasi %@ muudatusi, mida selles veel pole, ja need rakenduksid imporditud failile. Kustuta esmalt %@ (selle failid kustutatakse koos) ja impordi siis.";
+"%@ appeared after the scan" = "%@ ilmus pärast skannimist";
+"%@ changed after the scan" = "%@ muutus pärast skannimist";
+"%@ no longer has the scanned container identity" = "%@ ei vasta enam skannitud konteinerile";
+"%@ has unsafe path ancestry" = "%@ ülemkaustade tee pole turvaline";
+"identity changed" = "identiteet muutus";
