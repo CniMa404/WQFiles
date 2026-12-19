@@ -1,0 +1,25 @@
+name: Apply 0.9.77 source overlay
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Apply overlay and commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          test -f wq-0.9.77-overlay.zip
+          unzip -o wq-0.9.77-overlay.zip -d .
+          rm -f wq-0.9.77-overlay.zip
+          chmod +x build.sh tests/*.sh scripts/*.py
+          git add -A
+          git diff --cached --check
+          git commit -m "Release 0.9.77: built-in WKWebView HTML Preview; merge upstream 0.9.74-0.9.75 main"
+          git push origin HEAD:main
