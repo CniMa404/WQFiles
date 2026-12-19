@@ -60,7 +60,7 @@ class HTMLPreviewTests(unittest.TestCase):
         self.assertIn("wq_open_file(strongSelf.navigationController, latest.path, ro, WQOpenText)", self.main)
 
     def test_bad_or_huge_html_is_bounded(self):
-        self.assertIn("htmlStat.st_size > 16ULL * 1024 * 1024", self.main)
+        self.assertIn("(unsigned long long)htmlStat.st_size > 16ULL * 1024 * 1024", self.main)
         self.assertIn("if (_contentProcessReloads == 0)", self.preview)
         self.assertIn("_contentProcessReloads = 1;", self.preview)
         self.assertIn("WKAudiovisualMediaTypeAll", self.preview)

@@ -1118,7 +1118,7 @@ static void wq_open_file(UINavigationController *nav, NSString *path, BOOL readO
             struct stat htmlStat;
             // Auto-preview only reasonably sized pages. A selected Open As →
             // HTML Preview is still allowed, and the viewer limits auto-reloads.
-            if (wq_stat(path, &htmlStat) && htmlStat.st_size > 16ULL * 1024 * 1024) m = WQOpenText;
+            if (wq_stat(path, &htmlStat) && (unsigned long long)htmlStat.st_size > 16ULL * 1024 * 1024) m = WQOpenText;
         }
         if (m == WQOpenAuto) {
             NSData *head = wq_permission_hint(path, NO) ? nil : wq_read_range(path, 0, 4096, NULL);
