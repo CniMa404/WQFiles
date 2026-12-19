@@ -32,6 +32,9 @@ static long long wq_sqlite_total_changes(sqlite3 *db)
 }
 
 static const NSUInteger kWQSQLiteResultBudget = 8 * 1024 * 1024;
+// Previews of table rows kept in memory while scrolling (about 100,000 rows
+// of a few short columns).
+static const NSUInteger kWQSQLiteTableBudget = 48 * 1024 * 1024;
 static const NSUInteger kWQSQLitePage = 100;
 static const NSUInteger kWQSQLiteQueryLimit = 1000;
 
@@ -320,13 +323,77 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     c.textProperties.font = [UIFont monospacedSystemFontOfSize:14 weight:UIFontWeightRegular];
     c.textProperties.numberOfLines = 0;
     cell.contentConfiguration = c;
-    cell.selectionStyle = self.editable ? UITableViewCellSelectionStyleDefault : UITableViewCellSelectionStyleNone;
+    BOOL cut = _fullLoaded && _types[(NSUInteger)indexPath.section].intValue == WQSQLiteTextCut;
+    cell.selectionStyle = self.editable || cut ? UITableViewCellSelectionStyleDefault : UITableViewCellSelectionStyleNone;
     return cell;
+}
+
+// A value cut for display (kWQSQLiteDetailCap): read whole on request, up to
+// kWQSQLiteWholeLimit; then it can be edited like any text.
+static const int kWQSQLiteWholeLimit = 8 * 1024 * 1024;
+
+- (void)offerWholeValue:(NSUInteger)column
+{
+    if (!_table || !_alias) {
+        wq_alert(self, @"Value too large", @"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000).");
+        return;
+    }
+    UIAlertController *sheet = wq_alert_controller(@"Value too large", @"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear.", UIAlertControllerStyleAlert);
+    [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
+    [sheet addAction:wq_alert_action(@"Show Whole Value", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+        [self loadWholeColumn:column];
+    })];
+    [self presentViewController:sheet animated:YES completion:nil];
+}
+
+- (void)loadWholeColumn:(NSUInteger)column
+{
+    WQSQLiteSnapshot *snapshot = _snapshot;
+    NSString *sql = [NSString stringWithFormat:@"SELECT %@ FROM %@ WHERE %@ = ?", wq_sqlite_quote_identifier(_columns[column]),
+                     wq_sqlite_quote_identifier(_table), _alias];
+    long long rowid = _rowid;
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(snapshot.queue, ^{
+        NSString *value = nil;
+        int kind = 0;
+        BOOL tooLarge = NO;
+        sqlite3_stmt *stmt = NULL;
+        if (sqlite3_prepare_v2(snapshot.db, sql.UTF8String, -1, &stmt, NULL) == SQLITE_OK) {
+            sqlite3_bind_int64(stmt, 1, rowid);
+            if (sqlite3_step(stmt) == SQLITE_ROW) {
+                if (sqlite3_column_bytes(stmt, 0) > kWQSQLiteWholeLimit) tooLarge = YES;
+                else value = wq_sqlite_value_capped(stmt, 0, YES, 0, &kind);
+            }
+        }
+        sqlite3_finalize(stmt);
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) strongSelf = weakSelf;
+            if (!strongSelf) return;
+            if (!value) {
+                wq_alert(strongSelf, @"Value too large", tooLarge
+                    ? @"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)."
+                    : @"The value could not be read. It may have changed; go back and open the row again.");
+                return;
+            }
+            NSMutableArray *values = [strongSelf->_values mutableCopy];
+            NSMutableArray *types = [strongSelf->_types mutableCopy];
+            if (column >= values.count) return;
+            values[column] = value;
+            types[column] = @(kind);
+            strongSelf->_values = values;
+            strongSelf->_types = types;
+            [strongSelf.tableView reloadSections:[NSIndexSet indexSetWithIndex:column] withRowAnimation:UITableViewRowAnimationNone];
+        });
+    });
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    if (_types[(NSUInteger)indexPath.section].intValue == WQSQLiteTextCut && _fullLoaded) {
+        [self offerWholeValue:(NSUInteger)indexPath.section];
+        return;
+    }
     if (!self.editable) return;
     NSUInteger column = (NSUInteger)indexPath.section;
     int type = _types[column].intValue;
@@ -449,6 +516,8 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
 
 #pragma mark - Rows (a table, a view or a query)
 
+static int wq_sqlite_cancel_query(void *context);
+
 @interface WQSQLiteRowsViewController : UITableViewController <WQUnsavedEditing>
 - (instancetype)initWithSnapshot:(WQSQLiteSnapshot *)snapshot sql:(NSString *)sql title:(NSString *)title
                      exportName:(nullable NSString *)exportName limit:(NSUInteger)limit;
@@ -477,6 +546,11 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     NSString *_error;
     NSMutableArray<NSString *> *_exportDirs;
     BOOL _exporting;
+    // A page or a CSV export that runs: Stop (shown after a second) and
+    // leaving the screen end it, also inside one long sqlite3_step (review
+    // de650ed: a slow SELECT held the database queue for counts and saves).
+    WQScanCancellation *_pageCancel, *_exportCancel;
+    UIBarButtonItem *_csvItem;
 }
 
 - (void)dealloc
@@ -497,6 +571,40 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
 {
     if (_snapshot.owner) [_snapshot.owner confirmLeaveThen:proceed];
     else proceed();
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+    [super viewWillDisappear:animated];
+    if (self.isMovingFromParentViewController || self.navigationController.isBeingDismissed) [self stopWork];
+}
+
+- (void)stopWork
+{
+    [_pageCancel cancel];
+    [_exportCancel cancel];
+}
+
+// Stop replaces CSV while a page or an export takes longer than a second.
+- (void)showStopAfterDelay
+{
+    __weak typeof(self) weakSelf = self;
+    WQScanCancellation *page = _pageCancel, *export = _exportCancel;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        typeof(self) strongSelf = weakSelf;
+        if (!strongSelf || (strongSelf->_pageCancel != page && strongSelf->_exportCancel != export) ||
+            (!strongSelf->_loading && !strongSelf->_exporting)) return;
+        strongSelf.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Stop")
+            style:UIBarButtonItemStylePlain target:strongSelf action:@selector(stopWork)];
+    });
+}
+
+- (void)workEnded
+{
+    if (_loading || _exporting) return;
+    _pageCancel = nil;
+    _exportCancel = nil;
+    self.navigationItem.rightBarButtonItem = _csvItem;
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -549,8 +657,9 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
 {
     [super viewDidLoad];
     if (_exportName) {
-        self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"CSV") style:UIBarButtonItemStylePlain
-                                                                                 target:self action:@selector(exportCSV:)];
+        _csvItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"CSV") style:UIBarButtonItemStylePlain
+                                                   target:self action:@selector(exportCSV:)];
+        self.navigationItem.rightBarButtonItem = _csvItem;
     }
     [self loadMore];
 }
@@ -559,6 +668,9 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
 {
     if (_loading || _done) return;
     _loading = YES;
+    WQScanCancellation *cancellation = [WQScanCancellation new];
+    _pageCancel = cancellation;
+    [self showStopAfterDelay];
     NSUInteger offset = _rows.count;
     NSUInteger previousCost = _resultCost;
     NSUInteger page = _limit ? _limit
@@ -605,6 +717,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
         NSMutableArray *rows = [NSMutableArray new], *types = [NSMutableArray new], *rowids = [NSMutableArray new];
         NSString *error = nil;
         sqlite3_stmt *stmt = NULL;
+        sqlite3_progress_handler(snapshot.db, 1000, wq_sqlite_cancel_query, (__bridge void *)cancellation);
         if (sqlite3_prepare_v2(snapshot.db, sql.UTF8String, -1, &stmt, NULL) != SQLITE_OK) {
             error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
         } else if (!sqlite3_stmt_readonly(stmt)) {
@@ -623,7 +736,19 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
                         int type = sqlite3_column_type(stmt, i);
                         NSUInteger bytes = (NSUInteger)sqlite3_column_bytes(stmt, i);
                         // UTF-16 text, bounded blob hex, plus per-cell bookkeeping.
-                        cost += 128 + (type == SQLITE_BLOB ? 6 * MIN(bytes, (NSUInteger)512) : 2 * bytes);
+                        cost += 128 + (type == SQLITE_BLOB ? 6 * MIN(bytes, (NSUInteger)512) : 2 * MIN(bytes, (NSUInteger)kWQSQLiteDetailCap));
+                    }
+                    if (cost > remaining) { budgetReached = YES; break; }
+                    resultCost += cost;
+                } else {
+                    // Table rows keep previews, but a table of millions of
+                    // rows scrolled far still piles them up: past the
+                    // budget the list stops, and says so (first N rows).
+                    NSUInteger remaining = kWQSQLiteTableBudget > resultCost ? kWQSQLiteTableBudget - resultCost : 0;
+                    NSUInteger cost = 64;
+                    for (int i = first; i < count; i++) {
+                        NSUInteger bytes = (NSUInteger)sqlite3_column_bytes(stmt, i);
+                        cost += 96 + 2 * MIN(bytes, (NSUInteger)kWQSQLitePreviewBytes);
                     }
                     if (cost > remaining) { budgetReached = YES; break; }
                     resultCost += cost;
@@ -645,8 +770,12 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
             if (!budgetReached && rows.count < page && rc != SQLITE_DONE) error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
         }
         sqlite3_finalize(stmt);
+        sqlite3_progress_handler(snapshot.db, 0, NULL, NULL);
+        BOOL stopped = cancellation.isCancelled;
+        if (stopped) error = WQLocalized(@"Stopped");
         dispatch_async(dispatch_get_main_queue(), ^{
             self->_loading = NO;
+            [self workEnded];
             if (epoch != self->_loadEpoch || generation != self->_generation || snapshot != self->_snapshot) {
                 [self loadMore];
                 return;
@@ -797,17 +926,22 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     NSString *out = [dir stringByAppendingPathComponent:name];
     _exporting = YES;
     sender.enabled = NO;
+    WQScanCancellation *cancellation = [WQScanCancellation new];
+    _exportCancel = cancellation;
+    [self showStopAfterDelay];
     __weak typeof(self) weakSelf = self;
     dispatch_async(snapshot.queue, ^{
         NSString *error = nil;
-        // Leaving the screen stops the export.
-        BOOL ok = wq_sqlite_export_csv(snapshot.db, sql, out, ^BOOL { return weakSelf == nil; }, &error);
+        // Stop, or leaving the screen, ends the export.
+        BOOL ok = wq_sqlite_export_csv(snapshot.db, sql, out, ^BOOL { return cancellation.isCancelled || weakSelf == nil; }, &error);
         dispatch_async(dispatch_get_main_queue(), ^{
             typeof(self) strongSelf = weakSelf;
             if (!ok) [NSFileManager.defaultManager removeItemAtPath:dir error:nil];
             if (!strongSelf) return;
             strongSelf->_exporting = NO;
             sender.enabled = YES;
+            [strongSelf workEnded];
+            if (!ok && cancellation.isCancelled) return;   // stopped on purpose
             if (!ok) { wq_alert(strongSelf, @"Cannot export", error ?: @"?"); return; }
             wq_share(strongSelf, out, nil);
         });

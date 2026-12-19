@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Търсене в папките…";
 "Search" = "Търсене";
 "Search stopped. Results may be incomplete." = "Търсенето е спряно. Резултатите може да са непълни.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Достигнат е лимитът за търсене. Опитайте с по-малка папка или по-конкретно име.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Достигнат е лимитът за търсене. Изберете по-висок лимит за търсене в менюто ⋯ или опитайте по-конкретно име.";
 "Some items could not be searched." = "Някои елементи не можаха да бъдат претърсени.";
 "No matching names." = "Няма съвпадащи имена.";
 "Searching… %lu items checked, %lu found" = "Търсене… проверени са %lu елемента, намерени са %lu";
 "Largest Files" = "Най-големи файлове";
 "Measuring… %lu items checked" = "Измерване… проверени са %lu елемента";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Достигнат е лимитът за елементи: измерена е само част от папката. Опитайте с по-малка папка.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Достигнат е лимитът за елементи: измерена е само част от папката. Изберете по-висок лимит за търсене в менюто ⋯ или опитайте по-малка папка.";
+"Search Limit" = "Лимит за търсене";
+"No Limit" = "Без лимит";
+"Large folders can take a long time and a lot of memory." = "Големите папки може да отнемат много време и памет.";
 "The %lu largest of %lu items checked." = "%lu-те най-големи от проверените %lu елемента.";
 "No files." = "Няма файлове.";
 "Get Info" = "Информация";
@@ -1188,7 +1191,7 @@
 "Release Notes" = "Бележки към изданието";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Приложението продължи да променя файловете си по време на копирането. Затворете го с плъзгане в превключвателя на приложения, изчакайте и опитайте отново.";
 "WQ Files Quit Unexpectedly" = "WQ Files се затвори неочаквано";
-"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "При последното стартиране WQ Files се срина. Докладът е в журнала. Приложете го към сигнал за проблем в GitHub, за да помогнете за отстраняването на причината.";
+"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "При последното стартиране WQ Files се срина. Докладът е в дневника. Приложете го към сигнал за проблем в GitHub, за да помогнете за отстраняването на причината.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Изберете архив на група приложения, споделен от WQ Files: ZIP файла или разархивираната папка.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Тук има няколко архива на групи приложения (%@). Изберете една от тези папки.";
 "No App Group backup made by WQ Files was found in it." = "Тук не е намерен архив на група приложения, създаден с WQ Files.";
@@ -1207,7 +1210,7 @@
 "A restore brings these back." = "Възстановяването връща тези файлове.";
 "A restore removes these." = "Възстановяването премахва тези файлове.";
 "These files have the same size as in the backup, but could not be read to compare them." = "Тези файлове са със същия размер като в архива, но не можаха да бъдат прочетени за сравнение.";
-"The first %lu are shown; the Log lists all of them." = "Показани са първите %lu. Пълният списък е в журнала.";
+"The first %lu are shown; the Log lists all of them." = "Показани са първите %lu. Пълният списък е в дневника.";
 "Compare with Current Data…" = "Сравняване с текущите данни…";
 "Comparing %@ with the backup…" = "Сравняване на %@ с архива…";
 "Comparing %@: %lu of %lu…" = "Сравняване на %@: %lu от %lu…";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (ред %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Без промяна: %@ съдържа промени в същата SQLite база данни, които още не са в %@. Преместването или преименуването само на един от файловете ѝ ще ги загуби.";
 "This folder changed while it was being read. Reload the page." = "Тази папка се промени, докато се четеше. Презаредете страницата.";
-"%@ (%lu unreadable items left out)" = "%@ (пропуснати %lu нечетими елемента)";
 "Replace Existing Files" = "Замяна на съществуващи файлове";
 "Replace Existing Files is off. Reload the page." = "„Замяна на съществуващи файлове“ е изключено. Презаредете страницата.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Пуснете файлове тук или използвайте „Качване на файлове“. Файл със същото име се заменя; старият се пази в „Резервни копия на файлове“ на устройството.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Изключване";
 "Include" = "Включване";
 "Hide in Apps and the Cache Cleaner" = "Скриване в Приложения и Почистване на кеша";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Изключените приложения не се показват в Приложения и в Почистване на кеша, затова никога не се почистват. Докоснете приложение или плъзнете върху него, за да го включите отново.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Изключените приложения не се показват в Приложения и в Почистване на кеша, а „Изчистване на кеша на всички приложения“ в Бързи команди ги пропуска. „Изчистване на кеша на приложение“ все още почиства приложение, което посочите. Докоснете приложение или плъзнете по него, за да го включите отново.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Няма изключени приложения. За да оставите приложение извън Приложения и Почистване на кеша, задръжте върху него и изберете Изключване.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Автоматично";
 "hotd0g Local Setup" = "Локална настройка на hotd0g";
 "Ready" = "Готово";
+"Not checked yet" = "Все още не е проверено";
 "Choose On My iPhone folder" = "Избор на папка в „На iPhone“";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g не отговори навреме. Услугата Siri Shortcuts може да е бавна или блокирала: рестартирайте устройството (или, при джейлбрейк, прекратете siriactionsd) и опитайте отново; вижте дневника.";
 "Access Route" = "Път за достъп";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Кой примитив за излизане от пясъчника достига до файловете. Автоматичен използва worse_query и се връща към hotd0g; Предпочитай hotd0g първо опитва hotd0g; само worse_query никога не го използва. В iOS 16/17/18 worse_query не съществува, затова hotd0g се използва винаги (в iOS 18 се нуждае от носител FileProvider; iOS 16/17 не се нуждаят от такъв). Където worse_query работи, Предпочитай hotd0g продължава да използва worse_query, ако hotd0g няма носител, така че никога не иска папка.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Кой примитив за излизане от пясъчника достига до файловете. Автоматичен използва worse_query и се връща към hotd0g; Предпочитай hotd0g първо опитва hotd0g; само worse_query никога не го използва. В iOS 15/16/17/18 worse_query не съществува, затова hotd0g се използва винаги (в iOS 18 се нуждае от носител FileProvider; iOS 15/16/17 не се нуждаят от такъв). Където worse_query работи, Предпочитай hotd0g продължава да използва worse_query, ако hotd0g няма носител, така че никога не иска папка.";
 "hotd0g Can't Connect" = "hotd0g не може да се свърже";
 "%@\n\nSee Log for details." = "%@\n\nВижте Log за подробности.";
 "Using worse_query" = "Използва се worse_query";
@@ -1360,9 +1363,9 @@
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Избраният елемент не предостави отметка FileProvider. Изберете папка в On My iPhone или при друг доставчик на файлове. Вижте Log за подробности.";
 "hotd0g Still Can't Connect" = "hotd0g все още не може да се свърже";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Носителят е запазен, но hotd0g не можа да изброи папка: %@\n\nВижте Log за подробности.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Локална настройка на hotd0g: в iOS 18 и iOS 27 hotd0g се нуждае от отметка FileProvider; iOS 16/17 не се нуждаят от такава. Когато iCloud Drive е изключен, изберете веднъж папка в On My iPhone; избраната папка не се чете. Където worse_query вече работи, това е по избор — само за по-бързото директно изброяване на hotd0g. В iOS 18 и в поправения iOS 27.3 WQ Files изброява папките на приложенията чрез hotd0g, вместо да сканира всички файлове.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Локална настройка на hotd0g: в iOS 18 и iOS 27 hotd0g се нуждае от отметка FileProvider; iOS 15/16/17 не се нуждаят от такава. Когато iCloud Drive е изключен, изберете веднъж папка в On My iPhone; избраната папка не се чете. Където worse_query вече работи, това е по избор — само за по-бързото директно изброяване на hotd0g. В iOS 18 и в поправения iOS 27.3 WQ Files изброява папките на приложенията чрез hotd0g, вместо да сканира всички файлове.";
 "%@. The previous data was put back.%@" = "%@. Предишните данни бяха възстановени.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, а връщането на предишните данни също е неуспешно (%@). Те са в резервно копие %@; вижте Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, а връщането на предишните данни също е неуспешно (%@). Те са в резервно копие %@; вижте дневника.%@";
 "%@ Some selected backups may still exist." = "%@ Някои избрани резервни копия може все още да съществуват.";
 "Cannot inspect the backup manifest (errno %d)" = "Не може да се прегледа манифестът на резервното копие (errno %d)";
 "%@ is not a directory" = "%@ не е папка";
@@ -1391,3 +1394,62 @@
 "Icons" = "Икони";
 "Thumbnails" = "Миниатюри";
 "Back up, restore and clear are available when the scan is done." = "Архивирането, възстановяването и изчистването са достъпни след края на сканирането.";
+"Share Names" = "Споделяне на имената";
+"Share Paths" = "Споделяне на пътищата";
+"%@ (%@ on disk)" = "%@ (%@ на диска)";
+"On Disk" = "На диска";
+"Suggestions" = "Предложения";
+"%lu more: keep typing to narrow them down" = "Още %lu: продължете да пишете, за да ги стесните";
+"Copy %lu items" = "Копиране на %lu обекта";
+"Copying %lu items" = "Копират се %lu обекта";
+"Items not copied: %lu of %lu.\n\n%@" = "Некопирани: %lu от %lu.\n\n%@";
+"Only files and folders can be copied." = "Могат да се копират само файлове и папки.";
+"This Folder" = "Тази папка";
+"Subfolders" = "Подпапки";
+"Search this folder and subfolders" = "Търсене в папката и подпапките";
+"Show in Folder" = "Покажи в папката";
+"Update to WQ Files %@" = "Обновяване до WQ Files %@";
+"Install with TrollStore" = "Инсталиране с TrollStore";
+"Download in Browser" = "Изтегляне в браузъра";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Инсталиране с TrollStore“ изисква включена URL схема в настройките на TrollStore; иначе iOS отваря приложението Лупа. „Изтегляне в браузъра“ запазва .tipa файла за отваряне в TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Не е копирано: %@ съдържа промени на същата SQLite база данни, които още не са в %@, така че копието няма да ги има. Опитайте отново, след като приложението ги запише, обикновено след затварянето му.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Не е копирано: %@ принадлежи към SQLite базата данни %@ и се копира само заедно с нея.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Открито е прекъснато възстановяване, но дневникът му за възстановяване не може да бъде прочетен. Той е оставен настрана, за да работят отново новите възстановявания. Данните отпреди това възстановяване се пазят в Резервни копия.";
+"(The first %@ of %@ are shown.)" = "(Показани са първите %@ от %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Показано е само началото на тази стойност. За да я видите цялата, експортирайте резултата или изберете по-къса част със SQL, например substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Показано е само началото на тази стойност. Да се покаже ли цялата? Много дълъг текст може да се появи със закъснение.";
+"Show Whole Value" = "Покажи цялата стойност";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Тази стойност е твърде голяма, за да се покаже тук. Експортирайте таблицата или изберете по-къса част със SQL, например substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Стойността не може да бъде прочетена. Може да се е променила; върнете се и отворете реда отново.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 връзка или специален файл не е в ZIP; ZIP не може да го съдържа.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu връзки или специални файла не са в ZIP; ZIP не може да ги съдържа.";
+"%@ (%lu items left out)" = "%@ (пропуснати елементи: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Списъкът със свойства беше твърде голям, за да се подаде цял на скрипта; той видя само част от него.";
+"No folder needed" = "Не е нужна папка";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Не може да се избере папка";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS отказа да отвори избора на папка: инструментът, с който е инсталиран WQ Files, променя начина на избиране на файлове и тази промяна не работи за папки. Инсталирайте WQ Files без тази опция за импортиране на файлове или в LiveContainer включете Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ е премахнато от почистването на кеша";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Само за четене: XML би закръглил датите до секунда. Редактирайте го в редактора на plist.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Не е изтрито: %@ съдържа промени на SQLite базата данни %@, които още не са в нея. Вместо това изтрийте %@: файловете ѝ се изтриват и възстановяват заедно.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ е изтрито, но %@ от същата SQLite база данни не можа да се изтрие: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Не е импортирано: %@ би станал част от SQLite базата данни %@, която вече е тук. Импортирайте го заедно с базата му данни.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Не е заменено: %@ съдържа промени на SQLite базата данни %@, които още не са в нея, и те биха се приложили към импортирания файл. Първо изтрийте %@ (файловете ѝ се изтриват заедно), после импортирайте.";
+"%@ appeared after the scan" = "%@ се появи след сканирането";
+"%@ changed after the scan" = "%@ се промени след сканирането";
+"%@ no longer has the scanned container identity" = "%@ вече няма сканираната идентичност на контейнера";
+"%@ has unsafe path ancestry" = "%@ има несигурен родителски път";
+"identity changed" = "идентичността е променена";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ е в %@, което почистването на кеша вече изпразва за всяко приложение.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ се припокрива с %@, което вече е в почистването на кеша за %@. Първо го премахнете, за да добавите това.";
+"Windows" = "Прозорци";
+"New Window" = "Нов прозорец";
+"Open in New Window" = "Отвори в нов прозорец";
+"Close Window" = "Затвори прозореца";
+"Close Other Windows" = "Затвори другите прозорци";
+"Too Many Windows" = "Твърде много прозорци";
+"You can have up to %lu windows. Close one to open another." = "Можете да имате до %lu прозореца. Затворете един, за да отворите друг.";
+"Windows with unsaved changes stay open." = "Прозорците с незапазени промени остават отворени.";
+"HTML Preview" = "HTML визуализация";
+"Reload" = "Презареди";

@@ -377,12 +377,13 @@ static NSString *wq_inspector_check(JSValue *result, WQInspectorResult *out, CFA
 }
 
 // A property list as values JavaScript gets as plain JSON-like data.
-static id wq_inspector_plain(id value, NSUInteger depth, NSUInteger *budget)
+static id wq_inspector_plain(id value, NSUInteger depth, NSUInteger *budget, BOOL *deep)
 {
     // Shared objects in a binary plist are copied once per reference here:
     // without a count, a file of a few hundred bytes exhausts memory before
     // the script (and its time limit) even starts.
-    if (depth > 64 || *budget == 0) return NSNull.null;
+    if (depth > 64) { *deep = YES; return NSNull.null; }
+    if (*budget == 0) return NSNull.null;
     (*budget)--;
     if ([value isKindOfClass:NSString.class] || [value isKindOfClass:NSNumber.class]) return value;
     if ([value isKindOfClass:NSDate.class]) {
@@ -399,7 +400,7 @@ static id wq_inspector_plain(id value, NSUInteger depth, NSUInteger *budget)
         NSMutableArray *out = [NSMutableArray new];
         for (id v in value) {
             if (*budget == 0) break;
-            [out addObject:wq_inspector_plain(v, depth + 1, budget)];
+            [out addObject:wq_inspector_plain(v, depth + 1, budget, deep)];
         }
         return out;
     }
@@ -407,15 +408,18 @@ static id wq_inspector_plain(id value, NSUInteger depth, NSUInteger *budget)
         NSMutableDictionary *out = [NSMutableDictionary new];
         [(NSDictionary *)value enumerateKeysAndObjectsUsingBlock:^(id key, id v, BOOL *stop) {
             if (*budget == 0) { *stop = YES; return; }
-            out[[key description]] = wq_inspector_plain(v, depth + 1, budget);
+            out[[key description]] = wq_inspector_plain(v, depth + 1, budget, deep);
         }];
         return out;
     }
     return [value description] ?: NSNull.null;   // e.g. keyed-archiver UIDs
 }
 
-static id wq_inspector_plist(NSData *bytes, BOOL truncated)
+// `cut`: values past the budget or deeper than 64 levels were left out
+// (null); the script is told with input.plistComplete.
+static id wq_inspector_plist(NSData *bytes, BOOL truncated, BOOL *cut)
 {
+    *cut = NO;
     if (truncated || bytes.length < 8) return nil;
     BOOL binary = memcmp(bytes.bytes, "bplist0", 7) == 0;
     NSData *head = [bytes subdataWithRange:NSMakeRange(0, MIN(bytes.length, (NSUInteger)1024))];
@@ -423,7 +427,22 @@ static id wq_inspector_plist(NSData *bytes, BOOL truncated)
     if (!binary && ![headText containsString:@"<plist"]) return nil;
     id plist = [NSPropertyListSerialization propertyListWithData:bytes options:NSPropertyListImmutable format:NULL error:nil];
     NSUInteger budget = 500000;   // values handed to the script, at most
-    return plist ? wq_inspector_plain(plist, 0, &budget) : nil;
+    BOOL deep = NO;
+    id plain = plist ? wq_inspector_plain(plist, 0, &budget, &deep) : nil;
+    *cut = plain && (budget == 0 || deep);
+    return plain;
+}
+
+// At most `limit` + 1 bytes: a file over the limit is known as such without
+// reading all of it (a 2 GB "script" was read whole before the check).
+static NSData *wq_inspector_read_capped(NSString *path, NSUInteger limit)
+{
+    NSFileHandle *handle = [NSFileHandle fileHandleForReadingAtPath:path];
+    if (!handle) return nil;
+    NSData *data = nil;
+    @try { data = [handle readDataOfLength:limit + 1]; } @catch (NSException *__unused e) { data = nil; }
+    [handle closeFile];
+    return data;
 }
 
 // UTF-8 text of the bytes; a capped snapshot may end inside a character.
@@ -442,7 +461,7 @@ WQInspectorResult *wq_inspector_run(WQInspector *inspector, NSData *bytes, BOOL 
                                     NSTimeInterval timeLimit, NSArray<NSString *> **logOut, NSString **error)
 {
     if (logOut) *logOut = @[];
-    NSData *scriptData = [NSData dataWithContentsOfFile:inspector.scriptPath];
+    NSData *scriptData = wq_inspector_read_capped(inspector.scriptPath, WQInspectorMaxScriptBytes);
     NSString *script = scriptData.length <= WQInspectorMaxScriptBytes
         ? [[NSString alloc] initWithData:scriptData ?: [NSData data] encoding:NSUTF8StringEncoding] : nil;
     if (!script) {
@@ -451,7 +470,7 @@ WQInspectorResult *wq_inspector_run(WQInspector *inspector, NSData *bytes, BOOL 
     }
     id data = NSNull.null;
     if (inspector.dataPath) {
-        NSData *raw = [NSData dataWithContentsOfFile:inspector.dataPath];
+        NSData *raw = wq_inspector_read_capped(inspector.dataPath, WQInspectorMaxDataBytes);
         data = raw.length <= WQInspectorMaxDataBytes
             ? [NSJSONSerialization JSONObjectWithData:raw ?: [NSData data] options:NSJSONReadingFragmentsAllowed error:nil] : nil;
         if (!data) {
@@ -512,7 +531,9 @@ WQInspectorResult *wq_inspector_run(WQInspector *inspector, NSData *bytes, BOOL 
     input[@"truncated"] = @(truncated);
     input[@"bytes"] = array && !exception ? [JSValue valueWithJSValueRef:array inContext:context] : [JSValue valueWithNullInContext:context];
     input[@"text"] = wq_inspector_text(bytes, truncated) ?: (id)NSNull.null;
-    input[@"plist"] = wq_inspector_plist(bytes, truncated) ?: (id)NSNull.null;
+    BOOL plistCut = NO;
+    input[@"plist"] = wq_inspector_plist(bytes, truncated, &plistCut) ?: (id)NSNull.null;
+    input[@"plistComplete"] = @(!plistCut);
     JSValue *dataValue = [JSValue valueWithObject:data inContext:context];
 
     CFAbsoluteTime started = CFAbsoluteTimeGetCurrent();
@@ -542,5 +563,6 @@ WQInspectorResult *wq_inspector_run(WQInspector *inspector, NSData *bytes, BOOL 
         problem = exceptionText;   // a getter, toJSON or toString threw while the result was read
     if (problem) { if (error) *error = problem; return nil; }
     out.log = [log copy];
+    out.inputCut = plistCut;
     return out;
 }

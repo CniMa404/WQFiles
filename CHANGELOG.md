@@ -1,8 +1,33 @@
 # Changelog — CniMa404 backup fork
 
 This fork started from WQ Files 0.9.72 (138) by kolbicz; 0.9.76 merged upstream
-0.9.73 (139). Upstream release notes and the fork history are kept. This file records the
+0.9.73 (139); 0.9.77 merged upstream 0.9.74, 0.9.75 and the post-0.9.75 main
+fixes. Upstream release notes and the fork history are kept. This file records the
 backup-fork changes in addition to those files.
+
+
+## 0.9.77 — 143 (2026-12-19)
+
+- **New: built-in HTML Preview** using iOS WKWebView. `.html`, `.htm` and `.xhtml`
+  files open in a read-only preview with JavaScript enabled; relative scripts,
+  styles and images in the same directory load. Reload and Share buttons;
+  non-persistent website data store; read access is limited to the HTML file’s
+  directory hierarchy. The Open As menus (file viewer, folder long-press) offer
+  HTML Preview and keep Text / Image for editing the source.
+- **Merged official upstream main** through the post-0.9.75 fixes: 0.9.74
+  (subfolder search, search results as folders, Search Limit, Show in Folder,
+  multi-select Copy, path suggestions, on-disk sizes, iPhone Duo), 0.9.75
+  (iOS 27.3 app names/icons and Delete fix, TrollStore update banner, tab scroll,
+  app icon/menu/Quick Check fixes) and 26 later commits (multiple windows, SQLite
+  -wal handling, Cache Cleaner overlap rules, theme files, sorting, CSV, plurals,
+  translations, access-route fixes).
+- Preserved all backup-fork features and hardening: diagnostics, `/api/list/` and
+  X-WQ-Quiet, background audio keepalive, request history, per-address auth,
+  HTTP/ZIP hardening, Stop-aware gates, test worker floor and custom documentation.
+- Updated all 44 `Localizable.strings` with HTML Preview and Reload.
+- Version 0.9.77 / build 143. RELEASE_NOTES_0.9.77.md covers the combined release.
+- Build record: PENDING-BUILD — pending this build (updated after GitHub Actions run).
+- Initial compile verification: pending.
 
 ## 0.9.76 — 142 (2026-12-16)
 

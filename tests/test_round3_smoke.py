@@ -14,10 +14,10 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_VERSION = '0.9.76'
-EXPECTED_BUILD = '142'
-EXPECTED_SIZE = 4027185
-EXPECTED_SHA256 = 'c9f408ed629d9b156d2d372077fd6baaf5f8461f8e5c82e6bbcdd45ee599621d'
+EXPECTED_VERSION = '0.9.77'
+EXPECTED_BUILD = '143'
+EXPECTED_SIZE = 0
+EXPECTED_SHA256 = 'PENDING-BUILD'
 
 
 class Round3MergeSmokeTests(unittest.TestCase):
@@ -41,7 +41,7 @@ class Round3MergeSmokeTests(unittest.TestCase):
         self.assertEqual(top['minOSVersion'], '15.0')
         self.assertEqual(top['downloadURL'],
             'https://github.com/CniMa404/WQFiles/releases/download/v%s/WQFiles.ipa' % EXPECTED_VERSION)
-        self.assertEqual(len(self.versions), 45)
+        self.assertEqual(len(self.versions), 46)
         keys = [(v.get('version'), v.get('buildVersion')) for v in self.versions]
         self.assertEqual(len(keys), len(set(keys)))
         self.assertTrue((ROOT / ('RELEASE_NOTES_%s.md' % EXPECTED_VERSION)).is_file())
@@ -57,8 +57,8 @@ class Round3MergeSmokeTests(unittest.TestCase):
         self.assertNotIn('for 0.9.75 release', readme)
         self.assertIn('## %s — %s' % (EXPECTED_VERSION, EXPECTED_BUILD), changelog)
         self.assertIn(EXPECTED_SHA256, changelog)
-        self.assertIn('4,027,185', changelog)
-        # The 0.9.76 docs were checked for accidental CRLF mixing.
+        self.assertIn(f'{EXPECTED_SIZE:,}', changelog)
+        # The 0.9.77 docs were checked for accidental CRLF mixing.
         for name in ('CHANGELOG.md', 'BACKUP_PATCH.md', 'README.md', 'source.json'):
             self.assertNotIn(b'\r\n', (ROOT / name).read_bytes(), name)
 
@@ -80,7 +80,7 @@ class Round3MergeSmokeTests(unittest.TestCase):
         self.assertIn('File kinds', (ROOT / 'RELEASE_NOTES_0.9.76.md').read_text(encoding='utf-8'))
 
     def test_fork_hardening_and_fork_owned_links_survive(self):
-        for marker in ('backup-0.9.76', 'WQWebShareRequestBuffer', 'WQWebAuthState',
+        for marker in ('backup-0.9.77', 'WQWebShareRequestBuffer', 'WQWebAuthState',
                        'WQWebWaitGate', 'WQDiagStartSession', '/api/list/', '/api/health',
                        'WQKeepAliveStart'):
             self.assertIn(marker, self.webserver, marker)
@@ -90,7 +90,7 @@ class Round3MergeSmokeTests(unittest.TestCase):
         self.assertIn('UIBackgroundModes', (ROOT / 'Info.plist').read_text(encoding='utf-8'))
         self.assertIn('NSLocalNetworkUsageDescription', (ROOT / 'Info.plist').read_text(encoding='utf-8'))
         workflow = (ROOT / '.github/workflows/build-backup-patch.yml').read_text(encoding='utf-8')
-        self.assertIn("grep -q '0.9.76' Info.plist", workflow)
+        self.assertIn("grep -q '0.9.77' Info.plist", workflow)
         for marker in ('WQWebShareRequestBuffer', 'WQWebAuthState', 'WQWebWaitGate'):
             self.assertIn('grep -q ' + "'" + marker + "'", workflow)
 
@@ -106,7 +106,7 @@ class Round3MergeSmokeTests(unittest.TestCase):
             info = plistlib.loads(archive.read('Payload/WQFiles.app/Info.plist'))
             self.assertEqual(info['CFBundleShortVersionString'], EXPECTED_VERSION)
             self.assertEqual(info['CFBundleVersion'], EXPECTED_BUILD)
-            self.assertEqual(info.get('WQBuildCommit'), 'a705835')
+            self.assertEqual(info.get('WQBuildCommit'), 'PENDING-COMMIT')
             self.assertEqual(info.get('UIBackgroundModes'), ['audio'])
             names = archive.namelist()
             languages = {n.split('/')[2] for n in names if n.startswith('Payload/WQFiles.app/') and len(n.split('/')) > 2 and n.split('/')[2].endswith('.lproj')}
@@ -115,8 +115,8 @@ class Round3MergeSmokeTests(unittest.TestCase):
             self.assertEqual(archive.read(notes_path), (ROOT / ('RELEASE_NOTES_%s.md' % EXPECTED_VERSION)).read_bytes())
             self.assertIn('Payload/WQFiles.app/ReleaseNotes/RELEASE_NOTES_0.9.73.md', names)
             executable = archive.read('Payload/WQFiles.app/WQFiles')
-            self.assertIn(b'backup-0.9.76', executable)
-            self.assertNotIn(b'backup-0.9.75', executable)
+            self.assertIn(b'backup-0.9.77', executable)
+            self.assertNotIn(b'backup-0.9.76', executable)
 
 
 if __name__ == '__main__':

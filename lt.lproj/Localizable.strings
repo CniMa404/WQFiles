@@ -913,13 +913,16 @@
 "Search Inside Folders…" = "Ieškoti aplankų viduje…";
 "Search" = "Ieškoti";
 "Search stopped. Results may be incomplete." = "Paieška sustabdyta. Rezultatai gali būti neišsamūs.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Pasiektas paieškos limitas. Bandykite mažesnį aplanką ar konkretesnį pavadinimą.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Pasiekta paieškos riba. Meniu ⋯ pasirinkite didesnę paieškos ribą arba bandykite tikslesnį pavadinimą.";
 "Some items could not be searched." = "Kai kurių elementų nepavyko ieškoti.";
 "No matching names." = "Nėra atitinkančių pavadinimų.";
 "Searching… %lu items checked, %lu found" = "Ieškoma… patikrinta %lu elementų, rasta %lu";
 "Largest Files" = "Didžiausi failai";
 "Measuring… %lu items checked" = "Matuojama… patikrinta %lu elementų";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Pasiektas elementų limitas: išmatuota tik dalis aplanko. Bandykite mažesnį aplanką.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Pasiekta elementų riba: išmatuota tik dalis aplanko. Meniu ⋯ pasirinkite didesnę paieškos ribą arba bandykite mažesnį aplanką.";
+"Search Limit" = "Paieškos riba";
+"No Limit" = "Be ribos";
+"Large folders can take a long time and a lot of memory." = "Dideli aplankai gali užtrukti ilgai ir naudoti daug atminties.";
 "The %lu largest of %lu items checked." = "%lu didžiausi iš %lu patikrintų elementų.";
 "No files." = "Nėra failų.";
 "Get Info" = "Gauti informaciją";
@@ -1290,7 +1293,6 @@
 "%@ (line %@)" = "%@ (%@ eilutė)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nepakeista: %@ yra tos pačios SQLite duomenų bazės pakeitimų, kurių dar nėra %@. Perkėlus ar pervadinus tik vieną jos failą, jie būtų prarasti.";
 "This folder changed while it was being read. Reload the page." = "Šis aplankas pasikeitė jį skaitant. Įkelkite puslapį iš naujo.";
-"%@ (%lu unreadable items left out)" = "%@ (praleista neperskaitomų elementų: %lu)";
 "Replace Existing Files" = "Pakeisti esamus failus";
 "Replace Existing Files is off. Reload the page." = "„Pakeisti esamus failus“ išjungta. Įkelkite puslapį iš naujo.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Numeskite failus čia arba naudokite „Įkelti failus“. To paties pavadinimo failas pakeičiamas; senasis lieka „Failų atsarginės kopijos“ įrenginyje.";
@@ -1312,7 +1314,7 @@
 "Exclude" = "Neįtraukti";
 "Include" = "Įtraukti";
 "Hide in Apps and the Cache Cleaner" = "Slėpti Programose ir Talpyklos valyme";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Neįtrauktos programos nerodomos Programose ir Talpyklos valyme, todėl niekada nevalomos. Bakstelėkite programą arba perbraukite per ją, kad vėl ją įtrauktumėte.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Neįtrauktos programos nerodomos nei Programose, nei Talpyklos valytuve, o sparčiųjų komandų „Išvalyti visų programų talpyklas“ jas praleidžia. „Išvalyti programos podėlį“ vis tiek išvalo programą, kurią nurodote. Bakstelėkite programą arba perbraukite ją, kad vėl įtrauktumėte.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Neįtrauktų programų nėra. Norėdami palikti programą už Programų ir Talpyklos valymo ribų, ten palaikykite ją nuspaudę ir pasirinkite Neįtraukti.";
 
 /* hotd0g */
@@ -1337,12 +1339,13 @@
 "Automatic" = "Automatinis";
 "hotd0g Local Setup" = "hotd0g vietinė sąranka";
 "Ready" = "Paruošta";
+"Not checked yet" = "Dar nepatikrinta";
 "Choose On My iPhone folder" = "Pasirinkti aplanką vietoje „Mano iPhone“";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g neatsakė laiku. Siri Shortcuts paslauga gali veikti lėtai arba būti užstrigusi: paleiskite įrenginį iš naujo (arba, jei įrenginys su jailbreak, nutraukite siriactionsd) ir bandykite dar kartą; žr. žurnalą.";
 "Access Route" = "Prieigos būdas";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Kuris smėlio dėžės apėjimo primityvas pasiekia failus. Automatiškai naudoja worse_query ir pereina prie hotd0g; Pirmenybė hotd0g pirmiausia bando hotd0g; Tik worse_query jo niekada nenaudoja. iOS 16/17/18 worse_query nėra, todėl visada naudojamas hotd0g (iOS 18 jam reikia FileProvider nešiklio; iOS 16/17 jo nereikia). Ten, kur worse_query veikia, Pirmenybė hotd0g toliau naudoja worse_query, jei hotd0g neturi nešiklio, todėl niekada neprašo aplanko.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Kuris smėlio dėžės apėjimo primityvas pasiekia failus. Automatiškai naudoja worse_query ir pereina prie hotd0g; Pirmenybė hotd0g pirmiausia bando hotd0g; Tik worse_query jo niekada nenaudoja. iOS 15/16/17/18 worse_query nėra, todėl visada naudojamas hotd0g (iOS 18 jam reikia FileProvider nešiklio; iOS 15/16/17 jo nereikia). Ten, kur worse_query veikia, Pirmenybė hotd0g toliau naudoja worse_query, jei hotd0g neturi nešiklio, todėl niekada neprašo aplanko.";
 "hotd0g Can't Connect" = "hotd0g negali prisijungti";
 "%@\n\nSee Log for details." = "%@\n\nIšsamią informaciją žr. Log.";
 "Using worse_query" = "Naudojamas worse_query";
@@ -1356,9 +1359,9 @@
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Pasirinktas elementas nepateikė FileProvider žymės. Pasirinkite aplanką, esantį On My iPhone, arba kitą failų teikėją. Išsamią informaciją žr. Log.";
 "hotd0g Still Can't Connect" = "hotd0g vis dar negali prisijungti";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nešiklis išsaugotas, bet hotd0g negalėjo išvardyti aplanko: %@\n\nIšsamią informaciją žr. Log.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g vietinė sąranka: iOS 18 ir iOS 27 hotd0g reikia FileProvider žymės; iOS 16/17 jos nereikia. Kai iCloud Drive išjungtas, vieną kartą pasirinkite aplanką, esantį On My iPhone; pasirinktas aplankas neskaitomas. Ten, kur worse_query jau veikia, tai neprivaloma — tik greitesniam tiesioginiam hotd0g sąrašui. iOS 18 ir pataisytoje iOS 27.3 WQ Files išvardija programų aplankus per hotd0g, o ne skenuoja visus failus.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g vietinė sąranka: iOS 18 ir iOS 27 hotd0g reikia FileProvider žymės; iOS 15/16/17 jos nereikia. Kai iCloud Drive išjungtas, vieną kartą pasirinkite aplanką, esantį On My iPhone; pasirinktas aplankas neskaitomas. Ten, kur worse_query jau veikia, tai neprivaloma — tik greitesniam tiesioginiam hotd0g sąrašui. iOS 18 ir pataisytoje iOS 27.3 WQ Files išvardija programų aplankus per hotd0g, o ne skenuoja visus failus.";
 "%@. The previous data was put back.%@" = "%@. Ankstesni duomenys atkurti.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, o atkurti ankstesnių duomenų taip pat nepavyko (%@). Jie yra atsarginėje kopijoje %@; žr. Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, o atkurti ankstesnių duomenų taip pat nepavyko (%@). Jie yra atsarginėje kopijoje %@; žr. Žurnalą.%@";
 "%@ Some selected backups may still exist." = "%@ Kai kurios pasirinktos atsarginės kopijos vis dar gali egzistuoti.";
 "Cannot inspect the backup manifest (errno %d)" = "Nepavyksta patikrinti atsarginės kopijos manifesto (errno %d)";
 "%@ is not a directory" = "%@ nėra aplankas";
@@ -1387,3 +1390,62 @@
 "Icons" = "Piktogramos";
 "Thumbnails" = "Miniatiūros";
 "Back up, restore and clear are available when the scan is done." = "Atsarginė kopija, atkūrimas ir išvalymas bus pasiekiami, kai nuskaitymas baigsis.";
+"Share Names" = "Bendrinti pavadinimus";
+"Share Paths" = "Bendrinti kelius";
+"%@ (%@ on disk)" = "%@ (%@ diske)";
+"On Disk" = "Diske";
+"Suggestions" = "Pasiūlymai";
+"%lu more: keep typing to narrow them down" = "Dar %lu: rašykite toliau, kad susiaurintumėte";
+"Copy %lu items" = "Kopijuoti %lu elementų";
+"Copying %lu items" = "Kopijuojama %lu elementų";
+"Items not copied: %lu of %lu.\n\n%@" = "Nenukopijuota: %lu iš %lu.\n\n%@";
+"Only files and folders can be copied." = "Kopijuoti galima tik failus ir aplankus.";
+"This Folder" = "Šis aplankas";
+"Subfolders" = "Poaplankiai";
+"Search this folder and subfolders" = "Ieškoti šiame aplanke ir poaplankiuose";
+"Show in Folder" = "Rodyti aplanke";
+"Update to WQ Files %@" = "Atnaujinti į WQ Files %@";
+"Install with TrollStore" = "Įdiegti su TrollStore";
+"Download in Browser" = "Atsisiųsti naršyklėje";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Įdiegti su TrollStore“ reikia TrollStore nustatymuose įjungtos URL schemos; kitaip iOS atidaro programą Didinamasis stiklas. „Atsisiųsti naršyklėje“ išsaugo .tipa failą, kurį galima atidaryti TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Nenukopijuota: %@ yra tos pačios SQLite duomenų bazės pakeitimų, kurių dar nėra %@, todėl kopijoje jų trūktų. Bandykite dar kartą, kai programa juos išsaugos, dažniausiai ją uždarius.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Nenukopijuota: %@ priklauso SQLite duomenų bazei %@ ir kopijuojamas tik kartu su ja.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Rastas nutrauktas atkūrimas, bet jo atkūrimo žurnalo neįmanoma perskaityti. Jis atidėtas į šalį, kad nauji atkūrimai vėl veiktų. Duomenys iš laiko prieš tą atkūrimą išsaugoti Atsarginėse kopijose.";
+"(The first %@ of %@ are shown.)" = "(Rodomi pirmieji %@ iš %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Rodoma tik šios reikšmės pradžia. Norėdami matyti visą, eksportuokite rezultatą arba SQL pasirinkite trumpesnę dalį, pvz., substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Rodoma tik šios reikšmės pradžia. Rodyti visą? Labai ilgas tekstas gali pasirodyti ne iš karto.";
+"Show Whole Value" = "Rodyti visą reikšmę";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Ši reikšmė per didelė, kad būtų rodoma čia. Eksportuokite lentelę arba SQL pasirinkite trumpesnę dalį, pvz., substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Reikšmės nepavyko perskaityti. Ji galėjo pasikeisti; grįžkite ir vėl atidarykite eilutę.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 nuoroda ar specialusis failas nėra ZIP faile; ZIP jo negali laikyti.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu nuorodų ar specialiųjų failų nėra ZIP faile; ZIP jų negali laikyti.";
+"%@ (%lu items left out)" = "%@ (praleista elementų: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Savybių sąrašas buvo per didelis, kad būtų perduotas scenarijui visas; jis matė tik dalį.";
+"No folder needed" = "Aplanko nereikia";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Negalima pasirinkti aplanko";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "„iOS“ atsisakė atidaryti aplanko parinkiklį: įrankis, kuriuo įdiegta WQ Files, keičia failų pasirinkimo būdą, o šis pakeitimas neveikia su aplankais. Įdiekite WQ Files be šios failų importavimo parinkties arba LiveContainer įjunkite Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ pašalinta iš Podėlio valiklio";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Tik skaityti: XML suapvalintų datas iki sekundės. Redaguokite plist rengyklėje.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Neištrinta: %@ saugo SQLite duomenų bazės %@ pakeitimus, kurių joje dar nėra. Verčiau ištrinkite %@: jos failai ištrinami ir atkuriami kartu.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ ištrinta, bet tos pačios SQLite duomenų bazės failo %@ ištrinti nepavyko: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Neimportuota: %@ taptų jau čia esančios SQLite duomenų bazės %@ dalimi. Importuokite kartu su jo duomenų baze.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Nepakeista: %@ saugo SQLite duomenų bazės %@ pakeitimus, kurių joje dar nėra, ir jie būtų pritaikyti importuotam failui. Pirmiausia ištrinkite %@ (jos failai ištrinami kartu), tada importuokite.";
+"%@ appeared after the scan" = "%@ atsirado po nuskaitymo";
+"%@ changed after the scan" = "%@ pasikeitė po nuskaitymo";
+"%@ no longer has the scanned container identity" = "%@ nebeturi nuskaitytos konteinerio tapatybės";
+"%@ has unsafe path ancestry" = "%@ turi nesaugų aukštesnio lygio kelią";
+"identity changed" = "tapatybė pasikeitė";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ yra aplanke %@, kurį Podėlio valiklis jau ištuština kiekvienai programėlei.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ persidengia su %@, kuris jau yra Podėlio valiklyje programėlei %@. Pirmiausia pašalinkite jį, kad pridėtumėte šį.";
+"Windows" = "Langai";
+"New Window" = "Naujas langas";
+"Open in New Window" = "Atidaryti naujame lange";
+"Close Window" = "Uždaryti langą";
+"Close Other Windows" = "Uždaryti kitus langus";
+"Too Many Windows" = "Per daug langų";
+"You can have up to %lu windows. Close one to open another." = "Galite turėti iki %lu langų. Uždarykite vieną, kad atidarytumėte kitą.";
+"Windows with unsaved changes stay open." = "Langai su neįrašytais pakeitimais lieka atidaryti.";
+"HTML Preview" = "HTML peržiūra";
+"Reload" = "Įkelti iš naujo";

@@ -1,4 +1,4 @@
-# Backup-patched build (based on upstream WQ Files 0.9.73 + backup fork; this build 0.9.76 / 142)
+# Backup-patched build (based on upstream WQ Files 0.9.74–0.9.75 and later main fixes + backup fork; this build 0.9.77 / 143)
 
 This is CniMa404's backup-focused fork for high-volume, read-only backups over Wi-Fi Sharing.
 
@@ -8,12 +8,30 @@ Add this AltStore source URL in AltStore / SideStore:
 
 `https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json`
 
-The source lists **WQ Files 0.9.76 (142)** with download URL
-`https://github.com/CniMa404/WQFiles/releases/download/v0.9.76/WQFiles.ipa`.
+The source lists **WQ Files 0.9.77 (143)** with download URL
+`https://github.com/CniMa404/WQFiles/releases/download/v0.9.77/WQFiles.ipa`.
 The app keeps bundle ID `cz.kolbi.wqfiles`, so it updates an existing WQ Files
 installation in place. Use the same Apple ID to keep the App Group entitlement.
 See `CHANGELOG.md` for the backup fork history; upstream release notes are
 unchanged.
+
+## What changed in 0.9.77 (HTML Preview + upstream 0.9.74–0.9.75 merged)
+
+- **Built-in HTML Preview** with WKWebView: `.html`, `.htm` and `.xhtml` open in a
+  read-only preview with JavaScript; relative scripts, styles and images in the
+  same folder load. Reload/Share buttons, non-persistent website data store, read
+  access limited to the HTML file’s own directory hierarchy. Open As → HTML
+  Preview is also offered in the file viewer and folder long-press menus; Open As
+  → Text / Image edits the source. Not a full browser: file:// fetch/XHR and
+  ES-module imports can be blocked, and pop-up windows/downloads are not offered.
+- Merged official upstream main: 0.9.74 (subfolder search, search results as
+  folders, Search Limit, Show in Folder, multi-select Copy, on-disk sizes, iPhone
+  Duo), 0.9.75 (iOS 27.3 fixes, TrollStore update banner, tab scroll, icon/menu
+  fixes) and 26 later fixes (multiple windows, SQLite -wal handling, Cache Cleaner
+  overlap rules, themes, faster sorting/CSV, plurals/translations).
+- All backup-fork diagnostics, `/api/list/`, X-WQ-Quiet, audio keepalive, auth/ZIP
+  and HTTP hardening remain. Updated all 44 localizations for HTML Preview/Reload.
+- Version 0.9.77 / 143; see RELEASE_NOTES_0.9.77.md.
 
 ## What changed in 0.9.76 (merged upstream 0.9.73)
 

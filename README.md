@@ -1,14 +1,15 @@
 # Worse Query Files
 
 > [!NOTE]
-> **Backup fork (0.9.76, build 142):** this is CniMa404's backup-focused fork of WQ Files
+> **Backup fork (0.9.77, build 143):** this is CniMa404's backup-focused fork of WQ Files
 > by kolbicz. Add the AltStore/SideStore source URL:
 > `https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json`
 > The app keeps the original bundle ID (`cz.kolbi.wqfiles`), so it updates the installed
 > WQ Files in place. See [BACKUP_PATCH.md](BACKUP_PATCH.md) for diagnostics, the quiet
 > header, the paginated listing API, and the experimental background audio keepalive.
-> 0.9.76 merges the upstream 0.9.73 feature update (icons view, thumbnails, file
-> kinds, selectable search results, read-only opens).
+> 0.9.77 adds a built-in WKWebView **HTML Preview** and merges upstream WQ Files
+> 0.9.74, 0.9.75 and the post-0.9.75 fixes (Search Limit, Show in Folder, subfolder
+> search, on-disk sizes, iOS 27.3 fixes, multiple windows, SQLite -wal handling and more).
 > Original upstream project: https://github.com/kolbicz/WQFiles
 
 **WQ Files** is a file browser, app data manager and cache cleaner for iOS 15
@@ -49,9 +50,9 @@ be listed directly after hotd0g grants them, so App Data, Extension Data,
 Internal Daemons and App Groups appear without the hours-long
 "Scan all files?" pass. App names come from the LaunchServices database, which
 hotd0g can read on these releases. This support is experimental: it needs,
-on iOS 18, a FileProvider carrier (iOS 16/17
+on iOS 18, a FileProvider carrier (iOS 15/16/17
 reach the folders without one). It was tested with a free certificate on
-iOS 16, 17 and 18; on iOS 16 and 17 apps also show their own icons.
+iOS 16, 17 and 18; on iOS 15, 16 and 17 apps also show their own icons.
 
 **iOS 15:** supported the same way; hotd0g was tested on an iPad (iPad5,3)
 with iOS 15.8.8. lsd keeps the app database under `/private/var/containers`
@@ -86,7 +87,8 @@ Tested by the maintainer on:
 hotd0g was tested with a free certificate, and with TrollStore Lite using
 WQFiles-trollstore.tipa (WQFiles.ipa has no application-identifier, which
 hotd0g needs at least on iOS 16 and 17). Users have also reported WQ Files
-working on iOS 26.5, 26.7.3, 27.2 and 27.3 beta 1. On iOS 27.3 beta 2 or later,
+working on iOS 26.5, 26.7.3, 27.2 and 27.3 beta 1, and with hotd0g on 27.3
+(per hotd0g's author) and 27.4 beta 1. On iOS 27.3 beta 2 or later,
 and on iOS 15 to 18, hotd0g is used; see [Access routes](#access-routes) for
 its signing requirements.
 
@@ -210,7 +212,7 @@ their parents are outside this reach.
 | [App Groups](#app-groups) | Back up and restore the shared folders many apps keep their data in |
 | [Cache Cleaner](#cache-cleaner) | Cache, temp and crash-log sizes per app, cleaned in one go |
 | [Files](#files) | Browse, edit, move, compress and share files in any app's data |
-| [Viewers and editors](#viewers-and-editors) | Plist, hex, SQLite, media, text and images |
+| [Viewers and editors](#viewers-and-editors) | Plist, hex, SQLite, media, HTML Preview, text and images |
 | [Wi-Fi Sharing](#wi-fi-sharing) | A folder as a web page for a browser on the same Wi-Fi |
 | [Log](#log) | What WQ Files changed, its errors and crash reports |
 | [Settings](#settings) | Switches for deleting, Shortcuts, sizes, updates and the design |
@@ -380,6 +382,17 @@ between them.
   system player. WQ Files streams the file to the player, so playback starts
   right away; formats that can't stream this way are copied to WQ Files'
   temporary folder first.
+- **HTML Preview**: `.html`, `.htm` and `.xhtml` files open in a built-in **WKWebView**
+  instead of the text editor. HTML, CSS and JavaScript run; relative scripts, styles,
+  pictures and other resources in the same folder load. Use the reload button to
+  run the page again, or **Open As → Text / Image** to edit the source.
+  - The read-access grant is limited to the HTML file's own directory hierarchy;
+    the preview does not inherit WQ Files' access to other apps' folders.
+    Cookies/local storage use a non-persistent store and are discarded with the view.
+  - This is a preview, not a full browser: `file://` fetch/XHR and ES-module imports
+    may be blocked by WebKit origin rules; downloads and pop-up windows are not
+    provided. Scripts can still load network resources like a web page, so only
+    open HTML you trust.
 - **Text and images**: text is editable, images render, plists can also be
   edited as XML text. Syntax colors (up to 1 MB) for XML/plist, JSON, YAML,
   INI/TOML, CSS, SQL, Markdown, C/Objective-C, Swift, JavaScript/TypeScript,
@@ -425,7 +438,7 @@ Log in an issue if you want the cause looked at.
 | **Show Folder Sizes** | Off | Folders, App Data included, show their size, measured in the background with the rows on screen first. Kept for ten minutes; pull down to measure again. Sorting by size uses them once every folder is measured. |
 | **Keep Data Before Restore** | On | Restoring an app or file backup first backs up what's there now, so a failed restore can be undone. Off: that backup is deleted once the restore succeeded. |
 | **Reopen Last Folder** | Off (on for installations from before 0.9.72) | WQ Files starts in the folder you were in, once the startup check has passed. |
-| **Check for Updates** | On | At most twice a day, downloads the public `source.json` from this repository and shows a note on the start screen when a newer version is out. This is the only connection WQ Files makes itself (Wi-Fi Sharing normally listens while its screen is open; this backup build adds an experimental background audio keepalive); nothing about the device or its data is sent. Off: WQ Files stays fully offline. |
+| **Check for Updates** | On | At most twice a day, downloads the public `source.json` from this repository and shows a note on the start screen when a newer version is out. Tapping it opens the release page. On a TrollStore install it offers the release's `WQFiles-trollstore.tipa` instead: **Install with TrollStore** (needs URL Scheme turned on in TrollStore's settings, or iOS opens Magnifier) or **Download in Browser** (TrollStore Lite: always the download). This is the only connection WQ Files makes itself (Wi-Fi Sharing normally listens while its screen is open; this backup build adds an experimental background audio keepalive); nothing about the device or its data is sent. Off: WQ Files stays fully offline. |
 | **New Design** | On | The start screen with container cards and Home, Apps, Clean and Backups tabs; Settings opens from the gear. Off: the classic design, one list with Containers, Tools and Settings. Takes effect right away. |
 | **App Store Icons** | Off | Fetches app icons from Apple; see [App names and icons](#app-names-and-icons). |
 
@@ -470,7 +483,7 @@ builds a shortcut that cleans the apps you choose, by tap or every night.
 | New Folder | name, folder path | the new path |
 | Delete File or Folder | item path | nothing |
 | Clean App Caches | bundle ID of an app or extension | bytes freed |
-| Clean All App Caches | nothing (every app and extension) | bytes freed |
+| Clean All App Caches | nothing (every app and extension, except those in Settings → Excluded Apps) | bytes freed |
 | Back Up App Data | bundle ID of an app | the backup folder |
 | Back Up App Group | identifier of an App Group | the backup folder |
 | List App Backups | bundle ID of an app, or identifier of an App Group | the backup folders that Restore App Backup takes, newest first |
@@ -653,9 +666,10 @@ and only change what you understand.
   patched worse_query there, so WQ Files recognizes these builds by their
   build number and uses hotd0g automatically, as on iOS 15 to 18; no setting
   needs changing. hotd0g needs a FileProvider carrier on iOS 27 (see
-  [Signing: hotd0g](#signing-hotd0g-ios-161718)). It hasn't been tested on
-  27.3 yet: if no folder opens, restart the device, and if it still fails,
-  please open an issue with the Log.
+  [Signing: hotd0g](#signing-hotd0g-ios-161718)). hotd0g's author reports it
+  unfixed in 27.3, and users report it working on 27.4 beta 1: if no folder
+  opens, restart the device, and if it still fails, please open an issue with
+  the Log.
 
 - **LiveContainer**: inside LiveContainer, iOS reports WQ Files' App Group as
   a stand-in folder in LiveContainer's own group, while access tokens are
@@ -768,7 +782,7 @@ and only change what you understand.
 &nbsp;
 </h3>
 
-*(FlekStore badge removed: its listing points to upstream 0.9.72, not this fork's current 0.9.76 build.)*
+*(FlekStore badge removed: its listing points to upstream 0.9.72, not this fork's current 0.9.77 build.)*
 
 Tap **Add AltSource** on your iPhone to add the source in AltStore, SideStore,
 LiveContainer and others (via [AltDirect](https://altdirect.app)), or add it by hand:
@@ -785,7 +799,7 @@ This backup fork's Release provides only `WQFiles.ipa`; upstream's `WQFiles-trol
 signers, Signulous, TrollStore) and covers every signing problem reported so
 far.
 
-**FlekStore** only lists the upstream WQ Files (0.9.72), not this fork's 0.9.76 release. Use the fork source or download link above for 0.9.76.
+**FlekStore** only lists the upstream WQ Files (0.9.72), not this fork's 0.9.77 release. Use the fork source or download link above for 0.9.77.
 
 ## Signing: the App Group
 
@@ -817,7 +831,8 @@ of **Log** shows the group it got, or "No App Group" when it got none.
   profile for that App ID. Sign the IPA with that profile, keeping the App
   Group entitlement.
 
-### Signing: hotd0g (iOS 16/17/18)
+<a id="signing-hotd0g-ios-161718"></a>
+### Signing: hotd0g (iOS 15/16/17/18)
 
 hotd0g needs no special entitlement. A build with neither
 `com.apple.developer.siri` nor an App Group reached every app with each of:
@@ -829,32 +844,24 @@ hotd0g needs no special entitlement. A build with neither
 | Ad Hoc distribution profile (Feather, ESign and similar sign this way) | 0 | no | iPadOS 27.0.1 | works |
 | Ad Hoc distribution profile | 0 | yes | iPadOS 27.0.1 | works |
 
-iOS 27.3 beta 2+ hasn't been tested this way yet. Only if the
-Log still shows `hotdog: VoiceShortcuts XPC … 4097` after restarting the
-device is it worth trying the Siri entitlement; it has to be in **both** the
-app signature and the provisioning profile:
+If the Log shows `hotdog: VoiceShortcuts XPC … 4097`, the entitlement isn't
+the cause: follow **hotd0g can't connect** under
+[Troubleshooting](#troubleshooting), which is the one current procedure (the
+signer has to keep the bundle ID in `application-identifier` the same as the
+one WQ Files is installed under).
 
-1. Check the profile:
-   `security cms -D -i certificate.mobileprovision | grep -A2 com.apple.developer.siri`
-   It must print `<key>com.apple.developer.siri</key><true/>`.
-2. Add the entitlement when signing. `entitlements-hotd0g.plist` in this
-   repository contains the App Group and Siri; import it in the signer's
-   **Custom Entitlements** options (SideStore, ESign, Feather and similar
-   support this). Keep the Bundle ID matched to the profile.
-3. Install, then open **Settings → Log**. A failed hotd0g line shows
-   `siri=1` when the signature has it.
-4. Carrier: needed on iOS 18 and iOS 27; iOS 15/16/17 reach the folders without
-   one. With iCloud Drive on, hotd0g finds the bookmark itself. Otherwise open
-   **Settings → Troubleshooting → hotd0g Local Setup** and choose any folder
-   under **On My iPhone** once. The folder is bookmarked, not read. On iOS 26/27
-   worse_query already works, so this is optional there — only for hotd0g's
-   faster direct listing.
+Carrier: needed on iOS 18 and iOS 27; iOS 15/16/17 reach the folders without
+one. With iCloud Drive on, hotd0g finds the bookmark itself. Otherwise open
+**Settings → Troubleshooting → hotd0g Local Setup** and choose any folder
+under **On My iPhone** once. The folder is bookmarked, not read. On iOS 26/27
+worse_query already works, so this is optional there — only for hotd0g's
+faster direct listing.
 
 Building locally:
-`WQ_ENTITLEMENTS=entitlements-hotd0g.plist ./build.sh` signs the IPA with the
-App Group and Siri entitlements. A sideloader still has to keep them and use a
-profile that authorizes them. The default `entitlements.plist` is enough for
-both worse_query and hotd0g.
+The default `entitlements.plist` is enough for both worse_query and hotd0g.
+`WQ_ENTITLEMENTS=entitlements-hotd0g.plist ./build.sh` also adds the Siri
+entitlement (a sideloader then has to keep it and use a profile that
+authorizes it); no test so far needed it.
 
 ## Build and signing
 
@@ -870,6 +877,16 @@ The Shortcuts actions are App Intents, which exist in Swift only:
 `appintentsmetadataprocessor` writes the `Metadata.appintents` folder the
 Shortcuts app reads, so the build needs a full Xcode, not only the Command
 Line Tools. The build fails if an action is missing from that metadata.
+
+iOS 27 goes by the SDK the binary names
+([#111](https://github.com/kolbicz/WQFiles/pull/111)). On the iPhone Duo's
+open screen an app built with SDK 26 runs in a phone-sized window with black
+bars, one built with SDK 27.0 still leaves a strip on the right for the status
+bar, and only SDK 27.1 or later fills the screen. Built with an older Xcode,
+`build.sh` therefore stamps SDK 27.1 into the binary after linking
+(`vtool -set-build-version`), keeping the iOS 15.0 minimum; iOS 15 to 18 don't
+read the stamp. With Xcode 27.1 or later nothing is stamped. The build fails if
+the finished binary names an older SDK.
 
 The deployment minimum is iOS 15.0. App Intents (iOS 16) are weak-linked, and
 the Swift object links the toolchain's compatibility libraries for iOS 15. Builds first run the host regression suite,

@@ -4,6 +4,7 @@
 //
 
 #import "WQTheme.h"
+#import "WQThemeNaming.h"
 #import "WQUI.h"
 #import "WQAccess.h"
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
@@ -101,19 +102,7 @@ static WQThemeAppearance *WQThemeParseAppearance(id raw, NSString *which, NSStri
 
 static NSString *WQThemeIdentifier(NSString *name)
 {
-    NSMutableString *id_ = [NSMutableString new];
-    for (NSUInteger i = 0; i < name.length; i++) {
-        unichar c = [name characterAtIndex:i];
-        if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')) [id_ appendFormat:@"%C", c];
-        else if (c >= 'A' && c <= 'Z') [id_ appendFormat:@"%C", (unichar)(c + 32)];
-        else if (id_.length && ![id_ hasSuffix:@"-"]) [id_ appendString:@"-"];
-    }
-    while ([id_ hasSuffix:@"-"]) [id_ deleteCharactersInRange:NSMakeRange(id_.length - 1, 1)];
-    // "Default" and "Color" are the built-in choices' ids: a theme file with
-    // such a name would be saved and listed but could never be the active one.
-    if ([id_ isEqualToString:WQThemeDefault] || [id_ isEqualToString:WQThemeCustomColor]) [id_ appendString:@"-theme"];
-    // Names in other scripts: a stable id from the name's hash.
-    return id_.length ? id_ : [NSString stringWithFormat:@"theme-%lx", (unsigned long)name.hash];
+    return WQThemeIdentifierForName(name, @[WQThemeDefault, WQThemeCustomColor]);
 }
 
 WQTheme *wq_theme_parse(NSData *data, NSString **errorText)
@@ -257,6 +246,11 @@ WQTheme *wq_install_theme(NSURL *url, NSString **errorText)
     }
     WQTheme *theme = wq_theme_parse(data, errorText);
     if (!theme) return nil;
+    // Another theme whose name gives the same identifier keeps its file;
+    // one of the same name is replaced (an updated version of it).
+    NSMutableDictionary<NSString *, NSString *> *installed = [NSMutableDictionary new];
+    for (WQTheme *other in wq_installed_themes()) installed[other.identifier] = other.name;
+    theme.identifier = WQThemeInstallIdentifier(theme.name, theme.identifier, installed);
     NSString *path = [[WQThemeDirectory() stringByAppendingPathComponent:theme.identifier] stringByAppendingPathExtension:@"wqtheme"];
     if (![data writeToFile:path atomically:YES]) {
         if (errorText) *errorText = WQLocalized(@"The theme could not be saved.");

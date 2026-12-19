@@ -15,11 +15,20 @@
       "bundleIdentifier": "cz.kolbi.wqfiles",
       "developerName": "kolbicz (backup fork by CniMa404)",
       "subtitle": "Backup-focused fork of WQ Files for iOS 15 to 27",
-      "localizedDescription": "Backup-focused fork of WQ Files by kolbicz, now including the upstream 0.9.73 feature update (Icons view, thumbnails, file kinds, selectable search results, read-only opens) plus persistent diagnostics, paginated /api/list/ with X-WQ-Quiet automation, experimental background audio keepalive, and Wi-Fi-sharing hardening. \n\nFile browser, app data manager and cache cleaner for iOS 15 to 27, built on the worse_query and hotd0g sandbox escapes. No jailbreak and no kernel exploit.\n\n• Icons view, picture and video thumbnails, file kinds in the list\n• Plist editor and hex viewer/editor; edits are backed up first\n• Select, move across apps, compress and extract ZIPs; import files and whole folders\n• Syntax highlighting, SQLite viewer and media player\n• Back up, restore and clear app data; AirDrop backups as ZIP\n• Cache cleaner, Shortcuts actions (iOS 16+), Wi-Fi sharing with request history\n\niOS 26 and 27 up to 27.3 beta 1 use worse_query with an App Group (AltStore/SideStore or paid signing). iOS 15–18, iOS 27.3 beta 2+, and signatures without an App Group use hotd0g (FileProvider carrier on iOS 18 and 27).",
+      "localizedDescription": "Backup-focused fork of WQ Files by kolbicz, now including upstream 0.9.74, 0.9.75 and the post-0.9.75 fixes plus a built-in WKWebView HTML Preview, persistent diagnostics, paginated /api/list/ with X-WQ-Quiet automation, experimental background audio keepalive, and Wi-Fi-sharing hardening. \n\nFile browser, app data manager and cache cleaner for iOS 15 to 27, built on the worse_query and hotd0g sandbox escapes. No jailbreak and no kernel exploit.\n\n• Icons view, picture and video thumbnails, file kinds in the list\n• Plist editor and hex viewer/editor; edits are backed up first\n• Select, move across apps, compress and extract ZIPs; import files and whole folders\n• Syntax highlighting, SQLite viewer and media player\n• Back up, restore and clear app data; AirDrop backups as ZIP\n• Cache cleaner, Shortcuts actions (iOS 16+), Wi-Fi sharing with request history\n\niOS 26 and 27 up to 27.3 beta 1 use worse_query with an App Group (AltStore/SideStore or paid signing). iOS 15–18, iOS 27.3 beta 2+, and signatures without an App Group use hotd0g (FileProvider carrier on iOS 18 and 27).",
       "iconURL": "https://raw.githubusercontent.com/CniMa404/WQFiles/main/icons/AppIcon1024.png",
       "tintColor": "#1E8FC7",
       "category": "utilities",
       "versions": [
+        {
+          "version": "0.9.77",
+          "buildVersion": "143",
+          "date": "2026-12-19",
+          "size": 0,
+          "downloadURL": "https://github.com/CniMa404/WQFiles/releases/download/v0.9.77/WQFiles.ipa",
+          "localizedDescription": "Built-in HTML Preview (WKWebView) for .html/.htm/.xhtml, with JavaScript, same-folder resources, reload and a folder-scoped read grant. Merges official 0.9.74, 0.9.75 and the post-0.9.75 fixes: Search Limit, Show in Folder, subfolder search, multi-select Copy, on-disk sizes, iOS 27.3 fixes, TrollStore update banner, SQLite -wal handling, multiple windows and more. Preserves backup diagnostics, /api/list/ and X-WQ-Quiet automation, background audio keepalive and all Wi-Fi/HTTP/ZIP hardening.",
+          "minOSVersion": "15.0"
+        },
         {
           "version": "0.9.76",
           "buildVersion": "142",

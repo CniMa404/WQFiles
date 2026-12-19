@@ -961,7 +961,7 @@ static NSString *WQWebRealPath(NSString *path)
         double uptime = started ? MAX(0.0, (double)(WQDiagNowMilliseconds() - started) / 1000.0) : 0.0;
         unsigned long long logBytes = [[NSFileManager.defaultManager attributesOfItemAtPath:WQDiagLogPath() error:nil][NSFileSize] unsignedLongLongValue];
         NSDictionary *health = @{
-            @"patched": @"backup-0.9.76",
+            @"patched": @"backup-0.9.77",
             @"version": [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"?",
             @"build": [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleVersion"] ?: @"?",
             @"uptimeSeconds": @(uptime),
@@ -1573,6 +1573,7 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
     // end. Looked at four times a second, not for every block written.
     __block CFAbsoluteTime lastLook = 0;
     __block BOOL gone = NO;
+    NSUInteger special = 0;
     BOOL ok = wq_zip_write(paths, zip, io, ^BOOL {
         WQWebServer *me = weakSelf;
         if (!me || me->_stopped || gone) return YES;
@@ -1581,7 +1582,7 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
         lastLook = now;
         gone = WQWebClientGone(fd);
         return gone;
-    }, nil, NULL, &error);
+    }, nil, &special, &error);
     if (!ok && gone) {
         wq_log(@"wifi sharing: the browser left while a ZIP was being built; stopped");
         [NSFileManager.defaultManager removeItemAtPath:dir error:nil];
@@ -1596,19 +1597,25 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
         [self respondError:fd status:500 message:WQLocalizedFormat(@"The ZIP could not be created: %@", error ?: @"?") head:head];
         return;
     }
-    // Unreadable items were left out: the download says so in its name
-    // rather than passing for a complete copy.
-    NSUInteger omitted = io.unreadable;
+    // Items were left out (unreadable, or links and special files a ZIP
+    // can't hold): the download says so in its name rather than passing for
+    // a complete copy, as Share's ZIP says so before it goes anywhere.
+    NSUInteger omitted = io.unreadable + special;
     if (omitted) {
-        NSString *markedName = [WQLocalizedFormat(@"%@ (%lu unreadable items left out)",
+        NSString *markedName = [WQLocalizedFormat(@"%@ (%lu items left out)",
                             downloadName.stringByDeletingPathExtension, (unsigned long)omitted)
                             stringByAppendingPathExtension:@"zip"];
+        // The working archive keeps a short fixed name (long folder names can
+        // hit ENAMETOOLONG); the localized name with the omitted count is only
+        // used for Content-Disposition.
         NSString *marked = [dir stringByAppendingPathComponent:@"archive-marked.zip"];
         if (rename(zip.fileSystemRepresentation, marked.fileSystemRepresentation) == 0) {
             zip = marked;
             downloadName = markedName;
         }
-        wq_log(@"wifi sharing: ZIP of %@ leaves out %lu unreadable items", name, (unsigned long)omitted);
+        wq_log(@"wifi sharing: ZIP of %@ leaves out %lu unreadable items and %lu links or special files", name,
+               (unsigned long)io.unreadable, (unsigned long)special);
+
     }
     int file = open(zip.fileSystemRepresentation, O_RDONLY);
     struct stat st;
@@ -1676,7 +1683,7 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
         item.isDir = S_ISDIR(st.st_mode);
         item.readable = !item.isLink && wq_stat_readable(&st);
         item.size = (unsigned long long)st.st_size;
-        item.modified = [NSDate dateWithTimeIntervalSince1970:st.st_mtimespec.tv_sec];
+        item.modified = wq_date_for_timespec(st.st_mtimespec);
         if (!item.label && containers && item.isDir && WQWebLooksLikeUUID(name)) {
             NSString *bid = wq_container_label(item.path);
             item.label = bid ? (wq_display_name(bid) ?: bid) : nil;
