@@ -1415,3 +1415,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "কপি হয়নি: %@-এ একই SQLite ডেটাবেসের এমন পরিবর্তন আছে যা এখনও %@-এ নেই, তাই কপিতে সেগুলো থাকত না। এর অ্যাপ সেগুলো সংরক্ষণ করার পরে, সাধারণত বন্ধ হওয়ার পরে, আবার চেষ্টা করুন।";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "কপি হয়নি: %@ SQLite ডেটাবেস %@-এর অংশ এবং শুধু এর সাথেই কপি হয়।";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "একটি বাধাপ্রাপ্ত রিস্টোর পাওয়া গেছে, কিন্তু এর রিকভারি জার্নাল পড়া যাচ্ছে না। এটি সরিয়ে রাখা হয়েছে যাতে নতুন রিস্টোর আবার কাজ করে। সেই রিস্টোরের আগের ডেটা ব্যাকআপে রাখা আছে।";
+"(The first %@ of %@ are shown.)" = "(প্রথম %@ দেখানো হচ্ছে; মোট %@।)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "এই মানের শুধু শুরুটা দেখানো হচ্ছে। পুরোটা দেখতে ফলাফল এক্সপোর্ট করুন বা SQL দিয়ে ছোট একটি অংশ বেছে নিন, যেমন substr(c, 1, 100000)।";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "এই মানের শুধু শুরুটা দেখানো হচ্ছে। পুরোটা দেখাবেন? খুব লম্বা টেক্সট দেখাতে একটু সময় লাগতে পারে।";
+"Show Whole Value" = "পুরো মান দেখান";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "এই মান এখানে দেখানোর জন্য খুব বড়। টেবিল এক্সপোর্ট করুন বা SQL দিয়ে ছোট একটি অংশ বেছে নিন, যেমন substr(c, 1, 100000)।";
+"The value could not be read. It may have changed; go back and open the row again." = "মানটি পড়া যায়নি। এটি হয়তো বদলে গেছে; ফিরে গিয়ে সারিটি আবার খুলুন।";

@@ -1415,3 +1415,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Nezkopírováno: %@ obsahuje změny téže databáze SQLite, které ještě nejsou v %@, takže by v kopii chyběly. Zkuste to znovu, až je aplikace uloží, obvykle po zavření.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Nezkopírováno: %@ patří k databázi SQLite %@ a kopíruje se jen spolu s ní.";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Bylo nalezeno přerušené obnovení, ale jeho deník obnovy nelze přečíst. Byl odložen stranou, aby nová obnovení znovu fungovala. Data z doby před tímto obnovením zůstávají v Zálohách.";
+"(The first %@ of %@ are shown.)" = "(Zobrazuje se prvních %@ z %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Zobrazuje se jen začátek této hodnoty. Chcete-li vidět celou, exportujte výsledek nebo vyberte kratší část pomocí SQL, například substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Zobrazuje se jen začátek této hodnoty. Zobrazit celou? Velmi dlouhý text se může chvíli načítat.";
+"Show Whole Value" = "Zobrazit celou hodnotu";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Tato hodnota je příliš velká, aby se zde dala zobrazit. Exportujte tabulku nebo vyberte kratší část pomocí SQL, například substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Hodnotu nelze přečíst. Možná se změnila; vraťte se a otevřete řádek znovu.";

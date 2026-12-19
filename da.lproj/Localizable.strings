@@ -1415,3 +1415,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ikke kopieret: %@ indeholder ændringer i den samme SQLite-database, som endnu ikke er i %@, så en kopi ville mangle dem. Prøv igen, når appen har gemt dem, som regel når den lukkes.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ikke kopieret: %@ hører til SQLite-databasen %@ og kopieres kun sammen med den.";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Der blev fundet en afbrudt gendannelse, men dens gendannelseslog kan ikke læses. Den er lagt til side, så nye gendannelser virker igen. Dataene fra før gendannelsen er gemt i Sikkerhedskopier.";
+"(The first %@ of %@ are shown.)" = "(De første %@ af %@ vises.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Kun starten af denne værdi vises. Eksportér resultatet, eller vælg en kortere del med SQL for at se det hele, f.eks. substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Kun starten af denne værdi vises. Vil du vise det hele? Meget lang tekst kan tage et øjeblik at vise.";
+"Show Whole Value" = "Vis hele værdien";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Denne værdi er for stor til at blive vist her. Eksportér tabellen, eller vælg en kortere del med SQL, f.eks. substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Værdien kunne ikke læses. Den kan være ændret; gå tilbage, og åbn rækken igen.";

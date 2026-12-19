@@ -94,6 +94,30 @@ int main(void)
         valueOf(db, 5, &kind); check(kind == SQLITE_NULL, @"null kind");
         valueOf(db, 6, &kind); check(kind == SQLITE_INTEGER, @"integer kind");
 
+        // Phase 4: long TEXT is decoded only up to the cap, cut on a UTF-8
+        // character boundary, and marked so it isn't edited cut.
+        {
+            NSMutableData *big = [NSMutableData new];
+            const char *e = "\xc3\xa9";   // é, two bytes
+            for (int i = 0; i < kWQSQLiteDetailCap; i++) [big appendBytes:e length:2];
+            insertText(db, 8, big.bytes, (int)big.length);
+            shown = valueOf(db, 8, &kind);
+            NSString *firstLine = [shown componentsSeparatedByString:@"…"].firstObject;
+            check(kind == WQSQLiteTextCut && firstLine.length == (NSUInteger)kWQSQLiteDetailCap / 2,
+                  @"long text in details: cut at the cap on a character boundary, marked cut");
+            sqlite3_stmt *stmt = NULL;
+            sqlite3_prepare_v2(db, "SELECT v FROM t WHERE id = 8", -1, &stmt, NULL);
+            sqlite3_step(stmt);
+            NSString *preview = wq_sqlite_value(stmt, 0, NO, &kind);
+            check(kind == WQSQLiteTextCut && preview.length == 201, @"long text in a list: 200 characters and …");
+            NSString *whole = wq_sqlite_value_capped(stmt, 0, YES, 0, &kind);
+            check(kind == SQLITE_TEXT && whole.length == (NSUInteger)kWQSQLiteDetailCap, @"Show Whole Value reads it all, editable");
+            sqlite3_finalize(stmt);
+            insertText(db, 9, "short", 5);
+            shown = valueOf(db, 9, &kind);
+            check(kind == SQLITE_TEXT && [shown isEqualToString:@"short"], @"short text is not marked cut");
+        }
+
         // --- CSV: escaped headers, exact values ---
         NSString *csv = [base stringByAppendingPathComponent:@"a.csv"];
         NSString *error = nil;

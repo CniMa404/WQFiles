@@ -1415,3 +1415,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "ไม่ได้คัดลอก: %@ มีการเปลี่ยนแปลงของฐานข้อมูล SQLite เดียวกันที่ยังไม่อยู่ใน %@ สำเนาจึงจะขาดข้อมูลเหล่านั้น ลองอีกครั้งเมื่อแอปบันทึกแล้ว โดยปกติหลังจากปิดแอป";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "ไม่ได้คัดลอก: %@ เป็นส่วนหนึ่งของฐานข้อมูล SQLite %@ และจะคัดลอกพร้อมกับฐานข้อมูลนั้นเท่านั้น";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "พบการกู้คืนที่ถูกขัดจังหวะ แต่ไม่สามารถอ่านบันทึกการกู้คืนได้ จึงย้ายบันทึกนั้นไปเก็บแยกไว้เพื่อให้การกู้คืนใหม่ทำงานได้อีกครั้ง ข้อมูลก่อนการกู้คืนครั้งนั้นยังเก็บไว้ในข้อมูลสำรอง";
+"(The first %@ of %@ are shown.)" = "(แสดง %@ แรกจาก %@)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "แสดงเฉพาะส่วนต้นของค่านี้ หากต้องการดูทั้งหมด ให้ส่งออกผลลัพธ์หรือเลือกส่วนที่สั้นกว่าด้วย SQL เช่น substr(c, 1, 100000)";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "แสดงเฉพาะส่วนต้นของค่านี้ ต้องการแสดงทั้งหมดไหม ข้อความที่ยาวมากอาจใช้เวลาสักครู่จึงจะแสดง";
+"Show Whole Value" = "แสดงค่าทั้งหมด";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "ค่านี้ใหญ่เกินกว่าจะแสดงที่นี่ ให้ส่งออกตารางหรือเลือกส่วนที่สั้นกว่าด้วย SQL เช่น substr(c, 1, 100000)";
+"The value could not be read. It may have changed; go back and open the row again." = "อ่านค่าไม่ได้ ค่าอาจเปลี่ยนไปแล้ว ให้ย้อนกลับแล้วเปิดแถวอีกครั้ง";

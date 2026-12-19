@@ -1473,6 +1473,36 @@ NSArray<NSString *> *wq_list(NSString *dir, NSString **errorText)
     return items;
 }
 
+// A folder's names one at a time, so a caller can stop partway (Stop, a
+// limit) in a folder of 100,000 names. `each` returns NO to stop. NO if the
+// folder can't be listed, or reading it failed partway; stopping is not
+// a failure. Names as NSFileManager gives them, without . and ..
+BOOL wq_list_each(NSString *dir, BOOL (^each)(NSString *name))
+{
+    DIR *d = opendir(dir.fileSystemRepresentation);
+    if (!d && wq_is_denied(errno) && wq_grant(dir)) d = opendir(dir.fileSystemRepresentation);
+    if (!d) return NO;
+    NSFileManager *fm = NSFileManager.defaultManager;
+    BOOL ok = YES;
+    for (;;) {
+        errno = 0;
+        struct dirent *e = readdir(d);
+        if (!e) { if (errno) ok = NO; break; }
+        if ((e->d_namlen == 1 && e->d_name[0] == '.') ||
+            (e->d_namlen == 2 && e->d_name[0] == '.' && e->d_name[1] == '.')) continue;
+        BOOL more;
+        @autoreleasepool {
+            NSString *name = [fm stringWithFileSystemRepresentation:e->d_name length:e->d_namlen];
+            more = !name.length || each(name);
+        }
+        if (!more) break;
+    }
+    int err = errno;
+    closedir(d);
+    errno = err;
+    return ok;
+}
+
 static int wq_open(NSString *path, int flags, mode_t mode)
 {
     if (flags & O_TRUNC) { errno = EINVAL; return -1; }

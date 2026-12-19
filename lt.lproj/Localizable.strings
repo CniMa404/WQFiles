@@ -1411,3 +1411,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Nenukopijuota: %@ yra tos pačios SQLite duomenų bazės pakeitimų, kurių dar nėra %@, todėl kopijoje jų trūktų. Bandykite dar kartą, kai programa juos išsaugos, dažniausiai ją uždarius.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Nenukopijuota: %@ priklauso SQLite duomenų bazei %@ ir kopijuojamas tik kartu su ja.";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Rastas nutrauktas atkūrimas, bet jo atkūrimo žurnalo neįmanoma perskaityti. Jis atidėtas į šalį, kad nauji atkūrimai vėl veiktų. Duomenys iš laiko prieš tą atkūrimą išsaugoti Atsarginėse kopijose.";
+"(The first %@ of %@ are shown.)" = "(Rodomi pirmieji %@ iš %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Rodoma tik šios reikšmės pradžia. Norėdami matyti visą, eksportuokite rezultatą arba SQL pasirinkite trumpesnę dalį, pvz., substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Rodoma tik šios reikšmės pradžia. Rodyti visą? Labai ilgas tekstas gali pasirodyti ne iš karto.";
+"Show Whole Value" = "Rodyti visą reikšmę";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Ši reikšmė per didelė, kad būtų rodoma čia. Eksportuokite lentelę arba SQL pasirinkite trumpesnę dalį, pvz., substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Reikšmės nepavyko perskaityti. Ji galėjo pasikeisti; grįžkite ir vėl atidarykite eilutę.";

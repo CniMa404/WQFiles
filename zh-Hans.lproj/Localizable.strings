@@ -1415,3 +1415,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "未拷贝：%@ 含有同一 SQLite 数据库中尚未写入 %@ 的更改，拷贝会丢失这些更改。请在其 App 保存后（通常是关闭后）再试。";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "未拷贝：%@ 属于 SQLite 数据库 %@，只能与它一起拷贝。";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "发现一次中断的恢复，但其恢复日志无法读取。它已被移到一旁，新的恢复可以再次进行。该次恢复之前的数据保留在备份中。";
+"(The first %@ of %@ are shown.)" = "（显示了前 %@，共 %@。）";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "此值仅显示开头部分。要查看全部，请导出结果，或用 SQL 选择较短的部分，例如 substr(c, 1, 100000)。";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "此值仅显示开头部分。要显示全部吗？很长的文本可能需要一会儿才能显示。";
+"Show Whole Value" = "显示完整值";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "此值太大，无法在此显示。请导出表格，或用 SQL 选择较短的部分，例如 substr(c, 1, 100000)。";
+"The value could not be read. It may have changed; go back and open the row again." = "无法读取该值。它可能已更改；请返回并重新打开该行。";

@@ -1415,3 +1415,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "کاپی نہیں ہوا: %@ میں اسی SQLite ڈیٹا بیس کی وہ تبدیلیاں ہیں جو ابھی %@ میں نہیں ہیں، اس لیے کاپی میں وہ نہیں ہوں گی۔ اس کی ایپ کے انہیں محفوظ کرنے کے بعد، عموماً بند ہونے کے بعد، دوبارہ کوشش کریں۔";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "کاپی نہیں ہوا: %@ SQLite ڈیٹا بیس %@ کا حصہ ہے اور صرف اسی کے ساتھ کاپی ہوتا ہے۔";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "ایک ادھوری بحالی ملی، لیکن اس کا بحالی جرنل پڑھا نہیں جا سکتا۔ اسے الگ رکھ دیا گیا تاکہ نئی بحالیاں دوبارہ کام کریں۔ اس بحالی سے پہلے کا ڈیٹا بیک اپس میں محفوظ ہے۔";
+"(The first %@ of %@ are shown.)" = "(پہلے %@ دکھائے گئے ہیں؛ کل %@ ہے۔)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "اس قدر کا صرف ابتدائی حصہ دکھایا گیا ہے۔ پوری دیکھنے کے لیے نتیجہ ایکسپورٹ کریں یا SQL سے چھوٹا حصہ منتخب کریں، مثلاً substr(c, 1, 100000)۔";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "اس قدر کا صرف ابتدائی حصہ دکھایا گیا ہے۔ پوری دکھائیں؟ بہت طویل متن ظاہر ہونے میں کچھ وقت لے سکتا ہے۔";
+"Show Whole Value" = "پوری قدر دکھائیں";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "یہ قدر یہاں دکھانے کے لیے بہت بڑی ہے۔ ٹیبل ایکسپورٹ کریں یا SQL سے چھوٹا حصہ منتخب کریں، مثلاً substr(c, 1, 100000)۔";
+"The value could not be read. It may have changed; go back and open the row again." = "قدر پڑھی نہیں جا سکی۔ شاید یہ بدل گئی ہو؛ واپس جائیں اور قطار دوبارہ کھولیں۔";

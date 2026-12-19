@@ -33,6 +33,16 @@ NS_ASSUME_NONNULL_BEGIN
 // exactly (invalid UTF-8, or NUL bytes). Shown, but never edited as text:
 // saving the displayed string back would change bytes nobody touched.
 enum { WQSQLiteTextRaw = 0x100 };
+// The kind recorded for a TEXT value longer than what was decoded for
+// display (kWQSQLiteDetailCap): shown cut, and editable only after it was
+// read whole (Show Whole Value).
+enum { WQSQLiteTextCut = 0x200 };
+
+// Bytes of a TEXT value decoded for a list preview and for row details.
+// Past these, only the start is decoded: a 50 MB value isn't turned into a
+// string to show 200 characters of it.
+static const int kWQSQLitePreviewBytes = 1024;
+static const int kWQSQLiteDetailCap = 256 * 1024;
 
 static inline NSString *wq_sqlite_hex(const uint8_t *bytes, int length, int limit)
 {
@@ -80,9 +90,10 @@ static inline NSString *wq_sqlite_real_text(double value)
     return [NSString stringWithFormat:@"%.17g", value];
 }
 
-// A column value as display text; `full` shows long text and blobs in more
-// detail. *kind gets the SQLite type, or WQSQLiteTextRaw (see above).
-static inline NSString *wq_sqlite_value(sqlite3_stmt *stmt, int column, BOOL full, int *_Nullable kind)
+// A column value as display text. `cap`: TEXT bytes decoded at most (0:
+// all); `full` shows long text and blobs in more detail. *kind gets the
+// SQLite type, or WQSQLiteTextRaw / WQSQLiteTextCut (see above).
+static inline NSString *wq_sqlite_value_capped(sqlite3_stmt *stmt, int column, BOOL full, int cap, int *_Nullable kind)
 {
     int type = sqlite3_column_type(stmt, column);
     if (kind) *kind = type;
@@ -100,8 +111,29 @@ static inline NSString *wq_sqlite_value(sqlite3_stmt *stmt, int column, BOOL ful
         }
         default: {
             const unsigned char *text = sqlite3_column_text(stmt, column);
-            int length = sqlite3_column_bytes(stmt, column);
+            int whole = sqlite3_column_bytes(stmt, column);
+            int length = whole;
+            BOOL cut = cap > 0 && whole > cap;
+            if (cut) {
+                // Back to the start of a UTF-8 character.
+                length = cap;
+                while (length > 0 && text && (text[length] & 0xC0) == 0x80) length--;
+            }
             NSString *s = wq_sqlite_exact_text(text, length);
+            if (cut) {
+                if (!s) {
+                    NSString *decoded = text && length > 0
+                        ? [[NSString alloc] initWithBytes:text length:(NSUInteger)length encoding:NSUTF8StringEncoding] : nil;
+                    s = [decoded stringByReplacingOccurrencesOfString:@"\0" withString:@"␀"];
+                }
+                if (kind) *kind = WQSQLiteTextCut;
+                if (!s) return [WQLocalized(@"<text not UTF-8>") stringByAppendingFormat:@" %@",
+                                text ? wq_sqlite_hex(text, length, full ? 512 : 16) : @""];
+                if (!full) return [[s substringToIndex:MIN(s.length, (NSUInteger)200)] stringByAppendingString:@"…"];
+                return [s stringByAppendingFormat:@"…\n\n%@", WQLocalizedFormat(@"(The first %@ of %@ are shown.)",
+                        [NSByteCountFormatter stringFromByteCount:length countStyle:NSByteCountFormatterCountStyleFile],
+                        [NSByteCountFormatter stringFromByteCount:whole countStyle:NSByteCountFormatterCountStyleFile])];
+            }
             if (!s) {
                 if (kind) *kind = WQSQLiteTextRaw;
                 // Valid UTF-8 with NUL bytes: show them as ␀.
@@ -115,6 +147,12 @@ static inline NSString *wq_sqlite_value(sqlite3_stmt *stmt, int column, BOOL ful
             return s;
         }
     }
+}
+
+// Lists show a preview; row details show up to kWQSQLiteDetailCap.
+static inline NSString *wq_sqlite_value(sqlite3_stmt *stmt, int column, BOOL full, int *_Nullable kind)
+{
+    return wq_sqlite_value_capped(stmt, column, full, full ? kWQSQLiteDetailCap : kWQSQLitePreviewBytes, kind);
 }
 
 #pragma mark - CSV

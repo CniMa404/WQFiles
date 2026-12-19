@@ -1415,3 +1415,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ekki afritað: %@ geymir breytingar á sama SQLite-gagnagrunni sem eru ekki enn í %@, svo afrit myndi missa þær. Reyndu aftur þegar forritið hefur vistað þær, yfirleitt eftir að því er lokað.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ekki afritað: %@ tilheyrir SQLite-gagnagrunninum %@ og er aðeins afritað með honum.";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Rofin endurheimt fannst, en ekki er hægt að lesa endurheimtarskrá hennar. Hún var lögð til hliðar svo nýjar endurheimtir virki aftur. Gögnin frá því fyrir endurheimtina eru geymd í Afritum.";
+"(The first %@ of %@ are shown.)" = "(Fyrstu %@ af %@ eru sýnd.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Aðeins upphaf þessa gildis er sýnt. Til að sjá það allt skaltu flytja út niðurstöðuna eða velja styttri hluta með SQL, t.d. substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Aðeins upphaf þessa gildis er sýnt. Sýna það allt? Mjög langur texti getur tekið smástund að birtast.";
+"Show Whole Value" = "Sýna allt gildið";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Þetta gildi er of stórt til að sýna hér. Fluttu út töfluna eða veldu styttri hluta með SQL, t.d. substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Ekki tókst að lesa gildið. Það gæti hafa breyst; farðu til baka og opnaðu línuna aftur.";

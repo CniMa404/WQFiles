@@ -32,6 +32,9 @@ static long long wq_sqlite_total_changes(sqlite3 *db)
 }
 
 static const NSUInteger kWQSQLiteResultBudget = 8 * 1024 * 1024;
+// Previews of table rows kept in memory while scrolling (about 100,000 rows
+// of a few short columns).
+static const NSUInteger kWQSQLiteTableBudget = 48 * 1024 * 1024;
 static const NSUInteger kWQSQLitePage = 100;
 static const NSUInteger kWQSQLiteQueryLimit = 1000;
 
@@ -320,13 +323,77 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     c.textProperties.font = [UIFont monospacedSystemFontOfSize:14 weight:UIFontWeightRegular];
     c.textProperties.numberOfLines = 0;
     cell.contentConfiguration = c;
-    cell.selectionStyle = self.editable ? UITableViewCellSelectionStyleDefault : UITableViewCellSelectionStyleNone;
+    BOOL cut = _fullLoaded && _types[(NSUInteger)indexPath.section].intValue == WQSQLiteTextCut;
+    cell.selectionStyle = self.editable || cut ? UITableViewCellSelectionStyleDefault : UITableViewCellSelectionStyleNone;
     return cell;
+}
+
+// A value cut for display (kWQSQLiteDetailCap): read whole on request, up to
+// kWQSQLiteWholeLimit; then it can be edited like any text.
+static const int kWQSQLiteWholeLimit = 8 * 1024 * 1024;
+
+- (void)offerWholeValue:(NSUInteger)column
+{
+    if (!_table || !_alias) {
+        wq_alert(self, @"Value too large", @"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000).");
+        return;
+    }
+    UIAlertController *sheet = wq_alert_controller(@"Value too large", @"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear.", UIAlertControllerStyleAlert);
+    [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
+    [sheet addAction:wq_alert_action(@"Show Whole Value", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+        [self loadWholeColumn:column];
+    })];
+    [self presentViewController:sheet animated:YES completion:nil];
+}
+
+- (void)loadWholeColumn:(NSUInteger)column
+{
+    WQSQLiteSnapshot *snapshot = _snapshot;
+    NSString *sql = [NSString stringWithFormat:@"SELECT %@ FROM %@ WHERE %@ = ?", wq_sqlite_quote_identifier(_columns[column]),
+                     wq_sqlite_quote_identifier(_table), _alias];
+    long long rowid = _rowid;
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(snapshot.queue, ^{
+        NSString *value = nil;
+        int kind = 0;
+        BOOL tooLarge = NO;
+        sqlite3_stmt *stmt = NULL;
+        if (sqlite3_prepare_v2(snapshot.db, sql.UTF8String, -1, &stmt, NULL) == SQLITE_OK) {
+            sqlite3_bind_int64(stmt, 1, rowid);
+            if (sqlite3_step(stmt) == SQLITE_ROW) {
+                if (sqlite3_column_bytes(stmt, 0) > kWQSQLiteWholeLimit) tooLarge = YES;
+                else value = wq_sqlite_value_capped(stmt, 0, YES, 0, &kind);
+            }
+        }
+        sqlite3_finalize(stmt);
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) strongSelf = weakSelf;
+            if (!strongSelf) return;
+            if (!value) {
+                wq_alert(strongSelf, @"Value too large", tooLarge
+                    ? @"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)."
+                    : @"The value could not be read. It may have changed; go back and open the row again.");
+                return;
+            }
+            NSMutableArray *values = [strongSelf->_values mutableCopy];
+            NSMutableArray *types = [strongSelf->_types mutableCopy];
+            if (column >= values.count) return;
+            values[column] = value;
+            types[column] = @(kind);
+            strongSelf->_values = values;
+            strongSelf->_types = types;
+            [strongSelf.tableView reloadSections:[NSIndexSet indexSetWithIndex:column] withRowAnimation:UITableViewRowAnimationNone];
+        });
+    });
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    if (_types[(NSUInteger)indexPath.section].intValue == WQSQLiteTextCut && _fullLoaded) {
+        [self offerWholeValue:(NSUInteger)indexPath.section];
+        return;
+    }
     if (!self.editable) return;
     NSUInteger column = (NSUInteger)indexPath.section;
     int type = _types[column].intValue;
@@ -623,7 +690,19 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
                         int type = sqlite3_column_type(stmt, i);
                         NSUInteger bytes = (NSUInteger)sqlite3_column_bytes(stmt, i);
                         // UTF-16 text, bounded blob hex, plus per-cell bookkeeping.
-                        cost += 128 + (type == SQLITE_BLOB ? 6 * MIN(bytes, (NSUInteger)512) : 2 * bytes);
+                        cost += 128 + (type == SQLITE_BLOB ? 6 * MIN(bytes, (NSUInteger)512) : 2 * MIN(bytes, (NSUInteger)kWQSQLiteDetailCap));
+                    }
+                    if (cost > remaining) { budgetReached = YES; break; }
+                    resultCost += cost;
+                } else {
+                    // Table rows keep previews, but a table of millions of
+                    // rows scrolled far still piles them up: past the
+                    // budget the list stops, and says so (first N rows).
+                    NSUInteger remaining = kWQSQLiteTableBudget > resultCost ? kWQSQLiteTableBudget - resultCost : 0;
+                    NSUInteger cost = 64;
+                    for (int i = first; i < count; i++) {
+                        NSUInteger bytes = (NSUInteger)sqlite3_column_bytes(stmt, i);
+                        cost += 96 + 2 * MIN(bytes, (NSUInteger)kWQSQLitePreviewBytes);
                     }
                     if (cost > remaining) { budgetReached = YES; break; }
                     resultCost += cost;

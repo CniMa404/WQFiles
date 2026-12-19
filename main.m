@@ -1739,14 +1739,22 @@ static NSCache<NSString *, id> *wq_thumbnail_cache(void)
     return cache;
 }
 
+// A video frame that takes longer than this (a slow or huge file) is given
+// up for now, so the pictures queued behind it aren't held up.
+static const CFTimeInterval kWQThumbnailVideoDeadline = 8;
+
 // Read through WQ Files' own access, like opening the file: the system's
-// thumbnail service can't read other apps' folders.
-static UIImage *wq_thumbnail_make(NSString *path, WQThumbnailKind kind)
+// thumbnail service can't read other apps' folders. `readFailed`: the file
+// couldn't be read at all (as opposed to read but not decoded), which can
+// pass, e.g. while hotd0g is still granting the folder. `gaveUp`: a video
+// frame took past the deadline; not a verdict on the file either.
+static UIImage *wq_thumbnail_make(NSString *path, WQThumbnailKind kind, BOOL *readFailed, BOOL *gaveUp)
 {
     CGImageRef image = NULL;
     if (kind == WQThumbnailImage) {
         NSData *data = wq_read(path, (NSUInteger)kWQThumbnailImageLimit + 1, NULL);
-        if (!data.length || data.length > kWQThumbnailImageLimit) return nil;
+        if (!data.length) { *readFailed = YES; return nil; }
+        if (data.length > kWQThumbnailImageLimit) return nil;
         CGImageSourceRef source = CGImageSourceCreateWithData((__bridge CFDataRef)data, NULL);
         if (!source) return nil;
         NSDictionary *options = @{ (id)kCGImageSourceCreateThumbnailFromImageAlways: @YES,
@@ -1758,19 +1766,32 @@ static UIImage *wq_thumbnail_make(NSString *path, WQThumbnailKind kind)
     } else if (kind == WQThumbnailVideo) {
         // A frame through the same streaming reader the player uses.
         WQMediaFileReader *reader = [[WQMediaFileReader alloc] initWithDescriptor:wq_open_for_reading(path)];
-        if (!reader) return nil;
+        if (!reader) { *readFailed = YES; return nil; }
+        // A range that can't be read while the frame is made is a read
+        // failure too, not "no picture"; past the deadline every read is
+        // refused, which ends the frame extraction.
+        __block BOOL rangeFailed = NO, late = NO;
+        CFAbsoluteTime deadline = CFAbsoluteTimeGetCurrent() + kWQThumbnailVideoDeadline;
         AVURLAsset *asset = [WQMediaStream assetForName:path.lastPathComponent size:reader.size
             read:^NSData *(unsigned long long offset, NSUInteger length, NSString **error) {
-                return [reader readOffset:offset length:length error:error];
+                if (CFAbsoluteTimeGetCurrent() > deadline) {
+                    late = YES;
+                    if (error) *error = @"thumbnail deadline";
+                    return nil;
+                }
+                NSData *data = [reader readOffset:offset length:length error:error];
+                if (!data) rangeFailed = YES;
+                return data;
             }];
-        if (!asset) return nil;
+        if (!asset) { *readFailed = rangeFailed; *gaveUp = late; return nil; }
         AVAssetImageGenerator *generator = [AVAssetImageGenerator assetImageGeneratorWithAsset:asset];
         generator.appliesPreferredTrackTransform = YES;
         generator.maximumSize = CGSizeMake(kWQThumbnailPixels, kWQThumbnailPixels);
         generator.requestedTimeToleranceBefore = kCMTimePositiveInfinity;
         generator.requestedTimeToleranceAfter = kCMTimePositiveInfinity;
         image = [generator copyCGImageAtTime:CMTimeMakeWithSeconds(1, 600) actualTime:NULL error:NULL];
-        if (!image) image = [generator copyCGImageAtTime:kCMTimeZero actualTime:NULL error:NULL];
+        if (!image && !late && !rangeFailed) image = [generator copyCGImageAtTime:kCMTimeZero actualTime:NULL error:NULL];
+        if (!image) { *readFailed = rangeFailed; *gaveUp = late; }
     }
     if (!image) return nil;
     UIImage *result = [UIImage imageWithCGImage:image];
@@ -1788,8 +1809,13 @@ static UIImage *wq_thumbnail_cached(WQItem *item, BOOL *known)
 
 // Makes thumbnails one at a time, newest request first: the rows on screen
 // now come before those scrolled past, which are dropped after a while.
-// `arrived` runs on the main queue once the picture is there.
-static void wq_thumbnail_request(WQItem *item, void (^arrived)(void))
+// `arrived` runs on the main queue once the picture is there. A file that
+// couldn't be read is tried once more shortly after, and then not marked as
+// having no thumbnail: the next time it's shown, it's tried again (#118).
+// Only a file that was read but couldn't be decoded keeps its icon.
+// `owner`: the screen that shows it; a job whose screens are all gone or no
+// longer shown is skipped.
+static void wq_thumbnail_request(WQItem *item, UIViewController *owner, void (^arrived)(void))
 {
     WQThumbnailKind kind = wq_thumbnail_kind(item);
     if (kind == WQThumbnailNone) return;
@@ -1797,27 +1823,58 @@ static void wq_thumbnail_request(WQItem *item, void (^arrived)(void))
     static NSMutableArray<NSArray *> *stack;   // [key, path, kind]
     static BOOL busy;
     static dispatch_queue_t queue;
+    static NSMutableSet<NSString *> *retried;
+    static NSMutableDictionary<NSString *, NSHashTable<UIViewController *> *> *owners;
     static void (^pump)(void);
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         waiting = [NSMutableDictionary new];
+        retried = [NSMutableSet new];
+        owners = [NSMutableDictionary new];
         stack = [NSMutableArray new];
         queue = dispatch_queue_create("wq.thumbnails", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_UTILITY, 0));
         pump = ^{
-            if (busy || !stack.count) return;
-            NSArray *job = stack.lastObject;
-            [stack removeLastObject];
+            if (busy) return;
+            NSArray *job = nil;
+            while (stack.count && !job) {
+                job = stack.lastObject;
+                [stack removeLastObject];
+                BOOL shown = NO;
+                for (UIViewController *screen in owners[job[0]])
+                    if (screen.isViewLoaded && screen.view.window) { shown = YES; break; }
+                if (!shown) {
+                    // Its folder was left: nobody would see the picture.
+                    [waiting removeObjectForKey:job[0]];
+                    [owners removeObjectForKey:job[0]];
+                    [retried removeObject:job[0]];
+                    job = nil;
+                }
+            }
+            if (!job) return;
             busy = YES;
             NSString *key = job[0], *path = job[1];
             WQThumbnailKind jobKind = (WQThumbnailKind)[job[2] integerValue];
             dispatch_async(queue, ^{
                 UIImage *image;
-                @autoreleasepool { image = wq_thumbnail_make(path, jobKind); }
+                BOOL readFailed = NO, gaveUp = NO;
+                @autoreleasepool { image = wq_thumbnail_make(path, jobKind, &readFailed, &gaveUp); }
                 dispatch_async(dispatch_get_main_queue(), ^{
-                    [wq_thumbnail_cache() setObject:image ?: (id)NSNull.null forKey:key];
+                    busy = NO;
+                    if (!image && readFailed && waiting[key] && ![retried containsObject:key]) {
+                        [retried addObject:key];
+                        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                            if (waiting[key]) { [stack insertObject:job atIndex:0]; pump(); }
+                        });
+                        pump();
+                        return;
+                    }
+                    [retried removeObject:key];
+                    // No picture is remembered only when the file was read
+                    // in time and still gave none.
+                    if (image || (!readFailed && !gaveUp)) [wq_thumbnail_cache() setObject:image ?: (id)NSNull.null forKey:key];
                     NSArray *blocks = waiting[key];
                     [waiting removeObjectForKey:key];
-                    busy = NO;
+                    [owners removeObjectForKey:key];
                     if (image) for (void (^block)(void) in blocks) block();
                     pump();
                 });
@@ -1825,6 +1882,9 @@ static void wq_thumbnail_request(WQItem *item, void (^arrived)(void))
         };
     });
     NSString *key = wq_thumbnail_key(item);
+    NSHashTable *screens = owners[key];
+    if (!screens) owners[key] = screens = [NSHashTable weakObjectsHashTable];
+    if (owner) [screens addObject:owner];
     NSMutableArray *blocks = waiting[key];
     if (blocks) {
         [blocks addObject:[arrived copy]];
@@ -1841,7 +1901,10 @@ static void wq_thumbnail_request(WQItem *item, void (^arrived)(void))
     waiting[key] = [NSMutableArray arrayWithObject:[arrived copy]];
     [stack addObject:@[key, item.path, @(kind)]];
     while (stack.count > 120) {
-        [waiting removeObjectForKey:stack.firstObject[0]];
+        NSString *dropped = stack.firstObject[0];
+        [waiting removeObjectForKey:dropped];
+        [owners removeObjectForKey:dropped];
+        [retried removeObject:dropped];
         [stack removeObjectAtIndex:0];
     }
     pump();
@@ -2274,6 +2337,8 @@ static NSString *wq_search_limit_text(NSUInteger limit)
 - (void)startSearch
 {
     if (_selecting) [self exitSelection];
+    // A new search (a new Search Limit) replaces the one under way.
+    [_cancellation cancel];
     _matches = nil;
     _limited = NO;
     _status = WQLocalized(@"Searching…");
@@ -2289,11 +2354,11 @@ static NSString *wq_search_limit_text(NSUInteger limit)
     static dispatch_once_t once;
     dispatch_once(&once, ^{ searchQueue = dispatch_queue_create("wqfiles.folder-search", DISPATCH_QUEUE_SERIAL); });
     dispatch_async(searchQueue, ^{
-        CFAbsoluteTime lastProgress = 0;
+        __block CFAbsoluteTime lastProgress = 0;
         NSMutableArray<NSString *> *pending = [NSMutableArray arrayWithObject:root];
         NSMutableArray<WQItem *> *matches = [NSMutableArray new];
-        NSUInteger visited = 0;
-        BOOL unreadable = NO, limited = NO;
+        __block NSUInteger visited = 0;
+        __block BOOL unreadable = NO, limited = NO;
         // Largest files: every regular file is a candidate; the top 100 are kept.
         BOOL largest = query == nil;
         // Largest Files keeps its top 100 whatever the limit; the limit only
@@ -2310,11 +2375,11 @@ static NSString *wq_search_limit_text(NSUInteger limit)
                     unreadable = YES;
                     continue;
                 }
-                NSArray<NSString *> *names = wq_list(folder, NULL);
-                if (!names) unreadable = YES;
-                for (NSString *name in names) {
-                    if (cancellation.isCancelled) break;
-                    if (visited++ >= entryLimit || matches.count >= matchLimit) { limited = YES; break; }
+                // Entry by entry: Stop and the limit take effect inside a
+                // folder of 100,000 names, not only after it was listed.
+                BOOL listed = wq_list_each(folder, ^BOOL(NSString *name) {
+                    if (cancellation.isCancelled) return NO;
+                    if (visited++ >= entryLimit || matches.count >= matchLimit) { limited = YES; return NO; }
                     CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
                     if (now - lastProgress > 0.3) {
                         lastProgress = now;
@@ -2324,7 +2389,7 @@ static NSString *wq_search_limit_text(NSUInteger limit)
                                                 (unsigned long)visited, (unsigned long)matches.count);
                         dispatch_async(dispatch_get_main_queue(), ^{
                             WQFolderSearchViewController *screen = weakSelf;
-                            if (!screen || !screen->_cancellation) return;
+                            if (!screen || screen->_cancellation != cancellation) return;
                             screen->_status = text;
                             [screen.tableView reloadData];
                         });
@@ -2332,10 +2397,10 @@ static NSString *wq_search_limit_text(NSUInteger limit)
                     @autoreleasepool {
                         NSString *path = [folder stringByAppendingPathComponent:name];
                         struct stat st;
-                        if (!wq_stat(path, &st)) { unreadable = YES; continue; }
+                        if (!wq_stat(path, &st)) { unreadable = YES; return YES; }
                         if (S_ISDIR(st.st_mode)) [pending addObject:path];
                         if (largest ? !S_ISREG(st.st_mode)
-                                    : (!(S_ISDIR(st.st_mode) || S_ISREG(st.st_mode)) || ![name localizedStandardContainsString:query])) continue;
+                                    : (!(S_ISDIR(st.st_mode) || S_ISREG(st.st_mode)) || ![name localizedStandardContainsString:query])) return YES;
                         WQItem *item = [WQItem new];
                         item.path = path;
                         item.name = name;
@@ -2355,32 +2420,40 @@ static NSString *wq_search_limit_text(NSUInteger limit)
                             [matches removeObjectsInRange:NSMakeRange(largestShown, matches.count - largestShown)];
                         }
                     }
-                }
+                    return YES;
+                });
+                if (!listed) unreadable = YES;
             }
         }
-        [matches sortUsingComparator:^NSComparisonResult(WQItem *a, WQItem *b) {
-            // Largest Files is for finding what to delete: by the space it frees (#110).
-            if (largest && a.diskSize != b.diskSize) return a.diskSize > b.diskSize ? NSOrderedAscending : NSOrderedDescending;
-            NSComparisonResult order = [a.name localizedStandardCompare:b.name];
-            return order == NSOrderedSame ? [a.path localizedStandardCompare:b.path] : order;
-        }];
-        if (largest && matches.count > largestShown) [matches removeObjectsInRange:NSMakeRange(largestShown, matches.count - largestShown)];
+        // Sorted once, here: names found in the folders' order (#112);
+        // Largest Files by the space it frees (#110), which is what it is for.
+        NSArray<WQItem *> *sorted;
+        if (largest) {
+            [matches sortUsingComparator:^NSComparisonResult(WQItem *a, WQItem *b) {
+                if (a.diskSize != b.diskSize) return a.diskSize > b.diskSize ? NSOrderedAscending : NSOrderedDescending;
+                NSComparisonResult order = [a.name localizedStandardCompare:b.name];
+                return order == NSOrderedSame ? [a.path localizedStandardCompare:b.path] : order;
+            }];
+            if (matches.count > largestShown) [matches removeObjectsInRange:NSMakeRange(largestShown, matches.count - largestShown)];
+            sorted = matches;
+        } else {
+            sorted = wq_sorted_items(matches, NO);
+        }
         dispatch_async(dispatch_get_main_queue(), ^{
             WQFolderSearchViewController *screen = weakSelf;
-            if (!screen) return;
+            // A search that was replaced (a new Search Limit) says nothing.
+            if (!screen || screen->_cancellation != cancellation) return;
             screen->_cancellation = nil;
-            // Names found: in the folders' order (#112). Largest Files stays
-            // largest first, which is what it is for.
-            screen->_matches = largest ? matches : wq_sorted_items(matches, NO);
+            screen->_matches = sorted;
             screen.navigationItem.rightBarButtonItem = nil;
             screen->_limited = limited && !cancellation.isCancelled;
             if (cancellation.isCancelled) screen->_status = WQLocalized(@"Search stopped. Results may be incomplete.");
             else if (limited) screen->_status = largest ? WQLocalized(@"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder.")
                                                         : WQLocalized(@"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name.");
             else if (unreadable) screen->_status = WQLocalized(@"Some items could not be searched.");
-            else if (largest) screen->_status = matches.count ? WQLocalizedFormat(@"The %lu largest of %lu items checked.", (unsigned long)matches.count, (unsigned long)visited)
+            else if (largest) screen->_status = sorted.count ? WQLocalizedFormat(@"The %lu largest of %lu items checked.", (unsigned long)sorted.count, (unsigned long)visited)
                                                               : WQLocalized(@"No files.");
-            else screen->_status = matches.count ? nil : WQLocalized(@"No matching names.");
+            else screen->_status = sorted.count ? nil : WQLocalized(@"No matching names.");
             [screen updateSelectItems];
             [screen.tableView reloadData];
         });
@@ -2619,11 +2692,22 @@ static NSString *wq_search_limit_text(NSUInteger limit)
 // again would delete or move it twice.
 static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
 {
+    // The selected folders, then each item's ancestors looked up in them:
+    // linear in the selection, not quadratic (Select All on 100,000 results).
+    NSMutableSet<NSString *> *folders = [NSMutableSet new];
+    for (WQItem *item in items) if (item.isDir) [folders addObject:item.path];
     NSMutableArray<WQItem *> *kept = [NSMutableArray new];
     for (WQItem *item in items) {
         BOOL inside = NO;
-        for (WQItem *other in items)
-            if (other != item && other.isDir && [item.path hasPrefix:[other.path stringByAppendingString:@"/"]]) { inside = YES; break; }
+        if (folders.count) {
+            NSString *parent = item.path.stringByDeletingLastPathComponent;
+            while (parent.length > 1) {
+                if ([folders containsObject:parent]) { inside = YES; break; }
+                NSString *up = parent.stringByDeletingLastPathComponent;
+                if ([up isEqualToString:parent]) break;
+                parent = up;
+            }
+        }
         if (!inside) [kept addObject:item];
     }
     return kept;
@@ -2749,7 +2833,7 @@ static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
     if (!known) {
         __weak typeof(self) weakSelf = self;
         NSString *path = item.path;
-        wq_thumbnail_request(item, ^{ [weakSelf thumbnailArrivedFor:path]; });
+        wq_thumbnail_request(item, self, ^{ [weakSelf thumbnailArrivedFor:path]; });
     }
     return thumbnail;
 }
@@ -3427,7 +3511,7 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     if (!known) {
         __weak typeof(self) weakSelf = self;
         NSString *path = item.path;
-        wq_thumbnail_request(item, ^{ [weakSelf thumbnailArrivedFor:path]; });
+        wq_thumbnail_request(item, self, ^{ [weakSelf thumbnailArrivedFor:path]; });
     }
     return image;
 }

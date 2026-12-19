@@ -1415,3 +1415,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ei kopeeritud: %@ sisaldab sama SQLite’i andmebaasi muudatusi, mida %@ veel ei sisalda, seega koopiast need puuduksid. Proovi uuesti, kui rakendus on need salvestanud, tavaliselt pärast sulgemist.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ei kopeeritud: %@ kuulub SQLite’i andmebaasi %@ juurde ja kopeeritakse ainult koos sellega.";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Leiti katkenud taastamine, kuid selle taastelogi ei saa lugeda. See pandi kõrvale, et uued taastamised taas töötaksid. Enne seda taastamist olnud andmed on alles varukoopiates.";
+"(The first %@ of %@ are shown.)" = "(Kuvatakse esimesed %@ / %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Sellest väärtusest kuvatakse ainult algus. Kogu väärtuse nägemiseks ekspordi tulemus või vali SQL-iga lühem osa, näiteks substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Sellest väärtusest kuvatakse ainult algus. Kas kuvada kogu väärtus? Väga pika teksti kuvamine võib võtta hetke.";
+"Show Whole Value" = "Kuva kogu väärtus";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "See väärtus on siin kuvamiseks liiga suur. Ekspordi tabel või vali SQL-iga lühem osa, näiteks substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Väärtust ei saanud lugeda. See võis muutuda; mine tagasi ja ava rida uuesti.";

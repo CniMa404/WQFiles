@@ -58,6 +58,9 @@ BOOL wq_reset_access_cache(NSString *_Nullable *_Nullable errorText);
 // Directory listing; asks for access when the plain call is refused. On
 // failure errno holds the reason (EACCES/EPERM for a refusal).
 NSArray<NSString *> *_Nullable wq_list(NSString *dir, NSString *_Nullable *_Nullable errorText);
+// Names one at a time; `each` returns NO to stop. NO if the folder could not
+// be listed (or reading it failed partway).
+BOOL wq_list_each(NSString *dir, BOOL (^each)(NSString *name));
 
 // Reads a whole file (up to maxBytes; 0 = no limit).
 NSData *_Nullable wq_read(NSString *path, NSUInteger maxBytes, NSString *_Nullable *_Nullable errorText);

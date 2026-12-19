@@ -384,9 +384,10 @@ static UIImage *wq_service_tile(NSString *bundleID)
 // the app goes to the background, so the app switcher's snapshot (taken
 // after that) and the first look at Apps afterwards showed the gray tile
 // until every icon had been looked up again. Small rounded icons and 120 px
-// App Store icons: emptied only on a memory warning, or past `limit`.
+// App Store icons: emptied only on a memory warning. Bounded by count and by
+// decoded size: past either, the icons stored longest ago go first.
 @interface WQIconMemory : NSObject
-- (instancetype)initWithLimit:(NSUInteger)limit;
+- (instancetype)initWithLimit:(NSUInteger)limit bytes:(NSUInteger)bytes;
 - (nullable UIImage *)objectForKey:(NSString *)key;
 - (void)setObject:(UIImage *)image forKey:(NSString *)key;
 - (void)removeObjectForKey:(NSString *)key;
@@ -395,14 +396,25 @@ static UIImage *wq_service_tile(NSString *bundleID)
 
 @implementation WQIconMemory {
     NSMutableDictionary<NSString *, UIImage *> *_images;
-    NSUInteger _limit;
+    NSMutableOrderedSet<NSString *> *_order;   // oldest first
+    NSUInteger _limit, _byteLimit, _bytes;
 }
 
-- (instancetype)initWithLimit:(NSUInteger)limit
+// What the picture takes once drawn: 4 bytes a pixel.
+static NSUInteger wq_icon_cost(UIImage *image)
+{
+    CGImageRef cg = image.CGImage;
+    if (cg) return CGImageGetBytesPerRow(cg) * CGImageGetHeight(cg);
+    return (NSUInteger)(image.size.width * image.scale * image.size.height * image.scale * 4);
+}
+
+- (instancetype)initWithLimit:(NSUInteger)limit bytes:(NSUInteger)bytes
 {
     if ((self = [super init])) {
         _images = [NSMutableDictionary new];
+        _order = [NSMutableOrderedSet new];
         _limit = limit;
+        _byteLimit = bytes;
         [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(removeAllObjects)
                                                    name:UIApplicationDidReceiveMemoryWarningNotification object:nil];
     }
@@ -419,20 +431,34 @@ static UIImage *wq_service_tile(NSString *bundleID)
 {
     if (!image || !key) return;
     @synchronized (self) {
-        if (!_images[key] && _images.count >= _limit) [_images removeAllObjects];
+        [self dropKey:key];
+        NSUInteger cost = wq_icon_cost(image);
+        while (_order.count && (_images.count >= _limit || _bytes + cost > _byteLimit)) [self dropKey:_order.firstObject];
         _images[key] = image;
+        [_order addObject:key];
+        _bytes += cost;
     }
+}
+
+- (void)dropKey:(NSString *)key
+{
+    UIImage *old = _images[key];
+    if (!old) return;
+    NSUInteger cost = wq_icon_cost(old);
+    _bytes = _bytes > cost ? _bytes - cost : 0;
+    [_images removeObjectForKey:key];
+    [_order removeObject:key];
 }
 
 - (void)removeObjectForKey:(NSString *)key
 {
     if (!key) return;
-    @synchronized (self) { [_images removeObjectForKey:key]; }
+    @synchronized (self) { [self dropKey:key]; }
 }
 
 - (void)removeAllObjects
 {
-    @synchronized (self) { [_images removeAllObjects]; }
+    @synchronized (self) { [_images removeAllObjects]; [_order removeAllObjects]; _bytes = 0; }
 }
 @end
 
@@ -466,7 +492,7 @@ static WQIconMemory *wq_store_images(void)
 {
     static WQIconMemory *cache;
     static dispatch_once_t once;
-    dispatch_once(&once, ^{ cache = [[WQIconMemory alloc] initWithLimit:3000]; });
+    dispatch_once(&once, ^{ cache = [[WQIconMemory alloc] initWithLimit:3000 bytes:24u << 20]; });
     return cache;
 }
 
@@ -539,15 +565,8 @@ static UIImage *_Nullable wq_store_load_file(NSString *bundleID)
 // thread (which never reads files) show them too.
 static void wq_store_preload(void)
 {
-    // A memory warning empties the icons in memory: the next list read
-    // loads them from disk again in one go.
-    static dispatch_once_t observing;
-    dispatch_once(&observing, ^{
-        [NSNotificationCenter.defaultCenter addObserverForName:UIApplicationDidReceiveMemoryWarningNotification object:nil
-                                                         queue:nil usingBlock:^(NSNotification *__unused note) {
-            dispatch_async(wq_store_state(), ^{ gStorePreloaded = NO; });
-        }];
-    });
+    // After a memory warning emptied the icons in memory, they are not all
+    // loaded again: wq_store_load_shown brings back those that lists ask for.
     if (gStorePreloaded) return;
     gStorePreloaded = YES;
     dispatch_async(wq_store_fetch_queue(), ^{
@@ -776,6 +795,37 @@ static void wq_store_request(NSString *bundleID)
     });
 }
 
+// An icon a list asks for on the main thread that is on disk but not in
+// memory (after a memory warning, or one the byte limit let go): loaded
+// alone, then announced, instead of reading every icon again.
+static void wq_store_load_shown(NSString *bundleID)
+{
+    static NSMutableOrderedSet<NSString *> *wanted;
+    static BOOL scheduled;
+    dispatch_async(wq_store_state(), ^{
+        if (!gStorePreloaded) { wq_store_preload(); return; }
+        if (!wanted) wanted = [NSMutableOrderedSet new];
+        [wanted addObject:bundleID];
+        if (scheduled) return;
+        scheduled = YES;
+        // The rows of one list pass together: read in one go, one announcement.
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.2 * NSEC_PER_SEC)), wq_store_state(), ^{
+            NSArray<NSString *> *batch = wanted.array;
+            [wanted removeAllObjects];
+            scheduled = NO;
+            dispatch_async(wq_store_fetch_queue(), ^{
+                NSMutableArray<NSString *> *loaded = [NSMutableArray new];
+                for (NSString *bid in batch) {
+                    if ([wq_store_images() objectForKey:bid]) continue;
+                    UIImage *image = wq_store_load_file(bid);
+                    if (image) { [wq_store_images() setObject:image forKey:bid]; [loaded addObject:bid]; }
+                }
+                if (loaded.count) wq_store_announce(loaded);
+            });
+        });
+    });
+}
+
 // The App Store icon for bundleID when the setting is on: from memory, or (off
 // the main thread) from disk; a miss off the main thread asks the App Store.
 static UIImage *_Nullable wq_store_icon(NSString *bundleID, BOOL background)
@@ -783,7 +833,7 @@ static UIImage *_Nullable wq_store_icon(NSString *bundleID, BOOL background)
     if (!wq_store_icons_enabled() || !WQStoreIconsEligible(bundleID)) return nil;
     UIImage *image = [wq_store_images() objectForKey:bundleID];
     if (image) return image;
-    dispatch_async(wq_store_state(), ^{ wq_store_preload(); });
+    if (!background) wq_store_load_shown(bundleID);
     if (!background) return nil;
     image = wq_store_load_file(bundleID);
     if (image) { [wq_store_images() setObject:image forKey:bundleID]; return image; }
@@ -961,7 +1011,7 @@ static WQIconMemory *wq_icon_cache(void)
 {
     static WQIconMemory *cache;
     static dispatch_once_t once;
-    dispatch_once(&once, ^{ cache = [[WQIconMemory alloc] initWithLimit:3000]; });
+    dispatch_once(&once, ^{ cache = [[WQIconMemory alloc] initWithLimit:3000 bytes:24u << 20]; });
     return cache;
 }
 

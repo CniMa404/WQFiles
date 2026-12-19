@@ -1411,3 +1411,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "لم يُنسخ: يحتوي %@ على تغييرات في قاعدة بيانات SQLite نفسها لم تُكتب بعد في %@، لذا ستفتقدها النسخة. أعد المحاولة بعد أن يحفظها تطبيقها، عادةً بعد إغلاقه.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "لم يُنسخ: ينتمي %@ إلى قاعدة بيانات SQLite ‏%@ ولا يُنسخ إلا معها.";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "عُثر على استعادة مقطوعة، لكن سجل الاسترداد الخاص بها غير قابل للقراءة. وُضع جانبًا كي تعمل عمليات الاستعادة الجديدة مجددًا. البيانات من قبل تلك الاستعادة محفوظة في النسخ الاحتياطية.";
+"(The first %@ of %@ are shown.)" = "(يُعرض أول %@ من %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "تُعرض بداية هذه القيمة فقط. لرؤيتها كاملة، صدّر النتيجة أو اختر جزءًا أقصر باستخدام SQL، مثل substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "تُعرض بداية هذه القيمة فقط. هل تريد عرضها كاملة؟ قد يستغرق ظهور النص الطويل جدًا لحظة.";
+"Show Whole Value" = "عرض القيمة كاملة";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "هذه القيمة أكبر من أن تُعرض هنا. صدّر الجدول أو اختر جزءًا أقصر باستخدام SQL، مثل substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "تعذّرت قراءة القيمة. ربما تغيّرت؛ ارجع وافتح الصف مرة أخرى.";

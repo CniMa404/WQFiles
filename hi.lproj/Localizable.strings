@@ -1415,3 +1415,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "कॉपी नहीं हुआ: %@ में उसी SQLite डेटाबेस के ऐसे बदलाव हैं जो अभी %@ में नहीं हैं, इसलिए कॉपी में वे नहीं होंगे। उसकी ऐप के उन्हें सहेजने के बाद, आमतौर पर बंद होने के बाद, फिर कोशिश करें।";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "कॉपी नहीं हुआ: %@ SQLite डेटाबेस %@ का हिस्सा है और केवल उसके साथ ही कॉपी होता है।";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "एक अधूरा रिस्टोर मिला, लेकिन उसका रिकवरी जर्नल पढ़ा नहीं जा सकता। उसे अलग रख दिया गया ताकि नए रिस्टोर फिर से काम करें। उस रिस्टोर से पहले का डेटा बैकअप में रखा है।";
+"(The first %@ of %@ are shown.)" = "(पहले %@ दिखाए गए हैं; कुल %@ है।)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "इस मान की केवल शुरुआत दिखाई गई है। पूरा देखने के लिए परिणाम एक्सपोर्ट करें या SQL से छोटा हिस्सा चुनें, जैसे substr(c, 1, 100000)।";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "इस मान की केवल शुरुआत दिखाई गई है। पूरा दिखाएँ? बहुत लंबे टेक्स्ट को दिखने में थोड़ा समय लग सकता है।";
+"Show Whole Value" = "पूरा मान दिखाएँ";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "यह मान यहाँ दिखाने के लिए बहुत बड़ा है। टेबल एक्सपोर्ट करें या SQL से छोटा हिस्सा चुनें, जैसे substr(c, 1, 100000)।";
+"The value could not be read. It may have changed; go back and open the row again." = "मान पढ़ा नहीं जा सका। शायद यह बदल गया है; वापस जाएँ और पंक्ति फिर से खोलें।";

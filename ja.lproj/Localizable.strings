@@ -1411,3 +1411,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "コピーしませんでした: %@ には同じ SQLite データベースの、まだ %@ に入っていない変更があり、コピーではそれが欠けます。アプリが保存した後（通常は閉じた後）にもう一度お試しください。";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "コピーしませんでした: %@ は SQLite データベース %@ の一部で、それと一緒にのみコピーされます。";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "中断された復元が見つかりましたが、その復元ジャーナルを読み取れません。新しい復元が再び行えるよう、別の場所に移しました。その復元より前のデータはバックアップに残っています。";
+"(The first %@ of %@ are shown.)" = "（最初の %@ を表示しています。全体は %@ です。）";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "この値は先頭部分のみ表示しています。すべて表示するには、結果を書き出すか、SQLで短い部分を選択してください（例：substr(c, 1, 100000)）。";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "この値は先頭部分のみ表示しています。すべて表示しますか？非常に長いテキストは表示に時間がかかることがあります。";
+"Show Whole Value" = "値をすべて表示";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "この値は大きすぎてここには表示できません。テーブルを書き出すか、SQLで短い部分を選択してください（例：substr(c, 1, 100000)）。";
+"The value could not be read. It may have changed; go back and open the row again." = "値を読み取れませんでした。変更された可能性があります。戻って行をもう一度開いてください。";

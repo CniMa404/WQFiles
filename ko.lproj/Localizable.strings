@@ -1415,3 +1415,9 @@
 "Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "복사하지 않음: %@에 같은 SQLite 데이터베이스의 변경 사항 중 아직 %@에 없는 내용이 있어 사본에서 빠지게 됩니다. 앱이 이를 저장한 후(보통 앱을 닫은 후) 다시 시도하십시오.";
 "Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "복사하지 않음: %@은(는) SQLite 데이터베이스 %@에 속하며 그것과 함께만 복사됩니다.";
 "An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "중단된 복원이 발견되었지만 해당 복구 저널을 읽을 수 없습니다. 새 복원이 다시 작동하도록 따로 보관했습니다. 그 복원 이전의 데이터는 백업에 남아 있습니다.";
+"(The first %@ of %@ are shown.)" = "(처음 %@만 표시됩니다. 전체는 %@입니다.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "이 값은 앞부분만 표시됩니다. 전체를 보려면 결과를 내보내거나 SQL로 더 짧은 부분을 선택하세요(예: substr(c, 1, 100000)).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "이 값은 앞부분만 표시됩니다. 전체를 표시할까요? 매우 긴 텍스트는 나타나는 데 시간이 걸릴 수 있습니다.";
+"Show Whole Value" = "전체 값 보기";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "이 값은 너무 커서 여기에 표시할 수 없습니다. 테이블을 내보내거나 SQL로 더 짧은 부분을 선택하세요(예: substr(c, 1, 100000)).";
+"The value could not be read. It may have changed; go back and open the row again." = "값을 읽을 수 없습니다. 값이 변경되었을 수 있습니다. 돌아가서 행을 다시 여세요.";
