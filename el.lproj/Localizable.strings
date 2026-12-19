@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (παραλείφθηκαν %lu στοιχεία)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Η λίστα ιδιοτήτων ήταν πολύ μεγάλη για να δοθεί ολόκληρη στο σενάριο· είδε μόνο ένα μέρος της.";
 "No folder needed" = "Δεν χρειάζεται φάκελος";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Δεν είναι δυνατή η επιλογή φακέλου";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "Το iOS αρνήθηκε να ανοίξει την επιλογή φακέλου: το εργαλείο που εγκατέστησε το WQ Files αλλάζει τον τρόπο επιλογής αρχείων, και αυτή η αλλαγή δεν λειτουργεί για φακέλους. Εγκαταστήστε το WQ Files χωρίς αυτή την επιλογή εισαγωγής αρχείων ή ενεργοποιήστε το Fix File Import στο LiveContainer.";

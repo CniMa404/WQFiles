@@ -5565,12 +5565,8 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
 {
     // Folders can't be handed over as a copy; the picker grants temporary
     // access to the folder itself, which is copied with everything inside.
-    UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc]
-        initForOpeningContentTypes:@[UTTypeFolder] asCopy:NO];
-    picker.allowsMultipleSelection = YES;
-    picker.delegate = self;
     _importingFolder = YES;
-    [self presentViewController:picker animated:YES completion:nil];
+    if (!wq_present_folder_picker(self, self, YES)) _importingFolder = NO;
 }
 
 // Shows a progress alert while work runs on the IO queue, then reports.
@@ -9935,11 +9931,6 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
         if (!h) return;
         WQHotdogCarrierPicker *delegate = [WQHotdogCarrierPicker new];
         gHotdogCarrierPicker = delegate;
-        UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc]
-            initForOpeningContentTypes:@[UTTypeFolder] asCopy:NO];
-        picker.delegate = delegate;
-        picker.allowsMultipleSelection = NO;
-        picker.modalPresentationStyle = UIModalPresentationFormSheet;
         delegate.completion = ^(BOOL saved, NSString *error) {
             if (done) done();
             UIViewController *presenter = weakHost;
@@ -9964,7 +9955,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
                 });
             });
         };
-        [h presentViewController:picker animated:YES completion:nil];
+        if (!wq_present_folder_picker(h, delegate, NO)) gHotdogCarrierPicker = nil;
     })];
     // An alert has no popover on iPhone; these also keep the iPad presentation
     // anchored if this changes to an action sheet later.

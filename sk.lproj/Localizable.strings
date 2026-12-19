@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (vynechané položky: %lu)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Zoznam vlastností bol príliš veľký na to, aby sa skriptu odovzdal celý; skript videl len jeho časť.";
 "No folder needed" = "Priečinok nie je potrebný";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Priečinok nemožno vybrať";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS odmietol otvoriť výber priečinka: nástroj, ktorým bol WQ Files nainštalovaný, mení spôsob výberu súborov a táto zmena nefunguje pre priečinky. Nainštalujte WQ Files bez tejto možnosti importu súborov alebo v LiveContaineri zapnite Fix File Import.";

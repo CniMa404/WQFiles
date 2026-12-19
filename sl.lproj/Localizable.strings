@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (izpuščenih elementov: %lu)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Seznam lastnosti je bil prevelik, da bi ga skripti predali v celoti; videla je le del.";
 "No folder needed" = "Mapa ni potrebna";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Mape ni mogoče izbrati";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS je zavrnil odprtje izbirnika map: orodje, s katerim je bil nameščen WQ Files, spremeni način izbire datotek, ta sprememba pa ne deluje za mape. Namestite WQ Files brez te možnosti uvoza datotek ali v LiveContainerju vklopite Fix File Import.";

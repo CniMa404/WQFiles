@@ -1422,3 +1422,7 @@
 "%@ (%lu items left out)" = "%@（%lu 項目を除外）";
 "The property list was too large to pass to the script whole; it saw part of it." = "プロパティリストが大きすぎてスクリプトに全体を渡せませんでした。スクリプトはその一部だけを見ました。";
 "No folder needed" = "フォルダは不要です";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "フォルダを選択できません";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOSがフォルダピッカーを開くことを拒否しました。WQ Filesをインストールしたツールがファイルの選択方法を変更しており、その変更はフォルダでは機能しません。そのファイル読み込みオプションなしでWQ Filesをインストールするか、LiveContainerで「Fix File Import」をオンにしてください。";

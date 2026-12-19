@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (%lu öğe dışarıda bırakıldı)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Özellik listesi betiğe bütün olarak verilemeyecek kadar büyüktü; betik yalnızca bir kısmını gördü.";
 "No folder needed" = "Klasör gerekmez";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Klasör seçilemiyor";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS klasör seçiciyi açmayı reddetti: WQ Files'ı yükleyen araç dosyaların seçilme biçimini değiştiriyor ve bu değişiklik klasörlerde çalışmıyor. WQ Files'ı bu dosya içe aktarma seçeneği olmadan yükleyin veya LiveContainer'da Fix File Import'u açın.";

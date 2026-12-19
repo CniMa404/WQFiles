@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (пропуснати елементи: %lu)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Списъкът със свойства беше твърде голям, за да се подаде цял на скрипта; той видя само част от него.";
 "No folder needed" = "Не е нужна папка";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Не може да се избере папка";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS отказа да отвори избора на папка: инструментът, с който е инсталиран WQ Files, променя начина на избиране на файлове и тази промяна не работи за папки. Инсталирайте WQ Files без тази опция за импортиране на файлове или в LiveContainer включете Fix File Import.";

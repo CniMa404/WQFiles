@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (изостављено ставки: %lu)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Листа својстава је била превелика да би се скрипти предала цела; видела је само део.";
 "No folder needed" = "Није потребна фасцикла";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Није могуће изабрати фасциклу";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS је одбио да отвори бирач фасцикли: алат којим је инсталиран WQ Files мења начин бирања датотека, а та промена не ради за фасцикле. Инсталирајте WQ Files без те опције увоза датотека или у LiveContainer-у укључите Fix File Import.";

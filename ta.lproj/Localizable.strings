@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (%lu உருப்படிகள் விடுபட்டன)";
 "The property list was too large to pass to the script whole; it saw part of it." = "பண்புப் பட்டியல் ஸ்கிரிப்டுக்கு முழுமையாகக் கொடுக்க மிகப் பெரியதாக இருந்தது; அது ஒரு பகுதியை மட்டுமே பார்த்தது.";
 "No folder needed" = "கோப்புறை தேவையில்லை";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "கோப்புறையைத் தேர்வுசெய்ய முடியவில்லை";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "கோப்புறை தேர்வியைத் திறக்க iOS மறுத்தது: WQ Files-ஐ நிறுவிய கருவி கோப்புகள் தேர்வுசெய்யப்படும் முறையை மாற்றுகிறது, அந்த மாற்றம் கோப்புறைகளுக்கு வேலை செய்யாது. அந்தக் கோப்பு இறக்குமதி விருப்பம் இல்லாமல் WQ Files-ஐ நிறுவவும், அல்லது LiveContainer-இல் Fix File Import-ஐ இயக்கவும்.";

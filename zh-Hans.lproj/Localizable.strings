@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@（%lu 项未包含）";
 "The property list was too large to pass to the script whole; it saw part of it." = "属性列表太大，无法完整传给脚本；脚本只看到了其中一部分。";
 "No folder needed" = "不需要文件夹";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "无法选择文件夹";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS 拒绝打开文件夹选择器：安装 WQ Files 的工具改变了选择文件的方式，而这种改变不适用于文件夹。请在不启用该文件导入选项的情况下安装 WQ Files，或在 LiveContainer 中打开 Fix File Import。";

@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (%lu आइटम छोड़े गए)";
 "The property list was too large to pass to the script whole; it saw part of it." = "प्रॉपर्टी लिस्ट स्क्रिप्ट को पूरी देने के लिए बहुत बड़ी थी; उसने उसका केवल एक हिस्सा देखा।";
 "No folder needed" = "फ़ोल्डर की आवश्यकता नहीं";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "फ़ोल्डर नहीं चुना जा सकता";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS ने फ़ोल्डर चुनने वाला खोलने से मना कर दिया: जिस टूल ने WQ Files इंस्टॉल किया, वह फ़ाइलें चुनने का तरीका बदलता है, और यह बदलाव फ़ोल्डरों के लिए काम नहीं करता। WQ Files को फ़ाइल इंपोर्ट के इस विकल्प के बिना इंस्टॉल करें, या LiveContainer में Fix File Import चालू करें।";

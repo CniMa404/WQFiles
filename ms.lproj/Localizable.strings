@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (%lu item ditinggalkan)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Senarai sifat terlalu besar untuk diberikan sepenuhnya kepada skrip; skrip hanya melihat sebahagiannya.";
 "No folder needed" = "Tiada folder diperlukan";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Tidak dapat memilih folder";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS enggan membuka pemilih folder: alat yang memasang WQ Files mengubah cara fail dipilih, dan perubahan itu tidak berfungsi untuk folder. Pasang WQ Files tanpa pilihan import fail tersebut, atau dalam LiveContainer hidupkan Fix File Import.";

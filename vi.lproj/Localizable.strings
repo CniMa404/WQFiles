@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (bỏ qua %lu mục)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Danh sách thuộc tính quá lớn để chuyển toàn bộ cho script; script chỉ thấy một phần.";
 "No folder needed" = "Không cần thư mục";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Không thể chọn thư mục";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS từ chối mở trình chọn thư mục: công cụ đã cài WQ Files thay đổi cách chọn tệp, và thay đổi đó không dùng được với thư mục. Hãy cài WQ Files mà không có tùy chọn nhập tệp đó, hoặc trong LiveContainer hãy bật Fix File Import.";

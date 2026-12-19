@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (izlaisti %lu vienumi)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Rekvizītu saraksts bija pārāk liels, lai to nodotu skriptam pilnībā; tas redzēja tikai daļu.";
 "No folder needed" = "Mape nav nepieciešama";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Nevar izvēlēties mapi";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS atteicās atvērt mapju atlasītāju: rīks, ar kuru instalēts WQ Files, maina failu izvēles veidu, un šī izmaiņa nedarbojas mapēm. Instalējiet WQ Files bez šīs failu importēšanas opcijas vai LiveContainer ieslēdziet Fix File Import.";

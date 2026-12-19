@@ -12,6 +12,7 @@
 #import "WQStoreIconsSupport.h"
 #import <fcntl.h>
 #import <ImageIO/ImageIO.h>
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import <objc/message.h>
 #import <sys/sysctl.h>
 #import <sys/utsname.h>
@@ -1870,4 +1871,32 @@ void wq_set_app_excluded(NSString *bundleID, NSString *name, BOOL excluded)
 UIViewController *wq_excluded_apps_controller(void)
 {
     return [WQExcludedAppsViewController new];
+}
+
+// Only the forced-copy refusal is caught; any other exception is a bug and
+// still crashes, so it is reported.
+static BOOL wq_is_forced_copy_refusal(NSException *exception)
+{
+    return [exception.name isEqualToString:NSInternalInconsistencyException] &&
+           ([exception.reason containsString:@"asCopy"] || [exception.reason containsString:@"folder import"]);
+}
+
+BOOL wq_present_folder_picker(UIViewController *host, id<UIDocumentPickerDelegate> delegate, BOOL multiple)
+{
+    UIDocumentPickerViewController *picker = nil;
+    @try {
+        picker = [[UIDocumentPickerViewController alloc] initForOpeningContentTypes:@[UTTypeFolder] asCopy:NO];
+        picker.delegate = delegate;
+        picker.allowsMultipleSelection = multiple;
+        picker.modalPresentationStyle = UIModalPresentationFormSheet;
+        [host presentViewController:picker animated:YES completion:nil];
+        return YES;
+    } @catch (NSException *exception) {
+        if (!wq_is_forced_copy_refusal(exception)) @throw;
+        wq_log(@"folder picker refused: %@ (the signing tool forces copied imports)", exception.reason);
+        if (picker.presentingViewController) [picker dismissViewControllerAnimated:NO completion:nil];
+        wq_alert(host, @"Can't Choose a Folder",
+                 @"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import.");
+        return NO;
+    }
 }

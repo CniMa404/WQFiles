@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (%lu kohdetta jätetty pois)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Ominaisuusluettelo oli liian suuri annettavaksi skriptille kokonaan; se näki siitä vain osan.";
 "No folder needed" = "Kansiota ei tarvita";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Kansiota ei voi valita";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS kieltäytyi avaamasta kansionvalitsinta: työkalu, jolla WQ Files asennettiin, muuttaa tapaa, jolla tiedostot valitaan, eikä se muutos toimi kansioille. Asenna WQ Files ilman tätä tiedostojen tuontiasetusta tai laita LiveContainerissa Fix File Import päälle.";

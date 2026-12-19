@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (%lu emner udeladt)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Egenskabslisten var for stor til at blive givet hel til scriptet; det så kun en del af den.";
 "No folder needed" = "Ingen mappe nødvendig";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Kan ikke vælge en mappe";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS afviste at åbne mappevælgeren: værktøjet, der installerede WQ Files, ændrer, hvordan filer vælges, og den ændring virker ikke for mapper. Installer WQ Files uden den filimportindstilling, eller slå Fix File Import til i LiveContainer.";

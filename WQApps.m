@@ -2477,7 +2477,9 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
     UIDocumentPickerViewController *picker;
     if (folder) {
         // A folder can't be handed over as a copy; it is read in place.
-        picker = [[UIDocumentPickerViewController alloc] initForOpeningContentTypes:@[UTTypeFolder] asCopy:NO];
+        wq_log(@"import backup %@: asking for a folder", app.bundleID);
+        if (!wq_present_folder_picker(self, self, NO)) _importApp = nil;
+        return;
     } else {
         // Info.plist imports .adbk as a ZIP. Any other file can be chosen
         // too, so a file iOS gives another type on this device isn't locked

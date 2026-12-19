@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (%lu elemente omise)";
 "The property list was too large to pass to the script whole; it saw part of it." = "Lista de proprietăți era prea mare pentru a fi transmisă întreagă scriptului; acesta a văzut doar o parte.";
 "No folder needed" = "Nu este necesar un dosar";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Nu se poate alege un dosar";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS a refuzat să deschidă selectorul de dosare: instrumentul care a instalat WQ Files schimbă modul în care sunt alese fișierele, iar această schimbare nu funcționează pentru dosare. Instalează WQ Files fără acea opțiune de import al fișierelor sau, în LiveContainer, activează Fix File Import.";

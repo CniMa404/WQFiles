@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@(%lu개 항목 제외됨)";
 "The property list was too large to pass to the script whole; it saw part of it." = "속성 목록이 너무 커서 스크립트에 전부 전달하지 못했습니다. 스크립트는 일부만 보았습니다.";
 "No folder needed" = "폴더가 필요 없음";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "폴더를 선택할 수 없음";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS가 폴더 선택기 열기를 거부했습니다. WQ Files를 설치한 도구가 파일 선택 방식을 바꾸는데, 그 변경은 폴더에서 작동하지 않습니다. 해당 파일 가져오기 옵션 없이 WQ Files를 설치하거나 LiveContainer에서 Fix File Import를 켜세요.";

@@ -1426,3 +1426,7 @@
 "%@ (%lu items left out)" = "%@ (%lu elem kimaradt)";
 "The property list was too large to pass to the script whole; it saw part of it." = "A tulajdonságlista túl nagy volt ahhoz, hogy egészben átadjuk a szkriptnek; csak egy részét látta.";
 "No folder needed" = "Nincs szükség mappára";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Nem lehet mappát választani";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "Az iOS nem nyitotta meg a mappaválasztót: az eszköz, amellyel a WQ Files telepítve lett, megváltoztatja a fájlok kiválasztását, és ez a változtatás mappákkal nem működik. Telepítsd a WQ Files-t e fájlimportálási beállítás nélkül, vagy a LiveContainerben kapcsold be a Fix File Import opciót.";

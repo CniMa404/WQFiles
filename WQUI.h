@@ -157,4 +157,10 @@ BOOL wq_scan_task_waiting(WQScanTask *task);
 @end
 void wq_set_tab_busy(UIViewController *tabRoot, NSString *title, WQTabBusy state);
 
+// Presents a folder picker (asCopy NO) on `host`. Some signing tools inject
+// a "file import fix" that turns every picker into a copying one, and iOS
+// then throws "folder import is not supported" (#122): that is caught, and
+// explained in an alert, instead of crashing. NO when it wasn't shown.
+BOOL wq_present_folder_picker(UIViewController *host, id<UIDocumentPickerDelegate> delegate, BOOL multiple);
+
 NS_ASSUME_NONNULL_END
