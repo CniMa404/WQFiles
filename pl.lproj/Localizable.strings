@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ nie ma już zeskanowanej tożsamości kontenera";
 "%@ has unsafe path ancestry" = "%@ ma niebezpieczną ścieżkę nadrzędną";
 "identity changed" = "tożsamość się zmieniła";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@” jest w %@, które czyszczenie pamięci podręcznej już opróżnia w każdej aplikacji.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@” pokrywa się z %@, które już jest w czyszczeniu pamięci podręcznej dla %@. Najpierw je usuń, aby dodać to.";

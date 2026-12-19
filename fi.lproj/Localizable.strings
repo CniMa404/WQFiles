@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ ei enää vastaa tarkistettua säilöä";
 "%@ has unsafe path ancestry" = "kohteen %@ ylempi polku ei ole turvallinen";
 "identity changed" = "tunniste muuttui";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "”%@” on kohteessa %@, jonka Välimuistin puhdistus tyhjentää jo jokaiselta apilta.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "”%@” on päällekkäin kohteen %@ kanssa, joka on jo Välimuistin puhdistuksessa apille %@. Poista se ensin, jotta voit lisätä tämän.";

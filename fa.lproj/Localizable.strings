@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ دیگر هویت کانتینر اسکن‌شده را ندارد";
 "%@ has unsafe path ancestry" = "مسیر والد %@ ناامن است";
 "identity changed" = "هویت تغییر کرد";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "«%@» درون %@ است که پاک‌کنندهٔ حافظهٔ نهان آن را برای هر برنامه خالی می‌کند.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "«%@» با %@ هم‌پوشانی دارد که برای %@ در پاک‌کنندهٔ حافظهٔ نهان هست. اول آن را حذف کنید تا این را اضافه کنید.";

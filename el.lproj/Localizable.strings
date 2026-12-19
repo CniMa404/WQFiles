@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "το %@ δεν έχει πλέον την ταυτότητα κοντέινερ της σάρωσης";
 "%@ has unsafe path ancestry" = "το %@ έχει μη ασφαλή γονική διαδρομή";
 "identity changed" = "η ταυτότητα άλλαξε";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "Το «%@» βρίσκεται μέσα στο %@, που η Εκκαθάριση cache ήδη αδειάζει για κάθε εφαρμογή.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "Το «%@» επικαλύπτεται με το %@, που είναι ήδη στην Εκκαθάριση cache για το %@. Αφαιρέστε το πρώτα για να προσθέσετε αυτό.";

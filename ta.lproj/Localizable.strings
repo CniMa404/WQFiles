@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ இனி ஸ்கேன் செய்த கொள்கலன் அடையாளத்தைக் கொண்டிருக்கவில்லை";
 "%@ has unsafe path ancestry" = "%@ இன் மேல்நிலைப் பாதை பாதுகாப்பற்றது";
 "identity changed" = "அடையாளம் மாறியது";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%1$@” %2$@ இன் உள்ளே உள்ளது, அதை Cache Cleaner ஏற்கனவே ஒவ்வொரு ஆப்பிற்கும் காலியாக்குகிறது.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%1$@” %2$@ உடன் மேற்பொருந்துகிறது, அது %3$@ க்காக ஏற்கனவே Cache Cleaner இல் உள்ளது. இதைச் சேர்க்க முதலில் அதை அகற்றவும்.";

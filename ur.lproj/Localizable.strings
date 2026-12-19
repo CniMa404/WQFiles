@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ کی اب اسکین شدہ کنٹینر شناخت نہیں رہی";
 "%@ has unsafe path ancestry" = "%@ کا بالائی راستہ غیر محفوظ ہے";
 "identity changed" = "شناخت بدل گئی";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” %@ کے اندر ہے، جسے Cache Cleaner پہلے ہی ہر ایپ کے لیے خالی کرتا ہے۔";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” %@ سے متجاوز ہے، جو %@ کے لیے پہلے ہی Cache Cleaner میں ہے۔ اسے شامل کرنے کے لیے پہلے وہ ہٹائیں۔";

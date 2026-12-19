@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "wala na sa %@ ang na-scan na identity ng container";
 "%@ has unsafe path ancestry" = "may hindi ligtas na parent path ang %@";
 "identity changed" = "nagbago ang identity";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "Nasa loob ng %2$@ ang “%1$@”, na inaalisan na ng laman ng Cache Cleaner sa bawat app.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "Nagsasapaw ang “%1$@” at %2$@, na nasa Cache Cleaner na para sa %3$@. Alisin muna iyon para maidagdag ito.";

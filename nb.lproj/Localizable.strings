@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ har ikke lenger den skannede beholderidentiteten";
 "%@ has unsafe path ancestry" = "%@ har en usikker overordnet bane";
 "identity changed" = "identitet endret";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "«%@» ligger i %@, som Cache-opprydding allerede tømmer for hver app.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "«%@» overlapper %@, som allerede er i Cache-opprydding for %@. Fjern den først for å legge til denne.";

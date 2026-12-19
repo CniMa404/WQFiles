@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ більше не відповідає сканованому контейнеру";
 "%@ has unsafe path ancestry" = "%@ має небезпечний батьківський шлях";
 "identity changed" = "ідентичність змінилася";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "«%@» лежить у %@, який Очищувач кешу вже спорожнює для кожної програми.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "«%@» перетинається з %@, який уже є в Очищувачі кешу для %@. Спершу вилучіть його, щоб додати це.";

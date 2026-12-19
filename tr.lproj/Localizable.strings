@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ artık taranan kapsayıcı kimliğine sahip değil";
 "%@ has unsafe path ancestry" = "%@ güvenli olmayan bir üst yola sahip";
 "identity changed" = "kimlik değişti";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@”, Önbellek Temizleyici'nin zaten her uygulama için boşalttığı %@ içinde.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%1$@”, %3$@ için Önbellek Temizleyici'de zaten bulunan %2$@ ile çakışıyor. Bunu eklemek için önce onu kaldırın.";

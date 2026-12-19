@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ không còn danh tính vùng chứa đã quét";
 "%@ has unsafe path ancestry" = "%@ có đường dẫn cha không an toàn";
 "identity changed" = "danh tính đã thay đổi";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” nằm trong %@, thư mục mà Dọn dẹp Bộ đệm đã làm trống cho mọi ứng dụng.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” chồng lấn với %@, đã có trong Dọn dẹp Bộ đệm cho %@. Hãy gỡ mục đó trước để thêm mục này.";

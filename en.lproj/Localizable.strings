@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ no longer has the scanned container identity";
 "%@ has unsafe path ancestry" = "%@ has unsafe path ancestry";
 "identity changed" = "identity changed";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” is inside %@, which the Cache Cleaner already empties for every app.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one.";

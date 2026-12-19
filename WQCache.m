@@ -74,6 +74,33 @@ static NSArray<NSString *> *WQCacheCrashLogCandidates(void)
 - (unsigned long long)bytes { return self.cacheBytes + self.tempBytes; }
 @end
 
+// The rows that are counted and cleaned (review de650ed): a custom target
+// inside another row of the same app in `items` (the app's caches and tmp,
+// or another custom folder) is left out, its bytes are in that row's
+// already. Targets saved before overlaps were refused can still overlap.
+static NSArray<WQCacheItem *> *WQCacheWithoutCovered(NSArray<WQCacheItem *> *items)
+{
+    NSMutableArray<WQCacheItem *> *kept = [NSMutableArray new];
+    for (WQCacheItem *item in items) {
+        BOOL covered = NO;
+        if (item.customRelative) {
+            for (WQCacheItem *other in items) {
+                if (other == item || other.crashLogs || ![other.containerPath isEqualToString:item.containerPath]) continue;
+                if (!other.customRelative) {
+                    for (NSString *folder in WQCacheBuiltInRelatives())
+                        if (WQCacheRelativeInside(item.customRelative, folder)) covered = YES;
+                } else if (![other.customRelative isEqualToString:item.customRelative] &&
+                           WQCacheRelativeInside(item.customRelative, other.customRelative)) {
+                    covered = YES;
+                }
+                if (covered) break;
+            }
+        }
+        if (!covered) [kept addObject:item];
+    }
+    return kept;
+}
+
 static void WQCacheSelectionCategories(NSArray<WQCacheItem *> *items,
                                        BOOL *hasApps,
                                        BOOL *hasCrashLogs,
@@ -324,10 +351,19 @@ NSDictionary *wq_cache_custom_target_for_path(NSString *path)
     return nil;
 }
 
+NSString *wq_cache_custom_target_overlap(NSString *bundleID, NSString *relative, BOOL *builtIn)
+{
+    NSMutableArray<NSString *> *others = [NSMutableArray new];
+    for (NSDictionary *t in wq_cache_custom_targets())
+        if ([t[@"bundle"] isEqualToString:bundleID] && ![t[@"path"] isEqualToString:relative]) [others addObject:t[@"path"]];
+    return WQCacheCustomOverlap(relative, others, builtIn);
+}
+
 void wq_cache_custom_target_add(NSString *bundleID, NSString *appName, NSString *container, NSString *relative, BOOL isFile,
                                 BOOL autoSelect)
 {
     if (!bundleID.length || !WQCacheCustomRelativeValid(relative) || wq_cache_custom_target_contains(bundleID, relative)) return;
+    if (wq_cache_custom_target_overlap(bundleID, relative, NULL)) return;   // the add flow explains it
     NSMutableArray *targets = [wq_cache_custom_targets() mutableCopy];
     [targets addObject:@{@"bundle": bundleID, @"app": appName ?: bundleID, @"container": container ?: @"",
                          @"path": relative, @"file": @(isFile), @"auto": @(autoSelect)}];
@@ -1322,7 +1358,9 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
             ?: [[WQSummaryCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"summary"];
         unsigned long long total = 0, selected = 0;
         NSUInteger n = 0;
-        for (WQCacheItem *it in _items) { total += it.bytes; if (it.selected) { selected += it.bytes; n++; } }
+        // Overlapping rows count once (WQCacheWithoutCovered).
+        for (WQCacheItem *it in WQCacheWithoutCovered(_items)) total += it.bytes;
+        for (WQCacheItem *it in WQCacheWithoutCovered([self selectedItems])) { selected += it.bytes; n++; }
         BOOL busy = _scanning || _cleaning;
         cell.captionLabel.text = busy ? (_cleaning ? WQLocalized(@"Cleaning") : WQLocalized(@"Scanning")) : WQLocalized(@"Reclaimable");
         if (busy) [cell.spinner startAnimating]; else [cell.spinner stopAnimating];
@@ -1499,17 +1537,26 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     [self setStatus:WQLocalizedNullable(@"Stopping after the current item…")];
 }
 
+- (NSArray<WQCacheItem *> *)selectedItems
+{
+    NSMutableArray<WQCacheItem *> *selected = [NSMutableArray new];
+    for (WQCacheItem *item in _items) if (item.selected) [selected addObject:item];
+    return selected;
+}
+
 - (void)confirmClean
 {
     if (wq_refuse_if_deleting_off(self)) return;
-    NSMutableArray<WQCacheItem *> *selected = [NSMutableArray new];
-    for (WQCacheItem *item in _items) if (item.selected) [selected addObject:item];
-    [self confirmCleanItems:selected];
+    [self confirmCleanItems:[self selectedItems]];
 }
 
 - (void)confirmCleanItems:(NSArray<WQCacheItem *> *)selected
 {
     if (wq_refuse_if_deleting_off(self) || !selected.count || _scanning || _cleaning) return;
+    // A folder inside another selected row is emptied with that row: it
+    // isn't counted or cleaned on its own, which also keeps the parent's
+    // purge from stopping the clean as "changed after the scan".
+    selected = WQCacheWithoutCovered(selected);
     unsigned long long sel = 0;
     for (WQCacheItem *item in selected) sel += item.bytes;
     if (selected.count == 1 && selected.firstObject.crashLogs) {
@@ -1536,7 +1583,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
 
 - (void)clean
 {
-    [self cleanItems:[_items filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"selected == YES"]]];
+    [self cleanItems:WQCacheWithoutCovered([self selectedItems])];
 }
 
 // Cleans exactly these rows (the selection, or Crash Logs from the ⋯ menu).

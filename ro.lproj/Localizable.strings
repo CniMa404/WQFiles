@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ nu mai are identitatea containerului scanat";
 "%@ has unsafe path ancestry" = "%@ are o cale părinte nesigură";
 "identity changed" = "identitate schimbată";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@” se află în %@, pe care Curățare cache îl golește deja pentru fiecare aplicație.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@” se suprapune cu %@, care este deja în Curățare cache pentru %@. Eliminați-l mai întâi ca să adăugați acesta.";

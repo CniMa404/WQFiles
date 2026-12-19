@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ hefur ekki lengur skannað auðkenni gámsins";
 "%@ has unsafe path ancestry" = "%@ hefur óörugga yfirslóð";
 "identity changed" = "auðkenni breyttist";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ er inni í %@, sem Skyndiminnishreinsir tæmir nú þegar fyrir hvert forrit.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ skarast á við %@, sem er nú þegar í Skyndiminnishreinsi fyrir %@. Fjarlægðu það fyrst til að bæta þessu við.";

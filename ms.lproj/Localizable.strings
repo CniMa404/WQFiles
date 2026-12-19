@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ tidak lagi mempunyai identiti bekas yang diimbas";
 "%@ has unsafe path ancestry" = "%@ mempunyai laluan induk yang tidak selamat";
 "identity changed" = "identiti berubah";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” berada dalam %@, yang sudah dikosongkan oleh Pembersih Cache untuk setiap app.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” bertindih dengan %@, yang sudah ada dalam Pembersih Cache untuk %@. Buang yang itu dahulu untuk menambah yang ini.";

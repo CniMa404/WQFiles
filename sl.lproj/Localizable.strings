@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ nima več pregledane identitete vsebnika";
 "%@ has unsafe path ancestry" = "%@ ima nevarno nadrejeno pot";
 "identity changed" = "identiteta se je spremenila";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "»%@« je v %@, ki ga Čistilec predpomnilnika že prazni za vsako aplikacijo.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "»%@« se prekriva z %@, ki je že v Čistilcu predpomnilnika za %@. Najprej ga odstranite, da dodate tega.";

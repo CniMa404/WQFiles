@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ vairs nav skenētās konteinera identitātes";
 "%@ has unsafe path ancestry" = "%@ ir nedrošs augstākā līmeņa ceļš";
 "identity changed" = "identitāte mainījās";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” atrodas mapē %@, ko kešatmiņas tīrītājs jau iztukšo katrai lietotnei.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” pārklājas ar %@, kas jau ir kešatmiņas tīrītājā lietotnei %@. Vispirms noņemiet to, lai pievienotu šo.";

@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ už nemá naskenovanú identitu kontajnera";
 "%@ has unsafe path ancestry" = "%@ má nebezpečnú nadradenú cestu";
 "identity changed" = "identita sa zmenila";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ je v %@, ktoré Čistenie vyrovnávacej pamäte už vyprázdňuje pri každej aplikácii.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ sa prekrýva s %@, ktoré už je v Čistení vyrovnávacej pamäte pre %@. Najprv ho odstráňte, aby ste mohli pridať túto položku.";

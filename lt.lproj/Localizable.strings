@@ -1437,3 +1437,5 @@
 "%@ no longer has the scanned container identity" = "%@ nebeturi nuskaitytos konteinerio tapatybės";
 "%@ has unsafe path ancestry" = "%@ turi nesaugų aukštesnio lygio kelią";
 "identity changed" = "tapatybė pasikeitė";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ yra aplanke %@, kurį Podėlio valiklis jau ištuština kiekvienai programėlei.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ persidengia su %@, kuris jau yra Podėlio valiklyje programėlei %@. Pirmiausia pašalinkite jį, kad pridėtumėte šį.";

@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ 已不再是扫描时的容器";
 "%@ has unsafe path ancestry" = "%@ 的上级路径不安全";
 "identity changed" = "身份已更改";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@”位于 %@ 中，缓存清理已会为每个 App 清空它。";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@”与 %@ 重叠，后者已在 %@ 的缓存清理中。请先移除它，再添加此项。";

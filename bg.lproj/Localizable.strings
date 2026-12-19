@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ вече няма сканираната идентичност на контейнера";
 "%@ has unsafe path ancestry" = "%@ има несигурен родителски път";
 "identity changed" = "идентичността е променена";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ е в %@, което почистването на кеша вече изпразва за всяко приложение.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ се припокрива с %@, което вече е в почистването на кеша за %@. Първо го премахнете, за да добавите това.";

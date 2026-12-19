@@ -3251,6 +3251,16 @@ static void wq_toggle_cache_cleaner_target(UIViewController *host, NSString *pat
                 wq_alert(h, @"Not Added", @"The app this folder belongs to can't be identified, so it can't be added.");
                 return;
             }
+            // Inside the app's caches or tmp, or overlapping one of its
+            // targets: it would be counted and cleaned twice (review de650ed).
+            BOOL builtIn = NO;
+            NSString *overlap = wq_cache_custom_target_overlap(bundle, relative, &builtIn);
+            if (overlap) {
+                wq_alert(h, @"Not Added", WQVerbatim(builtIn
+                    ? WQLocalizedFormat(@"“%@” is inside %@, which the Cache Cleaner already empties for every app.", WQVerbatim(path.lastPathComponent), overlap)
+                    : WQLocalizedFormat(@"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one.", WQVerbatim(path.lastPathComponent), overlap, WQVerbatim(app))));
+                return;
+            }
             NSString *what = isDir
                 ? WQLocalizedFormat(@"The Cache Cleaner will offer to empty “%@” of %@ (the folder itself stays).", WQVerbatim(path.lastPathComponent), WQVerbatim(app))
                 : WQLocalizedFormat(@"The Cache Cleaner will offer to delete “%@” of %@.", WQVerbatim(path.lastPathComponent), WQVerbatim(app));

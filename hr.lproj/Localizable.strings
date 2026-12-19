@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ više nema skenirani identitet spremnika";
 "%@ has unsafe path ancestry" = "%@ ima nesigurnu nadređenu putanju";
 "identity changed" = "identitet se promijenio";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@” je unutar %@, koji Čistač predmemorije već prazni za svaku aplikaciju.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@” se preklapa s %@, koji je već u Čistaču predmemorije za %@. Najprije ga uklonite da biste dodali ovo.";

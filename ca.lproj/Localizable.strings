@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ ja no té la identitat de contenidor analitzada";
 "%@ has unsafe path ancestry" = "%@ té un camí superior no segur";
 "identity changed" = "identitat canviada";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "«%@» és dins de %@, que el Netejador de memòria cau ja buida per a cada app.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "«%@» se superposa amb %@, que ja és al Netejador de memòria cau per a %@. Elimina'l primer per afegir aquest.";

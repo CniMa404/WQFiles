@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ ไม่มีตัวตนคอนเทนเนอร์ที่สแกนไว้แล้ว";
 "%@ has unsafe path ancestry" = "%@ มีเส้นทางระดับบนที่ไม่ปลอดภัย";
 "identity changed" = "ตัวตนเปลี่ยนไป";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” อยู่ใน %@ ซึ่งตัวล้างแคชล้างให้ทุกแอปอยู่แล้ว";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” ซ้อนทับกับ %@ ที่อยู่ในตัวล้างแคชสำหรับ %@ แล้ว ให้เอาอันนั้นออกก่อนเพื่อเพิ่มอันนี้";

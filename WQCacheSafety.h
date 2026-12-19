@@ -100,6 +100,28 @@ static inline BOOL WQCacheCustomRelativeValid(NSString *relative)
     return YES;
 }
 
+// The built-in row of every app empties these: a custom target inside one
+// of them is cleaned (and counted) twice.
+static inline NSArray<NSString *> *WQCacheBuiltInRelatives(void) { return @[@"Library/Caches", @"tmp"]; }
+
+static inline BOOL WQCacheRelativeInside(NSString *inner, NSString *outer)
+{
+    return [inner isEqualToString:outer] || [inner hasPrefix:[outer stringByAppendingString:@"/"]];
+}
+
+// What `relative` overlaps (review de650ed): a built-in folder it lies in,
+// or one of the app's other custom targets (`others`) that contains it or
+// that it contains. nil when it overlaps nothing. *builtIn says which kind.
+static inline NSString *WQCacheCustomOverlap(NSString *relative, NSArray<NSString *> *others, BOOL *builtIn)
+{
+    if (builtIn) *builtIn = NO;
+    for (NSString *folder in WQCacheBuiltInRelatives())
+        if (WQCacheRelativeInside(relative, folder)) { if (builtIn) *builtIn = YES; return folder; }
+    for (NSString *other in others)
+        if (WQCacheRelativeInside(relative, other) || WQCacheRelativeInside(other, relative)) return other;
+    return nil;
+}
+
 // The app data container and relative path of `path`
 // (/private/var/mobile/Containers/Data/Application/<UUID>/<relative>), or nil
 // when it isn't a valid custom target.

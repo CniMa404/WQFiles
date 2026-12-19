@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ ei vasta enam skannitud konteinerile";
 "%@ has unsafe path ancestry" = "%@ ülemkaustade tee pole turvaline";
 "identity changed" = "identiteet muutus";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ asub kaustas %@, mille vahemälu puhastaja juba iga rakenduse jaoks tühjendab.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ kattub kaustaga %@, mis on rakenduse %@ jaoks juba vahemälu puhastajas. Eemalda see enne, et seda lisada.";

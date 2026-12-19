@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "ל־%@ כבר אין את זהות המכל שנסרקה";
 "%@ has unsafe path ancestry" = "ל־%@ יש נתיב הורה לא בטוח";
 "identity changed" = "הזהות השתנתה";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "‏„%@” נמצא בתוך %@, ש־Cache Cleaner כבר מרוקן לכל אפליקציה.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "‏„%@” חופף ל־%@, שכבר נמצא ב־Cache Cleaner עבור %@. הסירו אותו קודם כדי להוסיף את זה.";

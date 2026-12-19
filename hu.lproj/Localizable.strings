@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@ már nem a vizsgált tárolóhoz tartozik";
 "%@ has unsafe path ancestry" = "%@ szülőútvonala nem biztonságos";
 "identity changed" = "az azonosító megváltozott";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@” a(z) %@ mappában van, amelyet a Gyorsítótár-tisztító már minden appnál kiürít.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@” átfedésben van ezzel: %@, amely már a Gyorsítótár-tisztítóban van ehhez: %@. Előbb távolítsa el, hogy ezt hozzáadhassa.";

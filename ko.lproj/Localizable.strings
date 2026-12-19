@@ -1441,3 +1441,5 @@
 "%@ no longer has the scanned container identity" = "%@이(가) 더 이상 스캔한 컨테이너와 일치하지 않음";
 "%@ has unsafe path ancestry" = "%@의 상위 경로가 안전하지 않음";
 "identity changed" = "식별 정보가 변경됨";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%1$@”은(는) %2$@ 안에 있으며, 캐시 정리기가 이미 모든 앱에서 비웁니다.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%1$@”이(가) %3$@의 캐시 정리기에 이미 있는 %2$@과(와) 겹칩니다. 이 항목을 추가하려면 먼저 그 항목을 제거하세요.";

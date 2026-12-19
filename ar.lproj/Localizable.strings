@@ -1437,3 +1437,5 @@
 "%@ no longer has the scanned container identity" = "لم يعد لـ %@ هوية الحاوية التي فُحصت";
 "%@ has unsafe path ancestry" = "لدى %@ مسار أعلى غير آمن";
 "identity changed" = "تغيّرت الهوية";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "‏«%@» داخل %@، الذي يفرغه منظّف ذاكرة التخزين المؤقت لكل تطبيق بالفعل.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "‏«%@» يتداخل مع %@، الموجود بالفعل في منظّف ذاكرة التخزين المؤقت لـ %@. أزله أولًا لإضافة هذا.";

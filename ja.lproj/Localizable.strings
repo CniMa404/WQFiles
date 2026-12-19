@@ -1437,3 +1437,5 @@
 "%@ no longer has the scanned container identity" = "%@ はスキャンしたコンテナと一致しなくなりました";
 "%@ has unsafe path ancestry" = "%@ の親パスが安全ではありません";
 "identity changed" = "識別情報が変わりました";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%1$@”は %2$@ の中にあります。キャッシュクリーナーはこれをすべてのAppで空にしています。";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%1$@”は %2$@ と重なっています。%3$@ のキャッシュクリーナーにすでにあります。追加するには先にそちらを削除してください。";
