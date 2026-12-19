@@ -1439,3 +1439,11 @@
 "identity changed" = "tapatybė pasikeitė";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ yra aplanke %@, kurį Podėlio valiklis jau ištuština kiekvienai programėlei.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ persidengia su %@, kuris jau yra Podėlio valiklyje programėlei %@. Pirmiausia pašalinkite jį, kad pridėtumėte šį.";
+"Windows" = "Langai";
+"New Window" = "Naujas langas";
+"Open in New Window" = "Atidaryti naujame lange";
+"Close Window" = "Uždaryti langą";
+"Close Other Windows" = "Uždaryti kitus langus";
+"Too Many Windows" = "Per daug langų";
+"You can have up to %lu windows. Close one to open another." = "Galite turėti iki %lu langų. Uždarykite vieną, kad atidarytumėte kitą.";
+"Windows with unsaved changes stay open." = "Langai su neįrašytais pakeitimais lieka atidaryti.";

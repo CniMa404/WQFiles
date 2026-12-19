@@ -1443,3 +1443,11 @@
 "identity changed" = "η ταυτότητα άλλαξε";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "Το «%@» βρίσκεται μέσα στο %@, που η Εκκαθάριση cache ήδη αδειάζει για κάθε εφαρμογή.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "Το «%@» επικαλύπτεται με το %@, που είναι ήδη στην Εκκαθάριση cache για το %@. Αφαιρέστε το πρώτα για να προσθέσετε αυτό.";
+"Windows" = "Παράθυρα";
+"New Window" = "Νέο παράθυρο";
+"Open in New Window" = "Άνοιγμα σε νέο παράθυρο";
+"Close Window" = "Κλείσιμο παραθύρου";
+"Close Other Windows" = "Κλείσιμο των άλλων παραθύρων";
+"Too Many Windows" = "Πάρα πολλά παράθυρα";
+"You can have up to %lu windows. Close one to open another." = "Μπορείτε να έχετε έως %lu παράθυρα. Κλείστε ένα για να ανοίξετε άλλο.";
+"Windows with unsaved changes stay open." = "Τα παράθυρα με μη αποθηκευμένες αλλαγές μένουν ανοιχτά.";

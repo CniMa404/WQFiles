@@ -1443,3 +1443,11 @@
 "identity changed" = "식별 정보가 변경됨";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%1$@”은(는) %2$@ 안에 있으며, 캐시 정리기가 이미 모든 앱에서 비웁니다.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%1$@”이(가) %3$@의 캐시 정리기에 이미 있는 %2$@과(와) 겹칩니다. 이 항목을 추가하려면 먼저 그 항목을 제거하세요.";
+"Windows" = "윈도우";
+"New Window" = "새로운 윈도우";
+"Open in New Window" = "새로운 윈도우에서 열기";
+"Close Window" = "윈도우 닫기";
+"Close Other Windows" = "다른 윈도우 닫기";
+"Too Many Windows" = "윈도우가 너무 많음";
+"You can have up to %lu windows. Close one to open another." = "윈도우는 최대 %lu개까지 열 수 있습니다. 다른 윈도우를 열려면 하나를 닫으세요.";
+"Windows with unsaved changes stay open." = "저장하지 않은 변경 사항이 있는 윈도우는 열린 상태로 유지됩니다.";

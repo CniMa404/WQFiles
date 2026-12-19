@@ -1443,3 +1443,11 @@
 "identity changed" = "identita sa zmenila";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ je v %@, ktoré Čistenie vyrovnávacej pamäte už vyprázdňuje pri každej aplikácii.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ sa prekrýva s %@, ktoré už je v Čistení vyrovnávacej pamäte pre %@. Najprv ho odstráňte, aby ste mohli pridať túto položku.";
+"Windows" = "Okná";
+"New Window" = "Nové okno";
+"Open in New Window" = "Otvoriť v novom okne";
+"Close Window" = "Zavrieť okno";
+"Close Other Windows" = "Zavrieť ostatné okná";
+"Too Many Windows" = "Príliš veľa okien";
+"You can have up to %lu windows. Close one to open another." = "Môžete mať najviac %lu okien. Jedno zavrite, aby ste mohli otvoriť ďalšie.";
+"Windows with unsaved changes stay open." = "Okná s neuloženými zmenami zostanú otvorené.";

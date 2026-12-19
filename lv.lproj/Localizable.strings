@@ -1443,3 +1443,11 @@
 "identity changed" = "identitāte mainījās";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” atrodas mapē %@, ko kešatmiņas tīrītājs jau iztukšo katrai lietotnei.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” pārklājas ar %@, kas jau ir kešatmiņas tīrītājā lietotnei %@. Vispirms noņemiet to, lai pievienotu šo.";
+"Windows" = "Logi";
+"New Window" = "Jauns logs";
+"Open in New Window" = "Atvērt jaunā logā";
+"Close Window" = "Aizvērt logu";
+"Close Other Windows" = "Aizvērt citus logus";
+"Too Many Windows" = "Pārāk daudz logu";
+"You can have up to %lu windows. Close one to open another." = "Var būt atvērti līdz %lu logiem. Aizveriet vienu, lai atvērtu citu.";
+"Windows with unsaved changes stay open." = "Logi ar nesaglabātām izmaiņām paliek atvērti.";

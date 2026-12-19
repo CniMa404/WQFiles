@@ -1443,3 +1443,11 @@
 "identity changed" = "هویت تغییر کرد";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "«%@» درون %@ است که پاک‌کنندهٔ حافظهٔ نهان آن را برای هر برنامه خالی می‌کند.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "«%@» با %@ هم‌پوشانی دارد که برای %@ در پاک‌کنندهٔ حافظهٔ نهان هست. اول آن را حذف کنید تا این را اضافه کنید.";
+"Windows" = "پنجره‌ها";
+"New Window" = "پنجرهٔ جدید";
+"Open in New Window" = "باز کردن در پنجرهٔ جدید";
+"Close Window" = "بستن پنجره";
+"Close Other Windows" = "بستن پنجره‌های دیگر";
+"Too Many Windows" = "پنجره‌های بیش از حد";
+"You can have up to %lu windows. Close one to open another." = "حداکثر %lu پنجره می‌توانید داشته باشید. یکی را ببندید تا دیگری را باز کنید.";
+"Windows with unsaved changes stay open." = "پنجره‌هایی که تغییرات ذخیره‌نشده دارند باز می‌مانند.";

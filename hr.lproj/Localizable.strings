@@ -1443,3 +1443,11 @@
 "identity changed" = "identitet se promijenio";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@” je unutar %@, koji Čistač predmemorije već prazni za svaku aplikaciju.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@” se preklapa s %@, koji je već u Čistaču predmemorije za %@. Najprije ga uklonite da biste dodali ovo.";
+"Windows" = "Prozori";
+"New Window" = "Novi prozor";
+"Open in New Window" = "Otvori u novom prozoru";
+"Close Window" = "Zatvori prozor";
+"Close Other Windows" = "Zatvori ostale prozore";
+"Too Many Windows" = "Previše prozora";
+"You can have up to %lu windows. Close one to open another." = "Možete imati najviše %lu prozora. Zatvorite jedan da biste otvorili drugi.";
+"Windows with unsaved changes stay open." = "Prozori s nespremljenim promjenama ostaju otvoreni.";

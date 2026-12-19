@@ -1443,3 +1443,11 @@
 "identity changed" = "identiteet muutus";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ asub kaustas %@, mille vahemälu puhastaja juba iga rakenduse jaoks tühjendab.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ kattub kaustaga %@, mis on rakenduse %@ jaoks juba vahemälu puhastajas. Eemalda see enne, et seda lisada.";
+"Windows" = "Aknad";
+"New Window" = "Uus aken";
+"Open in New Window" = "Ava uues aknas";
+"Close Window" = "Sulge aken";
+"Close Other Windows" = "Sulge teised aknad";
+"Too Many Windows" = "Liiga palju aknaid";
+"You can have up to %lu windows. Close one to open another." = "Sul võib olla kuni %lu akent. Sulge üks, et teine avada.";
+"Windows with unsaved changes stay open." = "Salvestamata muudatustega aknad jäävad avatuks.";

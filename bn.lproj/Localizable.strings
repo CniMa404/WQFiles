@@ -1443,3 +1443,11 @@
 "identity changed" = "পরিচয় বদলে গেছে";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” %@-এর ভেতরে আছে, যেটি ক্যাশ ক্লিনার আগেই প্রতিটি অ্যাপের জন্য খালি করে।";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” %@-এর সাথে মিলে যায়, যেটি %@-এর জন্য ক্যাশ ক্লিনারে আগেই আছে। এটি যোগ করতে আগে সেটি সরান।";
+"Windows" = "উইন্ডো";
+"New Window" = "নতুন উইন্ডো";
+"Open in New Window" = "নতুন উইন্ডোতে খুলুন";
+"Close Window" = "উইন্ডো বন্ধ করুন";
+"Close Other Windows" = "অন্য উইন্ডো বন্ধ করুন";
+"Too Many Windows" = "অনেক বেশি উইন্ডো";
+"You can have up to %lu windows. Close one to open another." = "আপনি সর্বোচ্চ %luটি উইন্ডো রাখতে পারেন। আরেকটি খুলতে একটি বন্ধ করুন।";
+"Windows with unsaved changes stay open." = "সংরক্ষণ না করা পরিবর্তনসহ উইন্ডোগুলো খোলা থাকে।";

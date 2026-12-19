@@ -1443,3 +1443,11 @@
 "identity changed" = "ตัวตนเปลี่ยนไป";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” อยู่ใน %@ ซึ่งตัวล้างแคชล้างให้ทุกแอปอยู่แล้ว";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” ซ้อนทับกับ %@ ที่อยู่ในตัวล้างแคชสำหรับ %@ แล้ว ให้เอาอันนั้นออกก่อนเพื่อเพิ่มอันนี้";
+"Windows" = "หน้าต่าง";
+"New Window" = "หน้าต่างใหม่";
+"Open in New Window" = "เปิดในหน้าต่างใหม่";
+"Close Window" = "ปิดหน้าต่าง";
+"Close Other Windows" = "ปิดหน้าต่างอื่น";
+"Too Many Windows" = "หน้าต่างมากเกินไป";
+"You can have up to %lu windows. Close one to open another." = "คุณเปิดได้สูงสุด %lu หน้าต่าง ปิดหนึ่งหน้าต่างเพื่อเปิดหน้าต่างอื่น";
+"Windows with unsaved changes stay open." = "หน้าต่างที่มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึกจะยังคงเปิดอยู่";

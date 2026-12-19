@@ -1443,3 +1443,11 @@
 "identity changed" = "identiteit gewijzigd";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "‘%@’ staat in %@, dat Cache opschonen al voor elke app leegmaakt.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "‘%@’ overlapt met %@, dat al in Cache opschonen staat voor %@. Verwijder dat eerst om dit toe te voegen.";
+"Windows" = "Vensters";
+"New Window" = "Nieuw venster";
+"Open in New Window" = "Open in nieuw venster";
+"Close Window" = "Sluit venster";
+"Close Other Windows" = "Sluit andere vensters";
+"Too Many Windows" = "Te veel vensters";
+"You can have up to %lu windows. Close one to open another." = "Je kunt maximaal %lu vensters hebben. Sluit er een om een ander te openen.";
+"Windows with unsaved changes stay open." = "Vensters met niet-bewaarde wijzigingen blijven open.";

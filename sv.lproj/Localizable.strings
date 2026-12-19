@@ -1443,3 +1443,11 @@
 "identity changed" = "identiteten har ändrats";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "”%@” ligger i %@, som Cache-rensaren redan tömmer för varje app.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "”%@” överlappar %@, som redan finns i Cache-rensaren för %@. Ta bort den först för att lägga till den här.";
+"Windows" = "Fönster";
+"New Window" = "Nytt fönster";
+"Open in New Window" = "Öppna i nytt fönster";
+"Close Window" = "Stäng fönster";
+"Close Other Windows" = "Stäng andra fönster";
+"Too Many Windows" = "För många fönster";
+"You can have up to %lu windows. Close one to open another." = "Du kan ha upp till %lu fönster. Stäng ett för att öppna ett annat.";
+"Windows with unsaved changes stay open." = "Fönster med ändringar som inte sparats förblir öppna.";

@@ -1443,3 +1443,11 @@
 "identity changed" = "identidade alterada";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” está dentro de %@, que a Limpeza de cache já esvazia em todos os apps.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” se sobrepõe a %@, que já está na Limpeza de cache para %@. Remova esse primeiro para adicionar este.";
+"Windows" = "Janelas";
+"New Window" = "Nova janela";
+"Open in New Window" = "Abrir em nova janela";
+"Close Window" = "Fechar janela";
+"Close Other Windows" = "Fechar outras janelas";
+"Too Many Windows" = "Janelas demais";
+"You can have up to %lu windows. Close one to open another." = "Você pode ter até %lu janelas. Feche uma para abrir outra.";
+"Windows with unsaved changes stay open." = "Janelas com alterações não salvas continuam abertas.";

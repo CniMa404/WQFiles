@@ -1443,3 +1443,11 @@
 "identity changed" = "identita se změnila";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ je uvnitř %@, které Čištění mezipaměti už vyprazdňuje u každé aplikace.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ se překrývá s %@, které už je v Čištění mezipaměti pro %@. Nejprve ho odeberte, abyste mohli přidat tuto položku.";
+"Windows" = "Okna";
+"New Window" = "Nové okno";
+"Open in New Window" = "Otevřít v novém okně";
+"Close Window" = "Zavřít okno";
+"Close Other Windows" = "Zavřít ostatní okna";
+"Too Many Windows" = "Příliš mnoho oken";
+"You can have up to %lu windows. Close one to open another." = "Můžete mít nejvýše %lu oken. Jedno zavřete, abyste mohli otevřít další.";
+"Windows with unsaved changes stay open." = "Okna s neuloženými změnami zůstanou otevřená.";

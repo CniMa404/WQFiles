@@ -1443,3 +1443,11 @@
 "identity changed" = "identiti berubah";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” berada dalam %@, yang sudah dikosongkan oleh Pembersih Cache untuk setiap app.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” bertindih dengan %@, yang sudah ada dalam Pembersih Cache untuk %@. Buang yang itu dahulu untuk menambah yang ini.";
+"Windows" = "Tetingkap";
+"New Window" = "Tetingkap Baharu";
+"Open in New Window" = "Buka dalam Tetingkap Baharu";
+"Close Window" = "Tutup Tetingkap";
+"Close Other Windows" = "Tutup Tetingkap Lain";
+"Too Many Windows" = "Terlalu Banyak Tetingkap";
+"You can have up to %lu windows. Close one to open another." = "Anda boleh mempunyai sehingga %lu tetingkap. Tutup satu untuk membuka yang lain.";
+"Windows with unsaved changes stay open." = "Tetingkap dengan perubahan yang belum disimpan kekal terbuka.";

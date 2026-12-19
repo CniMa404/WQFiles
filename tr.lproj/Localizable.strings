@@ -1443,3 +1443,11 @@
 "identity changed" = "kimlik değişti";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@”, Önbellek Temizleyici'nin zaten her uygulama için boşalttığı %@ içinde.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%1$@”, %3$@ için Önbellek Temizleyici'de zaten bulunan %2$@ ile çakışıyor. Bunu eklemek için önce onu kaldırın.";
+"Windows" = "Pencereler";
+"New Window" = "Yeni Pencere";
+"Open in New Window" = "Yeni Pencerede Aç";
+"Close Window" = "Pencereyi Kapat";
+"Close Other Windows" = "Diğer Pencereleri Kapat";
+"Too Many Windows" = "Çok Fazla Pencere";
+"You can have up to %lu windows. Close one to open another." = "En fazla %lu pencereniz olabilir. Başka birini açmak için birini kapatın.";
+"Windows with unsaved changes stay open." = "Kaydedilmemiş değişiklikleri olan pencereler açık kalır.";

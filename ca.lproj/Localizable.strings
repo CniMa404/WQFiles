@@ -1443,3 +1443,11 @@
 "identity changed" = "identitat canviada";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "«%@» és dins de %@, que el Netejador de memòria cau ja buida per a cada app.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "«%@» se superposa amb %@, que ja és al Netejador de memòria cau per a %@. Elimina'l primer per afegir aquest.";
+"Windows" = "Finestres";
+"New Window" = "Finestra nova";
+"Open in New Window" = "Obre en una finestra nova";
+"Close Window" = "Tanca la finestra";
+"Close Other Windows" = "Tanca les altres finestres";
+"Too Many Windows" = "Massa finestres";
+"You can have up to %lu windows. Close one to open another." = "Pots tenir fins a %lu finestres. Tanca'n una per obrir-ne una altra.";
+"Windows with unsaved changes stay open." = "Les finestres amb canvis sense desar es queden obertes.";

@@ -1443,3 +1443,11 @@
 "identity changed" = "ідентичність змінилася";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "«%@» лежить у %@, який Очищувач кешу вже спорожнює для кожної програми.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "«%@» перетинається з %@, який уже є в Очищувачі кешу для %@. Спершу вилучіть його, щоб додати це.";
+"Windows" = "Вікна";
+"New Window" = "Нове вікно";
+"Open in New Window" = "Відкрити в новому вікні";
+"Close Window" = "Закрити вікно";
+"Close Other Windows" = "Закрити інші вікна";
+"Too Many Windows" = "Забагато вікон";
+"You can have up to %lu windows. Close one to open another." = "Можна відкрити до %lu вікон. Закрийте одне, щоб відкрити інше.";
+"Windows with unsaved changes stay open." = "Вікна з незбереженими змінами залишаються відкритими.";

@@ -1443,3 +1443,11 @@
 "identity changed" = "tunniste muuttui";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "”%@” on kohteessa %@, jonka Välimuistin puhdistus tyhjentää jo jokaiselta apilta.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "”%@” on päällekkäin kohteen %@ kanssa, joka on jo Välimuistin puhdistuksessa apille %@. Poista se ensin, jotta voit lisätä tämän.";
+"Windows" = "Ikkunat";
+"New Window" = "Uusi ikkuna";
+"Open in New Window" = "Avaa uudessa ikkunassa";
+"Close Window" = "Sulje ikkuna";
+"Close Other Windows" = "Sulje muut ikkunat";
+"Too Many Windows" = "Liian monta ikkunaa";
+"You can have up to %lu windows. Close one to open another." = "Voit pitää auki enintään %lu ikkunaa. Sulje yksi avataksesi toisen.";
+"Windows with unsaved changes stay open." = "Ikkunat, joissa on tallentamattomia muutoksia, jäävät auki.";

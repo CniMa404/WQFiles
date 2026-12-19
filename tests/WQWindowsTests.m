@@ -1,0 +1,109 @@
+//
+//  WQWindowsTests.m
+//  WQ Files regression tests: the Home tab's windows (#121).
+//
+#import <Foundation/Foundation.h>
+#import "WQWindows.h"
+
+static int failures;
+#define WQCheck(condition) do { \
+    if (!(condition)) { fprintf(stderr, "FAIL %s:%d: %s\n", __func__, __LINE__, #condition); failures++; } \
+} while (0)
+
+static NSDictionary *folder(NSString *path) { return @{ @"path": path, @"title": path.lastPathComponent, @"readOnly": @NO }; }
+
+static void TestStartsWithOneWindow(void)
+{
+    for (id saved in @[[NSNull null], @"x", @{}, @{ @"windows": @"x" }, @{ @"windows": @[@1, @"y"] }]) {
+        WQWindowList *list = [[WQWindowList alloc] initWithSaved:saved];
+        WQCheck(list.windows.count == 1 && list.current == 0 && list.currentWindow.folders.count == 0);
+    }
+    WQCheck([[WQWindowList alloc] initWithSaved:nil].windows.count == 1);
+}
+
+static void TestSavedFormRoundTrip(void)
+{
+    WQWindowList *list = [[WQWindowList alloc] initWithSaved:nil];
+    list.currentWindow.folders = @[folder(@"/var/mobile"), folder(@"/var/mobile/Library")];
+    WQWindowRecord *second = [list addWindowWithFolders:@[folder(@"/private/var/tmp")]];
+    WQCheck(list.windows.count == 2 && list.currentWindow == second && list.current == 1);
+    // Through the property list form user defaults keep.
+    NSData *data = [NSPropertyListSerialization dataWithPropertyList:list.savedForm format:NSPropertyListBinaryFormat_v1_0 options:0 error:nil];
+    id read = [NSPropertyListSerialization propertyListWithData:data options:0 format:NULL error:nil];
+    WQWindowList *again = [[WQWindowList alloc] initWithSaved:read];
+    WQCheck(again.windows.count == 2 && again.current == 1);
+    WQCheck([again.windows[0].folders isEqual:list.windows[0].folders]);
+    WQCheck([again.currentWindow.identifier isEqualToString:second.identifier]);
+    WQCheck([again.recentlyUsed.firstObject isEqual:again.currentWindow]);
+}
+
+static void TestBadEntriesAreDropped(void)
+{
+    WQWindowList *list = [[WQWindowList alloc] initWithSaved:@{ @"current": @7, @"windows": @[
+        @{ @"id": @"a", @"folders": @[@{ @"path": @"relative" }, @{ @"path": @"/ok", @"readOnly": @"yes" }, @3] },
+        @{ @"id": @"a", @"folders": @"x" } ] }];
+    WQCheck(list.windows.count == 2 && list.current == 0);   // out of range: the first
+    WQCheck(list.windows[0].folders.count == 1 && [list.windows[0].folders[0][@"path"] isEqualToString:@"/ok"]);
+    WQCheck([list.windows[0].folders[0][@"title"] isEqualToString:@"ok"] && ![list.windows[0].folders[0][@"readOnly"] boolValue]);
+    WQCheck(![list.windows[0].identifier isEqualToString:list.windows[1].identifier]);   // a repeated id is replaced
+}
+
+static void TestLimit(void)
+{
+    WQWindowList *list = [[WQWindowList alloc] initWithSaved:nil];
+    while ([list addWindowWithFolders:@[]]) {}
+    WQCheck(list.windows.count == WQWindowLimit);
+    NSMutableArray *many = [NSMutableArray new];
+    for (NSUInteger i = 0; i < WQWindowLimit + 5; i++) [many addObject:@{ @"folders": @[] }];
+    WQCheck([[WQWindowList alloc] initWithSaved:@{ @"windows": many }].windows.count == WQWindowLimit);
+}
+
+static void TestNewWindowGoesNextToCurrent(void)
+{
+    WQWindowList *list = [[WQWindowList alloc] initWithSaved:nil];
+    WQWindowRecord *a = list.currentWindow, *b = [list addWindowWithFolders:@[]], *c = [list addWindowWithFolders:@[]];
+    [list selectWindow:a];
+    WQWindowRecord *d = [list addWindowWithFolders:@[]];
+    WQCheck([list.windows isEqualToArray:(@[a, d, b, c])]);
+}
+
+static void TestClosing(void)
+{
+    WQWindowList *list = [[WQWindowList alloc] initWithSaved:nil];
+    WQWindowRecord *a = list.currentWindow, *b = [list addWindowWithFolders:@[]], *c = [list addWindowWithFolders:@[]];
+    [list selectWindow:a];
+    [list selectWindow:c];   // used: c, a, b
+    WQCheck([list.recentlyUsed isEqualToArray:(@[c, a, b])]);
+    // Closing the one in front brings the one used before it.
+    WQCheck([list closeWindow:c] == a && list.currentWindow == a);
+    // Closing another keeps the one in front.
+    WQCheck([list closeWindow:b] == a && list.currentWindow == a && list.current == 0);
+    // The last one leaves a new empty window.
+    a.folders = @[folder(@"/x")];
+    WQWindowRecord *empty = [list closeWindow:a];
+    WQCheck(list.windows.count == 1 && empty != a && empty.folders.count == 0 && list.currentWindow == empty);
+}
+
+static void TestMissingFoldersCutTheStack(void)
+{
+    NSArray *folders = @[folder(@"/a"), folder(@"/a/b"), folder(@"/a/b/c")];
+    NSArray *kept = WQWindowFoldersExisting(folders, ^BOOL(NSString *path) { return ![path isEqualToString:@"/a/b"]; });
+    WQCheck(kept.count == 1 && [kept[0][@"path"] isEqualToString:@"/a"]);
+    WQCheck(WQWindowFoldersExisting(folders, ^BOOL(NSString *__unused path) { return YES; }).count == 3);
+}
+
+int main(void)
+{
+    @autoreleasepool {
+        TestStartsWithOneWindow();
+        TestSavedFormRoundTrip();
+        TestBadEntriesAreDropped();
+        TestLimit();
+        TestNewWindowGoesNextToCurrent();
+        TestClosing();
+        TestMissingFoldersCutTheStack();
+        if (failures) { fprintf(stderr, "WQWindowsTests: %d failure(s)\n", failures); return 1; }
+        printf("WQWindowsTests: passed\n");
+    }
+    return 0;
+}

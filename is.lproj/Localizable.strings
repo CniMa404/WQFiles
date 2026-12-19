@@ -1443,3 +1443,11 @@
 "identity changed" = "auðkenni breyttist";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ er inni í %@, sem Skyndiminnishreinsir tæmir nú þegar fyrir hvert forrit.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ skarast á við %@, sem er nú þegar í Skyndiminnishreinsi fyrir %@. Fjarlægðu það fyrst til að bæta þessu við.";
+"Windows" = "Gluggar";
+"New Window" = "Nýr gluggi";
+"Open in New Window" = "Opna í nýjum glugga";
+"Close Window" = "Loka glugga";
+"Close Other Windows" = "Loka öðrum gluggum";
+"Too Many Windows" = "Of margir gluggar";
+"You can have up to %lu windows. Close one to open another." = "Þú getur haft allt að %lu glugga. Lokaðu einum til að opna annan.";
+"Windows with unsaved changes stay open." = "Gluggar með óvistuðum breytingum haldast opnir.";

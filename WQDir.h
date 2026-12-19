@@ -15,4 +15,9 @@ NS_ASSUME_NONNULL_BEGIN
 - (instancetype)initWithPath:(NSString *)path title:(NSString *_Nullable)title;
 @end
 
+// Windows (#121): several folders open in the Home tab. Not in the classic
+// design. A new window shows `path` and comes forward.
+BOOL wq_windows_available(void);
+void wq_open_in_new_window(UIViewController *from, NSString *path, NSString *_Nullable title, BOOL readOnly);
+
 NS_ASSUME_NONNULL_END

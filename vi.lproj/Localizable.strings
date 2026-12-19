@@ -1443,3 +1443,11 @@
 "identity changed" = "danh tính đã thay đổi";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” nằm trong %@, thư mục mà Dọn dẹp Bộ đệm đã làm trống cho mọi ứng dụng.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” chồng lấn với %@, đã có trong Dọn dẹp Bộ đệm cho %@. Hãy gỡ mục đó trước để thêm mục này.";
+"Windows" = "Cửa sổ";
+"New Window" = "Cửa sổ mới";
+"Open in New Window" = "Mở trong cửa sổ mới";
+"Close Window" = "Đóng cửa sổ";
+"Close Other Windows" = "Đóng các cửa sổ khác";
+"Too Many Windows" = "Quá nhiều cửa sổ";
+"You can have up to %lu windows. Close one to open another." = "Bạn có thể mở tối đa %lu cửa sổ. Hãy đóng một cửa sổ để mở cửa sổ khác.";
+"Windows with unsaved changes stay open." = "Các cửa sổ có thay đổi chưa lưu vẫn được giữ mở.";

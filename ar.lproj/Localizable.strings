@@ -1439,3 +1439,11 @@
 "identity changed" = "تغيّرت الهوية";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "‏«%@» داخل %@، الذي يفرغه منظّف ذاكرة التخزين المؤقت لكل تطبيق بالفعل.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "‏«%@» يتداخل مع %@، الموجود بالفعل في منظّف ذاكرة التخزين المؤقت لـ %@. أزله أولًا لإضافة هذا.";
+"Windows" = "النوافذ";
+"New Window" = "نافذة جديدة";
+"Open in New Window" = "فتح في نافذة جديدة";
+"Close Window" = "إغلاق النافذة";
+"Close Other Windows" = "إغلاق النوافذ الأخرى";
+"Too Many Windows" = "نوافذ كثيرة جدًا";
+"You can have up to %lu windows. Close one to open another." = "يمكنك فتح %lu نافذة كحد أقصى. أغلق واحدة لفتح أخرى.";
+"Windows with unsaved changes stay open." = "تبقى النوافذ التي تحتوي على تغييرات غير محفوظة مفتوحة.";

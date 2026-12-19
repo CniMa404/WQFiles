@@ -1443,3 +1443,11 @@
 "identity changed" = "הזהות השתנתה";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "‏„%@” נמצא בתוך %@, ש־Cache Cleaner כבר מרוקן לכל אפליקציה.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "‏„%@” חופף ל־%@, שכבר נמצא ב־Cache Cleaner עבור %@. הסירו אותו קודם כדי להוסיף את זה.";
+"Windows" = "חלונות";
+"New Window" = "חלון חדש";
+"Open in New Window" = "פתיחה בחלון חדש";
+"Close Window" = "סגירת החלון";
+"Close Other Windows" = "סגירת החלונות האחרים";
+"Too Many Windows" = "יותר מדי חלונות";
+"You can have up to %lu windows. Close one to open another." = "אפשר לפתוח עד %lu חלונות. סגרו אחד כדי לפתוח אחר.";
+"Windows with unsaved changes stay open." = "חלונות עם שינויים שלא נשמרו נשארים פתוחים.";

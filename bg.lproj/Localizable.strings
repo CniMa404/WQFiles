@@ -1443,3 +1443,11 @@
 "identity changed" = "идентичността е променена";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ е в %@, което почистването на кеша вече изпразва за всяко приложение.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ се припокрива с %@, което вече е в почистването на кеша за %@. Първо го премахнете, за да добавите това.";
+"Windows" = "Прозорци";
+"New Window" = "Нов прозорец";
+"Open in New Window" = "Отвори в нов прозорец";
+"Close Window" = "Затвори прозореца";
+"Close Other Windows" = "Затвори другите прозорци";
+"Too Many Windows" = "Твърде много прозорци";
+"You can have up to %lu windows. Close one to open another." = "Можете да имате до %lu прозореца. Затворете един, за да отворите друг.";
+"Windows with unsaved changes stay open." = "Прозорците с незапазени промени остават отворени.";

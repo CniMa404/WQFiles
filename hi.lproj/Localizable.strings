@@ -1443,3 +1443,11 @@
 "identity changed" = "पहचान बदल गई";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” %@ के अंदर है, जिसे Cache Cleaner पहले से हर ऐप के लिए खाली करता है।";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” %@ से ओवरलैप करता है, जो %@ के लिए पहले से Cache Cleaner में है। इसे जोड़ने के लिए पहले उसे हटाएँ।";
+"Windows" = "विंडो";
+"New Window" = "नई विंडो";
+"Open in New Window" = "नई विंडो में खोलें";
+"Close Window" = "विंडो बंद करें";
+"Close Other Windows" = "अन्य विंडो बंद करें";
+"Too Many Windows" = "बहुत अधिक विंडो";
+"You can have up to %lu windows. Close one to open another." = "आप अधिकतम %lu विंडो रख सकते हैं। दूसरी खोलने के लिए एक बंद करें।";
+"Windows with unsaved changes stay open." = "बिना सहेजे बदलावों वाली विंडो खुली रहती हैं।";

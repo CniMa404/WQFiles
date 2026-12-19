@@ -1443,3 +1443,11 @@
 "identity changed" = "nagbago ang identity";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "Nasa loob ng %2$@ ang “%1$@”, na inaalisan na ng laman ng Cache Cleaner sa bawat app.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "Nagsasapaw ang “%1$@” at %2$@, na nasa Cache Cleaner na para sa %3$@. Alisin muna iyon para maidagdag ito.";
+"Windows" = "Mga Window";
+"New Window" = "Bagong Window";
+"Open in New Window" = "Buksan sa Bagong Window";
+"Close Window" = "Isara ang Window";
+"Close Other Windows" = "Isara ang Ibang Window";
+"Too Many Windows" = "Masyadong Maraming Window";
+"You can have up to %lu windows. Close one to open another." = "Hanggang %lu window ang puwede mong buksan. Magsara ng isa para magbukas ng iba.";
+"Windows with unsaved changes stay open." = "Mananatiling bukas ang mga window na may hindi na-save na pagbabago.";

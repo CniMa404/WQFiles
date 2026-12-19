@@ -1443,3 +1443,11 @@
 "identity changed" = "身份已更改";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@”位于 %@ 中，缓存清理已会为每个 App 清空它。";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@”与 %@ 重叠，后者已在 %@ 的缓存清理中。请先移除它，再添加此项。";
+"Windows" = "窗口";
+"New Window" = "新建窗口";
+"Open in New Window" = "在新窗口中打开";
+"Close Window" = "关闭窗口";
+"Close Other Windows" = "关闭其他窗口";
+"Too Many Windows" = "窗口过多";
+"You can have up to %lu windows. Close one to open another." = "最多可以打开 %lu 个窗口。关闭一个窗口后才能打开新窗口。";
+"Windows with unsaved changes stay open." = "有未保存更改的窗口会保持打开。";

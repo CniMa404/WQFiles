@@ -1443,3 +1443,11 @@
 "identity changed" = "az azonosító megváltozott";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@” a(z) %@ mappában van, amelyet a Gyorsítótár-tisztító már minden appnál kiürít.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@” átfedésben van ezzel: %@, amely már a Gyorsítótár-tisztítóban van ehhez: %@. Előbb távolítsa el, hogy ezt hozzáadhassa.";
+"Windows" = "Ablakok";
+"New Window" = "Új ablak";
+"Open in New Window" = "Megnyitás új ablakban";
+"Close Window" = "Ablak bezárása";
+"Close Other Windows" = "A többi ablak bezárása";
+"Too Many Windows" = "Túl sok ablak";
+"You can have up to %lu windows. Close one to open another." = "Legfeljebb %lu ablak lehet nyitva. Zárjon be egyet, hogy újat nyisson.";
+"Windows with unsaved changes stay open." = "A nem mentett módosításokat tartalmazó ablakok nyitva maradnak.";

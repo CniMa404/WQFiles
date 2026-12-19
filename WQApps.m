@@ -2175,6 +2175,9 @@ static void WQAppScanWatch(WQScanCancellation *cancellation, NSUInteger lastSeri
                 [weakSelf.navigationController pushViewController:[[WQDirViewController alloc] initWithPath:app.container title:app.name]
                                                          animated:YES];
             }]];
+            if (wq_windows_available())
+                [actions addObject:[UIAction actionWithTitle:WQLocalizedNullable(@"Open in New Window") image:[UIImage systemImageNamed:@"plus.square.on.square"]
+                                                  identifier:nil handler:^(UIAction *__unused a) { wq_open_in_new_window(weakSelf, app.container, app.name, NO); }]];
         }
         if (app.bundleID.length) {
             UIAction *exclude = [UIAction actionWithTitle:WQLocalizedNullable(@"Exclude") image:[UIImage systemImageNamed:@"eye.slash"] identifier:nil

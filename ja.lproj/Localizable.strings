@@ -1439,3 +1439,11 @@
 "identity changed" = "識別情報が変わりました";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%1$@”は %2$@ の中にあります。キャッシュクリーナーはこれをすべてのAppで空にしています。";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%1$@”は %2$@ と重なっています。%3$@ のキャッシュクリーナーにすでにあります。追加するには先にそちらを削除してください。";
+"Windows" = "ウインドウ";
+"New Window" = "新規ウインドウ";
+"Open in New Window" = "新規ウインドウで開く";
+"Close Window" = "ウインドウを閉じる";
+"Close Other Windows" = "ほかのウインドウを閉じる";
+"Too Many Windows" = "ウインドウが多すぎます";
+"You can have up to %lu windows. Close one to open another." = "ウインドウは最大 %lu 個まで開けます。別のウインドウを開くには、どれかを閉じてください。";
+"Windows with unsaved changes stay open." = "保存していない変更があるウインドウは開いたままになります。";

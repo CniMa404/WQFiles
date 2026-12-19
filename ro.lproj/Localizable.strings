@@ -1443,3 +1443,11 @@
 "identity changed" = "identitate schimbată";
 "“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@” se află în %@, pe care Curățare cache îl golește deja pentru fiecare aplicație.";
 "“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@” se suprapune cu %@, care este deja în Curățare cache pentru %@. Eliminați-l mai întâi ca să adăugați acesta.";
+"Windows" = "Ferestre";
+"New Window" = "Fereastră nouă";
+"Open in New Window" = "Deschide într-o fereastră nouă";
+"Close Window" = "Închide fereastra";
+"Close Other Windows" = "Închide celelalte ferestre";
+"Too Many Windows" = "Prea multe ferestre";
+"You can have up to %lu windows. Close one to open another." = "Puteți avea cel mult %lu ferestre. Închideți una pentru a deschide alta.";
+"Windows with unsaved changes stay open." = "Ferestrele cu modificări nesalvate rămân deschise.";
