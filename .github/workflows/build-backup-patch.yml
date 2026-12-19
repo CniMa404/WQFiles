@@ -37,7 +37,10 @@ jobs:
           grep -q '/api/diagnostics' WQWebServer.m
           grep -q 'UIBackgroundModes' Info.plist
           grep -q '/api/health' WQWebServer.m
-          grep -q '0.9.77' Info.plist
+          grep -q '0.9.78' Info.plist
+          grep -q 'WQUpdateAvailableSourcePref' main.m
+          grep -q 'wq_measure_first_hard_link' WQAccess.m
+          grep -q 'ATTR_CMN_FILEID' WQAccess.m
           grep -q 'WKWebView' main.m
           grep -q 'WQHTMLPreviewViewController' main.m
           grep -q 'WebKit' build.sh
