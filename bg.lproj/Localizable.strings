@@ -1191,7 +1191,7 @@
 "Release Notes" = "Бележки към изданието";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Приложението продължи да променя файловете си по време на копирането. Затворете го с плъзгане в превключвателя на приложения, изчакайте и опитайте отново.";
 "WQ Files Quit Unexpectedly" = "WQ Files се затвори неочаквано";
-"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "При последното стартиране WQ Files се срина. Докладът е в журнала. Приложете го към сигнал за проблем в GitHub, за да помогнете за отстраняването на причината.";
+"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "При последното стартиране WQ Files се срина. Докладът е в дневника. Приложете го към сигнал за проблем в GitHub, за да помогнете за отстраняването на причината.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Изберете архив на група приложения, споделен от WQ Files: ZIP файла или разархивираната папка.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Тук има няколко архива на групи приложения (%@). Изберете една от тези папки.";
 "No App Group backup made by WQ Files was found in it." = "Тук не е намерен архив на група приложения, създаден с WQ Files.";
@@ -1210,7 +1210,7 @@
 "A restore brings these back." = "Възстановяването връща тези файлове.";
 "A restore removes these." = "Възстановяването премахва тези файлове.";
 "These files have the same size as in the backup, but could not be read to compare them." = "Тези файлове са със същия размер като в архива, но не можаха да бъдат прочетени за сравнение.";
-"The first %lu are shown; the Log lists all of them." = "Показани са първите %lu. Пълният списък е в журнала.";
+"The first %lu are shown; the Log lists all of them." = "Показани са първите %lu. Пълният списък е в дневника.";
 "Compare with Current Data…" = "Сравняване с текущите данни…";
 "Comparing %@ with the backup…" = "Сравняване на %@ с архива…";
 "Comparing %@: %lu of %lu…" = "Сравняване на %@: %lu от %lu…";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (ред %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Без промяна: %@ съдържа промени в същата SQLite база данни, които още не са в %@. Преместването или преименуването само на един от файловете ѝ ще ги загуби.";
 "This folder changed while it was being read. Reload the page." = "Тази папка се промени, докато се четеше. Презаредете страницата.";
-"%@ (%lu unreadable items left out)" = "%@ (пропуснати %lu нечетими елемента)";
 "Replace Existing Files" = "Замяна на съществуващи файлове";
 "Replace Existing Files is off. Reload the page." = "„Замяна на съществуващи файлове“ е изключено. Презаредете страницата.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Пуснете файлове тук или използвайте „Качване на файлове“. Файл със същото име се заменя; старият се пази в „Резервни копия на файлове“ на устройството.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Носителят е запазен, но hotd0g не можа да изброи папка: %@\n\nВижте Log за подробности.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Локална настройка на hotd0g: в iOS 18 и iOS 27 hotd0g се нуждае от отметка FileProvider; iOS 16/17 не се нуждаят от такава. Когато iCloud Drive е изключен, изберете веднъж папка в On My iPhone; избраната папка не се чете. Където worse_query вече работи, това е по избор — само за по-бързото директно изброяване на hotd0g. В iOS 18 и в поправения iOS 27.3 WQ Files изброява папките на приложенията чрез hotd0g, вместо да сканира всички файлове.";
 "%@. The previous data was put back.%@" = "%@. Предишните данни бяха възстановени.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, а връщането на предишните данни също е неуспешно (%@). Те са в резервно копие %@; вижте Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, а връщането на предишните данни също е неуспешно (%@). Те са в резервно копие %@; вижте дневника.%@";
 "%@ Some selected backups may still exist." = "%@ Някои избрани резервни копия може все още да съществуват.";
 "Cannot inspect the backup manifest (errno %d)" = "Не може да се прегледа манифестът на резервното копие (errno %d)";
 "%@ is not a directory" = "%@ не е папка";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Покажи цялата стойност";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Тази стойност е твърде голяма, за да се покаже тук. Експортирайте таблицата или изберете по-къса част със SQL, например substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Стойността не може да бъде прочетена. Може да се е променила; върнете се и отворете реда отново.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 връзка или специален файл не е в ZIP; ZIP не може да го съдържа.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu връзки или специални файла не са в ZIP; ZIP не може да ги съдържа.";
+"%@ (%lu items left out)" = "%@ (пропуснати елементи: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Списъкът със свойства беше твърде голям, за да се подаде цял на скрипта; той видя само част от него.";

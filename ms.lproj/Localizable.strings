@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (baris %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Tidak diubah: %@ menyimpan perubahan pangkalan data SQLite yang sama yang belum ada dalam %@. Mengalihkan atau menamakan semula satu failnya sahaja akan menghilangkannya.";
 "This folder changed while it was being read. Reload the page." = "Folder ini berubah semasa dibaca. Muat semula halaman.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu item yang tidak boleh dibaca ditinggalkan)";
 "Replace Existing Files" = "Gantikan Fail Sedia Ada";
 "Replace Existing Files is off. Reload the page." = "“Gantikan Fail Sedia Ada” dimatikan. Muat semula halaman.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Lepaskan fail di sini atau gunakan “Muat Naik Fail”. Fail dengan nama yang sama akan digantikan; yang lama disimpan dalam “Sandaran Fail” pada peranti.";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Paparkan Seluruh Nilai";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Nilai ini terlalu besar untuk dipaparkan di sini. Eksport jadual atau pilih bahagian yang lebih pendek dengan SQL, contohnya substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Nilai tidak dapat dibaca. Mungkin ia telah berubah; kembali dan buka baris itu semula.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 pautan atau fail khas tiada dalam ZIP; ZIP tidak dapat menyimpannya.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu pautan atau fail khas tiada dalam ZIP; ZIP tidak dapat menyimpannya.";
+"%@ (%lu items left out)" = "%@ (%lu item ditinggalkan)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Senarai sifat terlalu besar untuk diberikan sepenuhnya kepada skrip; skrip hanya melihat sebahagiannya.";

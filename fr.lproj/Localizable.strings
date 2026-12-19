@@ -327,9 +327,9 @@
 "Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "La récupération automatique de %@ a échoué : %@. La sauvegarde de sécurité est %@ ; consultez le journal.";
 "An interrupted restore was found with an unknown recovery state. The journal was retained for manual recovery." = "Une restauration interrompue a été détectée avec un état de récupération inconnu. Le journal a été conservé pour une récupération manuelle.";
 "An interrupted restore was found, but its recovery journal is invalid. The journal was retained for manual recovery%@." = "Une restauration interrompue a été détectée, mais son journal de récupération est invalide. Le journal a été conservé pour une récupération manuelle%@.";
-"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "La restauration interrompue de %@ a été récupérée, mais son journal n’a pas pu être validé (%@). Il sera vérifié à nouveau au prochain lancement.";
-"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "La restauration interrompue de %@ a été récupérée. Son journal validé sera nettoyé au prochain lancement (%@).";
-"An interrupted restore of %@ was recovered from its safety backup." = "La restauration interrompue de %@ a été récupérée depuis sa sauvegarde de sécurité.";
+"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "La restauration de %@ a été interrompue. Les données ont été remises dans leur état d’avant la restauration, mais son journal n’a pas pu être validé (%@). Il sera vérifié à nouveau au prochain lancement.";
+"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "La restauration de %@ a été interrompue. Les données ont été remises dans leur état d’avant la restauration. Son journal validé sera nettoyé au prochain lancement (%@).";
+"An interrupted restore of %@ was recovered from its safety backup." = "La restauration de %@ a été interrompue. Les données ont été remises dans leur état d’avant la restauration à partir de la copie de sécurité.";
 "The backup is not safe to restore (%@). Nothing was changed." = "La sauvegarde ne peut pas être restaurée en toute sécurité (%@). Rien n’a été modifié.";
 "%lu of %lu apps" = "%lu apps sur %lu";
 "%lu apps · %@ of app data" = "%lu apps · %@ de données d’app";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (ligne %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Non modifié : %@ contient des modifications de la même base de données SQLite qui ne sont pas encore dans %@. Déplacer ou renommer un seul de ses fichiers les perdrait.";
 "This folder changed while it was being read. Reload the page." = "Ce dossier a changé pendant sa lecture. Rechargez la page.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu éléments illisibles omis)";
 "Replace Existing Files" = "Remplacer les fichiers existants";
 "Replace Existing Files is off. Reload the page." = "« Remplacer les fichiers existants » est désactivé. Rechargez la page.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Déposez des fichiers ici ou utilisez « Téléverser des fichiers ». Un fichier du même nom est remplacé ; l’ancien est conservé dans « Sauvegardes de fichiers » sur l’appareil.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Le porteur est enregistré, mais hotd0g n’a pas pu lister un dossier : %@\n\nConsultez Log pour plus de détails.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Configuration locale de hotd0g : sous iOS 18 et iOS 27, hotd0g nécessite un signet FileProvider ; iOS 16/17 n’en nécessitent aucun. Si iCloud Drive est désactivé, choisissez une fois un dossier sous On My iPhone ; le dossier sélectionné n’est pas lu. Là où worse_query fonctionne déjà, cette étape est facultative — uniquement pour la liste directe plus rapide de hotd0g. Sous iOS 18 et iOS 27.3 corrigé, WQ Files liste les dossiers d’apps via hotd0g au lieu de scanner tous les fichiers.";
 "%@. The previous data was put back.%@" = "%@. Les données précédentes ont été restaurées.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, et la remise en place des données précédentes a aussi échoué (%@). Elles sont dans la sauvegarde %@ ; consultez le Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, et la remise en place des données précédentes a aussi échoué (%@). Elles sont dans la sauvegarde %@ ; consultez le Journal.%@";
 "%@ Some selected backups may still exist." = "%@ Certaines sauvegardes sélectionnées peuvent encore exister.";
 "Cannot inspect the backup manifest (errno %d)" = "Impossible d’inspecter le manifeste de sauvegarde (errno %d)";
 "%@ is not a directory" = "%@ n’est pas un dossier";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Afficher toute la valeur";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Cette valeur est trop volumineuse pour être affichée ici. Exportez la table ou sélectionnez une partie plus courte en SQL, par exemple substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "La valeur n’a pas pu être lue. Elle a peut-être changé ; revenez en arrière et rouvrez la ligne.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 lien ou fichier spécial n’est pas dans le ZIP ; un ZIP ne peut pas le contenir.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu liens ou fichiers spéciaux ne sont pas dans le ZIP ; un ZIP ne peut pas les contenir.";
+"%@ (%lu items left out)" = "%@ (%lu éléments omis)";
+"The property list was too large to pass to the script whole; it saw part of it." = "La liste de propriétés était trop volumineuse pour être transmise entière au script ; il n’en a vu qu’une partie.";

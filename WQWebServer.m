@@ -982,6 +982,7 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
     // end. Looked at four times a second, not for every block written.
     __block CFAbsoluteTime lastLook = 0;
     __block BOOL gone = NO;
+    NSUInteger special = 0;
     BOOL ok = wq_zip_write(paths, zip, io, ^BOOL {
         WQWebServer *me = weakSelf;
         if (!me || me->_stopped || gone) return YES;
@@ -990,7 +991,7 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
         lastLook = now;
         gone = WQWebClientGone(fd);
         return gone;
-    }, nil, NULL, &error);
+    }, nil, &special, &error);
     if (!ok && gone) {
         wq_log(@"wifi sharing: the browser left while a ZIP was being built; stopped");
         [NSFileManager.defaultManager removeItemAtPath:dir error:nil];
@@ -1005,15 +1006,17 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
         [self respondError:fd status:500 message:WQLocalizedFormat(@"The ZIP could not be created: %@", error ?: @"?") head:head];
         return;
     }
-    // Unreadable items were left out: the download says so in its name
-    // rather than passing for a complete copy.
-    NSUInteger omitted = io.unreadable;
+    // Items were left out (unreadable, or links and special files a ZIP
+    // can't hold): the download says so in its name rather than passing for
+    // a complete copy, as Share's ZIP says so before it goes anywhere.
+    NSUInteger omitted = io.unreadable + special;
     if (omitted) {
-        NSString *marked = [dir stringByAppendingPathComponent:[WQLocalizedFormat(@"%@ (%lu unreadable items left out)",
+        NSString *marked = [dir stringByAppendingPathComponent:[WQLocalizedFormat(@"%@ (%lu items left out)",
                             zip.lastPathComponent.stringByDeletingPathExtension, (unsigned long)omitted)
                             stringByAppendingPathExtension:@"zip"]];
         if (rename(zip.fileSystemRepresentation, marked.fileSystemRepresentation) == 0) zip = marked;
-        wq_log(@"wifi sharing: ZIP of %@ leaves out %lu unreadable items", name, (unsigned long)omitted);
+        wq_log(@"wifi sharing: ZIP of %@ leaves out %lu unreadable items and %lu links or special files", name,
+               (unsigned long)io.unreadable, (unsigned long)special);
     }
     int file = open(zip.fileSystemRepresentation, O_RDONLY);
     struct stat st;

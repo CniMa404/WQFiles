@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (строка %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Не изменено: в %@ есть изменения той же базы данных SQLite, которых ещё нет в %@. Если переместить или переименовать только один из её файлов, они будут потеряны.";
 "This folder changed while it was being read. Reload the page." = "Эта папка изменилась во время чтения. Перезагрузите страницу.";
-"%@ (%lu unreadable items left out)" = "%@ (пропущено нечитаемых объектов: %lu)";
 "Replace Existing Files" = "Заменять существующие файлы";
 "Replace Existing Files is off. Reload the page." = "«Заменять существующие файлы» выключено. Перезагрузите страницу.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Перетащите файлы сюда или используйте «Загрузить файлы». Файл с тем же именем заменяется; старый сохраняется в «Резервные копии файлов» на устройстве.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Носитель сохранён, но hotd0g не удалось перечислить папку: %@\n\nПодробности см. в Log.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Локальная настройка hotd0g: в iOS 18 и iOS 27 hotd0g требуется закладка FileProvider; iOS 16/17 обходятся без неё. Если iCloud Drive отключён, один раз выберите папку в разделе On My iPhone; выбранная папка не читается. Там, где worse_query уже работает, это необязательно — только для более быстрого прямого перечисления hotd0g. В iOS 18 и исправленной iOS 27.3 WQ Files перечисляет папки приложений через hotd0g вместо сканирования всех файлов.";
 "%@. The previous data was put back.%@" = "%@. Предыдущие данные восстановлены.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, и восстановить предыдущие данные тоже не удалось (%@). Они находятся в резервной копии %@; см. Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, и восстановить предыдущие данные тоже не удалось (%@). Они находятся в резервной копии %@; см. Журнал.%@";
 "%@ Some selected backups may still exist." = "%@ Некоторые выбранные резервные копии могут всё ещё существовать.";
 "Cannot inspect the backup manifest (errno %d)" = "Не удаётся проверить манифест резервной копии (errno %d)";
 "%@ is not a directory" = "%@ не является папкой";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Показать значение целиком";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Это значение слишком велико, чтобы показать его здесь. Экспортируйте таблицу или выберите более короткую часть с помощью SQL, например substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Не удалось прочитать значение. Возможно, оно изменилось; вернитесь и снова откройте строку.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 ссылка или специальный файл не попали в ZIP: ZIP не может их хранить.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "Ссылок или специальных файлов не попало в ZIP: %lu. ZIP не может их хранить.";
+"%@ (%lu items left out)" = "%@ (пропущено элементов: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Список свойств оказался слишком большим, чтобы передать его скрипту целиком; скрипт получил только часть.";

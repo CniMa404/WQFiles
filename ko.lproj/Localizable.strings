@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (%@행)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "변경되지 않음: %@에 아직 %@에 반영되지 않은 같은 SQLite 데이터베이스의 변경 사항이 있습니다. 파일 하나만 이동하거나 이름을 변경하면 이 변경 사항이 손실됩니다.";
 "This folder changed while it was being read. Reload the page." = "읽는 동안 이 폴더가 변경되었습니다. 페이지를 새로 고치십시오.";
-"%@ (%lu unreadable items left out)" = "%@ (읽을 수 없는 항목 %lu개 제외됨)";
 "Replace Existing Files" = "기존 파일 대치";
 "Replace Existing Files is off. Reload the page." = "‘기존 파일 대치’이(가) 꺼져 있습니다. 페이지를 새로 고치십시오.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "여기에 파일을 놓거나 ‘파일 업로드’을(를) 사용하십시오. 같은 이름의 파일은 대치되며, 이전 파일은 기기의 ‘파일 백업’에 보관됩니다.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "캐리어는 저장되었지만 hotd0g가 폴더를 나열하지 못했습니다: %@\n\n자세한 내용은 Log를 참조하세요.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g 로컬 설정: iOS 18 및 iOS 27에서 hotd0g에는 FileProvider 북마크가 필요하며 iOS 16/17에서는 필요하지 않습니다. iCloud Drive가 꺼져 있으면 On My iPhone 아래에서 폴더를 한 번 선택하세요. 선택한 폴더는 읽지 않습니다. worse_query가 이미 동작하는 환경에서는 이는 선택 사항이며 hotd0g의 더 빠른 직접 나열을 위한 것입니다. iOS 18 및 패치된 iOS 27.3에서 WQ Files는 모든 파일을 스캔하는 대신 hotd0g를 통해 앱 폴더를 나열합니다.";
 "%@. The previous data was put back.%@" = "%@. 이전 데이터가 복원되었습니다.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, 이전 데이터를 복원하는 것도 실패했습니다(%@). 백업 %@에 있습니다. Log를 참조하세요.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, 이전 데이터를 복원하는 것도 실패했습니다(%@). 백업 %@에 있습니다. 로그를 참조하세요.%@";
 "%@ Some selected backups may still exist." = "%@ 선택한 백업 중 일부가 여전히 존재할 수 있습니다.";
 "Cannot inspect the backup manifest (errno %d)" = "백업 매니페스트를 검사할 수 없음 (errno %d)";
 "%@ is not a directory" = "%@은(는) 디렉터리가 아닙니다";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "전체 값 보기";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "이 값은 너무 커서 여기에 표시할 수 없습니다. 테이블을 내보내거나 SQL로 더 짧은 부분을 선택하세요(예: substr(c, 1, 100000)).";
 "The value could not be read. It may have changed; go back and open the row again." = "값을 읽을 수 없습니다. 값이 변경되었을 수 있습니다. 돌아가서 행을 다시 여세요.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "링크 또는 특수 파일 1개는 ZIP에 없습니다. ZIP에는 담을 수 없습니다.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "링크 또는 특수 파일 %lu개는 ZIP에 없습니다. ZIP에는 담을 수 없습니다.";
+"%@ (%lu items left out)" = "%@(%lu개 항목 제외됨)";
+"The property list was too large to pass to the script whole; it saw part of it." = "속성 목록이 너무 커서 스크립트에 전부 전달하지 못했습니다. 스크립트는 일부만 보았습니다.";

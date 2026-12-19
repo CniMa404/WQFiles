@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (line %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them.";
 "This folder changed while it was being read. Reload the page." = "This folder changed while it was being read. Reload the page.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu unreadable items left out)";
 "Replace Existing Files" = "Replace Existing Files";
 "Replace Existing Files is off. Reload the page." = "Replace Existing Files is off. Reload the page.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device.";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Show Whole Value";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "The value could not be read. It may have changed; go back and open the row again.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 link or special file is not in the ZIP; a ZIP can't hold it.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu links or special files are not in the ZIP; a ZIP can't hold them.";
+"%@ (%lu items left out)" = "%@ (%lu items left out)";
+"The property list was too large to pass to the script whole; it saw part of it." = "The property list was too large to pass to the script whole; it saw part of it.";

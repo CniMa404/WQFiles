@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (linia %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nemodificat: %@ conține modificări ale aceleiași baze de date SQLite care nu sunt încă în %@. Mutarea sau redenumirea unui singur fișier al ei le-ar pierde.";
 "This folder changed while it was being read. Reload the page." = "Acest dosar s-a schimbat în timpul citirii. Reîncarcă pagina.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu elemente ilizibile omise)";
 "Replace Existing Files" = "Înlocuiește fișierele existente";
 "Replace Existing Files is off. Reload the page." = "„Înlocuiește fișierele existente” este dezactivat. Reîncărcați pagina.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Plasați fișiere aici sau folosiți „Încarcă fișiere”. Un fișier cu același nume este înlocuit; cel vechi este păstrat în „Copii de rezervă ale fișierelor” pe dispozitiv.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Purtătorul este salvat, dar hotd0g nu a putut lista un folder: %@\n\nConsultați Log pentru detalii.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Configurare locală hotd0g: pe iOS 18 și iOS 27, hotd0g are nevoie de un marcaj FileProvider; iOS 16/17 nu au nevoie de niciunul. Cu iCloud Drive dezactivat, alegeți o dată un folder din On My iPhone; folderul selectat nu este citit. Acolo unde worse_query funcționează deja, acest pas este opțional — doar pentru listarea directă mai rapidă a hotd0g. Pe iOS 18 și iOS 27.3 corectat, WQ Files listează folderele aplicațiilor prin hotd0g în loc să scaneze toate fișierele.";
 "%@. The previous data was put back.%@" = "%@. Datele anterioare au fost readuse.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, iar readucerea datelor anterioare a eșuat și ea (%@). Acestea se află în copia de siguranță %@; consultați Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, iar readucerea datelor anterioare a eșuat și ea (%@). Acestea se află în copia de siguranță %@; consultați Jurnalul.%@";
 "%@ Some selected backups may still exist." = "%@ Este posibil ca unele copii de siguranță selectate să existe în continuare.";
 "Cannot inspect the backup manifest (errno %d)" = "Nu se poate inspecta manifestul copiei de siguranță (errno %d)";
 "%@ is not a directory" = "%@ nu este un folder";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Afișează valoarea întreagă";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Această valoare este prea mare pentru a fi afișată aici. Exportă tabelul sau selectează o parte mai scurtă cu SQL, de exemplu substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Valoarea nu a putut fi citită. Poate s-a schimbat; revino și deschide din nou rândul.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 link sau fișier special nu este în ZIP; un ZIP nu îl poate conține.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu linkuri sau fișiere speciale nu sunt în ZIP; un ZIP nu le poate conține.";
+"%@ (%lu items left out)" = "%@ (%lu elemente omise)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Lista de proprietăți era prea mare pentru a fi transmisă întreagă scriptului; acesta a văzut doar o parte.";

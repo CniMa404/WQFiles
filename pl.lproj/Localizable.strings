@@ -848,7 +848,7 @@
 "They can't be found on this device (see Log for the reason)." = "Nie można ich znaleźć na tym urządzeniu (powód w Dzienniku).";
 "Try Again" = "Spróbuj ponownie";
 "WQ Files can't work properly here" = "WQ Files nie może tu działać prawidłowo";
-"WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "WQ Files zatrzymał się tutaj zamiast pokazywać puste lub błędne listy. Nowa wersja iOS może blokować jego dostęp do piaskownicy; wyślij Dziennik wraz z modelem urządzenia i wersją iOS.";
+"WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "WQ Files zatrzymał się tutaj zamiast pokazywać puste lub błędne listy. Nowa wersja iOS może blokować jego dostęp do piaskownicy; wyślij Log wraz z modelem urządzenia i wersją iOS.";
 "iOS %@ hasn't been tested with this version of WQ Files." = "iOS %@ nie był testowany z tą wersją WQ Files.";
 "iOS version" = "Wersja iOS";
 "Reset Access Cache" = "Resetuj pamięć dostępu";
@@ -1187,7 +1187,7 @@
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "Po udanym przywróceniu ta kopia jest usuwana (Zachowaj dane przed przywróceniem jest wyłączone).";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "App Group %@ znów zawiera pliki z kopii. Wcześniejsze dane nie zostały zachowane (Zachowaj dane przed przywróceniem jest wyłączone).";
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@ znów zawiera pliki z kopii. Wcześniejsze dane zachowano jako kopię %@.%@";
-"The copy doesn't match the original (%@); the Log lists every difference" = "Kopia nie zgadza się z oryginałem (%@); dziennik zawiera wszystkie różnice";
+"The copy doesn't match the original (%@); the Log lists every difference" = "Kopia nie zgadza się z oryginałem (%@); Log zawiera wszystkie różnice";
 "Release Notes" = "Informacje o wydaniu";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Aplikacja zmieniała swoje pliki podczas kopiowania. Zamknij ją (przesuń w górę w przełączniku aplikacji), odczekaj chwilę i spróbuj ponownie";
 "WQ Files Quit Unexpectedly" = "WQ Files nieoczekiwanie zakończył działanie";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (wiersz %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nie zmieniono: %@ zawiera zmiany tej samej bazy danych SQLite, których jeszcze nie ma w %@. Przeniesienie lub zmiana nazwy tylko jednego z jej plików spowodowałaby ich utratę.";
 "This folder changed while it was being read. Reload the page." = "Ten folder zmienił się podczas odczytu. Załaduj stronę ponownie.";
-"%@ (%lu unreadable items left out)" = "%@ (pominięto nieczytelne elementy: %lu)";
 "Replace Existing Files" = "Zastępuj istniejące pliki";
 "Replace Existing Files is off. Reload the page." = "„Zastępuj istniejące pliki” jest wyłączone. Załaduj stronę ponownie.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Upuść tu pliki lub użyj „Prześlij pliki”. Plik o tej samej nazwie zostanie zastąpiony; stary zostaje w „Kopie zapasowe plików” na urządzeniu.";
@@ -1305,7 +1304,7 @@
 "The app containers can't be listed on this device" = "Nie można wyświetlić listy kontenerów aplikacji na tym urządzeniu";
 "Clean All App Caches" = "Wyczyść pamięć podręczną wszystkich aplikacji";
 "Clean the caches of all apps" = "Wyczyść pamięć podręczną wszystkich aplikacji";
-"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Czyści Library/Caches i tmp wszystkich aplikacji i rozszerzeń oraz zwraca liczbę zwolnionych bajtów. Aplikacje, których nie da się wyczyścić, są pomijane (zobacz dziennik). Wymaga włączenia opcji „Zezwalaj Skrótom na zmienianie plików” i „Zezwalaj na usuwanie” w ustawieniach WQ Files.";
+"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Czyści Library/Caches i tmp wszystkich aplikacji i rozszerzeń oraz zwraca liczbę zwolnionych bajtów. Aplikacje, których nie da się wyczyścić, są pomijane (zobacz Log). Wymaga włączenia opcji „Zezwalaj Skrótom na zmienianie plików” i „Zezwalaj na usuwanie” w ustawieniach WQ Files.";
 "From Photos" = "Ze Zdjęć";
 "From Files" = "Z Plików";
 "This image can't be used as an icon." = "Tego obrazu nie można użyć jako ikony.";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Pokaż całą wartość";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Ta wartość jest zbyt duża, aby ją tu pokazać. Wyeksportuj tabelę lub wybierz krótszą część za pomocą SQL, na przykład substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Nie udało się odczytać wartości. Mogła się zmienić; wróć i otwórz wiersz ponownie.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 dowiązanie lub plik specjalny nie trafił do ZIP; ZIP nie może go przechować.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu dowiązań lub plików specjalnych nie trafiło do ZIP; ZIP nie może ich przechować.";
+"%@ (%lu items left out)" = "%@ (pominięto elementy: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Lista właściwości była zbyt duża, by przekazać ją skryptowi w całości; skrypt widział tylko jej część.";

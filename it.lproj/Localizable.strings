@@ -1183,7 +1183,7 @@
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "Dopo un ripristino riuscito quel backup viene eliminato (Conserva dati prima del ripristino è disattivato).";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "L'App Group %@ contiene di nuovo i file del backup. I dati precedenti non sono stati conservati (Conserva dati prima del ripristino è disattivato).";
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "L'App Group %@ contiene di nuovo i file del backup. I dati precedenti sono conservati come backup %@.%@";
-"The copy doesn't match the original (%@); the Log lists every difference" = "La copia non corrisponde all'originale (%@); il registro elenca tutte le differenze";
+"The copy doesn't match the original (%@); the Log lists every difference" = "La copia non corrisponde all'originale (%@); il Log elenca tutte le differenze";
 "Release Notes" = "Note di rilascio";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "L'app ha continuato a modificare i suoi file durante la copia. Chiudila (scorrila via nel selettore app), attendi un momento e riprova";
 "WQ Files Quit Unexpectedly" = "WQ Files si è chiuso in modo imprevisto";
@@ -1293,7 +1293,6 @@
 "%@ (line %@)" = "%@ (riga %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Non modificato: %@ contiene modifiche dello stesso database SQLite che non sono ancora in %@. Spostare o rinominare uno solo dei suoi file le perderebbe.";
 "This folder changed while it was being read. Reload the page." = "Questa cartella è cambiata durante la lettura. Ricarica la pagina.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu elementi illeggibili esclusi)";
 "Replace Existing Files" = "Sostituisci file esistenti";
 "Replace Existing Files is off. Reload the page." = "«Sostituisci file esistenti» è disattivato. Ricarica la pagina.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Trascina qui i file o usa «Carica file». Un file con lo stesso nome viene sostituito; quello vecchio resta in «Backup file» sul dispositivo.";
@@ -1301,7 +1300,7 @@
 "The app containers can't be listed on this device" = "Impossibile elencare i contenitori delle app su questo dispositivo";
 "Clean All App Caches" = "Svuota le cache di tutte le app";
 "Clean the caches of all apps" = "Svuota le cache di tutte le app";
-"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Svuota Library/Caches e tmp di tutte le app ed estensioni e restituisce il numero di byte liberati. Le app che non si possono svuotare vengono saltate (vedi il registro). Richiede «Consenti a Comandi Rapidi di modificare i file» e «Consenti eliminazione» nelle impostazioni di WQ Files.";
+"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Svuota Library/Caches e tmp di tutte le app ed estensioni e restituisce il numero di byte liberati. Le app che non si possono svuotare vengono saltate (vedi il Log). Richiede «Consenti a Comandi Rapidi di modificare i file» e «Consenti eliminazione» nelle impostazioni di WQ Files.";
 "From Photos" = "Da Foto";
 "From Files" = "Da File";
 "This image can't be used as an icon." = "Questa immagine non può essere usata come icona.";
@@ -1417,3 +1416,7 @@
 "Show Whole Value" = "Mostra valore intero";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Questo valore è troppo grande per essere mostrato qui. Esporta la tabella o seleziona una parte più breve con SQL, ad esempio substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Impossibile leggere il valore. Potrebbe essere cambiato; torna indietro e apri di nuovo la riga.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 link o file speciale non è nello ZIP; uno ZIP non può contenerlo.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu link o file speciali non sono nello ZIP; uno ZIP non può contenerli.";
+"%@ (%lu items left out)" = "%@ (%lu elementi esclusi)";
+"The property list was too large to pass to the script whole; it saw part of it." = "La property list era troppo grande per passarla intera allo script; ne ha vista solo una parte.";

@@ -817,32 +817,24 @@ hotd0g needs no special entitlement. A build with neither
 | Ad Hoc distribution profile (Feather, ESign and similar sign this way) | 0 | no | iPadOS 27.0.1 | works |
 | Ad Hoc distribution profile | 0 | yes | iPadOS 27.0.1 | works |
 
-iOS 27.3 beta 2+ hasn't been tested this way yet. Only if the
-Log still shows `hotdog: VoiceShortcuts XPC … 4097` after restarting the
-device is it worth trying the Siri entitlement; it has to be in **both** the
-app signature and the provisioning profile:
+If the Log shows `hotdog: VoiceShortcuts XPC … 4097`, the entitlement isn't
+the cause: follow **hotd0g can't connect** under
+[Troubleshooting](#troubleshooting), which is the one current procedure (the
+signer has to keep the bundle ID in `application-identifier` the same as the
+one WQ Files is installed under).
 
-1. Check the profile:
-   `security cms -D -i certificate.mobileprovision | grep -A2 com.apple.developer.siri`
-   It must print `<key>com.apple.developer.siri</key><true/>`.
-2. Add the entitlement when signing. `entitlements-hotd0g.plist` in this
-   repository contains the App Group and Siri; import it in the signer's
-   **Custom Entitlements** options (SideStore, ESign, Feather and similar
-   support this). Keep the Bundle ID matched to the profile.
-3. Install, then open **Settings → Log**. A failed hotd0g line shows
-   `siri=1` when the signature has it.
-4. Carrier: needed on iOS 18 and iOS 27; iOS 15/16/17 reach the folders without
-   one. With iCloud Drive on, hotd0g finds the bookmark itself. Otherwise open
-   **Settings → Troubleshooting → hotd0g Local Setup** and choose any folder
-   under **On My iPhone** once. The folder is bookmarked, not read. On iOS 26/27
-   worse_query already works, so this is optional there — only for hotd0g's
-   faster direct listing.
+Carrier: needed on iOS 18 and iOS 27; iOS 15/16/17 reach the folders without
+one. With iCloud Drive on, hotd0g finds the bookmark itself. Otherwise open
+**Settings → Troubleshooting → hotd0g Local Setup** and choose any folder
+under **On My iPhone** once. The folder is bookmarked, not read. On iOS 26/27
+worse_query already works, so this is optional there — only for hotd0g's
+faster direct listing.
 
 Building locally:
-`WQ_ENTITLEMENTS=entitlements-hotd0g.plist ./build.sh` signs the IPA with the
-App Group and Siri entitlements. A sideloader still has to keep them and use a
-profile that authorizes them. The default `entitlements.plist` is enough for
-both worse_query and hotd0g.
+The default `entitlements.plist` is enough for both worse_query and hotd0g.
+`WQ_ENTITLEMENTS=entitlements-hotd0g.plist ./build.sh` also adds the Siri
+entitlement (a sideloader then has to keep it and use a profile that
+authorizes it); no test so far needed it.
 
 ## Build and signing
 

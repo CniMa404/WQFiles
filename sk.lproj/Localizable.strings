@@ -1191,7 +1191,7 @@
 "Release Notes" = "Poznámky k vydaniu";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Aplikácia počas kopírovania ďalej menila svoje súbory. Zavrite ju potiahnutím v prepínači aplikácií, chvíľu počkajte a skúste to znova.";
 "WQ Files Quit Unexpectedly" = "WQ Files sa neočakávane ukončil";
-"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "WQ Files naposledy zlyhal. Hlásenie o zlyhaní je v denníku. Ak ho priložíte k hláseniu na GitHube, pomôžete odstrániť príčinu.";
+"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "WQ Files naposledy zlyhal. Hlásenie o zlyhaní je v protokole. Ak ho priložíte k hláseniu na GitHube, pomôžete odstrániť príčinu.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Vyberte zálohu skupiny aplikácií zdieľanú z WQ Files: súbor ZIP alebo rozbalený priečinok.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Obsahuje viacero záloh skupín aplikácií (%@). Vyberte jeden z týchto priečinkov.";
 "No App Group backup made by WQ Files was found in it." = "Nenašla sa tu žiadna záloha skupiny aplikácií vytvorená v aplikácii WQ Files.";
@@ -1210,7 +1210,7 @@
 "A restore brings these back." = "Obnovenie vráti tieto súbory.";
 "A restore removes these." = "Obnovenie odstráni tieto súbory.";
 "These files have the same size as in the backup, but could not be read to compare them." = "Súbory majú rovnakú veľkosť ako v zálohe, ale na porovnanie sa ich nepodarilo prečítať.";
-"The first %lu are shown; the Log lists all of them." = "Zobrazuje sa prvých %lu. Úplný zoznam je v denníku.";
+"The first %lu are shown; the Log lists all of them." = "Zobrazuje sa prvých %lu. Úplný zoznam je v protokole.";
 "Compare with Current Data…" = "Porovnať s aktuálnymi dátami…";
 "Comparing %@ with the backup…" = "Porovnáva sa %@ so zálohou…";
 "Comparing %@: %lu of %lu…" = "Porovnáva sa %@: %lu z %lu…";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (riadok %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nezmenené: %@ obsahuje zmeny tej istej databázy SQLite, ktoré ešte nie sú v %@. Presunutím alebo premenovaním iba jedného z jej súborov by sa stratili.";
 "This folder changed while it was being read. Reload the page." = "Tento priečinok sa počas čítania zmenil. Načítajte stránku znova.";
-"%@ (%lu unreadable items left out)" = "%@ (vynechané nečitateľné položky: %lu)";
 "Replace Existing Files" = "Nahrádzať existujúce súbory";
 "Replace Existing Files is off. Reload the page." = "„Nahrádzať existujúce súbory“ je vypnuté. Načítajte stránku znova.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Presuňte sem súbory alebo použite „Nahrať súbory“. Súbor s rovnakým názvom sa nahradí; starý zostane v „Zálohy súborov“ v zariadení.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nosič je uložený, ale hotd0g nemohol vypísať priečinok: %@\n\nPodrobnosti nájdete v Log.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokálne nastavenie hotd0g: v iOS 18 a iOS 27 hotd0g potrebuje záložku FileProvider; iOS 16/17 žiadnu nepotrebujú. Keď je iCloud Drive vypnutý, raz vyberte priečinok v On My iPhone; vybraný priečinok sa nečíta. Tam, kde worse_query už funguje, je to voliteľné — len pre rýchlejší priamy výpis hotd0g. V iOS 18 a v opravenom iOS 27.3 vypisuje WQ Files priečinky aplikácií cez hotd0g namiesto prehľadávania všetkých súborov.";
 "%@. The previous data was put back.%@" = "%@. Predchádzajúce údaje boli obnovené.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ a obnovenie predchádzajúcich údajov tiež zlyhalo (%@). Sú v zálohe %@; pozri Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ a obnovenie predchádzajúcich údajov tiež zlyhalo (%@). Sú v zálohe %@; pozri Protokol.%@";
 "%@ Some selected backups may still exist." = "%@ Niektoré vybrané zálohy môžu stále existovať.";
 "Cannot inspect the backup manifest (errno %d)" = "Nemožno skontrolovať manifest zálohy (errno %d)";
 "%@ is not a directory" = "%@ nie je priečinok";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Zobraziť celú hodnotu";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Táto hodnota je príliš veľká na zobrazenie tu. Exportujte tabuľku alebo vyberte kratšiu časť pomocou SQL, napríklad substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Hodnotu sa nepodarilo prečítať. Možno sa zmenila; vráťte sa a otvorte riadok znova.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 odkaz alebo špeciálny súbor nie je v ZIP; ZIP ho nemôže obsahovať.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu odkazov alebo špeciálnych súborov nie je v ZIP; ZIP ich nemôže obsahovať.";
+"%@ (%lu items left out)" = "%@ (vynechané položky: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Zoznam vlastností bol príliš veľký na to, aby sa skriptu odovzdal celý; skript videl len jeho časť.";

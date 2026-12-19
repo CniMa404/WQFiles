@@ -848,7 +848,7 @@
 "They can't be found on this device (see Log for the reason)." = "वे इस डिवाइस पर नहीं मिल सके (कारण के लिए लॉग देखें)।";
 "Try Again" = "फिर कोशिश करें";
 "WQ Files can't work properly here" = "WQ Files यहाँ ठीक से काम नहीं कर सकता";
-"WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "खाली या गलत सूचियाँ दिखाने के बजाय WQ Files यहाँ रुक गया। iOS का नया संस्करण इसका sandbox एक्सेस रोक सकता है; कृपया अपने डिवाइस और iOS संस्करण के साथ Log भेजें।";
+"WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "खाली या गलत सूचियाँ दिखाने के बजाय WQ Files यहाँ रुक गया। iOS का नया संस्करण इसका sandbox एक्सेस रोक सकता है; कृपया अपने डिवाइस और iOS संस्करण के साथ लॉग भेजें।";
 "iOS %@ hasn't been tested with this version of WQ Files." = "iOS %@ का WQ Files के इस संस्करण के साथ परीक्षण नहीं हुआ है।";
 "iOS version" = "iOS संस्करण";
 "Reset Access Cache" = "एक्सेस कैश रीसेट करें";
@@ -965,7 +965,7 @@
 "Troubleshooting" = "समस्या निवारण";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "एक्सेस कैश रीसेट करें: जब फ़ोल्डर खाली रहें या स्टार्टअप जाँच sandbox एक्सेस विफल बताए, तब इसका इस्तेमाल करें। यह WQ Files के App Group में उसके अपने कैश फ़ोल्डर की मरम्मत करता है; कुछ भी नहीं हटाया जाता।";
 "Access Cache Reset" = "एक्सेस कैश रीसेट";
-"The access cache was repaired. If folders still stay empty, send the Log." = "एक्सेस कैश की मरम्मत हो गई। यदि फ़ोल्डर अब भी खाली हैं, तो Log भेजें।";
+"The access cache was repaired. If folders still stay empty, send the Log." = "एक्सेस कैश की मरम्मत हो गई। यदि फ़ोल्डर अब भी खाली हैं, तो लॉग भेजें।";
 "Plain Background" = "सादा बैकग्राउंड";
 "Plain Background: a plain black (or white) background instead of the colored one." = "सादा बैकग्राउंड: रंगीन बैकग्राउंड के बजाय सादा काला (या सफ़ेद) बैकग्राउंड।";
 "No access" = "एक्सेस नहीं है";
@@ -1070,7 +1070,7 @@
 "Empty Folder" = "खाली फ़ोल्डर";
 "There are no files or folders in here." = "यहाँ कोई फ़ाइल या फ़ोल्डर नहीं है।";
 "Empty" = "खाली";
-"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "एक्सेस कैश की मरम्मत के बाद भी जाँचे गए %lu ऐप फ़ोल्डरों में से कोई नहीं खुल सका। WQ Files का App Group साझा करने वाला दूसरा ऐप (उदाहरण के लिए LiveContainer) बाधा बन सकता है: उसे बंद करें, फिर Reset Access Cache और Try Again दबाएँ। समस्या बनी रहे तो Log भेजें।";
+"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "एक्सेस कैश की मरम्मत के बाद भी जाँचे गए %lu ऐप फ़ोल्डरों में से कोई नहीं खुल सका। WQ Files का App Group साझा करने वाला दूसरा ऐप (उदाहरण के लिए LiveContainer) बाधा बन सकता है: उसे बंद करें, फिर Reset Access Cache और Try Again दबाएँ। समस्या बनी रहे तो लॉग भेजें।";
 "Invert Selection" = "चयन उलटें";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ सामान्य फ़ाइल नहीं है, इसलिए पुनर्स्थापित डेटाबेस अन्य डेटा के साथ खुल सकता है। इसे हटाएँ और फिर पुनर्स्थापित करें।";
 "%@ could not be reset: %@" = "%@ रीसेट नहीं किया जा सका: %@";
@@ -1187,7 +1187,7 @@
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "सफल पुनर्स्थापना के बाद वह बैकअप हटा दिया जाता है (पुनर्स्थापना से पहले डेटा रखें बंद है)।";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "App Group %@ में फिर से बैकअप की फ़ाइलें मौजूद हैं। पहले का डेटा सुरक्षित नहीं रखा गया (पुनर्स्थापना से पहले डेटा रखें बंद है)।";
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@ में फिर से बैकअप की फ़ाइलें मौजूद हैं। पहले का डेटा बैकअप %@ के रूप में सुरक्षित रखा गया है।%@";
-"The copy doesn't match the original (%@); the Log lists every difference" = "कॉपी मूल (%@) से मेल नहीं खाती; Log में हर अंतर सूचीबद्ध है";
+"The copy doesn't match the original (%@); the Log lists every difference" = "कॉपी मूल (%@) से मेल नहीं खाती; लॉग में हर अंतर सूचीबद्ध है";
 "Release Notes" = "रिलीज़ नोट्स";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "कॉपी करते समय ऐप अपनी फ़ाइलें बदलता रहा। ऐप स्विचर में उसे ऊपर स्वाइप करके बंद करें, थोड़ी देर रुकें और फिर कोशिश करें।";
 "WQ Files Quit Unexpectedly" = "WQ Files अचानक बंद हो गया";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (पंक्ति %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "बदला नहीं गया: %@ में उसी SQLite डेटाबेस के बदलाव हैं जो अभी %@ में नहीं हैं। इसकी केवल एक फ़ाइल को हटाने या उसका नाम बदलने से वे खो जाएँगे।";
 "This folder changed while it was being read. Reload the page." = "पढ़ते समय यह फ़ोल्डर बदल गया। पेज फिर से लोड करें।";
-"%@ (%lu unreadable items left out)" = "%@ (%lu न पढ़े जा सकने वाले आइटम छोड़े गए)";
 "Replace Existing Files" = "मौजूदा फ़ाइलें बदलें";
 "Replace Existing Files is off. Reload the page." = "“मौजूदा फ़ाइलें बदलें” बंद है। पेज दोबारा लोड करें।";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "फ़ाइलें यहाँ छोड़ें या “फ़ाइलें अपलोड करें” का उपयोग करें। उसी नाम की फ़ाइल बदल दी जाती है; पुरानी डिवाइस पर “फ़ाइल बैकअप” में रखी जाती है।";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "कैरियर सहेजा गया, लेकिन hotd0g कोई फ़ोल्डर सूचीबद्ध नहीं कर सका: %@\n\nविवरण के लिए Log देखें।";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g लोकल सेटअप: iOS 18 और iOS 27 पर hotd0g को FileProvider बुकमार्क चाहिए; iOS 16/17 को किसी की ज़रूरत नहीं। iCloud Drive बंद होने पर, एक बार On My iPhone के अंतर्गत फ़ोल्डर चुनें; चुना गया फ़ोल्डर पढ़ा नहीं जाता। जहाँ worse_query पहले से काम करता है, यह वैकल्पिक है — केवल hotd0g की तेज़ सीधी सूची के लिए। iOS 18 और पैच किए गए iOS 27.3 पर, WQ Files सभी फ़ाइलों को स्कैन करने के बजाय hotd0g के माध्यम से ऐप फ़ोल्डर सूचीबद्ध करता है।";
 "%@. The previous data was put back.%@" = "%@. पिछला डेटा वापस रखा गया।%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, और पिछला डेटा वापस रखना भी विफल रहा (%@)। यह बैकअप %@ में है; Log देखें।%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, और पिछला डेटा वापस रखना भी विफल रहा (%@)। यह बैकअप %@ में है; लॉग देखें।%@";
 "%@ Some selected backups may still exist." = "%@ चुने गए कुछ बैकअप अभी भी मौजूद हो सकते हैं।";
 "Cannot inspect the backup manifest (errno %d)" = "बैकअप मैनिफ़ेस्ट का निरीक्षण नहीं कर सकते (errno %d)";
 "%@ is not a directory" = "%@ कोई निर्देशिका नहीं है";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "पूरा मान दिखाएँ";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "यह मान यहाँ दिखाने के लिए बहुत बड़ा है। टेबल एक्सपोर्ट करें या SQL से छोटा हिस्सा चुनें, जैसे substr(c, 1, 100000)।";
 "The value could not be read. It may have changed; go back and open the row again." = "मान पढ़ा नहीं जा सका। शायद यह बदल गया है; वापस जाएँ और पंक्ति फिर से खोलें।";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 लिंक या विशेष फ़ाइल ZIP में नहीं है; ZIP उसे नहीं रख सकता।";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu लिंक या विशेष फ़ाइलें ZIP में नहीं हैं; ZIP उन्हें नहीं रख सकता।";
+"%@ (%lu items left out)" = "%@ (%lu आइटम छोड़े गए)";
+"The property list was too large to pass to the script whole; it saw part of it." = "प्रॉपर्टी लिस्ट स्क्रिप्ट को पूरी देने के लिए बहुत बड़ी थी; उसने उसका केवल एक हिस्सा देखा।";

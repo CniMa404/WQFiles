@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (línia %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "No s’ha canviat: %@ conté canvis de la mateixa base de dades SQLite que encara no són a %@. Moure o canviar el nom d’un sol dels seus fitxers els perdria.";
 "This folder changed while it was being read. Reload the page." = "Aquesta carpeta ha canviat mentre es llegia. Torna a carregar la pàgina.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu elements il·legibles omesos)";
 "Replace Existing Files" = "Substitueix els fitxers existents";
 "Replace Existing Files is off. Reload the page." = "«Substitueix els fitxers existents» està desactivat. Torna a carregar la pàgina.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Deixa anar fitxers aquí o fes servir «Puja fitxers». Un fitxer amb el mateix nom se substitueix; l’antic es conserva a «Còpies de seguretat de fitxers» al dispositiu.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "El portador està desat, però hotd0g no ha pogut llistar cap carpeta: %@\n\nConsulteu Log per als detalls.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Configuració local de hotd0g: a iOS 18 i iOS 27, hotd0g necessita un marcador de FileProvider; iOS 16/17 no en necessiten cap. Amb l’iCloud Drive desactivat, trieu una carpeta a On My iPhone una vegada; la carpeta seleccionada no es llegeix. On worse_query ja funciona, això és opcional — només per a la llista directa més ràpida de hotd0g. A iOS 18 i iOS 27.3 pedaçat, WQ Files llista les carpetes d’apps mitjançant hotd0g en lloc d’escanejar tots els fitxers.";
 "%@. The previous data was put back.%@" = "%@. S’han restaurat les dades anteriors.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, i restaurar les dades anteriors també ha fallat (%@). Són a la còpia de seguretat %@; consulteu el Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, i restaurar les dades anteriors també ha fallat (%@). Són a la còpia de seguretat %@; consulteu el Registre.%@";
 "%@ Some selected backups may still exist." = "%@ És possible que encara existeixin algunes còpies de seguretat seleccionades.";
 "Cannot inspect the backup manifest (errno %d)" = "No es pot inspeccionar el manifest de la còpia de seguretat (errno %d)";
 "%@ is not a directory" = "%@ no és una carpeta";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Mostra el valor sencer";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Aquest valor és massa gran per mostrar-lo aquí. Exporta la taula o selecciona’n una part més curta amb SQL, per exemple substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "No s’ha pogut llegir el valor. Potser ha canviat; torna enrere i obre la fila de nou.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 enllaç o fitxer especial no és al ZIP; un ZIP no el pot contenir.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu enllaços o fitxers especials no són al ZIP; un ZIP no els pot contenir.";
+"%@ (%lu items left out)" = "%@ (%lu elements omesos)";
+"The property list was too large to pass to the script whole; it saw part of it." = "La llista de propietats era massa gran per passar-la sencera a l’script; només n’ha vist una part.";

@@ -327,9 +327,9 @@
 "Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "Error en la recuperación automática de %@: %@. La copia de seguridad de protección es %@; consulta el Log.";
 "An interrupted restore was found with an unknown recovery state. The journal was retained for manual recovery." = "Se ha encontrado una restauración interrumpida con un estado de recuperación desconocido. El diario se ha conservado para una recuperación manual.";
 "An interrupted restore was found, but its recovery journal is invalid. The journal was retained for manual recovery%@." = "Se ha encontrado una restauración interrumpida, pero su diario de recuperación no es válido. El diario se ha conservado para una recuperación manual%@.";
-"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "Se ha recuperado una restauración interrumpida de %@, pero no se ha podido confirmar su diario (%@). Se volverá a comprobar en el próximo inicio.";
-"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "Se ha recuperado una restauración interrumpida de %@. Su diario confirmado se limpiará en el próximo inicio (%@).";
-"An interrupted restore of %@ was recovered from its safety backup." = "Se ha recuperado una restauración interrumpida de %@ a partir de su copia de seguridad de protección.";
+"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "La restauración de %@ se interrumpió. Los datos volvieron al estado anterior a la restauración, pero no se pudo confirmar su diario (%@). Se volverá a comprobar en el próximo inicio.";
+"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "La restauración de %@ se interrumpió. Los datos volvieron al estado anterior a la restauración. Su diario confirmado se limpiará en el próximo inicio (%@).";
+"An interrupted restore of %@ was recovered from its safety backup." = "La restauración de %@ se interrumpió. Los datos volvieron al estado anterior a la restauración a partir de la copia de seguridad de protección.";
 "The backup is not safe to restore (%@). Nothing was changed." = "No es seguro restaurar la copia de seguridad (%@). No se ha cambiado nada.";
 "%lu of %lu apps" = "%lu de %lu apps";
 "%lu apps · %@ of app data" = "%lu apps · %@ de datos de apps";
@@ -1187,7 +1187,7 @@
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "Tras una restauración correcta esa copia se elimina (Conservar datos antes de restaurar está desactivado).";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "El grupo de apps %@ vuelve a tener los archivos de la copia. Los datos anteriores no se conservaron (Conservar datos antes de restaurar está desactivado).";
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "El grupo de apps %@ vuelve a tener los archivos de la copia. Los datos anteriores se conservan como copia %@.%@";
-"The copy doesn't match the original (%@); the Log lists every difference" = "La copia no coincide con el original (%@); el registro muestra todas las diferencias";
+"The copy doesn't match the original (%@); the Log lists every difference" = "La copia no coincide con el original (%@); el Log muestra todas las diferencias";
 "Release Notes" = "Notas de la versión";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "La app siguió cambiando sus archivos mientras se copiaban. Ciérrala (deslízala hacia arriba en el selector de apps), espera un momento y vuelve a intentarlo";
 "WQ Files Quit Unexpectedly" = "WQ Files se cerró inesperadamente";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (línea %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Sin cambios: %@ contiene cambios de la misma base de datos SQLite que aún no están en %@. Mover o renombrar solo uno de sus archivos los perdería.";
 "This folder changed while it was being read. Reload the page." = "Esta carpeta cambió mientras se leía. Vuelve a cargar la página.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu elementos ilegibles omitidos)";
 "Replace Existing Files" = "Reemplazar archivos existentes";
 "Replace Existing Files is off. Reload the page." = "«Reemplazar archivos existentes» está desactivado. Vuelve a cargar la página.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Suelta archivos aquí o usa «Subir archivos». Un archivo con el mismo nombre se reemplaza; el anterior se guarda en «Copias de archivos» en el dispositivo.";
@@ -1305,7 +1304,7 @@
 "The app containers can't be listed on this device" = "No se pueden listar los contenedores de las apps en este dispositivo";
 "Clean All App Caches" = "Limpiar cachés de todas las apps";
 "Clean the caches of all apps" = "Limpiar las cachés de todas las apps";
-"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Limpia Library/Caches y tmp de todas las apps y extensiones y devuelve el número de bytes liberados. Las apps que no se pueden limpiar se omiten (consulta el registro). Requiere activar «Permitir que Atajos cambie archivos» y «Permitir eliminar» en los ajustes de WQ Files.";
+"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Limpia Library/Caches y tmp de todas las apps y extensiones y devuelve el número de bytes liberados. Las apps que no se pueden limpiar se omiten (consulta el Log). Requiere activar «Permitir que Atajos cambie archivos» y «Permitir eliminar» en los ajustes de WQ Files.";
 "From Photos" = "Desde Fotos";
 "From Files" = "Desde Archivos";
 "This image can't be used as an icon." = "Esta imagen no se puede usar como icono.";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Mostrar valor completo";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Este valor es demasiado grande para mostrarlo aquí. Exporta la tabla o selecciona una parte más corta con SQL, por ejemplo substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "No se pudo leer el valor. Puede que haya cambiado; vuelve atrás y abre la fila de nuevo.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 enlace o archivo especial no está en el ZIP; un ZIP no puede contenerlo.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu enlaces o archivos especiales no están en el ZIP; un ZIP no puede contenerlos.";
+"%@ (%lu items left out)" = "%@ (%lu elementos omitidos)";
+"The property list was too large to pass to the script whole; it saw part of it." = "La lista de propiedades era demasiado grande para pasarla entera al script; solo vio una parte.";

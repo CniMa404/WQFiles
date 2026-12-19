@@ -118,7 +118,7 @@ for name in ("WQSQLiteViewer.m", "WQSQLiteSave.m"):
         raise AssertionError(f"{name}: SQLite text must go through WQSQLiteString (nil for non-UTF-8 bytes)")
 require((ROOT / "WQPlistEditor.m").read_text(), "if (shared && !WQPCountNodes(shared, &budget)) {",
         "the plist editor counts values before making the editable copy")
-require((ROOT / "WQInspector.m").read_text(), "wq_inspector_plain(plist, 0, &budget)", "inspectors get a bounded copy of a plist")
+require((ROOT / "WQInspector.m").read_text(), "wq_inspector_plain(plist, 0, &budget, &deep)", "inspectors get a bounded copy of a plist")
 require(ui, "wq_alert_not_shown(title, message,", "a message that cannot be shown goes to the Log")
 require(main, "- (void)placeFavorites", "Favorites can be placed at the top of the start screen")
 require(main, "CGFloat bottom = wq_content_bottom_inset(self);", "the bottom inset follows the tab bar")

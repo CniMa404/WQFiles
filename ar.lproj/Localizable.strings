@@ -1293,7 +1293,6 @@
 "%@ (line %@)" = "%@ (السطر %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "لم يتم التغيير: يحتوي %@ على تغييرات لقاعدة بيانات SQLite نفسها لم تُكتب في %@ بعد. نقل أحد ملفاتها أو إعادة تسميته وحده سيؤدي إلى فقدانها.";
 "This folder changed while it was being read. Reload the page." = "تغيّر هذا المجلد أثناء قراءته. أعد تحميل الصفحة.";
-"%@ (%lu unreadable items left out)" = "%@ (تم استبعاد %lu من العناصر غير القابلة للقراءة)";
 "Replace Existing Files" = "استبدال الملفات الموجودة";
 "Replace Existing Files is off. Reload the page." = "«استبدال الملفات الموجودة» متوقف. أعد تحميل الصفحة.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "أفلت الملفات هنا أو استخدم «رفع ملفات». يُستبدل الملف الذي يحمل الاسم نفسه، ويُحتفظ بالقديم في «نسخ الملفات الاحتياطية» على الجهاز.";
@@ -1361,7 +1360,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "تم حفظ الحامل، لكن hotd0g لم يتمكن من سرد مجلد: %@\n\nراجع Log للتفاصيل.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "إعداد hotd0g المحلي: في iOS 18 وiOS 27 يحتاج hotd0g إلى إشارة مرجعية FileProvider؛ ولا يحتاج iOS 16/17 إلى أي منها. مع إيقاف iCloud Drive، اختر مجلدًا ضمن On My iPhone مرة واحدة؛ ولا يُقرأ المجلد المحدد. حيث يعمل worse_query بالفعل، هذا اختياري — فقط من أجل السرد المباشر الأسرع لدى hotd0g. في iOS 18 وiOS 27.3 المصحّح، يسرد WQ Files مجلدات التطبيقات عبر hotd0g بدلًا من فحص جميع الملفات.";
 "%@. The previous data was put back.%@" = "%@. تمت إعادة البيانات السابقة.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@، وفشلت أيضًا إعادة البيانات السابقة (%@). وهي في النسخة الاحتياطية %@؛ راجع Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@، وفشلت أيضًا إعادة البيانات السابقة (%@). وهي في النسخة الاحتياطية %@؛ راجع السجل.%@";
 "%@ Some selected backups may still exist." = "%@ قد توجد بعض النسخ الاحتياطية المحددة بعد.";
 "Cannot inspect the backup manifest (errno %d)" = "تعذّر فحص بيان النسخة الاحتياطية (errno %d)";
 "%@ is not a directory" = "%@ ليس مجلدًا";
@@ -1417,3 +1416,7 @@
 "Show Whole Value" = "عرض القيمة كاملة";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "هذه القيمة أكبر من أن تُعرض هنا. صدّر الجدول أو اختر جزءًا أقصر باستخدام SQL، مثل substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "تعذّرت قراءة القيمة. ربما تغيّرت؛ ارجع وافتح الصف مرة أخرى.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "رابط أو ملف خاص واحد ليس في ملف ZIP؛ لا يمكن لملف ZIP أن يحتويه.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu من الروابط أو الملفات الخاصة ليست في ملف ZIP؛ لا يمكن لملف ZIP أن يحتويها.";
+"%@ (%lu items left out)" = "%@ (تم استبعاد %lu من العناصر)";
+"The property list was too large to pass to the script whole; it saw part of it." = "كانت قائمة الخصائص أكبر من أن تُمرَّر كاملة إلى البرنامج النصي؛ رأى جزءًا منها فقط.";

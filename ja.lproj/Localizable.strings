@@ -327,9 +327,9 @@
 "Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "%@ の自動リカバリに失敗しました: %@。安全のためのバックアップは %@ です。ログを参照してください。";
 "An interrupted restore was found with an unknown recovery state. The journal was retained for manual recovery." = "中断した復元が見つかりましたが、リカバリの状態が不明です。ジャーナルは手動リカバリ用に保持されました。";
 "An interrupted restore was found, but its recovery journal is invalid. The journal was retained for manual recovery%@." = "中断した復元が見つかりましたが、リカバリジャーナルが不正です。ジャーナルは手動リカバリ用に保持されました%@。";
-"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "%@ の中断した復元は復旧しましたが、ジャーナルをコミットできませんでした（%@）。次回起動時に再確認されます。";
-"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "%@ の中断した復元を復旧しました。コミット済みのジャーナルは次回起動時にクリーンアップされます（%@）。";
-"An interrupted restore of %@ was recovered from its safety backup." = "%@ の中断した復元を、安全のためのバックアップから復旧しました。";
+"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "%@ の復元が中断されました。データは復元前の状態に戻しましたが、ジャーナルをコミットできませんでした（%@）。次回起動時に再確認されます。";
+"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "%@ の復元が中断されました。データは復元前の状態に戻しました。コミット済みのジャーナルは次回起動時にクリーンアップされます（%@）。";
+"An interrupted restore of %@ was recovered from its safety backup." = "%@ の復元が中断されました。安全のためのバックアップから、データを復元前の状態に戻しました。";
 "The backup is not safe to restore (%@). Nothing was changed." = "このバックアップは安全に復元できません（%@）。何も変更されていません。";
 "%lu of %lu apps" = "%lu / %lu 個のアプリ";
 "%lu apps · %@ of app data" = "%lu 個のアプリ・アプリデータ %@";
@@ -1293,7 +1293,6 @@
 "%@ (line %@)" = "%@（%@ 行目）";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "変更されていません: %@ には、まだ %@ に書き込まれていない同じ SQLite データベースの変更があります。ファイルの一つだけを移動または名前変更すると失われます。";
 "This folder changed while it was being read. Reload the page." = "読み込み中にこのフォルダが変更されました。ページを再読み込みしてください。";
-"%@ (%lu unreadable items left out)" = "%@（読み取れない項目 %lu 個を除外）";
 "Replace Existing Files" = "既存のファイルを置き換える";
 "Replace Existing Files is off. Reload the page." = "「既存のファイルを置き換える」はオフです。ページを再読み込みしてください。";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "ここにファイルをドロップするか「ファイルをアップロード」を使ってください。同じ名前のファイルは置き換えられ、古いファイルはデバイスの「ファイルのバックアップ」に保持されます。";
@@ -1361,7 +1360,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "キャリアは保存されましたが、hotd0g はフォルダを一覧表示できませんでした：%@\n\n詳細は Log を参照してください。";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g のローカル設定：iOS 18 と iOS 27 では hotd0g に FileProvider ブックマークが必要で、iOS 16/17 では不要です。iCloud Drive がオフの場合、On My iPhone 内のフォルダを一度選択してください。選択したフォルダは読み取られません。worse_query が既に機能する環境ではこれは任意で、hotd0g のより高速な直接一覧表示のためだけのものです。iOS 18 およびパッチ適用済みの iOS 27.3 では、WQ Files はすべてのファイルをスキャンする代わりに hotd0g 経由でアプリのフォルダを一覧表示します。";
 "%@. The previous data was put back.%@" = "%@。以前のデータは元に戻されました。%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@。また、以前のデータを元に戻すことにも失敗しました（%@）。データはバックアップ %@ にあります。Log を参照してください。%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@。また、以前のデータを元に戻すことにも失敗しました（%@）。データはバックアップ %@ にあります。ログを参照してください。%@";
 "%@ Some selected backups may still exist." = "%@ 選択されたバックアップの一部がまだ存在する可能性があります。";
 "Cannot inspect the backup manifest (errno %d)" = "バックアップマニフェストを検査できません（errno %d）";
 "%@ is not a directory" = "%@ はディレクトリではありません";
@@ -1417,3 +1416,7 @@
 "Show Whole Value" = "値をすべて表示";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "この値は大きすぎてここには表示できません。テーブルを書き出すか、SQLで短い部分を選択してください（例：substr(c, 1, 100000)）。";
 "The value could not be read. It may have changed; go back and open the row again." = "値を読み取れませんでした。変更された可能性があります。戻って行をもう一度開いてください。";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "リンクまたは特殊ファイル 1 個は ZIP に含まれていません。ZIP には保存できません。";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "リンクまたは特殊ファイル %lu 個は ZIP に含まれていません。ZIP には保存できません。";
+"%@ (%lu items left out)" = "%@（%lu 項目を除外）";
+"The property list was too large to pass to the script whole; it saw part of it." = "プロパティリストが大きすぎてスクリプトに全体を渡せませんでした。スクリプトはその一部だけを見ました。";

@@ -1293,7 +1293,6 @@
 "%@ (line %@)" = "%@ (%@ eilutė)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nepakeista: %@ yra tos pačios SQLite duomenų bazės pakeitimų, kurių dar nėra %@. Perkėlus ar pervadinus tik vieną jos failą, jie būtų prarasti.";
 "This folder changed while it was being read. Reload the page." = "Šis aplankas pasikeitė jį skaitant. Įkelkite puslapį iš naujo.";
-"%@ (%lu unreadable items left out)" = "%@ (praleista neperskaitomų elementų: %lu)";
 "Replace Existing Files" = "Pakeisti esamus failus";
 "Replace Existing Files is off. Reload the page." = "„Pakeisti esamus failus“ išjungta. Įkelkite puslapį iš naujo.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Numeskite failus čia arba naudokite „Įkelti failus“. To paties pavadinimo failas pakeičiamas; senasis lieka „Failų atsarginės kopijos“ įrenginyje.";
@@ -1361,7 +1360,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nešiklis išsaugotas, bet hotd0g negalėjo išvardyti aplanko: %@\n\nIšsamią informaciją žr. Log.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g vietinė sąranka: iOS 18 ir iOS 27 hotd0g reikia FileProvider žymės; iOS 16/17 jos nereikia. Kai iCloud Drive išjungtas, vieną kartą pasirinkite aplanką, esantį On My iPhone; pasirinktas aplankas neskaitomas. Ten, kur worse_query jau veikia, tai neprivaloma — tik greitesniam tiesioginiam hotd0g sąrašui. iOS 18 ir pataisytoje iOS 27.3 WQ Files išvardija programų aplankus per hotd0g, o ne skenuoja visus failus.";
 "%@. The previous data was put back.%@" = "%@. Ankstesni duomenys atkurti.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, o atkurti ankstesnių duomenų taip pat nepavyko (%@). Jie yra atsarginėje kopijoje %@; žr. Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, o atkurti ankstesnių duomenų taip pat nepavyko (%@). Jie yra atsarginėje kopijoje %@; žr. Žurnalą.%@";
 "%@ Some selected backups may still exist." = "%@ Kai kurios pasirinktos atsarginės kopijos vis dar gali egzistuoti.";
 "Cannot inspect the backup manifest (errno %d)" = "Nepavyksta patikrinti atsarginės kopijos manifesto (errno %d)";
 "%@ is not a directory" = "%@ nėra aplankas";
@@ -1417,3 +1416,7 @@
 "Show Whole Value" = "Rodyti visą reikšmę";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Ši reikšmė per didelė, kad būtų rodoma čia. Eksportuokite lentelę arba SQL pasirinkite trumpesnę dalį, pvz., substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Reikšmės nepavyko perskaityti. Ji galėjo pasikeisti; grįžkite ir vėl atidarykite eilutę.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 nuoroda ar specialusis failas nėra ZIP faile; ZIP jo negali laikyti.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu nuorodų ar specialiųjų failų nėra ZIP faile; ZIP jų negali laikyti.";
+"%@ (%lu items left out)" = "%@ (praleista elementų: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Savybių sąrašas buvo per didelis, kad būtų perduotas scenarijui visas; jis matė tik dalį.";

@@ -327,9 +327,9 @@
 "Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "ההתאוששות האוטומטית של %@ נכשלה: %@. גיבוי הבטיחות הוא %@; יש לעיין ביומן.";
 "An interrupted restore was found with an unknown recovery state. The journal was retained for manual recovery." = "נמצא שחזור שנקטע עם מצב התאוששות לא ידוע. היומן נשמר לצורך התאוששות ידנית.";
 "An interrupted restore was found, but its recovery journal is invalid. The journal was retained for manual recovery%@." = "נמצא שחזור שנקטע, אך יומן ההתאוששות שלו אינו תקין. היומן נשמר לצורך התאוששות ידנית%@.";
-"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "השחזור שנקטע של %@ שוחזר, אך לא ניתן היה לשמור את היומן שלו (%@). הוא ייבדק שוב בהפעלה הבאה.";
-"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "השחזור שנקטע של %@ שוחזר. היומן שנשמר ינוקה בהפעלה הבאה (%@).";
-"An interrupted restore of %@ was recovered from its safety backup." = "השחזור שנקטע של %@ שוחזר מגיבוי הבטיחות שלו.";
+"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "השחזור של %@ נקטע. הנתונים הוחזרו למצבם לפני השחזור, אך לא ניתן היה לשמור את היומן שלו (%@). הוא ייבדק שוב בהפעלה הבאה.";
+"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "השחזור של %@ נקטע. הנתונים הוחזרו למצבם לפני השחזור. היומן שנשמר ינוקה בהפעלה הבאה (%@).";
+"An interrupted restore of %@ was recovered from its safety backup." = "השחזור של %@ נקטע. הנתונים הוחזרו למצבם לפני השחזור באמצעות עותק הגיבוי.";
 "The backup is not safe to restore (%@). Nothing was changed." = "לא בטוח לשחזר את הגיבוי (%@). לא בוצע שינוי.";
 "%lu of %lu apps" = "%lu מתוך %lu אפליקציות";
 "%lu apps · %@ of app data" = "%lu אפליקציות · %@ מנתוני האפליקציות";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (שורה %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "לא שונה: %@ מכיל שינויים של אותו מסד נתונים SQLite שעדיין אינם ב-%@. העברה או שינוי שם של אחד מקבציו בלבד יגרמו לאובדנם.";
 "This folder changed while it was being read. Reload the page." = "התיקייה הזו השתנתה בזמן הקריאה. טענו את הדף מחדש.";
-"%@ (%lu unreadable items left out)" = "%@ (הושמטו %lu פריטים שאינם קריאים)";
 "Replace Existing Files" = "החלפת קבצים קיימים";
 "Replace Existing Files is off. Reload the page." = "„החלפת קבצים קיימים“ כבוי. טען מחדש את הדף.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "שחרר כאן קבצים או השתמש ב„העלאת קבצים“. קובץ באותו שם מוחלף; הישן נשמר ב„גיבויי קבצים“ במכשיר.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "הנשא נשמר, אבל hotd0g לא הצליח לרשום תיקייה: %@\n\nראה Log לפרטים.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "הגדרה מקומית של hotd0g: ב-iOS 18 וב-iOS 27 hotd0g זקוק לסימניית FileProvider; iOS 16/17 אינם זקוקים לכך. כש-iCloud Drive כבוי, בחר תיקייה תחת On My iPhone פעם אחת; התיקייה שנבחרה אינה נקראת. במקום שבו worse_query כבר עובד, זה אופציונלי — רק לרישום הישיר המהיר יותר של hotd0g. ב-iOS 18 וב-iOS 27.3 המתוקן, WQ Files רושם תיקיות אפליקציה דרך hotd0g במקום לסרוק את כל הקבצים.";
 "%@. The previous data was put back.%@" = "%@. הנתונים הקודמים הוחזרו.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, והחזרת הנתונים הקודמים נכשלה גם כן (%@). הם בגיבוי %@; ראה את ה-Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, והחזרת הנתונים הקודמים נכשלה גם כן (%@). הם בגיבוי %@; ראה את היומן.%@";
 "%@ Some selected backups may still exist." = "%@ ייתכן שחלק מהגיבויים שנבחרו עדיין קיימים.";
 "Cannot inspect the backup manifest (errno %d)" = "לא ניתן לבדוק את מניפסט הגיבוי (errno %d)";
 "%@ is not a directory" = "%@ אינו תיקייה";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "הצגת הערך כולו";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "הערך הזה גדול מכדי להציג אותו כאן. ייצאו את הטבלה או בחרו חלק קצר יותר עם SQL, למשל substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "לא ניתן היה לקרוא את הערך. ייתכן שהוא השתנה; חזרו ופתחו את השורה שוב.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "קישור אחד או קובץ מיוחד אחד אינו ב-ZIP; קובץ ZIP לא יכול להכיל אותו.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu קישורים או קבצים מיוחדים אינם ב-ZIP; קובץ ZIP לא יכול להכיל אותם.";
+"%@ (%lu items left out)" = "%@ (%lu פריטים הושמטו)";
+"The property list was too large to pass to the script whole; it saw part of it." = "רשימת המאפיינים הייתה גדולה מכדי להעביר אותה במלואה לסקריפט; הוא ראה רק חלק ממנה.";

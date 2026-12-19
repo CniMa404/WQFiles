@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (ред %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Није промењено: %@ садржи промене исте SQLite базе података које још нису у %@. Премештањем или преименовањем само једне њене датотеке оне би се изгубиле.";
 "This folder changed while it was being read. Reload the page." = "Ова фасцикла се променила током читања. Поново учитајте страницу.";
-"%@ (%lu unreadable items left out)" = "%@ (изостављено нечитљивих ставки: %lu)";
 "Replace Existing Files" = "Zameni postojeće datoteke";
 "Replace Existing Files is off. Reload the page." = "„Zameni postojeće datoteke” je isključeno. Ponovo učitajte stranicu.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Prevucite datoteke ovde ili koristite „Otpremi datoteke”. Datoteka sa istim imenom se zamenjuje; stara se čuva u „Rezervne kopije datoteka” na uređaju.";
@@ -1305,7 +1304,7 @@
 "The app containers can't be listed on this device" = "Контејнери апликација не могу да се излистају на овом уређају";
 "Clean All App Caches" = "Očisti keš svih aplikacija";
 "Clean the caches of all apps" = "Očisti keš svih aplikacija";
-"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Čisti Library/Caches i tmp svih aplikacija i proširenja i vraća broj oslobođenih bajtova. Aplikacije koje ne mogu da se očiste preskaču se (pogledajte evidenciju). Zahteva „Dozvoli Prečicama da menjaju datoteke” i „Dozvoli brisanje” u podešavanjima WQ Files-a.";
+"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Čisti Library/Caches i tmp svih aplikacija i proširenja i vraća broj oslobođenih bajtova. Aplikacije koje ne mogu da se očiste preskaču se (pogledajte dnevnik). Zahteva „Dozvoli Prečicama da menjaju datoteke” i „Dozvoli brisanje” u podešavanjima WQ Files-a.";
 "From Photos" = "Iz Slika";
 "From Files" = "Iz Datoteka";
 "This image can't be used as an icon." = "Ova slika se ne može koristiti kao ikona.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nosilac je sačuvan, ali hotd0g nije mogao da izlista fasciklu: %@\n\nDetalji su u Log.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokalno podešavanje hotd0g-a: u iOS-u 18 i iOS-u 27 hotd0g zahteva oznaku FileProvider; iOS 16/17 ne zahtevaju nijednu. Kada je iCloud Drive isključen, jednom izaberite fasciklu u On My iPhone; izabrana fascikla se ne čita. Gde worse_query već radi, to je opciono — samo za hotd0g brži direktni spisak. Na iOS-u 18 i u zakrpljenom iOS-u 27.3 WQ Files izlistava fascikle aplikacija preko hotd0g umesto skeniranja svih datoteka.";
 "%@. The previous data was put back.%@" = "%@. Prethodni podaci su vraćeni.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, a vraćanje prethodnih podataka takođe nije uspelo (%@). Nalaze se u rezervnoj kopiji %@; pogledajte Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, a vraćanje prethodnih podataka takođe nije uspelo (%@). Nalaze se u rezervnoj kopiji %@; pogledajte Dnevnik.%@";
 "%@ Some selected backups may still exist." = "%@ Neke izabrane rezervne kopije možda još postoje.";
 "Cannot inspect the backup manifest (errno %d)" = "Nije moguće pregledati manifest rezervne kopije (errno %d)";
 "%@ is not a directory" = "%@ nije fascikla";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Прикажи целу вредност";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Ова вредност је превелика да би се овде приказала. Извезите табелу или помоћу SQL-а изаберите краћи део, на пример substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Вредност није могла да се прочита. Можда се променила; вратите се и поново отворите ред.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 веза или посебна датотека није у ZIP-у; ZIP не може да је садржи.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu веза или посебних датотека није у ZIP-у; ZIP не може да их садржи.";
+"%@ (%lu items left out)" = "%@ (изостављено ставки: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Листа својстава је била превелика да би се скрипти предала цела; видела је само део.";

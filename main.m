@@ -3079,7 +3079,10 @@ static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
             strongSelf->_result = result;
             strongSelf->_log = log;
             strongSelf->_failed = result == nil;
-            strongSelf->_status = result ? (result.capped ? WQLocalized(@"The result was shortened to the inspector limits.") : nil) : error;
+            strongSelf->_status = !result ? error
+                : result.capped ? WQLocalized(@"The result was shortened to the inspector limits.")
+                : result.inputCut ? WQLocalized(@"The property list was too large to pass to the script whole; it saw part of it.")
+                : nil;
             if (result.title.length) strongSelf.title = WQVerbatim(result.title);
             strongSelf.navigationItem.rightBarButtonItem.enabled = result != nil;
             [strongSelf.tableView reloadData];
@@ -7789,6 +7792,12 @@ static void wq_check_for_update(void (^show)(NSString *version))
     // the banner would go on naming the one found last time.
     NSTimeInterval interval = knownNewer ? 5 * 60 : 12 * 3600;
     if ([last isKindOfClass:NSDate.class] && -last.timeIntervalSinceNow < interval) return;
+    // One request at a time: Home appearing again while one is out (or a
+    // failed one, which records no date) asks at most once a minute.
+    static CFAbsoluteTime lastAsked;
+    CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+    if (lastAsked && now - lastAsked < 60) return;
+    lastAsked = now;
     NSURLSessionConfiguration *config = NSURLSessionConfiguration.ephemeralSessionConfiguration;
     config.timeoutIntervalForRequest = 15;
     config.HTTPCookieStorage = nil;
@@ -8641,9 +8650,11 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     if (wq_startup_checked) {
         if (!_sawStartup) {   // built by a design switch: the banner is per screen
             _sawStartup = YES;
-            [self checkForUpdate];
             [self updateHealthUI];
         }
+        // Back on Home: check again (wq_check_for_update keeps it to every
+        // 12 hours), not only at launch, for an app left open for days.
+        [self checkForUpdate];
         _reopenFolder = nil;
         [NSUserDefaults.standardUserDefaults removeObjectForKey:kWQLastFolderPref];
         return;
@@ -10416,10 +10427,10 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     [super viewDidAppear:animated];
     [self presentPendingHealthFailure];
     if (wq_startup_checked) {
-        if (!_sawStartup) {   // built by a design switch: the banner is per screen
-            _sawStartup = YES;
-            [self checkForUpdate];
-        }
+        _sawStartup = YES;
+        // Back on Home: check again (wq_check_for_update keeps it to every
+        // 12 hours), not only at launch, for an app left open for days.
+        [self checkForUpdate];
         // Back on the start screen: nothing to reopen next time.
         _reopenFolder = nil;
         [NSUserDefaults.standardUserDefaults removeObjectForKey:kWQLastFolderPref];

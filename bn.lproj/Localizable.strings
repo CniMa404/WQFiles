@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (লাইন %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "পরিবর্তন করা হয়নি: %@-এ একই SQLite ডেটাবেসের এমন পরিবর্তন আছে যা এখনও %@-এ নেই। এর একটি ফাইল আলাদাভাবে সরালে বা নাম বদলালে সেগুলো হারিয়ে যাবে।";
 "This folder changed while it was being read. Reload the page." = "পড়ার সময় এই ফোল্ডারটি বদলে গেছে। পৃষ্ঠাটি আবার লোড করুন।";
-"%@ (%lu unreadable items left out)" = "%@ (%lu টি পড়া যায় না এমন আইটেম বাদ দেওয়া হয়েছে)";
 "Replace Existing Files" = "বিদ্যমান ফাইল প্রতিস্থাপন করুন";
 "Replace Existing Files is off. Reload the page." = "“বিদ্যমান ফাইল প্রতিস্থাপন করুন” বন্ধ আছে। পৃষ্ঠাটি আবার লোড করুন।";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "ফাইল এখানে ছাড়ুন বা “ফাইল আপলোড করুন” ব্যবহার করুন। একই নামের ফাইল প্রতিস্থাপিত হয়; পুরোনোটি ডিভাইসের “ফাইল ব্যাকআপ”-এ রাখা থাকে।";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "ক্যারিয়ার সংরক্ষিত হয়েছে, কিন্তু hotd0g কোনো ফোল্ডার তালিকাভুক্ত করতে পারেনি: %@\n\nবিস্তারিতের জন্য Log দেখুন।";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g লোকাল সেটআপ: iOS 18 এবং iOS 27-এ hotd0g-এর FileProvider বুকমার্ক দরকার; iOS 16/17-এর কিছুই দরকার নেই। iCloud Drive বন্ধ থাকলে, একবার On My iPhone-এর অধীনে একটি ফোল্ডার বাছুন; নির্বাচিত ফোল্ডার পড়া হয় না। যেখানে worse_query আগেই কাজ করে, এটি ঐচ্ছিক — শুধু hotd0g-এর দ্রুততর সরাসরি তালিকার জন্য। iOS 18 এবং প্যাচ করা iOS 27.3-এ, WQ Files সমস্ত ফাইল স্ক্যান না করে hotd0g-এর মাধ্যমে অ্যাপ ফোল্ডার তালিকাভুক্ত করে।";
 "%@. The previous data was put back.%@" = "%@. আগের ডেটা ফিরিয়ে রাখা হয়েছে।%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, এবং আগের ডেটা ফিরিয়ে রাখাও ব্যর্থ হয়েছে (%@)। এটি ব্যাকআপ %@-এ আছে; Log দেখুন।%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, এবং আগের ডেটা ফিরিয়ে রাখাও ব্যর্থ হয়েছে (%@)। এটি ব্যাকআপ %@-এ আছে; লগ দেখুন।%@";
 "%@ Some selected backups may still exist." = "%@ নির্বাচিত কিছু ব্যাকআপ এখনও থাকতে পারে।";
 "Cannot inspect the backup manifest (errno %d)" = "ব্যাকআপ ম্যানিফেস্ট পরিদর্শন করা যাচ্ছে না (errno %d)";
 "%@ is not a directory" = "%@ কোনো ডিরেক্টরি নয়";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "পুরো মান দেখান";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "এই মান এখানে দেখানোর জন্য খুব বড়। টেবিল এক্সপোর্ট করুন বা SQL দিয়ে ছোট একটি অংশ বেছে নিন, যেমন substr(c, 1, 100000)।";
 "The value could not be read. It may have changed; go back and open the row again." = "মানটি পড়া যায়নি। এটি হয়তো বদলে গেছে; ফিরে গিয়ে সারিটি আবার খুলুন।";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "১টি লিংক বা বিশেষ ফাইল ZIP-এ নেই; ZIP এটি রাখতে পারে না।";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu টি লিংক বা বিশেষ ফাইল ZIP-এ নেই; ZIP এগুলো রাখতে পারে না।";
+"%@ (%lu items left out)" = "%@ (%lu টি আইটেম বাদ পড়েছে)";
+"The property list was too large to pass to the script whole; it saw part of it." = "প্রপার্টি লিস্টটি স্ক্রিপ্টে পুরোটা দেওয়ার পক্ষে খুব বড় ছিল; এটি শুধু একটি অংশ দেখেছে।";

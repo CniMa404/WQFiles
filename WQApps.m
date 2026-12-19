@@ -80,7 +80,7 @@ static UIImage *WQCustomIconImage(NSURL *url)
 
 // Long-press an app → Choose Icon…: search the App Store by name and pick the
 // app whose icon a sideloaded copy (re-signed under another bundle id) shows.
-@interface WQIconPickerViewController : UITableViewController <UISearchBarDelegate, PHPickerViewControllerDelegate, UIDocumentPickerDelegate>
+@interface WQIconPickerViewController : UITableViewController <UISearchBarDelegate, PHPickerViewControllerDelegate, UIDocumentPickerDelegate, UIAdaptivePresentationControllerDelegate>
 - (instancetype)initWithBundleID:(NSString *)bundleID name:(NSString *)name;
 @end
 
@@ -148,6 +148,19 @@ static UIImage *WQCustomIconImage(NSURL *url)
 {
     [super viewWillAppear:animated];
     [self.navigationController setToolbarHidden:NO animated:NO];
+    // Swiping the sheet down must end a pick under way, as Cancel does.
+    self.navigationController.presentationController.delegate = self;
+}
+
+- (BOOL)presentationControllerShouldDismiss:(UIPresentationController *)presentationController
+{
+    return !_saving;   // the choice is being written: it closes when it's on disk
+}
+
+- (void)presentationControllerDidDismiss:(UIPresentationController *)presentationController
+{
+    _closed = YES;
+    _generation++;
 }
 
 - (BOOL)canPickOwnImage { return !_closed && !_saving; }
@@ -217,8 +230,7 @@ static UIImage *WQCustomIconImage(NSURL *url)
 {
     if (_closed || generation != _generation) return;
     if (!icon) { wq_alert(self, @"This image can't be used as an icon.", nil); return; }
-    _generation++;   // an App Store download still on its way must not win
-    [self apply:icon];
+    [self apply:icon];   // ends an App Store download still on its way
 }
 
 // Closing drops a download still on its way: it must not pick an icon after
@@ -239,6 +251,9 @@ static UIImage *WQCustomIconImage(NSURL *url)
 - (void)apply:(UIImage *)image
 {
     if (_closed || _saving) return;
+    // Any choice (Reset included) ends every pick still on its way, also
+    // when this save fails: an older download can't win afterwards.
+    _generation++;
     _saving = YES;
     _picking = NO;
     self.navigationItem.leftBarButtonItem.enabled = NO;
@@ -352,7 +367,7 @@ static UIImage *WQCustomIconImage(NSURL *url)
         [_loading addObject:art];
         NSUInteger generation = _generation;
         __weak typeof(self) weakSelf = self;
-        wq_store_download_icon(art, ^(UIImage *image) {
+        wq_store_download_icon(art, ^(UIImage *image, BOOL __unused reached) {
             typeof(self) strongSelf = weakSelf;
             if (!strongSelf) return;
             [strongSelf->_loading removeObject:art];
@@ -385,11 +400,12 @@ static UIImage *WQCustomIconImage(NSURL *url)
     _picking = YES;
     NSUInteger generation = _generation;   // a new search, Cancel or Reset drops this download
     __weak typeof(self) weakSelf = self;
-    wq_store_download_icon(art, ^(UIImage *image) {
+    wq_store_download_icon(art, ^(UIImage *image, BOOL reached) {
         typeof(self) strongSelf = weakSelf;
         if (!strongSelf || strongSelf->_closed || generation != strongSelf->_generation) return;
         strongSelf->_picking = NO;
-        if (!image) { wq_alert(strongSelf, @"Couldn't reach the App Store.", nil); return; }
+        // The App Store answered but its picture isn't one: not "offline".
+        if (!image) { wq_alert(strongSelf, reached ? @"This image can't be used as an icon." : @"Couldn't reach the App Store.", nil); return; }
         [strongSelf apply:image];
     });
 }

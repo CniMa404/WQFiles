@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (redak %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nije promijenjeno: %@ sadrži promjene iste SQLite baze podataka koje još nisu u %@. Premještanjem ili preimenovanjem samo jedne njezine datoteke one bi se izgubile.";
 "This folder changed while it was being read. Reload the page." = "Ova se mapa promijenila tijekom čitanja. Ponovno učitajte stranicu.";
-"%@ (%lu unreadable items left out)" = "%@ (izostavljeno nečitljivih stavki: %lu)";
 "Replace Existing Files" = "Zamijeni postojeće datoteke";
 "Replace Existing Files is off. Reload the page." = "„Zamijeni postojeće datoteke” je isključeno. Ponovno učitajte stranicu.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Ispustite datoteke ovdje ili upotrijebite „Prenesi datoteke”. Datoteka istog naziva zamjenjuje se; stara se čuva u „Sigurnosne kopije datoteka” na uređaju.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nositelj je spremljen, ali hotd0g nije mogao izlistati mapu: %@\n\nPojedinosti su u Log.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokalno postavljanje hotd0g: u iOS-u 18 i iOS-u 27 hotd0g treba oznaku FileProvider; iOS 16/17 ne trebaju nijednu. Kada je iCloud Drive isključen, jednom odaberite mapu u On My iPhone; odabrana mapa se ne čita. Gdje worse_query već radi, to je neobavezno — samo za hotd0g brži izravni popis. Na iOS-u 18 i u zakrpljenom iOS-u 27.3 WQ Files izlistava mape aplikacija preko hotd0g umjesto skeniranja svih datoteka.";
 "%@. The previous data was put back.%@" = "%@. Prethodni podaci su vraćeni.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, a vraćanje prethodnih podataka također nije uspjelo (%@). Nalaze se u sigurnosnoj kopiji %@; pogledajte Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, a vraćanje prethodnih podataka također nije uspjelo (%@). Nalaze se u sigurnosnoj kopiji %@; pogledajte Zapisnik.%@";
 "%@ Some selected backups may still exist." = "%@ Neke odabrane sigurnosne kopije možda još postoje.";
 "Cannot inspect the backup manifest (errno %d)" = "Nije moguće pregledati manifest sigurnosne kopije (errno %d)";
 "%@ is not a directory" = "%@ nije mapa";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Prikaži cijelu vrijednost";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Ova je vrijednost prevelika za prikaz ovdje. Izvezite tablicu ili SQL-om odaberite kraći dio, npr. substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Vrijednost nije moguće pročitati. Možda se promijenila; vratite se i ponovno otvorite redak.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 poveznica ili posebna datoteka nije u ZIP-u; ZIP je ne može sadržavati.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu poveznica ili posebnih datoteka nije u ZIP-u; ZIP ih ne može sadržavati.";
+"%@ (%lu items left out)" = "%@ (izostavljeno stavki: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Popis svojstava bio je prevelik da bi se skripti predao cijeli; vidjela je samo dio.";

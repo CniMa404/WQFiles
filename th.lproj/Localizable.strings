@@ -1070,7 +1070,7 @@
 "Empty Folder" = "โฟลเดอร์ว่าง";
 "There are no files or folders in here." = "ไม่มีไฟล์หรือโฟลเดอร์ในนี้";
 "Empty" = "ว่าง";
-"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "ไม่สามารถเปิดโฟลเดอร์แอปที่ตรวจ %lu โฟลเดอร์ได้เลย แม้หลังซ่อมแคชการเข้าถึงแล้ว แอปอื่นที่ใช้ App Group เดียวกับ WQ Files (เช่นใน LiveContainer) อาจรบกวน: ปิดแอปนั้น แล้วแตะ รีเซ็ตแคชการเข้าถึง และ ลองอีกครั้ง หากยังเป็นอยู่ โปรดส่ง Log";
+"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "ไม่สามารถเปิดโฟลเดอร์แอปที่ตรวจ %lu โฟลเดอร์ได้เลย แม้หลังซ่อมแคชการเข้าถึงแล้ว แอปอื่นที่ใช้ App Group เดียวกับ WQ Files (เช่นใน LiveContainer) อาจรบกวน: ปิดแอปนั้น แล้วแตะ รีเซ็ตแคชการเข้าถึง และ ลองอีกครั้ง หากยังเป็นอยู่ โปรดส่งบันทึก";
 "Invert Selection" = "สลับการเลือก";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ ไม่ใช่ไฟล์ปกติ ฐานข้อมูลที่กู้คืนจึงอาจเปิดข้อมูลอื่นได้ โปรดลบไฟล์นั้นแล้วกู้คืนอีกครั้ง";
 "%@ could not be reset: %@" = "รีเซ็ต %@ ไม่ได้: %@";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (บรรทัด %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "ไม่ได้เปลี่ยน: %@ มีการเปลี่ยนแปลงของฐานข้อมูล SQLite เดียวกันที่ยังไม่อยู่ใน %@ การย้ายหรือเปลี่ยนชื่อไฟล์เพียงไฟล์เดียวจะทำให้การเปลี่ยนแปลงเหล่านั้นหายไป";
 "This folder changed while it was being read. Reload the page." = "โฟลเดอร์นี้เปลี่ยนไปขณะกำลังอ่าน โปรดโหลดหน้านี้ใหม่";
-"%@ (%lu unreadable items left out)" = "%@ (ข้ามรายการที่อ่านไม่ได้ %lu รายการ)";
 "Replace Existing Files" = "แทนที่ไฟล์ที่มีอยู่";
 "Replace Existing Files is off. Reload the page." = "“แทนที่ไฟล์ที่มีอยู่” ปิดอยู่ โปรดโหลดหน้านี้ใหม่";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "วางไฟล์ที่นี่หรือใช้ “อัปโหลดไฟล์” ไฟล์ที่มีชื่อเดียวกันจะถูกแทนที่ ไฟล์เก่าจะเก็บไว้ใน “ข้อมูลสำรองไฟล์” บนอุปกรณ์";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "บันทึก carrier แล้ว แต่ hotd0g ไม่สามารถแสดงรายการโฟลเดอร์ได้: %@\n\nดูรายละเอียดได้ที่ Log";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "ตั้งค่า hotd0g ในเครื่อง: บน iOS 18 และ iOS 27 hotd0g ต้องมี FileProvider bookmark ส่วน iOS 16/17 ไม่ต้อง เมื่อปิด iCloud Drive ให้เลือกโฟลเดอร์ภายใต้ On My iPhone หนึ่งครั้ง โดยโฟลเดอร์ที่เลือกจะไม่ถูกอ่าน ในที่ที่ worse_query ทำงานได้อยู่แล้ว ขั้นตอนนี้เป็นทางเลือก — สำหรับการแสดงรายการโดยตรงที่เร็วกว่าของ hotd0g เท่านั้น บน iOS 18 และ iOS 27.3 ที่แพตช์แล้ว WQ Files จะแสดงรายการโฟลเดอร์ของแอปผ่าน hotd0g แทนการสแกนไฟล์ทั้งหมด";
 "%@. The previous data was put back.%@" = "%@. ข้อมูลก่อนหน้าถูกนำกลับคืนแล้ว%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ และการนำข้อมูลก่อนหน้ากลับคืนก็ล้มเหลวเช่นกัน (%@) ข้อมูลอยู่ในแบ็กอัป %@; ดูที่ Log%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ และการนำข้อมูลก่อนหน้ากลับคืนก็ล้มเหลวเช่นกัน (%@) ข้อมูลอยู่ในแบ็กอัป %@; ดูที่บันทึก%@";
 "%@ Some selected backups may still exist." = "%@ แบ็กอัปที่เลือกไว้อาจยังมีอยู่";
 "Cannot inspect the backup manifest (errno %d)" = "ไม่สามารถตรวจสอบเมนูรายการแบ็กอัปได้ (errno %d)";
 "%@ is not a directory" = "%@ ไม่ใช่ไดเรกทอรี";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "แสดงค่าทั้งหมด";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "ค่านี้ใหญ่เกินกว่าจะแสดงที่นี่ ให้ส่งออกตารางหรือเลือกส่วนที่สั้นกว่าด้วย SQL เช่น substr(c, 1, 100000)";
 "The value could not be read. It may have changed; go back and open the row again." = "อ่านค่าไม่ได้ ค่าอาจเปลี่ยนไปแล้ว ให้ย้อนกลับแล้วเปิดแถวอีกครั้ง";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "ลิงก์หรือไฟล์พิเศษ 1 รายการไม่อยู่ใน ZIP เพราะ ZIP เก็บไว้ไม่ได้";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "ลิงก์หรือไฟล์พิเศษ %lu รายการไม่อยู่ใน ZIP เพราะ ZIP เก็บไว้ไม่ได้";
+"%@ (%lu items left out)" = "%@ (ละไว้ %lu รายการ)";
+"The property list was too large to pass to the script whole; it saw part of it." = "รายการคุณสมบัติใหญ่เกินกว่าจะส่งให้สคริปต์ทั้งหมด สคริปต์จึงเห็นเพียงบางส่วน";

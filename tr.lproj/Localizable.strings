@@ -1070,7 +1070,7 @@
 "Empty Folder" = "Boş Klasör";
 "There are no files or folders in here." = "Burada dosya veya klasör yok.";
 "Empty" = "Boş";
-"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Denetlenen %lu uygulama klasörünün hiçbiri, erişim önbelleği onarıldıktan sonra bile açılamadı. WQ Files'ın App Group'unu paylaşan başka bir uygulama (örneğin LiveContainer'da) engel olabilir: onu kapatın, ardından Erişim Önbelleğini Sıfırla'ya ve Tekrar Dene'ye dokunun. Böyle kalırsa Log'u gönderin.";
+"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Denetlenen %lu uygulama klasörünün hiçbiri, erişim önbelleği onarıldıktan sonra bile açılamadı. WQ Files'ın App Group'unu paylaşan başka bir uygulama (örneğin LiveContainer'da) engel olabilir: onu kapatın, ardından Erişim Önbelleğini Sıfırla'ya ve Tekrar Dene'ye dokunun. Böyle kalırsa Günlüğü gönderin.";
 "Invert Selection" = "Seçimi Tersine Çevir";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ normal bir dosya değil, bu yüzden geri yüklenen veritabanı başka verileri açabilir. Onu kaldırın ve yeniden geri yükleyin.";
 "%@ could not be reset: %@" = "%@ sıfırlanamadı: %@";
@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (satır %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Değiştirilmedi: %@, aynı SQLite veritabanının henüz %@ içinde olmayan değişikliklerini tutuyor. Dosyalarından yalnızca birini taşımak veya yeniden adlandırmak bunları kaybettirir.";
 "This folder changed while it was being read. Reload the page." = "Bu klasör okunurken değişti. Sayfayı yeniden yükleyin.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu okunamayan öge dışarıda bırakıldı)";
 "Replace Existing Files" = "Mevcut Dosyaları Değiştir";
 "Replace Existing Files is off. Reload the page." = "“Mevcut Dosyaları Değiştir” kapalı. Sayfayı yeniden yükleyin.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Dosyaları buraya bırakın veya “Dosya Yükle” seçeneğini kullanın. Aynı adlı dosya değiştirilir; eskisi aygıttaki “Dosya Yedekleri” içinde saklanır.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Taşıyıcı kaydedildi, ancak hotd0g bir klasörü listeleyemedi: %@\n\nAyrıntılar için Log'a bakın.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g yerel kurulumu: iOS 18 ve iOS 27'de hotd0g bir FileProvider yer imi gerektirir; iOS 16/17'de gerekmez. iCloud Drive kapalıyken On My iPhone altında bir klasörü bir kez seçin; seçilen klasör okunmaz. worse_query'nin zaten çalıştığı yerlerde bu isteğe bağlıdır — yalnızca hotd0g'nin daha hızlı doğrudan listelemesi içindir. iOS 18 ve yamalı iOS 27.3'te WQ Files, tüm dosyaları taramak yerine uygulama klasörlerini hotd0g üzerinden listeler.";
 "%@. The previous data was put back.%@" = "%@. Önceki veriler geri yüklendi.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ ve önceki verileri geri yüklemek de başarısız oldu (%@). %@ yedeğinde; Log'a bakın.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ ve önceki verileri geri yüklemek de başarısız oldu (%@). %@ yedeğinde; Günlüğe bakın.%@";
 "%@ Some selected backups may still exist." = "%@ Seçilen bazı yedekler hâlâ mevcut olabilir.";
 "Cannot inspect the backup manifest (errno %d)" = "Yedek bildirimi incelenemiyor (errno %d)";
 "%@ is not a directory" = "%@ bir klasör değil";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Değerin Tamamını Göster";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Bu değer burada gösterilemeyecek kadar büyük. Tabloyu dışa aktarın veya SQL ile daha kısa bir bölüm seçin, örneğin substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Değer okunamadı. Değişmiş olabilir; geri dönüp satırı yeniden açın.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 bağlantı veya özel dosya ZIP'te değil; ZIP bunu tutamaz.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu bağlantı veya özel dosya ZIP'te değil; ZIP bunları tutamaz.";
+"%@ (%lu items left out)" = "%@ (%lu öğe dışarıda bırakıldı)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Özellik listesi betiğe bütün olarak verilemeyecek kadar büyüktü; betik yalnızca bir kısmını gördü.";

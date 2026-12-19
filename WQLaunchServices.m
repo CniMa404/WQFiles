@@ -1147,7 +1147,6 @@ static BOOL wq_parse_ls_store(NSData *data, NSDictionary **displayOut,
     }
     if (newSummary && samples.count) wq_log(@"names: sample: %@", [samples componentsJoinedByString:@", "]);
     NSData *pathRefs = wq_ls_container_path_refs(b, n);
-    NSUInteger storePaths = pathRefs.length / sizeof(uint32_t);
     // Distinct folders, and which kind the chosen layout leaves out (counts
     // only, no paths), for the Log and for the check below.
     NSUInteger folders = 0, missedApps = 0, missedPlugins = 0, missedOther = 0, appFolders = 0;
@@ -1167,7 +1166,10 @@ static BOOL wq_parse_ls_store(NSData *data, NSDictionary **displayOut,
     // A layout that maps only a small part of the container paths in the store
     // is the wrong one (its names are wrong too): don't use the store at all,
     // so the app list falls back to the scan instead of showing a few apps.
-    BOOL knownFails = storePaths >= 20 && containers.count * 2 < storePaths;
+    // Distinct folders on both sides: the store names one folder in several
+    // records, so its raw path count made a full mapping look like half
+    // (review Dec 19).
+    BOOL knownFails = folders >= 20 && containers.count * 2 < folders;
     // Nor one that matches plugin folders but not a single app folder: a
     // release whose plugin records share their size with a known one and
     // whose app records don't (iPadOS 17.7.11 took 16.4's 0xe8 plugin records,
@@ -1197,8 +1199,8 @@ static BOOL wq_parse_ls_store(NSData *data, NSDictionary **displayOut,
             return YES;
         }
         if (newSummary)
-            wq_log(@"names: layout %s maps only %lu of %lu container paths; this iOS version's database layout isn't known, so it isn't used",
-                   kWQLSLayouts[chosen].label, (unsigned long)containers.count, (unsigned long)storePaths);
+            wq_log(@"names: layout %s maps only %lu of %lu container folders; this iOS version's database layout isn't known, so it isn't used",
+                   kWQLSLayouts[chosen].label, (unsigned long)containers.count, (unsigned long)folders);
         return NO;
     }
     if (bundlePathsOut) *bundlePathsOut = [bundlePaths copy];
@@ -1410,11 +1412,18 @@ static void wq_ls_publish_locked(NSString *path, const struct stat *st, NSDictio
     [NSUserDefaults.standardUserDefaults removeObjectForKey:kWQLSMissKey];
 }
 
+// Try Again / pull to refresh: look for a newer store even though the one
+// in use hasn't changed, and ask LaunchServices again for ids it had no
+// name for (review Dec 19).
+static BOOL gLSForceDiscovery, gLSProxyMissesStale;
+
 static void wq_load_ls_names_locked(void)
 {
     NSTimeInterval now = NSDate.date.timeIntervalSinceReferenceDate;
     BOOL currentChanged = NO;
-    if (gLSLoaded && gLSStorePath) {
+    BOOL force = gLSForceDiscovery;
+    gLSForceDiscovery = NO;
+    if (gLSLoaded && gLSStorePath && !force) {
         struct stat current;
         if (wq_ls_candidate_info(gLSStorePath, &current)) {
             NSDictionary *signature = wq_ls_signature(&current);
@@ -1463,6 +1472,7 @@ static void wq_load_ls_names_locked(void)
         !wq_ls_signature_equal(beforeSignature, gLSStoreSignature);
     if (gLSLoaded && [path isEqualToString:gLSStorePath] &&
         wq_ls_signature_equal(beforeSignature, gLSStoreSignature)) {
+        if (force) wq_log(@"names: refresh found no newer store than %@", path.lastPathComponent);
         gLSFailureCount = 0;
         gLSNextRetryAt = 0;
         return;
@@ -1571,6 +1581,8 @@ void wq_display_names_reset_miss(void)
         [NSUserDefaults.standardUserDefaults removeObjectForKey:kWQLSMissKey];
         gLSNextRetryAt = 0;
         gLSFailureCount = 0;
+        gLSForceDiscovery = YES;
+        gLSProxyMissesStale = YES;
     }
 }
 
@@ -1679,6 +1691,10 @@ static NSString *wq_ls_proxy_name_locked(NSString *bundleID)
     static NSMutableDictionary<NSString *, id> *cache;
     static NSUInteger answered;
     if (!cache) cache = [NSMutableDictionary new];
+    if (gLSProxyMissesStale) {
+        gLSProxyMissesStale = NO;
+        [cache removeObjectsForKeys:[cache allKeysForObject:NSNull.null]];
+    }
     id cached = cache[bundleID];
     if (cached) return cached == NSNull.null ? nil : cached;
     NSString *name = nil;
@@ -1699,6 +1715,16 @@ static NSString *wq_ls_proxy_name_locked(NSString *bundleID)
     if (name.length && answered++ == 0)
         wq_log(@"names: no LaunchServices database; names come from LaunchServices itself (first: %@ = %@)", bundleID, name);
     return name.length ? name : nil;
+}
+
+BOOL wq_display_name_from_system(NSString *bundleID)
+{
+    if (!bundleID) return NO;
+    @synchronized (wq_ls_lock()) {
+        wq_load_ls_names_locked();
+        if ([gLSDisplay[bundleID] length] || [gLSBundleName[bundleID] length]) return YES;
+        return !gLSStorePath.length && wq_ls_proxy_name_locked(bundleID).length > 0;
+    }
 }
 
 NSString *wq_display_name(NSString *bundleID)

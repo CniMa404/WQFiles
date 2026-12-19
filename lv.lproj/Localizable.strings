@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (%@. rinda)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nav mainīts: %@ satur tās pašas SQLite datubāzes izmaiņas, kas vēl nav %@. Pārvietojot vai pārdēvējot tikai vienu tās failu, tās tiktu zaudētas.";
 "This folder changed while it was being read. Reload the page." = "Šī mape lasīšanas laikā mainījās. Pārlādējiet lapu.";
-"%@ (%lu unreadable items left out)" = "%@ (izlaisti nelasāmi vienumi: %lu)";
 "Replace Existing Files" = "Aizstāt esošos failus";
 "Replace Existing Files is off. Reload the page." = "“Aizstāt esošos failus” ir izslēgts. Pārlādējiet lapu.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Nometiet failus šeit vai izmantojiet “Augšupielādēt failus”. Fails ar tādu pašu nosaukumu tiek aizstāts; vecais tiek saglabāts “Failu dublējumi” ierīcē.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nesējs ir saglabāts, bet hotd0g nevarēja uzskaitīt mapi: %@\n\nSkatiet Log.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g vietējais iestatījums: iOS 18 un iOS 27 hotd0g nepieciešama FileProvider grāmatzīme; iOS 16/17 tā nav vajadzīga. Ja iCloud Drive ir izslēgts, vienreiz izvēlieties mapi sadaļā On My iPhone; atlasītā mape netiek lasīta. Vietās, kur worse_query jau darbojas, tas nav obligāti — tikai hotd0g ātrākam tiešajam sarakstam. iOS 18 un labotajā iOS 27.3 WQ Files uzskaita lietotņu mapes caur hotd0g, nevis skenē visus failus.";
 "%@. The previous data was put back.%@" = "%@. Iepriekšējie dati tika atjaunoti.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, un arī iepriekšējo datu atjaunošana neizdevās (%@). Tie ir dublējumā %@; skatiet Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, un arī iepriekšējo datu atjaunošana neizdevās (%@). Tie ir dublējumā %@; skatiet Žurnālu.%@";
 "%@ Some selected backups may still exist." = "%@ Daži atlasītie dublējumi joprojām var pastāvēt.";
 "Cannot inspect the backup manifest (errno %d)" = "Nevar pārbaudīt dublējuma manifestu (errno %d)";
 "%@ is not a directory" = "%@ nav mape";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Rādīt visu vērtību";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Šī vērtība ir pārāk liela, lai to šeit parādītu. Eksportējiet tabulu vai atlasiet īsāku daļu ar SQL, piemēram, substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Vērtību nevarēja nolasīt. Iespējams, tā ir mainījusies; atgriezieties un atveriet rindu vēlreiz.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 saite vai īpašs fails nav ZIP failā; ZIP to nevar saturēt.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu saites vai īpaši faili nav ZIP failā; ZIP tos nevar saturēt.";
+"%@ (%lu items left out)" = "%@ (izlaisti %lu vienumi)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Rekvizītu saraksts bija pārāk liels, lai to nodotu skriptam pilnībā; tas redzēja tikai daļu.";

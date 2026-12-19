@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (regel %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Niet gewijzigd: %@ bevat wijzigingen van dezelfde SQLite-database die nog niet in %@ staan. Door maar één van de bestanden te verplaatsen of te hernoemen, gaan ze verloren.";
 "This folder changed while it was being read. Reload the page." = "Deze map is gewijzigd tijdens het lezen. Laad de pagina opnieuw.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu onleesbare onderdelen weggelaten)";
 "Replace Existing Files" = "Bestaande bestanden vervangen";
 "Replace Existing Files is off. Reload the page." = "‘Bestaande bestanden vervangen’ staat uit. Laad de pagina opnieuw.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Zet bestanden hier neer of gebruik ‘Bestanden uploaden’. Een bestand met dezelfde naam wordt vervangen; het oude blijft bewaard in ‘Bestandsback-ups’ op het apparaat.";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Hele waarde tonen";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Deze waarde is te groot om hier te tonen. Exporteer de tabel of selecteer met SQL een korter deel, bijvoorbeeld substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "De waarde kon niet worden gelezen. Mogelijk is ze gewijzigd; ga terug en open de rij opnieuw.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 link of speciaal bestand staat niet in de ZIP; een ZIP kan het niet bevatten.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu links of speciale bestanden staan niet in de ZIP; een ZIP kan ze niet bevatten.";
+"%@ (%lu items left out)" = "%@ (%lu onderdelen weggelaten)";
+"The property list was too large to pass to the script whole; it saw part of it." = "De property list was te groot om in zijn geheel aan het script te geven; het zag er een deel van.";

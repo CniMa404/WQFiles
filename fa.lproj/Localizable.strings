@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (خط %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "تغییر نکرد: %@ تغییراتی از همان پایگاه دادهٔ SQLite دارد که هنوز در %@ نیستند. جابه‌جایی یا تغییر نام تنها یکی از فایل‌های آن باعث از دست رفتنشان می‌شود.";
 "This folder changed while it was being read. Reload the page." = "این پوشه هنگام خواندن تغییر کرد. صفحه را دوباره بارگیری کنید.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu مورد غیرقابل‌خواندن کنار گذاشته شد)";
 "Replace Existing Files" = "جایگزینی فایل‌های موجود";
 "Replace Existing Files is off. Reload the page." = "«جایگزینی فایل‌های موجود» خاموش است. صفحه را دوباره بارگیری کنید.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "فایل‌ها را اینجا رها کنید یا از «بارگذاری فایل‌ها» استفاده کنید. فایلی با همان نام جایگزین می‌شود؛ نسخهٔ قدیمی در «نسخه‌های پشتیبان فایل» روی دستگاه نگه داشته می‌شود.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "حامل ذخیره شد، اما hotd0g نتوانست پوشه‌ای را فهرست کند: %@\n\nبرای جزئیات Log را ببینید.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "راه‌اندازی محلی hotd0g: در iOS 18 و iOS 27، hotd0g به نشانک FileProvider نیاز دارد؛ iOS 16/17 به هیچ‌کدام نیاز ندارد. با خاموش بودن iCloud Drive، یک بار پوشه‌ای زیر On My iPhone انتخاب کنید؛ پوشه انتخاب‌شده خوانده نمی‌شود. جایی که worse_query از قبل کار می‌کند، این اختیاری است — فقط برای فهرست مستقیم سریع‌تر hotd0g. در iOS 18 و iOS 27.3 وصله‌شده، WQ Files پوشه‌های برنامه را از طریق hotd0g فهرست می‌کند به‌جای پیمایش همه فایل‌ها.";
 "%@. The previous data was put back.%@" = "%@. داده‌های قبلی بازگردانده شد.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@، و بازگرداندن داده‌های قبلی هم ناموفق بود (%@). در پشتیبان %@ است؛ Log را ببینید.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@، و بازگرداندن داده‌های قبلی هم ناموفق بود (%@). در پشتیبان %@ است؛ گزارش را ببینید.%@";
 "%@ Some selected backups may still exist." = "%@ ممکن است برخی از پشتیبان‌های انتخاب‌شده هنوز وجود داشته باشند.";
 "Cannot inspect the backup manifest (errno %d)" = "نمی‌توان مانیفست پشتیبان را بررسی کرد (errno %d)";
 "%@ is not a directory" = "%@ یک دایرکتوری نیست";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "نمایش کل مقدار";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "این مقدار برای نمایش در اینجا بیش از حد بزرگ است. جدول را صادر کنید یا با SQL بخش کوتاه‌تری را انتخاب کنید، مثلاً substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "مقدار خوانده نشد. شاید تغییر کرده باشد؛ برگردید و ردیف را دوباره باز کنید.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "۱ پیوند یا فایل ویژه در ZIP نیست؛ ZIP نمی‌تواند آن را نگه دارد.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu پیوند یا فایل ویژه در ZIP نیست؛ ZIP نمی‌تواند آن‌ها را نگه دارد.";
+"%@ (%lu items left out)" = "%@ (%lu مورد کنار گذاشته شد)";
+"The property list was too large to pass to the script whole; it saw part of it." = "فهرست ویژگی‌ها بزرگ‌تر از آن بود که کامل به اسکریپت داده شود؛ اسکریپت فقط بخشی از آن را دید.";

@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (rad %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Inte ändrad: %@ innehåller ändringar i samma SQLite-databas som ännu inte finns i %@. Flyttas eller byter bara en av dess filer namn går de förlorade.";
 "This folder changed while it was being read. Reload the page." = "Den här mappen ändrades medan den lästes. Läs in sidan igen.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu oläsbara objekt utelämnade)";
 "Replace Existing Files" = "Ersätt befintliga filer";
 "Replace Existing Files is off. Reload the page." = "”Ersätt befintliga filer” är av. Läs in sidan igen.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Släpp filer här eller använd ”Ladda upp filer”. En fil med samma namn ersätts; den gamla sparas i ”Filsäkerhetskopior” på enheten.";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Visa hela värdet";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Detta värde är för stort för att visas här. Exportera tabellen eller välj en kortare del med SQL, till exempel substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Värdet kunde inte läsas. Det kan ha ändrats; gå tillbaka och öppna raden igen.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 länk eller specialfil finns inte i ZIP-filen; en ZIP kan inte innehålla den.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu länkar eller specialfiler finns inte i ZIP-filen; en ZIP kan inte innehålla dem.";
+"%@ (%lu items left out)" = "%@ (%lu objekt utelämnade)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Egenskapslistan var för stor för att lämnas hel till skriptet; det såg bara en del av den.";

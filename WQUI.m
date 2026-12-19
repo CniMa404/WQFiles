@@ -971,13 +971,14 @@ void wq_store_search(NSString *term, void (^completion)(NSArray<NSDictionary *> 
     });
 }
 
-void wq_store_download_icon(NSURL *artwork, void (^completion)(UIImage *_Nullable image))
+void wq_store_download_icon(NSURL *artwork, void (^completion)(UIImage *_Nullable image, BOOL reached))
 {
     NSURL *url = WQStoreIconsArtworkURL(artwork.absoluteString);
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         NSData *png = url ? wq_store_get(url, WQStoreIconsMaxIconBytes) : nil;
         UIImage *image = wq_decode_icon_thumbnail(png);
-        dispatch_async(dispatch_get_main_queue(), ^{ completion(image.CGImage ? image : nil); });
+        BOOL reached = png.length > 0;
+        dispatch_async(dispatch_get_main_queue(), ^{ completion(image.CGImage ? image : nil, reached); });
     });
 }
 

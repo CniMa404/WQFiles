@@ -1183,7 +1183,7 @@
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "Nach einer erfolgreichen Wiederherstellung wird diese Sicherungskopie gelöscht (Daten vor Wiederherstellung behalten ist aus).";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "Die App Group %@ enthält wieder die Dateien des Backups. Die Daten von vorher wurden nicht behalten (Daten vor Wiederherstellung behalten ist aus).";
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "Die App Group %@ enthält wieder die Dateien des Backups. Die Daten von vorher sind als Backup %@ gesichert.%@";
-"The copy doesn't match the original (%@); the Log lists every difference" = "Die Kopie stimmt nicht mit dem Original überein (%@); das Protokoll listet alle Unterschiede";
+"The copy doesn't match the original (%@); the Log lists every difference" = "Die Kopie stimmt nicht mit dem Original überein (%@); das Log listet alle Unterschiede";
 "Release Notes" = "Versionshinweise";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Die App hat ihre Dateien während des Kopierens ständig geändert. Schließe sie (im App-Umschalter wegwischen), warte kurz und versuche es erneut";
 "WQ Files Quit Unexpectedly" = "WQ Files wurde unerwartet beendet";
@@ -1293,7 +1293,6 @@
 "%@ (line %@)" = "%@ (Zeile %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nicht geändert: %@ enthält Änderungen derselben SQLite-Datenbank, die noch nicht in %@ stehen. Wird nur eine ihrer Dateien verschoben oder umbenannt, gehen sie verloren.";
 "This folder changed while it was being read. Reload the page." = "Dieser Ordner hat sich beim Lesen geändert. Lade die Seite neu.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu unlesbare Objekte ausgelassen)";
 "Replace Existing Files" = "Vorhandene Dateien ersetzen";
 "Replace Existing Files is off. Reload the page." = "„Vorhandene Dateien ersetzen“ ist aus. Lade die Seite neu.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Dateien hierher ziehen oder „Dateien hochladen“ verwenden. Eine Datei mit gleichem Namen wird ersetzt; die alte bleibt in „Datei-Backups“ auf dem Gerät erhalten.";
@@ -1361,7 +1360,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Der Träger ist gespeichert, aber hotd0g konnte keinen Ordner auflisten: %@\n\nSiehe Protokoll für Details.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g-Lokaleinrichtung: Auf iOS 18 und iOS 27 braucht hotd0g ein FileProvider-Lesezeichen; iOS 16/17 brauchen keins. Bei ausgeschaltetem iCloud Drive wähle einmal einen Ordner unter On My iPhone; der ausgewählte Ordner wird nicht gelesen. Wo worse_query bereits funktioniert, ist dies optional — nur für die schnellere direkte Auflistung von hotd0g. Auf iOS 18 und gepatchtem iOS 27.3 listet WQ Files App-Ordner über hotd0g statt alle Dateien zu scannen.";
 "%@. The previous data was put back.%@" = "%@. Die vorherigen Daten wurden wiederhergestellt.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, und auch das Zurücksetzen der vorherigen Daten ist fehlgeschlagen (%@). Sie liegen im Backup %@; siehe Protokoll.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, und auch das Zurücksetzen der vorherigen Daten ist fehlgeschlagen (%@). Sie liegen im Backup %@; siehe Log.%@";
 "%@ Some selected backups may still exist." = "%@ Einige ausgewählte Backups existieren möglicherweise noch.";
 "Cannot inspect the backup manifest (errno %d)" = "Das Backup-Manifest kann nicht geprüft werden (errno %d)";
 "%@ is not a directory" = "%@ ist kein Verzeichnis";
@@ -1417,3 +1416,7 @@
 "Show Whole Value" = "Ganzen Wert anzeigen";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Dieser Wert ist zu groß, um ihn hier anzuzeigen. Exportiere die Tabelle oder wähle mit SQL einen kürzeren Teil aus, zum Beispiel substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Der Wert konnte nicht gelesen werden. Vielleicht hat er sich geändert; geh zurück und öffne die Zeile erneut.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 Link oder Spezialdatei ist nicht in der ZIP; eine ZIP kann sie nicht aufnehmen.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu Links oder Spezialdateien sind nicht in der ZIP; eine ZIP kann sie nicht aufnehmen.";
+"%@ (%lu items left out)" = "%@ (%lu Objekte ausgelassen)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Die Property List war zu groß, um sie dem Skript ganz zu übergeben; es hat nur einen Teil davon gesehen.";

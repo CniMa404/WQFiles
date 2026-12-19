@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (rida %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Ei muudetud: %@ sisaldab sama SQLite’i andmebaasi muudatusi, mis pole veel failis %@. Ainult ühe selle faili teisaldamine või ümbernimetamine kaotaks need.";
 "This folder changed while it was being read. Reload the page." = "See kaust muutus lugemise ajal. Laadi leht uuesti.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu loetamatut üksust jäeti välja)";
 "Replace Existing Files" = "Asenda olemasolevad failid";
 "Replace Existing Files is off. Reload the page." = "„Asenda olemasolevad failid“ on välja lülitatud. Laadi leht uuesti.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Lohista failid siia või kasuta nuppu „Laadi failid üles“. Sama nimega fail asendatakse; vana jääb seadmes alles kausta „Failide varukoopiad“.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Kandja on salvestatud, kuid hotd0g ei suutnud kausta loetleda: %@\n\nÜksikasju vt Log.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g kohalik seadistus: iOS 18 ja iOS 27 puhul vajab hotd0g FileProvider-i järjehoidjat; iOS 16/17 ei vaja seda. Kui iCloud Drive on väljas, valige üks kord kaust jaotises On My iPhone; valitud kausta ei loeta. Seal, kus worse_query juba töötab, on see valikuline — ainult hotd0g kiirema otseloenduse jaoks. iOS 18 ja parandatud iOS 27.3 puhul loendab WQ Files rakenduste kaustu hotd0g kaudu, mitte ei skaneeri kõiki faile.";
 "%@. The previous data was put back.%@" = "%@. Eelmised andmed taastati.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ ja ka eelmiste andmete taastamine ebaõnnestus (%@). Need on varukoopias %@; vt Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ ja ka eelmiste andmete taastamine ebaõnnestus (%@). Need on varukoopias %@; vt Logi.%@";
 "%@ Some selected backups may still exist." = "%@ Mõned valitud varukoopiad võivad veel alles olla.";
 "Cannot inspect the backup manifest (errno %d)" = "Varukoopia manifesti ei saa kontrollida (errno %d)";
 "%@ is not a directory" = "%@ ei ole kaust";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Kuva kogu väärtus";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "See väärtus on siin kuvamiseks liiga suur. Ekspordi tabel või vali SQL-iga lühem osa, näiteks substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Väärtust ei saanud lugeda. See võis muutuda; mine tagasi ja ava rida uuesti.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 link või erifail pole ZIP-is; ZIP ei saa seda sisaldada.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu linki või erifaili pole ZIP-is; ZIP ei saa neid sisaldada.";
+"%@ (%lu items left out)" = "%@ (%lu üksust välja jäetud)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Atribuudiloend oli skriptile tervikuna andmiseks liiga suur; skript nägi sellest ainult osa.";

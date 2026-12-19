@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (%@. sor)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nem változott: a(z) %@ olyan módosításokat tartalmaz ugyanabból az SQLite-adatbázisból, amelyek még nincsenek a(z) %@ fájlban. Ha csak az egyik fájlját helyezed át vagy nevezed át, elvesznek.";
 "This folder changed while it was being read. Reload the page." = "Ez a mappa olvasás közben megváltozott. Töltsd be újra az oldalt.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu olvashatatlan elem kihagyva)";
 "Replace Existing Files" = "Meglévő fájlok cseréje";
 "Replace Existing Files is off. Reload the page." = "A(z) „Meglévő fájlok cseréje” ki van kapcsolva. Töltse újra az oldalt.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Húzza ide a fájlokat, vagy használja a(z) „Fájlok feltöltése” gombot. Az azonos nevű fájl lecserélődik; a régi megmarad a(z) „Fájlmentések” részben az eszközön.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "A hordozó elmentve, de a hotd0g nem tudta felsorolni a mappát: %@\n\nA részleteket lásd a Logban.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g helyi beállítás: iOS 18 és iOS 27 esetén a hotd0g-nak FileProvider-jelölő kell; iOS 16/17 esetén nem kell. Ha az iCloud Drive ki van kapcsolva, egyszer válasszon mappát az On My iPhone alatt; a kiválasztott mappa nem lesz olvasva. Ahol a worse_query már működik, ez nem kötelező — csak a hotd0g gyorsabb közvetlen listázásához. iOS 18 és a javított iOS 27.3 esetén a WQ Files a hotd0g-n keresztül listázza az appmappákat, nem pedig az összes fájlt vizsgálja át.";
 "%@. The previous data was put back.%@" = "%@. Az előző adatok visszaállítva.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, és az előző adatok visszaállítása is meghiúsult (%@). Ezek a(z) %@ biztonsági mentésben vannak; lásd a Logot.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, és az előző adatok visszaállítása is meghiúsult (%@). Ezek a(z) %@ biztonsági mentésben vannak; lásd a Naplót.%@";
 "%@ Some selected backups may still exist." = "%@ Néhány kiválasztott biztonsági mentés még létezhet.";
 "Cannot inspect the backup manifest (errno %d)" = "A biztonsági mentés jegyzéke nem vizsgálható meg (errno %d)";
 "%@ is not a directory" = "A(z) %@ nem mappa";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Teljes érték megjelenítése";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Ez az érték túl nagy ahhoz, hogy itt megjelenjen. Exportáld a táblát, vagy válassz ki SQL-lel egy rövidebb részt, például substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Az értéket nem sikerült beolvasni. Lehet, hogy megváltozott; lépj vissza, és nyisd meg újra a sort.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 hivatkozás vagy speciális fájl nincs a ZIP-ben; a ZIP nem tudja tárolni.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu hivatkozás vagy speciális fájl nincs a ZIP-ben; a ZIP nem tudja tárolni őket.";
+"%@ (%lu items left out)" = "%@ (%lu elem kimaradt)";
+"The property list was too large to pass to the script whole; it saw part of it." = "A tulajdonságlista túl nagy volt ahhoz, hogy egészben átadjuk a szkriptnek; csak egy részét látta.";

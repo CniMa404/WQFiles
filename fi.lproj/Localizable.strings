@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (rivi %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Ei muutettu: %@ sisältää saman SQLite-tietokannan muutoksia, jotka eivät ole vielä tiedostossa %@. Vain yhden sen tiedoston siirtäminen tai nimeäminen uudelleen hävittäisi ne.";
 "This folder changed while it was being read. Reload the page." = "Tämä kansio muuttui luettaessa. Lataa sivu uudelleen.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu lukukelvotonta kohdetta jätetty pois)";
 "Replace Existing Files" = "Korvaa olemassa olevat tiedostot";
 "Replace Existing Files is off. Reload the page." = "”Korvaa olemassa olevat tiedostot” on pois päältä. Lataa sivu uudelleen.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Pudota tiedostot tähän tai käytä toimintoa ”Lataa tiedostoja”. Samanniminen tiedosto korvataan; vanha säilyy laitteella kohdassa ”Tiedostojen varmuuskopiot”.";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Näytä koko arvo";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Tämä arvo on liian suuri näytettäväksi tässä. Vie taulukko tai valitse lyhyempi osa SQL:llä, esimerkiksi substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Arvoa ei voitu lukea. Se on ehkä muuttunut; palaa takaisin ja avaa rivi uudelleen.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 linkki tai erikoistiedosto ei ole ZIP-tiedostossa; ZIP ei voi sisältää sitä.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu linkkiä tai erikoistiedostoa ei ole ZIP-tiedostossa; ZIP ei voi sisältää niitä.";
+"%@ (%lu items left out)" = "%@ (%lu kohdetta jätetty pois)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Ominaisuusluettelo oli liian suuri annettavaksi skriptille kokonaan; se näki siitä vain osan.";

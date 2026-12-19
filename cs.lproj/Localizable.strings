@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@ (řádek %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nezměněno: %@ obsahuje změny téže databáze SQLite, které ještě nejsou v %@. Přesunutím nebo přejmenováním jen jednoho z jejích souborů by se ztratily.";
 "This folder changed while it was being read. Reload the page." = "Tato složka se během čtení změnila. Načtěte stránku znovu.";
-"%@ (%lu unreadable items left out)" = "%@ (vynecháno nečitelných položek: %lu)";
 "Replace Existing Files" = "Nahrazovat existující soubory";
 "Replace Existing Files is off. Reload the page." = "„Nahrazovat existující soubory“ je vypnuto. Načtěte stránku znovu.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Přetáhněte sem soubory nebo použijte „Nahrát soubory“. Soubor se stejným názvem se nahradí; starý zůstane v „Zálohy souborů“ v zařízení.";
@@ -1365,7 +1364,7 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nosič je uložen, ale hotd0g nemohl vypsat složku: %@\n\nPodrobnosti najdete v Log.";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Místní nastavení hotd0g: v iOS 18 a iOS 27 hotd0g potřebuje záložku FileProvider; iOS 16/17 žádnou nepotřebují. Když je iCloud Drive vypnutý, jednou vyberte složku v On My iPhone; vybraná složka se nečte. Tam, kde worse_query už funguje, je to volitelné — jen pro rychlejší přímý výpis hotd0g. V iOS 18 a v opraveném iOS 27.3 vypisuje WQ Files složky aplikací přes hotd0g místo prohledávání všech souborů.";
 "%@. The previous data was put back.%@" = "%@. Předchozí data byla obnovena.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ a obnovení předchozích dat také selhalo (%@). Jsou v záloze %@; viz Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ a obnovení předchozích dat také selhalo (%@). Jsou v záloze %@; viz Protokol.%@";
 "%@ Some selected backups may still exist." = "%@ Některé vybrané zálohy mohou stále existovat.";
 "Cannot inspect the backup manifest (errno %d)" = "Nelze zkontrolovat manifest zálohy (errno %d)";
 "%@ is not a directory" = "%@ není složka";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "Zobrazit celou hodnotu";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Tato hodnota je příliš velká, aby se zde dala zobrazit. Exportujte tabulku nebo vyberte kratší část pomocí SQL, například substr(c, 1, 100000).";
 "The value could not be read. It may have changed; go back and open the row again." = "Hodnotu nelze přečíst. Možná se změnila; vraťte se a otevřete řádek znovu.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 odkaz nebo speciální soubor není v ZIP; ZIP ho nemůže obsahovat.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu odkazů nebo speciálních souborů není v ZIP; ZIP je nemůže obsahovat.";
+"%@ (%lu items left out)" = "%@ (vynecháno položek: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Seznam vlastností byl příliš velký, aby se předal skriptu celý; skript viděl jen jeho část.";

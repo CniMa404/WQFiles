@@ -1297,7 +1297,6 @@
 "%@ (line %@)" = "%@（第 %@ 行）";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "未更改：%@ 中有同一 SQLite 数据库尚未写入 %@ 的更改。单独移动或重命名其中一个文件会丢失这些更改。";
 "This folder changed while it was being read. Reload the page." = "读取时此文件夹已更改。请重新载入页面。";
-"%@ (%lu unreadable items left out)" = "%@（已略过 %lu 个无法读取的项目）";
 "Replace Existing Files" = "替换现有文件";
 "Replace Existing Files is off. Reload the page." = "“替换现有文件”已关闭。请重新载入页面。";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "将文件拖到此处或使用“上传文件”。同名文件会被替换；旧文件保留在设备上的“文件备份”中。";
@@ -1365,16 +1364,16 @@
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "载体已保存，但 hotd0g 无法列出文件夹：%@\n\n详情请查看 Log。";
 "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g 本地设置：在 iOS 18 和 iOS 27 上，hotd0g 需要 FileProvider 书签；iOS 16/17 不需要。关闭 iCloud 云盘时，请在 On My iPhone 下选择一个文件夹，只需一次；所选文件夹不会被读取。在 worse_query 已可用的地方，这是可选的——仅用于 hotd0g 更快的直接列表。在 iOS 18 和已修补的 iOS 27.3 上，WQ Files 通过 hotd0g 列出应用文件夹，而不是扫描所有文件。";
 "%@. The previous data was put back.%@" = "%@。之前的数据已放回。%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@，并且放回之前的数据也失败了（%@）。它位于备份 %@ 中；请查看 Log。%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@，并且放回之前的数据也失败了（%@）。它位于备份 %@ 中；请查看日志。%@";
 "%@ Some selected backups may still exist." = "%@ 部分所选备份可能仍然存在。";
 "Cannot inspect the backup manifest (errno %d)" = "无法检查备份清单（errno %d）";
 "%@ is not a directory" = "%@ 不是目录";
 "Could not restore %@" = "无法恢复 %@";
-"The restore recovery journal is unreadable" = "恢复恢复日志无法读取";
-"Cannot create the restore recovery folder" = "无法创建恢复恢复文件夹";
-"Cannot write the restore recovery journal" = "无法写入恢复恢复日志";
+"The restore recovery journal is unreadable" = "还原恢复日志无法读取";
+"Cannot create the restore recovery folder" = "无法创建还原恢复文件夹";
+"Cannot write the restore recovery journal" = "无法写入还原恢复日志";
 "Cannot remove the completed restore journal" = "无法移除已完成的恢复日志";
-"Cannot remove the restore recovery journal" = "无法移除恢复恢复日志";
+"Cannot remove the restore recovery journal" = "无法移除还原恢复日志";
 "cleanup failed" = "清理失败";
 "Flow" = "流式";
 "Minimal" = "极简";
@@ -1421,3 +1420,7 @@
 "Show Whole Value" = "显示完整值";
 "This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "此值太大，无法在此显示。请导出表格，或用 SQL 选择较短的部分，例如 substr(c, 1, 100000)。";
 "The value could not be read. It may have changed; go back and open the row again." = "无法读取该值。它可能已更改；请返回并重新打开该行。";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 个链接或特殊文件不在 ZIP 中；ZIP 无法保存它。";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu 个链接或特殊文件不在 ZIP 中；ZIP 无法保存它们。";
+"%@ (%lu items left out)" = "%@（%lu 项未包含）";
+"The property list was too large to pass to the script whole; it saw part of it." = "属性列表太大，无法完整传给脚本；脚本只看到了其中一部分。";

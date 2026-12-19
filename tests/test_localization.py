@@ -192,6 +192,26 @@ class LocalizationTests(unittest.TestCase):
         self.assertEqual(set(english), set(chinese))
         self.assertGreater(len(chinese), 600)
 
+    def test_messages_name_screens_by_their_translated_title(self):
+        # A message that sends the user to a screen ("send the Log", "see the
+        # Log") must use that screen's title in the same language: messages
+        # kept the English "Log", or another word than the Log screen's title
+        # (review Dec 19). The title's first letters are matched, so case
+        # endings (журнале, lokissa) still pass.
+        english = read_table(ROOT / "en.lproj/Localizable.strings")
+        pointing = re.compile(r"\bthe Log\b|\bLog\b(?= (screen|button|in))|Send the Log|send the Log")
+        keys = [key for key in english if pointing.search(key)]
+        self.assertGreaterEqual(len(keys), 5)
+        for language in LANGUAGES:
+            table = read_table(ROOT / f"{language}.lproj/Localizable.strings")
+            title = table["Log"]
+            stem = title.lower()[:max(3, min(5, len(title) - 1))] if len(title) > 3 else title.lower()
+            for key in keys:
+                value = table[key]
+                self.assertIn(stem, value.lower(), f"{language}: {key!r} doesn't name the Log screen ({title})")
+                if title != "Log":
+                    self.assertIsNone(re.search(r"\bLog\b", value), f"{language}: {key!r} keeps the English Log")
+
     def test_placeholders_are_preserved(self):
         chinese = read_table(ROOT / "zh-Hans.lproj/Localizable.strings")
         for key, value in chinese.items():
