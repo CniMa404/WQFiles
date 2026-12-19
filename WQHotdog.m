@@ -88,6 +88,13 @@ static NSString *gHDStatus = @"not probed yet";
 static CFAbsoluteTime gHDLastConnectFailure;
 static CFAbsoluteTime gHDLastCarrierAttempt;
 static BOOL gHDConnected;
+// Bumped by wq_hotdog_reset. A connection attempt publishes what it found
+// only if this is unchanged since it began (review Dec 19), so a probe that
+// was running when the route changed can't install a connection or a
+// failure afterwards. Guarded by wq_hd_lock.
+static uint64_t gHDConnectGeneration;
+// Why the last attempt failed, for callers that waited for it.
+static NSString *gHDLastConnectDetail;
 // The service answered the connection test (resolving a bookmark to WQ Files'
 // own temp folder) with EPERM. Seen on iOS 15.8.8 after many grants across
 // launches: it then refuses everything until it is restarted (a device
@@ -165,6 +172,65 @@ static void wq_hd_clear_failures(void)
     gHDLastCarrierAttempt = 0;
     [lock unlock];
 }
+
+#pragma mark - one connection attempt at a time
+
+// Concurrent health checks, listings and grants each used to probe the
+// service on their own: two successes left two live connections, and a late
+// failure marked hotd0g disconnected after another caller had connected
+// (review Dec 19). Now one attempt runs and the others wait for its result.
+// The gate is held only to start and finish an attempt, never during the
+// XPC wait itself, and never while wq_hd_lock is held.
+static BOOL gHDConnecting;   // guarded by the gate
+
+static NSCondition *wq_hd_connect_gate(void)
+{
+    static NSCondition *gate;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ gate = [NSCondition new]; });
+    return gate;
+}
+
+static __attribute__((unused)) uint64_t wq_hd_generation(void)
+{
+    NSRecursiveLock *lock = wq_hd_lock();
+    [lock lock];
+    uint64_t generation = gHDConnectGeneration;
+    [lock unlock];
+    return generation;
+}
+
+// `settled` says what is already known: 1 connected, 0 failed recently (no
+// new attempt yet), -1 neither. It is asked again after waiting for the
+// attempt in flight, so a waiter takes that attempt's result.
+static __attribute__((unused)) BOOL wq_hd_connect_single(int (^settled)(void), BOOL (^attempt)(void))
+{
+    NSCondition *gate = wq_hd_connect_gate();
+    [gate lock];
+    while (gHDConnecting) [gate wait];
+    int known = settled();
+    if (known >= 0) {
+        [gate unlock];
+        return known == 1;
+    }
+    gHDConnecting = YES;
+    [gate unlock];
+    BOOL ok = NO;
+    @try {
+        ok = attempt();
+    } @finally {
+        [gate lock];
+        gHDConnecting = NO;
+        [gate broadcast];
+        [gate unlock];
+    }
+    return ok;
+}
+
+// Takes the current connection out (called with wq_hd_lock held) and closes
+// it (called without). Device code only; no-ops on the Mac.
+static id wq_hd_take_connection(void);
+static void wq_hd_close_connection(id connection);
 
 #pragma mark - sandbox extension primitives (resolved like worse_query does)
 
@@ -946,7 +1012,13 @@ void wq_hotdog_reset(void)
     gHDCarrierSearchFailed = NO;
     [gHDFailedPaths removeAllObjects];
     gHDStatus = @"reset; not probed yet";
+    // A probe running now must not publish into the reset state, and the
+    // live connection is closed rather than left to linger.
+    gHDConnectGeneration++;
+    gHDLastConnectDetail = nil;
+    id old = wq_hd_take_connection();
     [lock unlock];
+    wq_hd_close_connection(old);
 }
 
 #pragma mark - connection
@@ -1086,6 +1158,19 @@ static int wq_hd_mach_lookup_status(void)
 static id<WQHDVoiceShortcuts> gProxy;
 static id gConnection;
 
+static id wq_hd_take_connection(void)
+{
+    id old = gConnection;
+    gConnection = nil;
+    gProxy = nil;
+    return old;
+}
+
+static void wq_hd_close_connection(id connection)
+{
+    if (connection) [(id<WQHDXPCConnection>)connection invalidate];
+}
+
 static BOOL wq_hd_resolve_bookmark(NSData *bm, NSString **outURL, NSData **outScope,
                                    NSTimeInterval timeout, NSString **outError);
 
@@ -1181,21 +1266,35 @@ static BOOL wq_hd_probe_connection(BOOL useLocalProtocol, NSData *selfBM,
 // delay (a cold siriactionsd) and once more with the local protocol (the real
 // protocol can be absent on some releases). The result is remembered, so a
 // broken signature does not make every grant wait five seconds.
+static BOOL wq_hd_connect_attempt(NSString **outError);
+
 static BOOL wq_hd_connect(NSString **outError)
 {
-    NSRecursiveLock *lock = wq_hd_lock();
-    [lock lock];
-    if (gHDConnected && gConnection && gProxy) {
+    __block NSString *error = nil;
+    BOOL ok = wq_hd_connect_single(^int {
+        NSRecursiveLock *lock = wq_hd_lock();
+        [lock lock];
+        int known = -1;
+        if (gHDConnected && gConnection && gProxy) {
+            known = 1;
+        } else if (gHDLastConnectFailure && CFAbsoluteTimeGetCurrent() - gHDLastConnectFailure < kWQHDConnectRetry) {
+            known = 0;
+            error = gHDLastConnectDetail;
+        }
         [lock unlock];
-        return YES;
-    }
-    CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
-    if (gHDLastConnectFailure && now - gHDLastConnectFailure < kWQHDConnectRetry) {
-        [lock unlock];
-        return NO;
-    }
-    [lock unlock];
+        return known;
+    }, ^BOOL {
+        return wq_hd_connect_attempt(&error);
+    });
+    if (!ok && outError) *outError = error ?: @"VoiceShortcuts XPC unavailable";
+    return ok;
+}
 
+// One attempt; only wq_hd_connect runs it, and never two at once.
+static BOOL wq_hd_connect_attempt(NSString **outError)
+{
+    NSRecursiveLock *lock = wq_hd_lock();
+    uint64_t generation = wq_hd_generation();
     wq_hd_load_frameworks();
     NSString *tmp = NSTemporaryDirectory() ?: NSHomeDirectory();
     NSData *selfBM = nil;
@@ -1245,22 +1344,42 @@ static BOOL wq_hd_connect(NSString **outError)
         wq_hd_set_status([@"connection failed: " stringByAppendingString:detail]);
         if (outError) *outError = detail;
         [lock lock];
-        gHDLastConnectFailure = CFAbsoluteTimeGetCurrent();
-        gHDConnected = NO;
-        gHDServiceRefused = refused;
-        gHDIdentityProblem = identity;
+        if (gHDConnectGeneration == generation) {
+            gHDLastConnectFailure = CFAbsoluteTimeGetCurrent();
+            gHDLastConnectDetail = detail;
+            gHDConnected = NO;
+            gHDServiceRefused = refused;
+            gHDIdentityProblem = identity;
+        }
         [lock unlock];
         return NO;
     }
 
     [lock lock];
-    gConnection = conn;
-    gProxy = proxy;
-    gHDServiceRefused = NO;
-    gHDIdentityProblem = nil;
-    gHDConnected = YES;
-    gHDLastConnectFailure = 0;
+    BOOL current = gHDConnectGeneration == generation;
+    id replaced = nil;
+    if (current) {
+        if (gConnection != conn) replaced = gConnection;
+        gConnection = conn;
+        gProxy = proxy;
+        gHDServiceRefused = NO;
+        gHDIdentityProblem = nil;
+        gHDConnected = YES;
+        gHDLastConnectFailure = 0;
+        gHDLastConnectDetail = nil;
+    }
     [lock unlock];
+    if (!current) {
+        // hotd0g was reset while this probe ran (the Access Route changed):
+        // its connection belongs to the old state.
+        wq_hd_close_connection(conn);
+        wq_log(@"hotdog: reset during the connection attempt; its connection was closed");
+        if (outError) *outError = @"hotd0g was reset during the connection attempt";
+        return NO;
+    }
+    // A connection left from before (gHDConnected was already NO) is closed
+    // instead of staying open beside the new one.
+    wq_hd_close_connection(replaced);
     wq_log(@"hotdog: connected to VoiceShortcuts");
     // Once, for comparison with Logs where the service cuts WQ Files off.
     static dispatch_once_t identityLogged;
@@ -1352,6 +1471,7 @@ static BOOL wq_hd_resolve_bookmark(NSData *bm, NSString **outPath, NSData **outS
         }
         gHDConnected = NO;
         gHDLastConnectFailure = CFAbsoluteTimeGetCurrent();
+        gHDLastConnectDetail = [@"connection lost: " stringByAppendingString:reason];
         // 4097: the connection was cut off, i.e. the service isn't running.
         // A timeout alone doesn't say that; the next connection test decides.
         if ([connectionError.domain isEqualToString:NSCocoaErrorDomain] && connectionError.code == 4097)
@@ -1731,6 +1851,9 @@ NSArray<NSString *> *wq_hotdog_list_dir(NSString *path)
 }
 
 #else   // macOS / simulator: the regression fixtures only exercise the blob code.
+
+static id wq_hd_take_connection(void) { return nil; }
+static void wq_hd_close_connection(id connection) { (void)connection; }
 
 BOOL wq_hotdog_entitled(void) { return NO; }
 

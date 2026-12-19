@@ -96,7 +96,7 @@ require(main, "config.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheD
 # hotd0g: a lost or silent service ends the connection instead of costing a
 # timeout per folder, and a stale connection cannot clear the current one.
 require(hotdog, "id<WQHDVoiceShortcuts> proxy = [connection remoteObjectProxyWithErrorHandler:", "each resolve has its own error handler")
-require(hotdog, "gHDLastConnectFailure = CFAbsoluteTimeGetCurrent();\n        // 4097", "a failed resolve drops the connection")
+require(hotdog, "gHDLastConnectFailure = CFAbsoluteTimeGetCurrent();\n        gHDLastConnectDetail = [@\"connection lost: \" stringByAppendingString:reason];\n        // 4097", "a failed resolve drops the connection")
 require(hotdog, "if ((__bridge const void *)gConnection == identity) {", "invalidation only clears its own connection")
 require(hotdog, "wq_hd_hold_extra(wq_hd_consume_scope(scope), @\"Mobile Documents bootstrap\");", "the bootstrap extension is not leaked")
 require(hotdog, "now - gHDLastCarrierAttempt < kWQHDCarrierSearchRetry", "the automatic carrier search is not repeated every few seconds")
