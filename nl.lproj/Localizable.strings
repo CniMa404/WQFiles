@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Vensters met niet-bewaarde wijzigingen blijven open.";
 "HTML Preview" = "HTML-voorbeeld";
 "Reload" = "Herladen";
+"The HTML preview stopped unexpectedly. Reload it." = "Het HTML-voorbeeld is onverwacht gestopt. Laad het opnieuw.";

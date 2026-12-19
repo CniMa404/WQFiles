@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Las ventanas con cambios sin guardar siguen abiertas.";
 "HTML Preview" = "Vista previa HTML";
 "Reload" = "Recargar";
+"The HTML preview stopped unexpectedly. Reload it." = "La vista previa HTML se detuvo inesperadamente. Vuelve a cargarlo.";

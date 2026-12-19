@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Các cửa sổ có thay đổi chưa lưu vẫn được giữ mở.";
 "HTML Preview" = "Xem trước HTML";
 "Reload" = "Tải lại";
+"The HTML preview stopped unexpectedly. Reload it." = "Bản xem trước HTML đã dừng đột ngột. Tải lại nó.";

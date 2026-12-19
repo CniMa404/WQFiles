@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "A nem mentett módosításokat tartalmazó ablakok nyitva maradnak.";
 "HTML Preview" = "HTML előnézet";
 "Reload" = "Újratöltés";
+"The HTML preview stopped unexpectedly. Reload it." = "A HTML előnézet váratlanul leállt. Töltsd fel újra.";

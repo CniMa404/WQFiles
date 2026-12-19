@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Logi ar nesaglabātām izmaiņām paliek atvērti.";
 "HTML Preview" = "HTML priekšskatījums";
 "Reload" = "Pārlādēt";
+"The HTML preview stopped unexpectedly. Reload it." = "HTML priekšskatījums negaidīti apstājās. Pārlādējiet to.";

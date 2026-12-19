@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Gluggar með óvistuðum breytingum haldast opnir.";
 "HTML Preview" = "HTML forskoðun";
 "Reload" = "Endurhlaða";
+"The HTML preview stopped unexpectedly. Reload it." = "HTML forskoðunin hætti óvænt. Endurhlaða það.";

@@ -1449,3 +1449,4 @@
 "Windows with unsaved changes stay open." = "Langai su neįrašytais pakeitimais lieka atidaryti.";
 "HTML Preview" = "HTML peržiūra";
 "Reload" = "Įkelti iš naujo";
+"The HTML preview stopped unexpectedly. Reload it." = "HTML peržiūra netikėtai sustojo. Įkelkite jį iš naujo.";

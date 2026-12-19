@@ -385,10 +385,18 @@ between them.
 - **HTML Preview**: `.html`, `.htm` and `.xhtml` files open in a built-in **WKWebView**
   instead of the text editor. HTML, CSS and JavaScript run; relative scripts, styles,
   pictures and other resources in the same folder load. Use the reload button to
-  run the page again, or **Open As → Text / Image** to edit the source.
-  - The read-access grant is limited to the HTML file's own directory hierarchy;
-    the preview does not inherit WQ Files' access to other apps' folders.
-    Cookies/local storage use a non-persistent store and are discarded with the view.
+  run the page again.
+  - The read grant covers the HTML file’s whole folder and all subfolders — not
+    only the one file. It does not inherit WQ Files’ access to other apps’ folders;
+    an HTML file at `/` grants only itself. Cookies/local storage use a
+    non-persistent store and are discarded with the view.
+  - Main-frame navigation is limited to files inside that folder. A tapped http(s)
+    link opens in the system browser; redirects, other schemes and outside files
+    are cancelled. Media needs a tap; automatic preview is limited to 16 MB, and
+    after a WebKit content-process crash there is at most one automatic reload.
+  - To edit source after the preview, go back and long-press the file →
+    **Open As → Text / Image**. **Open As → HTML Preview** is in both the file
+    viewer menu and the folder long-press menu.
   - This is a preview, not a full browser: `file://` fetch/XHR and ES-module imports
     may be blocked by WebKit origin rules; downloads and pop-up windows are not
     provided. Scripts can still load network resources like a web page, so only

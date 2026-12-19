@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Вікна з незбереженими змінами залишаються відкритими.";
 "HTML Preview" = "Попередній перегляд HTML";
 "Reload" = "Перезавантажити";
+"The HTML preview stopped unexpectedly. Reload it." = "Попередній перегляд HTML несподівано зупинився. Перезавантажте його.";

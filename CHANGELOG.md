@@ -2,8 +2,10 @@
 
 This fork started from WQ Files 0.9.72 (138) by kolbicz; 0.9.76 merged upstream
 0.9.73 (139); 0.9.77 merged upstream 0.9.74, 0.9.75 and the post-0.9.75 main
-fixes. Upstream release notes and the fork history are kept. This file records the
-backup-fork changes in addition to those files.
+fixes. Official upstream release notes are included as
+RELEASE_NOTES_UPSTREAM_0.9.74.md and .75.md; the fork’s own 0.9.74/0.9.75 notes
+remain for their history. This file records the backup-fork changes in addition
+to those files.
 
 
 ## 0.9.77 — 143 (2026-12-19)
@@ -11,23 +13,32 @@ backup-fork changes in addition to those files.
 - **New: built-in HTML Preview** using iOS WKWebView. `.html`, `.htm` and `.xhtml`
   files open in a read-only preview with JavaScript enabled; relative scripts,
   styles and images in the same directory load. Reload and Share buttons;
-  non-persistent website data store; read access is limited to the HTML file’s
-  directory hierarchy. The Open As menus (file viewer, folder long-press) offer
-  HTML Preview and keep Text / Image for editing the source.
+  non-persistent website data store. Read access is the HTML file’s whole folder
+  and subfolders (an HTML at `/` grants only itself). **Open As → HTML Preview**
+  is in the file viewer and folder long-press menus; after the preview, go back and
+  long-press the file → Open As → Text / Image to edit its source.
+- **HTML Preview hardening (post-audit):** main-frame navigation is limited to
+  files inside the granted folder; tapped http(s) links open in the system browser;
+  redirects, other schemes and outside files are cancelled. Media needs a user
+  gesture (no autoplay into the background audio session). Auto-preview is capped
+  at 16 MB; one automatic reload after a WebKit content-process crash, then only
+  the Reload button can retry.
 - **Merged official upstream main** through the post-0.9.75 fixes: 0.9.74
-  (subfolder search, search results as folders, Search Limit, Show in Folder,
-  multi-select Copy, path suggestions, on-disk sizes, iPhone Duo), 0.9.75
-  (iOS 27.3 app names/icons and Delete fix, TrollStore update banner, tab scroll,
+  (subfolder search, search results as folders, multi-select Copy, path
+  suggestions, on-disk sizes, iPhone Duo), 0.9.75 (Search Limit, Show in Folder,
+  iOS 27.3 app names/icons and Delete fix, TrollStore update banner, tab scroll,
   app icon/menu/Quick Check fixes) and 26 later commits (multiple windows, SQLite
   -wal handling, Cache Cleaner overlap rules, theme files, sorting, CSV, plurals,
-  translations, access-route fixes).
+  translations, access-route fixes). Official upstream 0.9.74/0.9.75 notes are
+  included as RELEASE_NOTES_UPSTREAM_0.9.74.md and .75.md; the fork’s own
+  0.9.74/0.9.75 notes remain for their history.
 - Preserved all backup-fork features and hardening: diagnostics, `/api/list/` and
   X-WQ-Quiet, background audio keepalive, request history, per-address auth,
   HTTP/ZIP hardening, Stop-aware gates, test worker floor and custom documentation.
-- Updated all 44 `Localizable.strings` with HTML Preview and Reload.
+- Updated all 44 `Localizable.strings` with HTML Preview, Reload and the bounded
+  crash-reload message; added tests/test_html_preview.py security guards.
 - Version 0.9.77 / build 143. RELEASE_NOTES_0.9.77.md covers the combined release.
-- Build record: PENDING-BUILD — pending this build (updated after GitHub Actions run).
-- Initial compile verification: pending.
+- Build record: PENDING-NEXT-BUILD.
 
 ## 0.9.76 — 142 (2026-12-16)
 

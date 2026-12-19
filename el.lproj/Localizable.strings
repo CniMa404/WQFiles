@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Τα παράθυρα με μη αποθηκευμένες αλλαγές μένουν ανοιχτά.";
 "HTML Preview" = "Προεπισκόπηση HTML";
 "Reload" = "Επαναφόρτωση";
+"The HTML preview stopped unexpectedly. Reload it." = "Η προεπισκόπηση HTML σταμάτησε ξαφνικά. Φορτώστε την ξανά.";

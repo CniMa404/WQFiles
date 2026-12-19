@@ -1449,3 +1449,4 @@
 "Windows with unsaved changes stay open." = "保存していない変更があるウインドウは開いたままになります。";
 "HTML Preview" = "HTMLプレビュー";
 "Reload" = "リロード";
+"The HTML preview stopped unexpectedly. Reload it." = "HTML プレビューが予期せず停止しました。リロードしてください。";

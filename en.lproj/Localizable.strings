@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Windows with unsaved changes stay open.";
 "HTML Preview" = "HTML Preview";
 "Reload" = "Reload";
+"The HTML preview stopped unexpectedly. Reload it." = "The HTML preview stopped unexpectedly. Reload it.";

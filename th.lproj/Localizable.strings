@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "หน้าต่างที่มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึกจะยังคงเปิดอยู่";
 "HTML Preview" = "ดูตัวอย่าง HTML";
 "Reload" = "โหลดซ้ำ";
+"The HTML preview stopped unexpectedly. Reload it." = "การแสดงตัวอย่าง HTML หยุดโดยไม่คาดคิด โหลดซ้ำ";

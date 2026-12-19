@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "有未保存更改的窗口会保持打开。";
 "HTML Preview" = "HTML 预览";
 "Reload" = "重新加载";
+"The HTML preview stopped unexpectedly. Reload it." = "HTML 预览意外停止。重新加载。";

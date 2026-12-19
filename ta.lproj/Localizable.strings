@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "சேமிக்காத மாற்றங்கள் உள்ள சாளரங்கள் திறந்தே இருக்கும்.";
 "HTML Preview" = "HTML முன்னோட்டம்";
 "Reload" = "மீண்டும் ஏற்றவும்";
+"The HTML preview stopped unexpectedly. Reload it." = "HTML மாதிரிக்காட்சி எதிர்பாராத விதமாக நிறுத்தப்பட்டது. அதை மீண்டும் ஏற்றவும்.";

@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Fönster med ändringar som inte sparats förblir öppna.";
 "HTML Preview" = "HTML-förhandsgranskning";
 "Reload" = "Ladda om";
+"The HTML preview stopped unexpectedly. Reload it." = "HTML-förhandsgranskningen avbröts oväntat. Ladda om den.";

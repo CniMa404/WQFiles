@@ -690,17 +690,20 @@ static UIImage *wq_downsampled_image(NSString *path, NSData *head, NSDictionary 
 #pragma mark - HTML Preview
 
 // Read-only preview for local HTML. WKWebView runs scripts in WebKit's own
-// web-content process with a non-persistent data store. The read access grant
-// covers only this HTML file's directory hierarchy (so relative scripts,
-// styles and pictures work); it does not inherit WQ Files' wider file access.
-// Nothing is uploaded by the viewer itself.
+// web-content process with a non-persistent data store. The read grant covers
+// the HTML file's folder and its subfolders (so relative scripts, styles and
+// pictures work), not "only this file"; it never inherits WQ Files' wider
+// access. A top-level /index.html is limited to just that file. Nothing is
+// uploaded by the viewer itself.
 @interface WQHTMLPreviewViewController : UIViewController <WKNavigationDelegate>
 - (instancetype)initWithPath:(NSString *)path;
 @end
 
 @implementation WQHTMLPreviewViewController {
     NSString *_path;
+    NSString *_readRootPath;
     WKWebView *_webView;
+    NSUInteger _contentProcessReloads;
 }
 
 - (instancetype)initWithPath:(NSString *)path
@@ -727,7 +730,9 @@ static UIImage *wq_downsampled_image(NSString *path, NSData *head, NSDictionary 
     configuration.websiteDataStore = [WKWebsiteDataStore nonPersistentDataStore];
     configuration.defaultWebpagePreferences.allowsContentJavaScript = YES;
     configuration.allowsInlineMediaPlayback = YES;
-    configuration.mediaTypesRequiringUserActionForPlayback = WKAudiovisualMediaTypeNone;
+    // Media needs a user gesture. Do not let a local page autoplay audio into
+    // the app's background audio session.
+    configuration.mediaTypesRequiringUserActionForPlayback = WKAudiovisualMediaTypeAll;
     _webView = [[WKWebView alloc] initWithFrame:CGRectZero configuration:configuration];
     _webView.translatesAutoresizingMaskIntoConstraints = NO;
     _webView.navigationDelegate = self;
@@ -755,19 +760,64 @@ static UIImage *wq_downsampled_image(NSString *path, NSData *head, NSDictionary 
 {
     NSURL *fileURL = [NSURL fileURLWithPath:_path];
     NSURL *directoryURL = [fileURL URLByDeletingLastPathComponent];
-    // The directory grant in this API is limited to this HTML file and the
-    // files below its own folder.
-    [_webView loadFileURL:fileURL allowingReadAccessToURL:directoryURL];
+    NSURL *rootURL = [directoryURL URLByResolvingSymlinksInPath];
+    // Never grant the whole filesystem to an HTML file at /. In that one case
+    // only the HTML file itself is readable by the preview.
+    if ([rootURL.path isEqualToString:@"/"]) rootURL = fileURL;
+    _readRootPath = [rootURL.path copy];
+    [_webView loadFileURL:fileURL allowingReadAccessToURL:rootURL];
 }
 
 - (void)reload:(UIBarButtonItem *__unused)sender
 {
+    _contentProcessReloads = 0;
     [self loadPreview];
 }
 
 - (void)share:(UIBarButtonItem *)sender
 {
     wq_share(self, _path, nil);
+}
+
+// Only files below the granted folder may navigate the main frame. A tapped
+// http(s) link opens in the system browser instead of replacing a local
+// preview with an address-less remote page. Redirects, javascript: URLs,
+// custom schemes and files outside the folder are cancelled.
+- (void)webView:(WKWebView *)webView decidePolicyForNavigationAction:(WKNavigationAction *)navigationAction decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler
+{
+    (void)webView;
+    NSURL *url = navigationAction.request.URL;
+    if (!url) { decisionHandler(WKNavigationActionPolicyCancel); return; }
+    if (navigationAction.targetFrame && !navigationAction.targetFrame.isMainFrame) {
+        decisionHandler(WKNavigationActionPolicyAllow);   // an iframe or frame, not the main view
+        return;
+    }
+    if (url.isFileURL) {
+        if (!_readRootPath.length) { decisionHandler(WKNavigationActionPolicyCancel); return; }
+        NSString *path = [url URLByResolvingSymlinksInPath].path;
+        NSString *prefix = [_readRootPath hasSuffix:@"/"] ? _readRootPath : [_readRootPath stringByAppendingString:@"/"];
+        BOOL inside = path.length && ([path isEqualToString:_readRootPath] || [path hasPrefix:prefix]);
+        decisionHandler(inside ? WKNavigationActionPolicyAllow : WKNavigationActionPolicyCancel);
+        return;
+    }
+    NSString *scheme = url.scheme.lowercaseString;
+    if ([scheme isEqualToString:@"about"]) {
+        decisionHandler(WKNavigationActionPolicyAllow);
+        return;
+    }
+    if (navigationAction.navigationType == WKNavigationTypeLinkActivated &&
+        ([scheme isEqualToString:@"http"] || [scheme isEqualToString:@"https"])) {
+        [UIApplication.sharedApplication openURL:url options:@{} completionHandler:nil];
+    }
+    decisionHandler(WKNavigationActionPolicyCancel);
+}
+
+- (void)webView:(WKWebView *)webView didFinishNavigation:(WKNavigation *)navigation
+{
+    (void)webView;
+    (void)navigation;
+    _contentProcessReloads = 0;
+    self.navigationItem.prompt = nil;
 }
 
 - (void)webView:(WKWebView *)webView didStartProvisionalNavigation:(WKNavigation *)navigation
@@ -795,8 +845,14 @@ static UIImage *wq_downsampled_image(NSString *path, NSData *head, NSDictionary 
 
 - (void)webViewWebContentProcessDidTerminate:(WKWebView *)webView
 {
-    (void)webView;
-    [webView reload];   // WebKit can recover after Jetsam or a content-process crash.
+    // One automatic recovery; an oversized or crashing page must not make a
+    // reload/Jetsam loop. After that the Reload button is intentional input.
+    if (_contentProcessReloads == 0) {
+        _contentProcessReloads = 1;
+        [webView reload];
+        return;
+    }
+    self.navigationItem.prompt = WQLocalized(@"The HTML preview stopped unexpectedly. Reload it.");
 }
 
 @end
@@ -1040,8 +1096,9 @@ static void wq_open_file(UINavigationController *nav, NSString *path, BOOL readO
         }
         [nav pushViewController:vc animated:YES];
     };
+    BOOL htmlAuto = mode == WQOpenAuto && wq_is_html_name(path);
     if (mode == WQOpenAuto && wq_is_media_name(path)) mode = WQOpenMedia;
-    if (mode == WQOpenAuto && wq_is_html_name(path)) mode = WQOpenHTML;
+    if (htmlAuto) mode = WQOpenHTML;
     // Checking the file can wait for access to its folder: never on the
     // main thread, so a slow grant doesn't freeze the screen.
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
@@ -1057,6 +1114,12 @@ static void wq_open_file(UINavigationController *nav, NSString *path, BOOL readO
             return;
         }
         WQOpenMode m = mode;
+        if (htmlAuto) {
+            struct stat htmlStat;
+            // Auto-preview only reasonably sized pages. A selected Open As →
+            // HTML Preview is still allowed, and the viewer limits auto-reloads.
+            if (wq_stat(path, &htmlStat) && htmlStat.st_size > 16ULL * 1024 * 1024) m = WQOpenText;
+        }
         if (m == WQOpenAuto) {
             NSData *head = wq_permission_hint(path, NO) ? nil : wq_read_range(path, 0, 4096, NULL);
             m = head ? wq_sniff(head) : WQOpenText;   // unreadable: the file viewer shows why

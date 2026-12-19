@@ -1449,3 +1449,4 @@
 "Windows with unsaved changes stay open." = "تبقى النوافذ التي تحتوي على تغييرات غير محفوظة مفتوحة.";
 "HTML Preview" = "معاينة HTML";
 "Reload" = "إعادة تحميل";
+"The HTML preview stopped unexpectedly. Reload it." = "توقفت معاينة HTML بشكل غير متوقع. أعد تحميله.";

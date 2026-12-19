@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Kaydedilmemiş değişiklikleri olan pencereler açık kalır.";
 "HTML Preview" = "HTML Önizlemesi";
 "Reload" = "Yeniden yükle";
+"The HTML preview stopped unexpectedly. Reload it." = "HTML önizlemesi beklenmedik bir şekilde durduruldu. Yeniden yükleyin.";

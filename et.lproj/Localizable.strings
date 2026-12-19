@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Salvestamata muudatustega aknad jäävad avatuks.";
 "HTML Preview" = "HTML-i eelvaade";
 "Reload" = "Laadi uuesti";
+"The HTML preview stopped unexpectedly. Reload it." = "HTML-i eelvaade peatus ootamatult. Laadige see uuesti.";

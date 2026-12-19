@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Prozori sa nesačuvanim izmenama ostaju otvoreni.";
 "HTML Preview" = "HTML преглед";
 "Reload" = "Поново учитај";
+"The HTML preview stopped unexpectedly. Reload it." = "Преглед ХТМЛ-а је неочекивано заустављен. Поново учитај.";

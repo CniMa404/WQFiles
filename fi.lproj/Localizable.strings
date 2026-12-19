@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Ikkunat, joissa on tallentamattomia muutoksia, jäävät auki.";
 "HTML Preview" = "HTML-esikatselu";
 "Reload" = "Lataa uudelleen";
+"The HTML preview stopped unexpectedly. Reload it." = "HTML-esikatselu pysähtyi odottamatta. Lataa se uudelleen.";

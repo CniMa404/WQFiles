@@ -1,4 +1,4 @@
-"""Round-3 merge smoke guards for WQ Files 0.9.76 (upstream 0.9.73 merged).
+"""Merge smoke guards for WQ Files 0.9.77: HTML Preview + upstream 0.9.74/0.9.75 main merged.
 
 These are static host-side checks. They do not replace a device/UIKit run; they
 do catch the specific merge regressions found in the third audit: lost upstream
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_VERSION = '0.9.77'
 EXPECTED_BUILD = '143'
 EXPECTED_SIZE = 0
-EXPECTED_SHA256 = 'PENDING-BUILD'
+EXPECTED_SHA256 = 'PENDING-NEXT-BUILD'
 
 
 class Round3MergeSmokeTests(unittest.TestCase):
@@ -106,7 +106,7 @@ class Round3MergeSmokeTests(unittest.TestCase):
             info = plistlib.loads(archive.read('Payload/WQFiles.app/Info.plist'))
             self.assertEqual(info['CFBundleShortVersionString'], EXPECTED_VERSION)
             self.assertEqual(info['CFBundleVersion'], EXPECTED_BUILD)
-            self.assertEqual(info.get('WQBuildCommit'), 'PENDING-COMMIT')
+            self.assertEqual(info.get('WQBuildCommit'), 'cec665c')
             self.assertEqual(info.get('UIBackgroundModes'), ['audio'])
             names = archive.namelist()
             languages = {n.split('/')[2] for n in names if n.startswith('Payload/WQFiles.app/') and len(n.split('/')) > 2 and n.split('/')[2].endswith('.lproj')}

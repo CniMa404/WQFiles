@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "बिना सहेजे बदलावों वाली विंडो खुली रहती हैं।";
 "HTML Preview" = "HTML पूर्वावलोकन";
 "Reload" = "पुनः लोड करें";
+"The HTML preview stopped unexpectedly. Reload it." = "HTML पूर्वावलोकन अप्रत्याशित रूप से बंद हो गया. इसे फिर से लोड करो।";

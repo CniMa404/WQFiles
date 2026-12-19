@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "חלונות עם שינויים שלא נשמרו נשארים פתוחים.";
 "HTML Preview" = "תצוגה מקדימה של HTML";
 "Reload" = "טען מחדש";
+"The HTML preview stopped unexpectedly. Reload it." = "התצוגה המקדימה של HTML הופסקה באופן בלתי צפוי. טען אותה מחדש.";

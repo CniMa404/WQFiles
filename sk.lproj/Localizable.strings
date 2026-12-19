@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Okná s neuloženými zmenami zostanú otvorené.";
 "HTML Preview" = "HTML náhľad";
 "Reload" = "Znovu načítať";
+"The HTML preview stopped unexpectedly. Reload it." = "Ukážka HTML sa neočakávane zastavila. Načítajte to znova.";

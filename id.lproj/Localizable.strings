@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Jendela dengan perubahan yang belum disimpan tetap terbuka.";
 "HTML Preview" = "Pratinjau HTML";
 "Reload" = "Muat ulang";
+"The HTML preview stopped unexpectedly. Reload it." = "Pratinjau HTML tiba-tiba berhenti. Muat ulang.";

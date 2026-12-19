@@ -1453,3 +1453,4 @@
 "Windows with unsaved changes stay open." = "Mananatiling bukas ang mga window na may hindi na-save na pagbabago.";
 "HTML Preview" = "Preview ng HTML";
 "Reload" = "I-reload";
+"The HTML preview stopped unexpectedly. Reload it." = "Biglaang tumigil ang preview ng HTML. I-reload ito.";
