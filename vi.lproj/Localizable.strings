@@ -1343,6 +1343,7 @@
 "Automatic" = "Tự động";
 "hotd0g Local Setup" = "Thiết lập cục bộ hotd0g";
 "Ready" = "Sẵn sàng";
+"Not checked yet" = "Chưa kiểm tra";
 "Choose On My iPhone folder" = "Chọn thư mục Trên iPhone của tôi";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g không phản hồi kịp. Dịch vụ Phím tắt Siri có thể chậm hoặc bị treo: hãy khởi động lại thiết bị (hoặc, nếu đã jailbreak, dừng siriactionsd) rồi thử lại; xem Nhật ký.";
 "Access Route" = "Cách truy cập";

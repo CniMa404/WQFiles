@@ -9770,7 +9770,7 @@ static void wq_choose_access_route(UIViewController *host, UIView *source, void 
                     if (ok) {
                         // Success is silent: the folder lists refreshing is
                         // confirmation enough. Only failures need an alert.
-                    } else if (essential && !wq_hotdog_has_carrier()) {
+                    } else if (essential && wq_hotdog_carrier_state() == WQHotdogCarrierMissing) {
                         wq_setup_hotdog_carrier(presenter, nil, done);
                     } else if (essential) {
                         wq_alert(presenter, @"hotd0g Can't Connect",
@@ -9831,8 +9831,13 @@ static void wq_configure_hotdog_carrier_row(UITableViewCell *cell)
     // No signature check here: hotd0g connected with development and
     // distribution signatures, with and without com.apple.developer.siri
     // (iPadOS 27.0.1), so only a real connection attempt can tell.
-    if (wq_hotdog_has_carrier()) v.secondaryText = WQLocalized(@"Ready");
-    else v.secondaryText = WQLocalized(@"Choose On My iPhone folder");
+    switch (wq_hotdog_carrier_state()) {
+        case WQHotdogCarrierReady: v.secondaryText = WQLocalized(@"Ready"); break;
+        // Mobile Documents has entries; whether one is a carrier only the
+        // full search tells (a grant, the Health check or Test Connection).
+        case WQHotdogCarrierUnchecked: v.secondaryText = WQLocalized(@"Not checked yet"); break;
+        case WQHotdogCarrierMissing: v.secondaryText = WQLocalized(@"Choose On My iPhone folder"); break;
+    }
     cell.contentConfiguration = v;
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     cell.selectionStyle = UITableViewCellSelectionStyleDefault;

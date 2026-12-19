@@ -1343,6 +1343,7 @@
 "Automatic" = "خودکار";
 "hotd0g Local Setup" = "hotd0g لوکل سیٹ اپ";
 "Ready" = "تیار";
+"Not checked yet" = "ابھی جانچ نہیں ہوئی";
 "Choose On My iPhone folder" = "\"میرے iPhone پر\" میں فولڈر منتخب کریں";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g نے وقت پر جواب نہیں دیا۔ Siri Shortcuts سروس سست یا اٹکی ہوئی ہو سکتی ہے: ڈیوائس ری اسٹارٹ کریں (یا جیل بریک شدہ ڈیوائس پر siriactionsd بند کریں) اور دوبارہ کوشش کریں؛ Log دیکھیں۔";
 "Access Route" = "رسائی کا راستہ";

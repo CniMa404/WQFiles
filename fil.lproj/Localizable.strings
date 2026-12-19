@@ -1343,6 +1343,7 @@
 "Automatic" = "Awtomatiko";
 "hotd0g Local Setup" = "Lokal na Setup ng hotd0g";
 "Ready" = "Handa";
+"Not checked yet" = "Hindi pa nasusuri";
 "Choose On My iPhone folder" = "Pumili ng Folder sa On My iPhone";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "Hindi sumagot ang hotd0g sa takdang oras. Maaaring mabagal o na-stuck ang Siri Shortcuts service: i-restart ang device (o, kung jailbroken, i-kill ang siriactionsd) at subukang muli; tingnan ang Log.";
 "Access Route" = "Paraan ng Access";

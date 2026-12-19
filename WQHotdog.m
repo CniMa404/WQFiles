@@ -97,6 +97,9 @@ static BOOL gHDServiceRefused;
 // wq_hd_identity_check); nil when it isn't, or not checked yet.
 static NSString *gHDIdentityProblem;
 static BOOL gHDCarrierSearched;
+// The last full carrier search ran to the end and found none; cleared when
+// a carrier is installed and on reset.
+static BOOL gHDCarrierSearchFailed;
 static NSData *gCarrierBM;
 static NSString *gCarrierBlob;
 static NSMutableDictionary<NSString *, NSNumber *> *gHDFailedPaths;
@@ -793,6 +796,7 @@ static void wq_hd_install_carrier(NSData *bm, NSString *blob)
     gCarrierBM = bm;
     gCarrierBlob = blob;
     gHDCarrierSearched = YES;
+    gHDCarrierSearchFailed = NO;
     [NSUserDefaults.standardUserDefaults setObject:bm forKey:kWQHotdogCarrierPref];
     [lock unlock];
     wq_hd_clear_failures();
@@ -834,6 +838,9 @@ static BOOL wq_hd_carrier(NSData **outBM, NSString **outBlob)
         }
     }
     BOOL ok = bm.length && blob.length;
+    [lock lock];
+    gHDCarrierSearchFailed = !ok;
+    [lock unlock];
     if (!ok) {
         NSString *reason = WQLocalized(@"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup");
         wq_log(@"hotdog: %@", reason);
@@ -858,7 +865,7 @@ BOOL wq_hotdog_set_carrier_url(NSURL *url)
     return YES;
 }
 
-BOOL wq_hotdog_has_carrier(void)
+static BOOL wq_hd_carrier_validated(void)
 {
     NSRecursiveLock *lock = wq_hd_lock();
     [lock lock];
@@ -881,8 +888,24 @@ BOOL wq_hotdog_has_carrier(void)
     NSData *cloudBM = nil;
     if (wq_hd_bookmark_for([docs stringByAppendingPathComponent:@"com~apple~CloudDocs"], &cloudBM, NULL) &&
         wq_hd_carrier_from_bookmark(cloudBM, NULL, NULL)) return YES;
-    if ([[NSFileManager.defaultManager contentsOfDirectoryAtPath:docs error:NULL] count]) return YES;
     return NO;
+}
+
+WQHotdogCarrierState wq_hotdog_carrier_state(void)
+{
+    if (wq_hd_carrier_validated()) return WQHotdogCarrierReady;
+    NSRecursiveLock *lock = wq_hd_lock();
+    [lock lock];
+    BOOL searchFailed = gHDCarrierSearchFailed;
+    [lock unlock];
+    NSString *docs = [kLibraryRoot stringByAppendingPathComponent:@"Mobile Documents"];
+    BOOL entries = !searchFailed && [[NSFileManager.defaultManager contentsOfDirectoryAtPath:docs error:NULL] count] > 0;
+    return WQHotdogCarrierStateFrom(NO, searchFailed, entries);
+}
+
+BOOL wq_hotdog_has_carrier(void)
+{
+    return wq_hotdog_carrier_state() == WQHotdogCarrierReady;
 }
 
 void wq_hotdog_reset(void)
@@ -897,6 +920,7 @@ void wq_hotdog_reset(void)
     gCarrierBM = nil;
     gCarrierBlob = nil;
     gHDCarrierSearched = NO;
+    gHDCarrierSearchFailed = NO;
     [gHDFailedPaths removeAllObjects];
     gHDStatus = @"reset; not probed yet";
     [lock unlock];

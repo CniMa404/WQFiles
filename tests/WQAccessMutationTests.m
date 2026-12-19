@@ -488,7 +488,17 @@ int main(void)
             wq_test_fail_durable_sync = 2;
             check(!wq_write_data_durably(bytes(@"three"), durable, &durableError),
                   @"a failed folder sync is reported as a failed write");
+            check([durableError containsString:@(strerror(EIO))], @"the folder sync's own error is reported");
             wq_test_fail_durable_sync = 0;
+            // F_FULLFSYNC: a filesystem that can't do it falls back to fsync;
+            // a real error is a failed write, not hidden by the fallback.
+            wq_test_fullfsync_errno = ENOTSUP;
+            check(wq_write_data_durably(bytes(@"four"), durable, &durableError) && has(durable, @"four"),
+                  @"unsupported full sync falls back to fsync");
+            wq_test_fullfsync_errno = EIO;
+            check(!wq_write_data_durably(bytes(@"five"), durable, &durableError) && has(durable, @"four") &&
+                  [durableError containsString:@(strerror(EIO))], @"a full sync I/O error fails the write and is reported");
+            wq_test_fullfsync_errno = 0;
             NSArray *leftovers = [[fm contentsOfDirectoryAtPath:copyTo error:nil]
                                   filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"SELF ENDSWITH '.tmp'"]];
             check(leftovers.count == 0, @"... and no temporary file stays behind");

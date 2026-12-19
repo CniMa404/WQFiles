@@ -1343,6 +1343,7 @@
 "Automatic" = "Sjálfvirkt";
 "hotd0g Local Setup" = "hotd0g staðbundin uppsetning";
 "Ready" = "Tilbúið";
+"Not checked yet" = "Ekki athugað enn";
 "Choose On My iPhone folder" = "Velja möppu í „Á iPhone-símanum mínum“";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g svaraði ekki í tæka tíð. Siri Shortcuts-þjónustan gæti verið hæg eða föst: endurræstu tækið (eða, með jailbreak, stöðvaðu siriactionsd) og reyndu aftur; skoðaðu atvikaskrá.";
 "Access Route" = "Aðgangsleið";

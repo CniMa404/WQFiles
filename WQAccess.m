@@ -2144,23 +2144,41 @@ static int wq_unlinkat_granted(int dir, const char *name, int flags, NSString *p
 #ifdef WQ_ACCESS_TESTING
 // Which sync of wq_write_data_durably fails: 1 the file, 2 the folder.
 static int wq_test_fail_durable_sync = 0;
+// Nonzero: F_FULLFSYNC fails with this errno (the fsync fallback still runs).
+static int wq_test_fullfsync_errno = 0;
 #endif
 
 // fsync only hands the data to the drive; F_FULLFSYNC also makes the drive
 // write its cache, which is what survives a power loss. It flushes all that
 // was handed over before, so it also orders earlier fsynced writes.
-static BOOL wq_full_sync(int fd)
+// On failure *outError holds the sync's own errno.
+static BOOL wq_full_sync(int fd, int *outError)
 {
-    if (fcntl(fd, F_FULLFSYNC) == 0) return YES;
-    return fsync(fd) == 0;   // a filesystem that can't do it
+    int rc = fcntl(fd, F_FULLFSYNC);
+    int err = rc == 0 ? 0 : errno;
+#ifdef WQ_ACCESS_TESTING
+    if (rc == 0 && wq_test_fullfsync_errno) { rc = -1; err = wq_test_fullfsync_errno; }
+#endif
+    if (rc == 0) return YES;
+    // Only a filesystem that can't do it falls back to fsync; a real error
+    // (EIO, ENOSPC) is a failed sync, not something a weaker sync may hide.
+    if (err != ENOTSUP && err != ENOTTY && err != EINVAL) {
+        if (outError) *outError = err;
+        return NO;
+    }
+    if (fsync(fd) == 0) return YES;
+    if (outError) *outError = errno ?: EIO;
+    return NO;
 }
 
-BOOL wq_sync_folder(NSString *path)
+BOOL wq_sync_folder(NSString *path, int *outError)
 {
     int fd = open(path.fileSystemRepresentation, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-    if (fd < 0) return NO;
-    BOOL ok = wq_full_sync(fd);
+    if (fd < 0) { if (outError) *outError = errno ?: EIO; return NO; }
+    int err = 0;
+    BOOL ok = wq_full_sync(fd, &err);
     close(fd);
+    if (!ok && outError) *outError = err ?: EIO;
     return ok;
 }
 
@@ -2181,11 +2199,12 @@ BOOL wq_write_data_durably(NSData *data, NSString *path, NSString **errorText)
         bytes += n; left -= (size_t)n;
     }
     int err = ok ? 0 : errno;
-    BOOL synced = ok && wq_full_sync(fd);
+    int syncError = 0;
+    BOOL synced = ok && wq_full_sync(fd, &syncError);
 #ifdef WQ_ACCESS_TESTING
-    if (wq_test_fail_durable_sync == 1) synced = NO;
+    if (wq_test_fail_durable_sync == 1) { synced = NO; syncError = EIO; }
 #endif
-    if (ok && !synced) { ok = NO; err = errno ?: EIO; }
+    if (ok && !synced) { ok = NO; err = syncError ?: EIO; }
     close(fd);
     if (ok && rename(temp.fileSystemRepresentation, path.fileSystemRepresentation) != 0) { ok = NO; err = errno; }
     if (!ok) {
@@ -2193,14 +2212,15 @@ BOOL wq_write_data_durably(NSData *data, NSString *path, NSString **errorText)
         if (errorText) *errorText = wq_errno(err);
         return NO;
     }
-    BOOL folderSynced = wq_sync_folder(dir);
+    int folderError = 0;
+    BOOL folderSynced = wq_sync_folder(dir, &folderError);
 #ifdef WQ_ACCESS_TESTING
-    if (wq_test_fail_durable_sync == 2) folderSynced = NO;
+    if (wq_test_fail_durable_sync == 2) { folderSynced = NO; folderError = EIO; }
 #endif
     if (!folderSynced) {
         // The new contents are in place but may not survive a power loss:
         // the caller must not rely on them.
-        if (errorText) *errorText = wq_errno(errno ?: EIO);
+        if (errorText) *errorText = wq_errno(folderError ?: EIO);
         return NO;
     }
     return YES;
@@ -4876,8 +4896,15 @@ static BOOL wq_copy_contents_mode(NSString *srcDir, NSString *dstDir, BOOL repla
         if (mkdirat(destination, stageName.fileSystemRepresentation, 0700) != 0) {
             allOk = NO; firstFailure = firstFailure ?: wq_errno(errno); continue;
         }
+        WQ_TREE_HOOK(@"copyStageMade", stagePath);
         int stage = openat(destination, stageName.fileSystemRepresentation, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
-        if (stage < 0) { allOk = NO; firstFailure = firstFailure ?: wq_errno(errno); continue; }
+        if (stage < 0) {
+            // The empty folder just made goes again (review Dec 19); the
+            // error reported is the open's, not the removal's.
+            int openError = errno;
+            unlinkat(destination, stageName.fileSystemRepresentation, AT_REMOVEDIR);
+            allOk = NO; firstFailure = firstFailure ?: wq_errno(openError); continue;
+        }
         NSString *newPath = [stagePath stringByAppendingPathComponent:@"New"];
         WQ_TREE_HOOK(@"copyReady", src);
         NSError *copyError = nil;

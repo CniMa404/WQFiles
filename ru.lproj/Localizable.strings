@@ -1343,6 +1343,7 @@
 "Automatic" = "Автоматически";
 "hotd0g Local Setup" = "Локальная настройка hotd0g";
 "Ready" = "Готово";
+"Not checked yet" = "Ещё не проверено";
 "Choose On My iPhone folder" = "Выбрать папку «На iPhone»";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g не ответил вовремя. Служба быстрых команд Siri может работать медленно или зависнуть: перезагрузите устройство (или, при джейлбрейке, завершите siriactionsd) и попробуйте снова; см. журнал.";
 "Access Route" = "Способ доступа";

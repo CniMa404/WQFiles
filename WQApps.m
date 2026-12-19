@@ -1187,7 +1187,7 @@ static NSString *wq_make_backup_tolerating(NSString *bundleID, NSString *contain
             if (error) *error = WQLocalizedFormat(@"Cannot finish the backup (errno %d)", errno);
         } else {
             published = YES;
-            if (!wq_sync_folder(final.stringByDeletingLastPathComponent)) {
+            if (!wq_sync_folder(final.stringByDeletingLastPathComponent, NULL)) {
                 ok = NO;
                 if (error) *error = WQLocalized(@"Cannot write the backup manifest");
             }

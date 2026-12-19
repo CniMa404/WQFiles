@@ -1343,6 +1343,7 @@
 "Automatic" = "Automaattinen";
 "hotd0g Local Setup" = "hotd0g-paikallismääritys";
 "Ready" = "Valmis";
+"Not checked yet" = "Ei vielä tarkistettu";
 "Choose On My iPhone folder" = "Valitse kansio kohteesta ”Omassa iPhonessa”";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g ei vastannut ajoissa. Siri-pikakomentojen palvelu voi olla hidas tai jumissa: käynnistä laite uudelleen (tai jailbreakatussa laitteessa lopeta siriactionsd) ja yritä uudelleen; katso loki.";
 "Access Route" = "Käyttöreitti";

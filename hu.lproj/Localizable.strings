@@ -1343,6 +1343,7 @@
 "Automatic" = "Automatikus";
 "hotd0g Local Setup" = "hotd0g helyi beállítása";
 "Ready" = "Kész";
+"Not checked yet" = "Még nincs ellenőrizve";
 "Choose On My iPhone folder" = "Mappa kiválasztása a „Saját iPhone-on” helyen";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "A hotd0g nem válaszolt időben. Lehet, hogy a Siri-parancsok szolgáltatás lassú vagy elakadt: indítsa újra az eszközt (vagy jailbreakelt eszközön állítsa le a siriactionsd-t), és próbálja újra; nézze meg a Naplót.";
 "Access Route" = "Hozzáférési út";

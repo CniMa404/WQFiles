@@ -1343,6 +1343,7 @@
 "Automatic" = "Samodejno";
 "hotd0g Local Setup" = "Lokalna nastavitev hotd0g";
 "Ready" = "Pripravljeno";
+"Not checked yet" = "Še ni preverjeno";
 "Choose On My iPhone folder" = "Izberi mapo v »V mojem iPhonu«";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g se ni pravočasno odzval. Storitev Siri Shortcuts je morda počasna ali zataknjena: znova zaženite napravo (ali z jailbreakom zaustavite siriactionsd) in poskusite znova; oglejte si dnevnik.";
 "Access Route" = "Pot dostopa";

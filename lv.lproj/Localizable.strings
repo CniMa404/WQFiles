@@ -1343,6 +1343,7 @@
 "Automatic" = "Automātiski";
 "hotd0g Local Setup" = "hotd0g lokālā iestatīšana";
 "Ready" = "Gatavs";
+"Not checked yet" = "Vēl nav pārbaudīts";
 "Choose On My iPhone folder" = "Izvēlēties mapi vietā “Manā iPhone”";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g neatbildēja laikā. Siri Shortcuts pakalpojums var būt lēns vai iestrēdzis: restartējiet ierīci (vai, ja ierīcei ir jailbreak, apturiet siriactionsd) un mēģiniet vēlreiz; skatiet žurnālu.";
 "Access Route" = "Piekļuves ceļš";

@@ -1343,6 +1343,7 @@
 "Automatic" = "Automatik";
 "hotd0g Local Setup" = "Persediaan Setempat hotd0g";
 "Ready" = "Sedia";
+"Not checked yet" = "Belum disemak";
 "Choose On My iPhone folder" = "Pilih Folder Pada iPhone Saya";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g tidak menjawab dalam masa. Perkhidmatan Pintasan Siri mungkin perlahan atau tersekat: mulakan semula peranti (atau, jika di-jailbreak, tamatkan siriactionsd) dan cuba lagi; lihat Log.";
 "Access Route" = "Laluan Akses";

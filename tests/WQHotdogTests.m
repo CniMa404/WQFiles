@@ -165,6 +165,28 @@ static void TestRoutes(void)
              isEqualToString:@"../../../../Data/Application"]);
 }
 
+// Review Dec 19: a Mobile Documents folder with entries is not a carrier.
+// Only a validated bookmark is Ready; a full search that found none outweighs
+// a non-empty folder, so the setup prompt appears.
+static void TestCarrierState(void)
+{
+    WQCheck(WQHotdogCarrierStateFrom(YES, NO, NO) == WQHotdogCarrierReady);
+    WQCheck(WQHotdogCarrierStateFrom(YES, YES, YES) == WQHotdogCarrierReady);
+    WQCheck(WQHotdogCarrierStateFrom(NO, NO, YES) == WQHotdogCarrierUnchecked);
+    WQCheck(WQHotdogCarrierStateFrom(NO, YES, YES) == WQHotdogCarrierMissing);
+    WQCheck(WQHotdogCarrierStateFrom(NO, NO, NO) == WQHotdogCarrierMissing);
+    // The real function: no carrier validated here, and a failed full
+    // search is Missing whatever Mobile Documents holds; reset forgets it.
+    [NSUserDefaults.standardUserDefaults removeObjectForKey:kWQHotdogCarrierPref];
+    wq_hotdog_reset();
+    gHDCarrierSearchFailed = YES;
+    WQCheck(wq_hotdog_carrier_state() == WQHotdogCarrierMissing);
+    WQCheck(!wq_hotdog_has_carrier());
+    wq_hotdog_reset();
+    WQCheck(!gHDCarrierSearchFailed);
+    WQCheck(wq_hotdog_carrier_state() != WQHotdogCarrierReady);
+}
+
 int main(void)
 {
     @autoreleasepool {
@@ -173,6 +195,7 @@ int main(void)
         TestFpIdentifierParsing();
         TestListingReturnsFullPaths();
         TestRoutes();
+        TestCarrierState();
         if (failures) {
             fprintf(stderr, "WQHotdogTests: %d failure(s)\n", failures);
             return 1;

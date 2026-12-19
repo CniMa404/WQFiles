@@ -202,8 +202,9 @@ NSString *_Nullable wq_free_family_name_in(NSString *dir, NSString *name, NSMuta
 // version and the caller must treat the write as not done. Because the
 // full sync flushes the drive, everything fsynced before is on disk too.
 BOOL wq_write_data_durably(NSData *data, NSString *path, NSString *_Nullable *_Nullable errorText);
-// Fully syncs a folder's entries (after a rename into it).
-BOOL wq_sync_folder(NSString *path);
+// Fully syncs a folder's entries (after a rename into it). On failure
+// *outError (may be NULL) is the open's or the sync's own errno.
+BOOL wq_sync_folder(NSString *path, int *_Nullable outError);
 // Removes a file this operation itself just created, without a backup, if
 // `path` is still that file (identity from right after it was created).
 // For taking back part of a SQLite set whose other files failed.

@@ -83,8 +83,31 @@ NSArray<NSString *> * _Nullable wq_hotdog_list_dir(NSString *path);
 // available, including after an earlier automatic lookup failed.
 BOOL wq_hotdog_set_carrier_url(NSURL *url);
 
-// Whether a valid persisted or discoverable carrier is available. This is a
-// local check and does not connect to XPC or enumerate FileProvider.
+// What is known about the carrier, from local checks only (no XPC, no
+// FileProvider enumeration):
+//   Ready      a carrier bookmark was validated (in use, saved, WQ Files'
+//              own Documents, or the Mobile Documents / CloudDocs bookmark);
+//   Unchecked  none validated, but Mobile Documents has entries and the full
+//              search (which looks inside them) hasn't run yet;
+//   Missing    none validated, and either the full search ran and found
+//              none, or there is nothing for it to look at.
+// Only Ready means grants can work; "Mobile Documents has entries" alone
+// once counted as Ready (review Dec 19) and hid the setup on devices
+// without iCloud Drive.
+typedef NS_ENUM(NSInteger, WQHotdogCarrierState) {
+    WQHotdogCarrierMissing = 0,
+    WQHotdogCarrierUnchecked,
+    WQHotdogCarrierReady,
+};
+WQHotdogCarrierState wq_hotdog_carrier_state(void);
+// The decision itself, for the tests.
+static inline WQHotdogCarrierState WQHotdogCarrierStateFrom(BOOL validated, BOOL fullSearchFailed, BOOL mobileDocumentsHasEntries)
+{
+    if (validated) return WQHotdogCarrierReady;
+    if (fullSearchFailed) return WQHotdogCarrierMissing;
+    return mobileDocumentsHasEntries ? WQHotdogCarrierUnchecked : WQHotdogCarrierMissing;
+}
+// wq_hotdog_carrier_state() == WQHotdogCarrierReady.
 BOOL wq_hotdog_has_carrier(void);
 
 // Forget the connection/carrier caches: the next call connects and looks for

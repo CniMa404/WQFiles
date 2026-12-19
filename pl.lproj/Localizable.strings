@@ -1343,6 +1343,7 @@
 "Automatic" = "Automatycznie";
 "hotd0g Local Setup" = "Konfiguracja lokalna hotd0g";
 "Ready" = "Gotowe";
+"Not checked yet" = "Jeszcze nie sprawdzono";
 "Choose On My iPhone folder" = "Wybierz folder w „Na moim iPhonie”";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g nie odpowiedział na czas. Usługa Skróty Siri może działać wolno lub się zawiesić: uruchom ponownie urządzenie (lub, z jailbreakiem, zakończ siriactionsd) i spróbuj ponownie; zobacz Log.";
 "Access Route" = "Droga dostępu";
