@@ -38,7 +38,13 @@ to those files.
 - Updated all 44 `Localizable.strings` with HTML Preview, Reload and the bounded
   crash-reload message; added tests/test_html_preview.py security guards.
 - Version 0.9.77 / build 143. RELEASE_NOTES_0.9.77.md covers the combined release.
-- Build record: PENDING-NEXT-BUILD.
+- Build record: GitHub Actions Run #69 — Success, build commit be4523d52e7b17fa8eb706e595d1e1c4163ece1b
+  (https://github.com/CniMa404/WQFiles/actions/runs/50506492847). WQFiles.ipa
+  4,250,667 bytes sha256 e08376d915843c08d9544f1ac0412793e3655f0bae4dd07218ce304c710b8688;
+  artifact ZIP 4,222,336 bytes sha256 65042f4264ea92c76347efcd1a38a58d94e9d50cfd800bc465bc391a8da6082d.
+- Compile verification: Run #69 succeeded with post-audit hardening present. Host preflight
+  passed 77 Python tests (1 skipped), all-language localization runtime, browser UI regression,
+  strict iOS arm64 syntax/link checks and IPA upload.
 
 ## 0.9.76 — 142 (2026-12-16)
 

@@ -24,7 +24,7 @@
           "version": "0.9.77",
           "buildVersion": "143",
           "date": "2026-12-19",
-          "size": 0,
+          "size": 4250667,
           "downloadURL": "https://github.com/CniMa404/WQFiles/releases/download/v0.9.77/WQFiles.ipa",
           "localizedDescription": "Built-in HTML Preview (WKWebView) for .html/.htm/.xhtml, with JavaScript, same-folder resources, reload and a folder-scoped read grant. Merges official 0.9.74, 0.9.75 and the post-0.9.75 fixes: Search Limit, Show in Folder, subfolder search, multi-select Copy, on-disk sizes, iOS 27.3 fixes, TrollStore update banner, SQLite -wal handling, multiple windows and more. Preserves backup diagnostics, /api/list/ and X-WQ-Quiet automation, background audio keepalive and all Wi-Fi/HTTP/ZIP hardening.",
           "minOSVersion": "15.0"
