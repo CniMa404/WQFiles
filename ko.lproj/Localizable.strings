@@ -1430,3 +1430,5 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "폴더를 선택할 수 없음";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS가 폴더 선택기 열기를 거부했습니다. WQ Files를 설치한 도구가 파일 선택 방식을 바꾸는데, 그 변경은 폴더에서 작동하지 않습니다. 해당 파일 가져오기 옵션 없이 WQ Files를 설치하거나 LiveContainer에서 Fix File Import를 켜세요.";
+"%@ was removed from the Cache Cleaner" = "%@이(가) 캐시 정리기에서 제거됨";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "읽기 전용: XML은 날짜를 초 단위로 반올림합니다. plist 편집기에서 편집하세요.";

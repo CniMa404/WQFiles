@@ -14,3 +14,6 @@ void wq_cache_custom_target_add(NSString *bundleID, NSString *appName, NSString 
                                 BOOL autoSelect);
 void wq_cache_custom_target_set_auto_select(NSString *bundleID, NSString *relative, BOOL autoSelect);
 void wq_cache_custom_target_remove(NSString *bundleID, NSString *relative);
+// Posted (main thread or not) after a target is added, removed or its
+// selection changed: the cleaner screen follows at once (review de650ed).
+extern NSString *const WQCacheCustomTargetsChangedNotification;

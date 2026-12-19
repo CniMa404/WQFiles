@@ -1430,3 +1430,5 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "לא ניתן לבחור תיקייה";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS סירבה לפתוח את בוחר התיקיות: הכלי שהתקין את WQ Files משנה את אופן בחירת הקבצים, והשינוי הזה לא עובד עם תיקיות. התקן את WQ Files בלי אפשרות ייבוא הקבצים הזו, או הפעל את Fix File Import ב-LiveContainer.";
+"%@ was removed from the Cache Cleaner" = "%@ הוסר מ־Cache Cleaner";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "לקריאה בלבד: XML יעגל את התאריכים לשנייה. ערכו אותו בעורך ה־plist.";

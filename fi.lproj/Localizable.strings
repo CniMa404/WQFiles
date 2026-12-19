@@ -1430,3 +1430,5 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Kansiota ei voi valita";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS kieltäytyi avaamasta kansionvalitsinta: työkalu, jolla WQ Files asennettiin, muuttaa tapaa, jolla tiedostot valitaan, eikä se muutos toimi kansioille. Asenna WQ Files ilman tätä tiedostojen tuontiasetusta tai laita LiveContainerissa Fix File Import päälle.";
+"%@ was removed from the Cache Cleaner" = "%@ poistettiin Välimuistin puhdistuksesta";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Vain luku: XML pyöristäisi päivämäärät sekunteihin. Muokkaa sitä plist-editorissa.";

@@ -1430,3 +1430,5 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Can't Choose a Folder";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ was removed from the Cache Cleaner";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Read only: XML would round its dates to the second. Edit it in the plist editor.";

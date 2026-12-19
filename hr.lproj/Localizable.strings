@@ -1430,3 +1430,5 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Mapu nije moguće odabrati";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS je odbio otvoriti odabir mape: alat kojim je instaliran WQ Files mijenja način odabira datoteka, a ta promjena ne radi za mape. Instalirajte WQ Files bez te opcije uvoza datoteka ili u LiveContaineru uključite Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ je uklonjeno iz Čistača predmemorije";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Samo za čitanje: XML bi zaokružio datume na sekundu. Uredite ga u uređivaču plista.";

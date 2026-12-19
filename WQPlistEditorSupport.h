@@ -232,4 +232,50 @@ static inline NSNumber *_Nullable WQPParseInteger(NSString *text)
     return [NSNumber numberWithUnsignedLongLong:value];
 }
 
+// How the file viewer shows a file as property-list XML (review de650ed).
+// Only a real binary or XML property list qualifies: Foundation also reads
+// plain words ("hello", "42", "true") and "key = value;" text as OpenStep
+// property lists, and such a text file must stay editable text. A binary
+// property list with dates that have a fraction of a second is shown read
+// only: XML would round them on save (the plist editor keeps them). One that
+// expands past the editor's node limit, or to more than `xmlLimit` bytes of
+// XML, isn't converted (the viewer shows it as text or bytes).
+typedef NS_ENUM(NSInteger, WQPXMLView) {
+    WQPXMLViewNone = 0,
+    WQPXMLViewEditable,
+    WQPXMLViewReadOnlyDates,
+};
+static inline BOOL WQPLooksLikeStoredPlist(NSData *data)
+{
+    const uint8_t *b = data.bytes;
+    NSUInteger n = data.length, i = 0;
+    if (n >= 8 && memcmp(b, "bplist0", 7) == 0) return YES;
+    if (n >= 3 && b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF) i = 3;   // UTF-8 BOM
+    while (i < n && (b[i] == ' ' || b[i] == '\t' || b[i] == '\r' || b[i] == '\n')) i++;
+    static const char *const heads[] = { "<?xml", "<!DOCTYPE plist", "<plist" };
+    for (size_t h = 0; h < sizeof(heads) / sizeof(heads[0]); h++) {
+        size_t len = strlen(heads[h]);
+        if (n - i >= len && memcmp(b + i, heads[h], len) == 0) return YES;
+    }
+    return NO;
+}
+static inline WQPXMLView WQPXMLViewFor(NSData *data, NSUInteger xmlLimit, NSString *_Nullable *_Nullable outXML,
+                                       NSPropertyListFormat *_Nullable outFormat)
+{
+    if (outXML) *outXML = nil;
+    if (!WQPLooksLikeStoredPlist(data)) return WQPXMLViewNone;
+    NSPropertyListFormat format = 0;
+    id plist = [NSPropertyListSerialization propertyListWithData:data options:0 format:&format error:nil];
+    if (!plist || (format != NSPropertyListBinaryFormat_v1_0 && format != NSPropertyListXMLFormat_v1_0)) return WQPXMLViewNone;
+    NSUInteger budget = WQPMaxEditableNodes;
+    if (!WQPCountNodes(plist, &budget)) return WQPXMLViewNone;
+    NSData *xml = [NSPropertyListSerialization dataWithPropertyList:plist format:NSPropertyListXMLFormat_v1_0 options:0 error:nil];
+    if (!xml || xml.length > xmlLimit) return WQPXMLViewNone;
+    NSString *text = [[NSString alloc] initWithData:xml encoding:NSUTF8StringEncoding];
+    if (!text) return WQPXMLViewNone;
+    if (outXML) *outXML = text;
+    if (outFormat) *outFormat = format;
+    return format == NSPropertyListBinaryFormat_v1_0 && WQPHasFractionalDate(plist) ? WQPXMLViewReadOnlyDates : WQPXMLViewEditable;
+}
+
 NS_ASSUME_NONNULL_END

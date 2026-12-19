@@ -23,7 +23,12 @@ static void require(BOOL condition, NSString *name)
 static NSDictionary *result(void)
 {
     return @{@"rows": @[@{@"name": @"Fixture", @"containerPath": @"/fixture", @"container": @"/fixture",
-                          @"limited": @YES, @"bytes": @123, @"cacheBytes": @123}], @"note": @"", @"complete": @YES};
+                          @"limited": @YES, @"bytes": @123, @"cacheBytes": @123},
+                        // A folder added to the Cache Cleaner from Files.
+                        @{@"name": @"Fixture", @"bundleID": @"com.example.fixture", @"containerPath": @"/fixture",
+                          @"customRelative": @"Library/Fixture", @"customAutoSelect": @YES, @"cacheBytes": @7,
+                          @"records": @[@{@"path": @"/fixture/Library/Fixture", @"relativePath": @"Library/Fixture"}]}],
+             @"note": @"", @"complete": @YES};
 }
 @interface TestScene : UIResponder <UIWindowSceneDelegate>
 @property (nonatomic, strong) UIWindow *window;
@@ -38,6 +43,7 @@ static NSDictionary *result(void)
     (void)session; (void)options;
     self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
     (void)wq_scan_queue();
+    wq_cache_custom_target_add(@"com.example.fixture", @"Fixture", @"/fixture", @"Library/Fixture", NO, YES);
     // The app's own entry point installs this; the fixture has its own main.
     wq_scan_lifecycle_install(NULL);
     self.appsTask = [WQScanTask taskNamed:@"apps"];
@@ -83,7 +89,7 @@ static NSDictionary *result(void)
             self.tabs.selectedIndex = 2;
             WQCacheCleanerViewController *clean = (id)((UINavigationController *)self.tabs.selectedViewController).topViewController;
             [clean loadViewIfNeeded];
-            require([[clean valueForKey:@"items"] count] == 1, @"recovered-result-displayed");
+            require([[clean valueForKey:@"items"] count] == 2, @"recovered-result-displayed");
             mark(@"recovery-passed");
         } else [self checkIOYield];
     });
@@ -155,8 +161,20 @@ static NSDictionary *result(void)
     self.tabs.selectedIndex = 0;
     [replacement loadViewIfNeeded];
     require(!self.cleanTask.running && self.cleanTask.generation == self.cleanGeneration, @"rebuilt-screen-does-not-rescan");
-    require([[replacement valueForKey:@"items"] count] == 1, @"rebuilt-screen-renders-results");
+    require([[replacement valueForKey:@"items"] count] == 2, @"rebuilt-screen-renders-results");
     require(replacement.navigationItem.prompt.length > 0, @"result-timestamp-visible");
+    // A clean scan's empty note doesn't blank the selection summary.
+    require([replacement valueForKey:@"status"] == nil, @"empty-note-keeps-summary");
+    // Removed from Files: the row goes at once, and a restored result
+    // doesn't bring it back (review de650ed).
+    wq_cache_custom_target_remove(@"com.example.fixture", @"Library/Fixture");
+    require([[replacement valueForKey:@"items"] count] == 1, @"removed-custom-target-leaves-screen");
+    WQCacheCleanerViewController *fresh = [WQCacheCleanerViewController new];
+    [fresh loadViewIfNeeded];
+    [fresh viewWillAppear:NO];
+    require([[fresh valueForKey:@"items"] count] == 1, @"removed-custom-target-not-restored");
+    wq_cache_custom_target_add(@"com.example.fixture", @"Fixture", @"/fixture", @"Library/Fixture", NO, YES);
+    require([[replacement valueForKey:@"items"] count] == 1, @"re-added-target-waits-for-a-scan");
     self.cleanGeneration = [self.cleanTask beginFresh:YES cancel:^{}];
     NSString *identifier = self.cleanTask.identifier;
     [self.cleanTask pause];

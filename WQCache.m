@@ -276,11 +276,28 @@ static NSArray<NSDictionary *> *wq_cache_custom_targets(void)
     return out;
 }
 
+NSString *const WQCacheCustomTargetsChangedNotification = @"WQCacheCustomTargetsChanged";
+
+static void wq_cache_custom_targets_changed(void)
+{
+    dispatch_block_t post = ^{
+        [NSNotificationCenter.defaultCenter postNotificationName:WQCacheCustomTargetsChangedNotification object:nil];
+    };
+    if (NSThread.isMainThread) post(); else dispatch_async(dispatch_get_main_queue(), post);
+}
+
+// The stored entry for an app's target, or nil when it isn't configured.
+static NSDictionary *wq_cache_custom_target_find(NSString *bundleID, NSString *relative)
+{
+    if (!bundleID.length || !relative.length) return nil;
+    for (NSDictionary *t in wq_cache_custom_targets())
+        if ([t[@"bundle"] isEqualToString:bundleID] && [t[@"path"] isEqualToString:relative]) return t;
+    return nil;
+}
+
 BOOL wq_cache_custom_target_contains(NSString *bundleID, NSString *relative)
 {
-    for (NSDictionary *t in wq_cache_custom_targets())
-        if ([t[@"bundle"] isEqualToString:bundleID] && [t[@"path"] isEqualToString:relative]) return YES;
-    return NO;
+    return wq_cache_custom_target_find(bundleID, relative) != nil;
 }
 
 NSDictionary *wq_cache_custom_target_for_path(NSString *path)
@@ -316,6 +333,7 @@ void wq_cache_custom_target_add(NSString *bundleID, NSString *appName, NSString 
                          @"path": relative, @"file": @(isFile), @"auto": @(autoSelect)}];
     [NSUserDefaults.standardUserDefaults setObject:targets forKey:kWQCacheCustomTargetsPref];
     wq_log(@"cache cleaner: added %@ of %@", relative, bundleID);
+    wq_cache_custom_targets_changed();
 }
 
 void wq_cache_custom_target_set_auto_select(NSString *bundleID, NSString *relative, BOOL autoSelect)
@@ -329,6 +347,7 @@ void wq_cache_custom_target_set_auto_select(NSString *bundleID, NSString *relati
         } else [targets addObject:t];
     }
     [NSUserDefaults.standardUserDefaults setObject:targets forKey:kWQCacheCustomTargetsPref];
+    wq_cache_custom_targets_changed();
 }
 
 void wq_cache_custom_target_remove(NSString *bundleID, NSString *relative)
@@ -337,6 +356,8 @@ void wq_cache_custom_target_remove(NSString *bundleID, NSString *relative)
     for (NSDictionary *t in wq_cache_custom_targets())
         if (!([t[@"bundle"] isEqualToString:bundleID] && [t[@"path"] isEqualToString:relative])) [targets addObject:t];
     [NSUserDefaults.standardUserDefaults setObject:targets forKey:kWQCacheCustomTargetsPref];
+    wq_log(@"cache cleaner: removed %@ of %@", relative, bundleID);
+    wq_cache_custom_targets_changed();
 }
 
 // Deletes the scanned file of a custom target: through its no-follow parent,
@@ -388,6 +409,12 @@ static BOOL WQCacheValidateItem(WQCacheItem *item, NSString **reason)
             ![item.targets[0] isEqualToString:item.targetRecords[0].path] ||
             ![item.targetRecords[0].relativePath isEqualToString:item.customRelative]) {
             if (reason) *reason = WQLocalized(@"the scanned cache targets are incomplete");
+            return NO;
+        }
+        // Checked right before cleaning: a target removed since the scan
+        // (Files → Remove from Cache Cleaner) is never emptied (review de650ed).
+        if (!wq_cache_custom_target_contains(item.bundleID, item.customRelative)) {
+            if (reason) *reason = WQLocalizedFormat(@"%@ was removed from the Cache Cleaner", item.customRelative);
             return NO;
         }
     } else if (item.targetRecords.count != 2 || item.targets.count != 2 ||
@@ -608,6 +635,13 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
             }
             item.targetRecords = records;
             item.targets = targets;
+            // A custom target removed since this scan is left out; one still
+            // there is selected by its current setting, not the scan's.
+            if (item.customRelative) {
+                NSDictionary *configured = wq_cache_custom_target_find(item.bundleID, item.customRelative);
+                if (!configured) continue;
+                item.customAutoSelect = [configured[@"auto"] boolValue];
+            }
             // A scan that just finished here selects what can be cleaned, as
             // up to 0.9.10 (#67); historical results (restored after a
             // restart, or finished elsewhere) never restore a destructive
@@ -624,7 +658,10 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     _scanning = _scanTask.running;
     _status = _scanning ? (_scanTask.paused ? WQLocalized(@"Scan paused") :
         (_scanTask.status.length ? WQLocalized(_scanTask.status) : WQLocalized(@"Scan queued; previous results kept"))) :
-        (_scanTask.status.length ? WQLocalized(_scanTask.status) : ([result[@"note"] isKindOfClass:NSString.class] ? result[@"note"] : nil));
+        (_scanTask.status.length ? WQLocalized(_scanTask.status) :
+         // An empty note (a clean scan) is no note: it must not hide the
+         // freed space or the selection summary (as in WQApps.m).
+         ([result[@"note"] isKindOfClass:NSString.class] && [result[@"note"] length] ? result[@"note"] : nil));
     NSString *prompt = nil;
     // While a scan runs, the date of the last one reads like this scan's:
     // the status row shows the scan instead. Paused, the old results (and
@@ -680,6 +717,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(scanTaskChanged:) name:WQScanTaskChangedNotification object:_scanTask];
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(storeIconsChanged:) name:WQStoreIconsChangedNotification object:nil];
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(excludedAppsChanged) name:WQExcludedAppsChangedNotification object:nil];
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(customTargetsChanged) name:WQCacheCustomTargetsChangedNotification object:nil];
     // A resized iPad window moves the tab bar between top and bottom, and
     // with it the place for the "Last scanned" line.
     if (@available(iOS 17.0, *)) {
@@ -742,6 +780,29 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
         [shown addObject:it];
     }
     _visibleItems = shown;
+}
+
+// Files → Add to / Remove from Cache Cleaner, or its selection setting,
+// while this screen has results: a removed target's row goes, one switched
+// to selecting by hand is no longer selected, and one switched to Always
+// Select isn't selected implicitly (only a new scan does that).
+- (void)customTargetsChanged
+{
+    if (_cleaning) return;
+    NSMutableArray<WQCacheItem *> *kept = [NSMutableArray new];
+    for (WQCacheItem *it in _items) {
+        if (it.customRelative) {
+            NSDictionary *configured = wq_cache_custom_target_find(it.bundleID, it.customRelative);
+            if (!configured) continue;
+            BOOL autoSelect = [configured[@"auto"] boolValue];
+            if (it.customAutoSelect && !autoSelect) it.selected = NO;
+            it.customAutoSelect = autoSelect;
+        }
+        [kept addObject:it];
+    }
+    _items = kept;
+    [self rebuildVisibleItems];
+    [self.tableView reloadData];
 }
 
 - (void)excludedAppsChanged

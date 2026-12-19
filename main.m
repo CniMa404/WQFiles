@@ -200,6 +200,9 @@ static void wq_add_recent(NSString *rawPath, NSString *title, BOOL directory, BO
 typedef NS_ENUM(NSInteger, WQViewKind) { WQViewText, WQViewPlist, WQViewImage, WQViewHex };
 
 static const NSUInteger kViewLimit = 4 * 1024 * 1024;
+// The XML text of a binary plist can be far larger than the file (shared
+// objects are written out each time): the viewer shows at most this much.
+static const NSUInteger kWQPlistXMLViewLimit = 16 * 1024 * 1024;
 static const NSUInteger kHexLimit = 64 * 1024;
 
 // Parsing and image creation happen on the I/O queue; the main thread only
@@ -208,6 +211,7 @@ static const NSUInteger kHexLimit = 64 * 1024;
 @property (nonatomic) BOOL truncated;
 @property (nonatomic, strong) NSString *plistText;
 @property (nonatomic) NSPropertyListFormat plistFormat;
+@property (nonatomic) BOOL plistDatesRounded;   // binary plist with fractional dates: XML is read only
 @property (nonatomic, strong) UIImage *image;
 @property (nonatomic, strong) NSString *text;
 @property (nonatomic, strong) NSString *hexText;
@@ -426,17 +430,15 @@ static UIImage *wq_downsampled_image(NSString *path, NSData *head, NSDictionary 
             // The cut can land inside a UTF-8 character: text keeps only whole ones.
             NSData *textView = display.truncated ? WQUTF8Prefix(data, kViewLimit) : data;
             if (!display.truncated) {
+                // Real binary and XML property lists only; text that merely
+                // parses as OpenStep stays text (WQPXMLViewFor).
                 NSPropertyListFormat format = 0;
-                id plist = [NSPropertyListSerialization propertyListWithData:view options:0 format:&format error:nil];
-                if (plist) {
-                    NSData *xml = [NSPropertyListSerialization dataWithPropertyList:plist
-                                                                            format:NSPropertyListXMLFormat_v1_0
-                                                                           options:0 error:nil];
-                    NSString *text = xml ? [[NSString alloc] initWithData:xml encoding:NSUTF8StringEncoding] : nil;
-                    if (text) {
-                        display.plistFormat = format;
-                        display.plistText = text;
-                    }
+                NSString *text = nil;
+                WQPXMLView xmlView = WQPXMLViewFor(view, kWQPlistXMLViewLimit, &text, &format);
+                if (xmlView != WQPXMLViewNone) {
+                    display.plistFormat = format;
+                    display.plistText = text;
+                    display.plistDatesRounded = xmlView == WQPXMLViewReadOnlyDates;
                 }
             }
             // A picture larger than the view limit: the first 4 MB alone decode
@@ -497,10 +499,12 @@ static UIImage *wq_downsampled_image(NSString *path, NSData *head, NSDictionary 
         _textView.text = display.plistText;
         _syntaxLanguage = @"xml";
         [self highlightAfter:0];
-        if (!WQPlistFormatIsWritable(display.plistFormat)) {
+        if (!WQPlistFormatIsWritable(display.plistFormat) || display.plistDatesRounded) {
             _readOnly = YES;
             NSString *prompt = self.navigationItem.prompt;
-            NSString *reason = WQLocalizedFormat(@"%@ · read only", WQLocalized(WQPlistFormatName(display.plistFormat)));
+            NSString *reason = display.plistDatesRounded
+                ? WQLocalized(@"Read only: XML would round its dates to the second. Edit it in the plist editor.")
+                : WQLocalizedFormat(@"%@ · read only", WQLocalized(WQPlistFormatName(display.plistFormat)));
             self.navigationItem.prompt = prompt.length ? [prompt stringByAppendingFormat:@" · %@", reason] : reason;
         }
         if (!_readOnly) [self enableEditing];

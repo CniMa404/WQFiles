@@ -1430,3 +1430,5 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Kausta ei saa valida";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS keeldus kaustavalijat avamast: tööriist, millega WQ Files paigaldati, muudab failide valimise viisi ja see muudatus ei tööta kaustadega. Paigalda WQ Files ilma selle failiimpordi valikuta või lülita LiveContaineris sisse Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ eemaldati vahemälu puhastajast";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Ainult lugemiseks: XML ümardaks kuupäevad sekunditeni. Muuda seda plisti redaktoris.";

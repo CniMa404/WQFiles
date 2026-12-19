@@ -1430,3 +1430,5 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Ekki er hægt að velja möppu";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS neitaði að opna möppuvalið: tólið sem setti WQ Files upp breytir því hvernig skrár eru valdar, og sú breyting virkar ekki fyrir möppur. Settu WQ Files upp án þessa skráainnflutningsvalkosts eða kveiktu á Fix File Import í LiveContainer.";
+"%@ was removed from the Cache Cleaner" = "%@ var fjarlægt úr Skyndiminnishreinsi";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Aðeins lesanlegt: XML myndi námunda dagsetningarnar að sekúndu. Breyttu því í plist-ritlinum.";

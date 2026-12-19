@@ -1430,3 +1430,5 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Kan geen map kiezen";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS weigerde de mapkiezer te openen: het hulpmiddel waarmee WQ Files is geïnstalleerd, verandert hoe bestanden worden gekozen, en die wijziging werkt niet voor mappen. Installeer WQ Files zonder die optie voor bestandsimport, of zet in LiveContainer Fix File Import aan.";
+"%@ was removed from the Cache Cleaner" = "%@ is verwijderd uit Cache opschonen";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Alleen-lezen: XML zou de datums op seconden afronden. Bewerk het in de plist-editor.";

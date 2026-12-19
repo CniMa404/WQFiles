@@ -1426,3 +1426,5 @@
 /* Folder pickers refused by a forced-copy import fix (#122) */
 "Can't Choose a Folder" = "Negalima pasirinkti aplanko";
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "„iOS“ atsisakė atidaryti aplanko parinkiklį: įrankis, kuriuo įdiegta WQ Files, keičia failų pasirinkimo būdą, o šis pakeitimas neveikia su aplankais. Įdiekite WQ Files be šios failų importavimo parinkties arba LiveContainer įjunkite Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ pašalinta iš Podėlio valiklio";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Tik skaityti: XML suapvalintų datas iki sekundės. Redaguokite plist rengyklėje.";
