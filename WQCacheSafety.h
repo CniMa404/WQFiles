@@ -7,6 +7,14 @@
 #import <stdlib.h>
 #import <sys/stat.h>
 
+// Crash logs live in mobile's Library and in the osanalytics system group.
+// iOS 15-18 cannot reach mobile's Library with hotd0g, and iOS 26 reaches
+// neither; trying costs a grant that cannot succeed. iOS 27 can open them.
+static inline BOOL WQCacheCrashLogsReachableForVersion(NSInteger major)
+{
+    return major >= 27;
+}
+
 // Checks every existing component, including the final component when present,
 // without following links. A missing final component is allowed for scan-time
 // snapshots, but a missing ancestor is never accepted.

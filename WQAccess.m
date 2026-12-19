@@ -2228,7 +2228,10 @@ static int wq_test_fullfsync_errno = 0;
 // On failure *outError holds the sync's own errno.
 static BOOL wq_full_sync(int fd, int *outError)
 {
-    int rc = fcntl(fd, F_FULLFSYNC);
+    // A signal can interrupt the call; retry so a sync isn't reported as a
+    // failed write just because a handler ran.
+    int rc;
+    do { rc = fcntl(fd, F_FULLFSYNC); } while (rc != 0 && errno == EINTR);
     int err = rc == 0 ? 0 : errno;
 #ifdef WQ_ACCESS_TESTING
     if (rc == 0 && wq_test_fullfsync_errno) { rc = -1; err = wq_test_fullfsync_errno; }
@@ -2240,7 +2243,9 @@ static BOOL wq_full_sync(int fd, int *outError)
         if (outError) *outError = err;
         return NO;
     }
-    if (fsync(fd) == 0) return YES;
+    int frc;
+    do { frc = fsync(fd); } while (frc != 0 && errno == EINTR);
+    if (frc == 0) return YES;
     if (outError) *outError = errno ?: EIO;
     return NO;
 }

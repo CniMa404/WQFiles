@@ -12,6 +12,10 @@ static void WQRequire(BOOL condition, NSString *message)
 
 int main(void)
 {
+    WQRequire(!WQCacheCrashLogsReachableForVersion(15) && !WQCacheCrashLogsReachableForVersion(18) &&
+              !WQCacheCrashLogsReachableForVersion(26) && WQCacheCrashLogsReachableForVersion(27),
+              @"Crash Logs are only attempted where iOS can open them");
+
     // Custom targets: which paths may be added.
     WQRequire(WQCacheCustomRelativeValid(@"Library/Application Support/Instagram/VideoUpload"), @"custom: app folder allowed");
     WQRequire(WQCacheCustomRelativeValid(@"Documents/drafts.db"), @"custom: Documents file allowed");
