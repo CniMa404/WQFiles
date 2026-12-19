@@ -14,6 +14,7 @@
 #import "WQAccess.h"
 #import "WQLaunchServices.h"
 #import "WQHealth.h"
+#import "WQStoreIconsSupport.h"
 #import "WQAccessSafety.h"
 #import "WQHotdog.h"
 #import "WQCore.h"
@@ -90,6 +91,9 @@ static UIImage *WQCustomIconImage(NSURL *url)
     NSArray<NSDictionary *> *_results;
     NSString *_status;   // shown instead of results: searching, nothing found, offline
     NSUInteger _generation;
+    // Cancels the App Store requests of the current generation; replaced
+    // whenever the generation moves on (review Dec 19).
+    WQStoreCancel *_requests;
     NSCache<NSURL *, UIImage *> *_thumbs;
     NSMutableSet<NSURL *> *_loading;
     UISearchBar *_searchBar;
@@ -104,9 +108,19 @@ static UIImage *WQCustomIconImage(NSURL *url)
         _term = [name isEqualToString:bundleID] ? [bundleID componentsSeparatedByString:@"."].lastObject : [name copy];
         _thumbs = [NSCache new];
         _loading = [NSMutableSet new];
+        _requests = [WQStoreCancel new];
         self.title = WQLocalized(@"Choose Icon");
     }
     return self;
+}
+
+// Whatever is on its way is no longer wanted: its answer is dropped (the
+// generation), and its requests stop instead of running to the end.
+- (void)dropRequests
+{
+    _generation++;
+    _requests.cancelled = YES;
+    _requests = [WQStoreCancel new];
 }
 
 - (void)viewDidLoad
@@ -160,7 +174,7 @@ static UIImage *WQCustomIconImage(NSURL *url)
 - (void)presentationControllerDidDismiss:(UIPresentationController *)presentationController
 {
     _closed = YES;
-    _generation++;
+    [self dropRequests];
 }
 
 - (BOOL)canPickOwnImage { return !_closed && !_saving; }
@@ -238,7 +252,7 @@ static UIImage *WQCustomIconImage(NSURL *url)
 - (void)close
 {
     _closed = YES;
-    _generation++;
+    [self dropRequests];
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
@@ -253,7 +267,7 @@ static UIImage *WQCustomIconImage(NSURL *url)
     if (_closed || _saving) return;
     // Any choice (Reset included) ends every pick still on its way, also
     // when this save fails: an older download can't win afterwards.
-    _generation++;
+    [self dropRequests];
     _saving = YES;
     _picking = NO;
     self.navigationItem.leftBarButtonItem.enabled = NO;
@@ -280,14 +294,15 @@ static UIImage *WQCustomIconImage(NSURL *url)
 {
     NSString *trimmed = [term stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
     if (!trimmed.length) return;
-    NSUInteger generation = ++_generation;
+    [self dropRequests];   // the previous search, and its icon downloads
+    NSUInteger generation = _generation;
     _picking = NO;   // a download for the old results is dropped
     _results = @[];
     _searching = YES;
     _status = WQLocalized(@"Searching…");
     [self.tableView reloadData];
     __weak typeof(self) weakSelf = self;
-    wq_store_search(trimmed, ^(NSArray<NSDictionary *> *results) {
+    wq_store_search(trimmed, _requests, ^(NSArray<NSDictionary *> *results) {
         typeof(self) strongSelf = weakSelf;
         if (!strongSelf || generation != strongSelf->_generation) return;
         strongSelf->_searching = NO;
@@ -367,7 +382,7 @@ static UIImage *WQCustomIconImage(NSURL *url)
         [_loading addObject:art];
         NSUInteger generation = _generation;
         __weak typeof(self) weakSelf = self;
-        wq_store_download_icon(art, ^(UIImage *image, BOOL __unused reached) {
+        wq_store_download_icon(art, _requests, ^(UIImage *image, BOOL __unused reached) {
             typeof(self) strongSelf = weakSelf;
             if (!strongSelf) return;
             [strongSelf->_loading removeObject:art];
@@ -400,7 +415,7 @@ static UIImage *WQCustomIconImage(NSURL *url)
     _picking = YES;
     NSUInteger generation = _generation;   // a new search, Cancel or Reset drops this download
     __weak typeof(self) weakSelf = self;
-    wq_store_download_icon(art, ^(UIImage *image, BOOL reached) {
+    wq_store_download_icon(art, _requests, ^(UIImage *image, BOOL reached) {
         typeof(self) strongSelf = weakSelf;
         if (!strongSelf || strongSelf->_closed || generation != strongSelf->_generation) return;
         strongSelf->_picking = NO;

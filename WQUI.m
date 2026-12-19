@@ -584,6 +584,9 @@ static void wq_store_preload(void)
 
 // Collects one response and stops it as soon as it is not a 200 or grows
 // past its limit, so an oversized answer is never buffered whole.
+@implementation WQStoreCancel
+@end
+
 @interface WQStoreFetch : NSObject <NSURLSessionDataDelegate>
 @end
 
@@ -649,8 +652,11 @@ static void wq_store_preload(void)
 }
 @end
 
-static NSData *_Nullable wq_store_get(NSURL *url, NSUInteger limit)
+// The body, or nil (no answer, not 200, too large, cancelled, or past
+// WQStoreIconsRequestDeadline; then the request itself is cancelled too).
+static NSData *_Nullable wq_store_get(NSURL *url, NSUInteger limit, WQStoreCancel *_Nullable cancel)
 {
+    if (cancel.cancelled) return nil;
     static NSURLSession *session;
     static WQStoreFetch *fetch;
     static dispatch_once_t once;
@@ -666,12 +672,17 @@ static NSData *_Nullable wq_store_get(NSURL *url, NSUInteger limit)
     });
     __block NSData *result = nil;
     dispatch_semaphore_t done = dispatch_semaphore_create(0);
-    [fetch start:[session dataTaskWithURL:url] limit:limit done:^(NSData *data) {
+    NSURLSessionDataTask *task = [session dataTaskWithURL:url];
+    [fetch start:task limit:limit done:^(NSData *data) {
         result = data;
         dispatch_semaphore_signal(done);
     }];
-    dispatch_semaphore_wait(done, DISPATCH_TIME_FOREVER);
-    return result;
+    WQStoreWaitResult waited = WQStoreIconsWait(done, WQStoreIconsRequestDeadline, cancel);
+    if (waited == WQStoreWaitDone) return result;
+    // Its completion still runs (with no body) and is ignored.
+    [task cancel];
+    if (waited == WQStoreWaitTimedOut) wq_log(@"App Store: no answer within %.0f s from %@", WQStoreIconsRequestDeadline, url.host);
+    return nil;
 }
 
 // An App Store icon, decoded at no more than 512 pixels a side whatever the
@@ -697,7 +708,7 @@ UIImage *_Nullable wq_decode_icon_thumbnail(NSData *_Nullable data)
 static NSArray<NSString *> *wq_store_fetch_batch(NSArray<NSString *> *ids, NSString *country, NSMutableArray<NSString *> *saved)
 {
     NSURL *lookup = WQStoreIconsLookupURL(ids, country);
-    NSData *json = lookup ? wq_store_get(lookup, WQStoreIconsMaxResponseBytes) : nil;
+    NSData *json = lookup ? wq_store_get(lookup, WQStoreIconsMaxResponseBytes, nil) : nil;
     if (!json) return nil;   // network or server trouble: nothing is marked missing
     NSDictionary<NSString *, NSURL *> *art = WQStoreIconsArtwork(json, ids);
     if (!art) return nil;   // not a lookup answer (a portal page, an error body): nothing is marked missing
@@ -706,7 +717,7 @@ static NSArray<NSString *> *wq_store_fetch_batch(NSArray<NSString *> *ids, NSStr
         NSURL *url = art[bid];
         if (!url) { [missing addObject:bid]; continue; }
         if (!wq_store_icons_enabled()) continue;   // switched off meanwhile: no more requests
-        NSData *png = wq_store_get(url, WQStoreIconsMaxIconBytes);
+        NSData *png = wq_store_get(url, WQStoreIconsMaxIconBytes, nil);
         UIImage *image = wq_decode_icon_thumbnail(png);
         if (!image.CGImage) continue;   // try again next launch
         NSData *stored = UIImagePNGRepresentation(image);
@@ -947,7 +958,7 @@ void wq_set_chosen_icon(NSString *bundleID, UIImage *_Nullable image, void (^_Nu
     });
 }
 
-void wq_store_search(NSString *term, void (^completion)(NSArray<NSDictionary *> *_Nullable results))
+void wq_store_search(NSString *term, WQStoreCancel *_Nullable cancel, void (^completion)(NSArray<NSDictionary *> *_Nullable results))
 {
     NSString *region = [NSLocale.currentLocale objectForKey:NSLocaleCountryCode];
     // The region's store first, then the stores of the user's languages
@@ -959,23 +970,25 @@ void wq_store_search(NSString *term, void (^completion)(NSArray<NSDictionary *> 
         NSMutableArray<NSDictionary *> *results = nil;
         NSMutableSet<NSString *> *seen = [NSMutableSet new];
         for (NSString *store in stores) {
+            if (cancel.cancelled) break;   // a newer search, or the picker closed
             NSURL *url = WQStoreIconsSearchURL(term, store);
-            NSData *json = url ? wq_store_get(url, WQStoreIconsMaxResponseBytes) : nil;
+            NSData *json = url ? wq_store_get(url, WQStoreIconsMaxResponseBytes, cancel) : nil;
             NSArray<NSDictionary *> *found = WQStoreIconsSearchResults(json, seen);
             if (!found) continue;   // no answer from this store
             if (!results) results = [NSMutableArray new];
             [results addObjectsFromArray:found];
         }
-        wq_log(@"choose icon: searched %@, %lu results", [stores componentsJoinedByString:@", "], (unsigned long)results.count);
+        if (cancel.cancelled) wq_log(@"choose icon: search replaced or closed; stopped");
+        else wq_log(@"choose icon: searched %@, %lu results", [stores componentsJoinedByString:@", "], (unsigned long)results.count);
         dispatch_async(dispatch_get_main_queue(), ^{ completion(results); });
     });
 }
 
-void wq_store_download_icon(NSURL *artwork, void (^completion)(UIImage *_Nullable image, BOOL reached))
+void wq_store_download_icon(NSURL *artwork, WQStoreCancel *_Nullable cancel, void (^completion)(UIImage *_Nullable image, BOOL reached))
 {
     NSURL *url = WQStoreIconsArtworkURL(artwork.absoluteString);
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-        NSData *png = url ? wq_store_get(url, WQStoreIconsMaxIconBytes) : nil;
+        NSData *png = url ? wq_store_get(url, WQStoreIconsMaxIconBytes, cancel) : nil;
         UIImage *image = wq_decode_icon_thumbnail(png);
         BOOL reached = png.length > 0;
         dispatch_async(dispatch_get_main_queue(), ^{ completion(image.CGImage ? image : nil, reached); });
