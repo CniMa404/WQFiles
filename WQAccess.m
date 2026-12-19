@@ -556,14 +556,45 @@ static NSMutableArray<NSString *> *gGrantOrder;   // oldest first
 // granted again when they are next used.
 static const NSUInteger kMaxGrants = 192;
 
+#ifdef WQ_ACCESS_TESTING
+static void (^wq_test_release_hook)(int64_t handle);
+static int64_t (^wq_test_acquire_hook)(NSString *key);
+#endif
+
 static void wq_release_handle(int64_t handle)
 {
+#ifdef WQ_ACCESS_TESTING
+    void (^releaseHook)(int64_t) = wq_test_release_hook;   // held while it runs
+    if (releaseHook) { releaseHook(handle); return; }
+#endif
     typedef int (*ext_release_fn)(int64_t);
     static ext_release_fn release;
     if (!release) release = (ext_release_fn)dlsym(RTLD_DEFAULT, "sandbox_extension_release");
     if (release && handle >= 0) release(handle);
 }
+// Two locks (review Dec 19). gGrantLock guards only the cache (gGrants,
+// gGrantOrder, gGrantGeneration) and is held for a lookup or a store, never
+// while access is requested: a cached folder, or a route change, no longer
+// waits behind a hotd0g request with 3 or 8 s XPC waits. gGrantAcquireLock
+// keeps requests one at a time, as before: worse_query swaps the App Group's
+// Caches folder under a non-blocking flock (a second query at the same time
+// would fail as "busy"), and the remembered query flags and the cache repair
+// rely on it. Order: gGrantAcquireLock, then gGrantLock; never the reverse.
 static NSRecursiveLock *gGrantLock;
+static NSRecursiveLock *gGrantAcquireLock;
+// Bumped by a route change: a grant requested before it is not stored.
+static uint64_t gGrantGeneration;
+
+static void wq_grants_init(void)
+{
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        gGrants = [NSMutableDictionary new];
+        gGrantOrder = [NSMutableArray new];
+        gGrantLock = [NSRecursiveLock new];
+        gGrantAcquireLock = [NSRecursiveLock new];
+    });
+}
 
 static NSString *wq_norm(NSString *path)
 {
@@ -599,6 +630,17 @@ static NSString *wq_access_route_label(WQAccessRoute route)
          : route == WQAccessRouteWorseQueryOnly ? @"worse_query only" : @"automatic";
 }
 
+static void wq_grants_clear(void)
+{
+    wq_grants_init();
+    [gGrantLock lock];
+    for (NSNumber *handle in gGrants.allValues) wq_release_handle(handle.longLongValue);
+    [gGrants removeAllObjects];
+    [gGrantOrder removeAllObjects];
+    gGrantGeneration++;
+    [gGrantLock unlock];
+}
+
 void wq_set_access_route(WQAccessRoute route)
 {
     BOOL changed = route != wq_access_route();
@@ -608,11 +650,9 @@ void wq_set_access_route(WQAccessRoute route)
     // What the other route granted or listed must not answer for this one:
     // folders opened before kept working through the old route's handles, so
     // a comparison of the two routes was wrong until the app was restarted.
-    [gGrantLock lock];
-    for (NSNumber *handle in gGrants.allValues) wq_release_handle(handle.longLongValue);
-    [gGrants removeAllObjects];
-    [gGrantOrder removeAllObjects];
-    [gGrantLock unlock];
+    // A request running now finishes under the old route: the generation
+    // keeps its grant out of the cache.
+    wq_grants_clear();
     wq_enumerate_invalidate();
     wq_hotdog_reset();
 }
@@ -735,27 +775,47 @@ static void wq_grants_make_room(void)
     }
 }
 
-static BOOL wq_grant_unchecked(NSString *path)
+// Whether `key` is granted; a hit becomes the most recently used. Also
+// reports the generation, for a request about to start.
+static BOOL wq_grant_cached(NSString *key, uint64_t *generation)
 {
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-        gGrants = [NSMutableDictionary new];
-        gGrantOrder = [NSMutableArray new];
-        gGrantLock = [NSRecursiveLock new];
-    });
-    NSString *key = wq_norm(path);
     [gGrantLock lock];
-    NSNumber *known = gGrants[key];
+    BOOL known = gGrants[key] != nil;
     if (known) {
         [gGrantOrder removeObject:key];   // most recently used goes last
         [gGrantOrder addObject:key];
-        [gGrantLock unlock];
-        return YES;
     }
-    // Room for the new grant is made only once there is one (see
-    // wq_grants_make_room): releasing the oldest before the query even ran
-    // let every failed request cost a live grant, also one a measurement or
-    // copy in progress was relying on.
+    if (generation) *generation = gGrantGeneration;
+    [gGrantLock unlock];
+    return known;
+}
+
+// Stores a new grant, unless the route changed since its request began
+// (then it is released and NO returned). Room is made only now that there
+// is a grant (see wq_grants_make_room).
+static BOOL wq_grant_store(NSString *key, int64_t handle, uint64_t generation)
+{
+    [gGrantLock lock];
+    BOOL current = generation == gGrantGeneration;
+    BOOL duplicate = current && gGrants[key] != nil;
+    if (current && !duplicate) {
+        wq_grants_make_room();
+        gGrants[key] = @(handle);
+        [gGrantOrder addObject:key];
+    }
+    [gGrantLock unlock];
+    if (!current || duplicate) wq_release_handle(handle);
+    return current;
+}
+
+// Requests access to `key`: a handle, or a negative code. Called with
+// gGrantAcquireLock held, never gGrantLock.
+static int64_t wq_grant_acquire(NSString *key)
+{
+#ifdef WQ_ACCESS_TESTING
+    int64_t (^acquireHook)(NSString *) = wq_test_acquire_hook;   // held while it runs
+    if (acquireHook) return acquireHook(key);
+#endif
     struct stat st;
     WQAccessRoute route = wq_access_route();
     BOOL worsened = wq_worse_query_available();
@@ -773,13 +833,7 @@ static BOOL wq_grant_unchecked(NSString *path)
         // lstat gate prevent exactly the denied paths hotd0g is meant to reach.
         if ((statError == EPERM || statError == EACCES) && hotdog)
             handle = wq_hotdog_grant_handle(key);
-        if (handle >= 0) {
-            wq_grants_make_room();
-            gGrants[key] = @(handle);
-            [gGrantOrder addObject:key];
-        }
-        [gGrantLock unlock];
-        return handle >= 0;
+        return handle;
     }
     int64_t handle = -1;
     BOOL triedHotdog = NO;
@@ -856,13 +910,33 @@ static BOOL wq_grant_unchecked(NSString *path)
         dispatch_once(&announced, ^{ wq_log(@"grant: worse_query refused a reachable path; trying hotd0g"); });
         handle = wq_hotdog_grant_handle(key);
     }
-    if (handle >= 0) {  // failures are retried next time
-        wq_grants_make_room();
-        gGrants[key] = @(handle);
-        [gGrantOrder addObject:key];
+    return handle;
+}
+
+static BOOL wq_grant_unchecked(NSString *path)
+{
+    wq_grants_init();
+    NSString *key = wq_norm(path);
+    if (wq_grant_cached(key, NULL)) return YES;
+    // A route change while the request ran makes its grant stale: asked
+    // again once, under the new route.
+    for (int attempt = 0; attempt < 2; attempt++) {
+        [gGrantAcquireLock lock];
+        uint64_t generation = 0;
+        // A caller that asked for the same folder may have got it meanwhile.
+        if (wq_grant_cached(key, &generation)) {
+            [gGrantAcquireLock unlock];
+            return YES;
+        }
+        int64_t handle = wq_grant_acquire(key);
+        // Stored before the next request starts, so a caller waiting for
+        // the same folder finds it in the cache.
+        BOOL stored = handle >= 0 && wq_grant_store(key, handle, generation);
+        [gGrantAcquireLock unlock];
+        if (handle < 0) return NO;   // failures are retried next time
+        if (stored) return YES;
     }
-    [gGrantLock unlock];
-    return handle >= 0;
+    return NO;
 }
 
 static BOOL wq_is_denied(int err) { return err == EPERM || err == EACCES; }

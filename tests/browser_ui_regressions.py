@@ -123,9 +123,9 @@ require(ui, "wq_alert_not_shown(title, message,", "a message that cannot be show
 require(main, "- (void)placeFavorites", "Favorites can be placed at the top of the start screen")
 require(main, "CGFloat bottom = wq_content_bottom_inset(self);", "the bottom inset follows the tab bar")
 # Second batch of review fixes.
-require(access, "wq_grants_make_room();\n            gGrants[key] = @(handle);", "a grant is only evicted when a new one is stored")
-if access.count("wq_grants_make_room();") < 2:
-    raise AssertionError("every stored grant makes room first")
+require(access, "wq_grants_make_room();\n        gGrants[key] = @(handle);", "a grant is only evicted when a new one is stored")
+if access.count("gGrants[key] = @(handle);") != 1:
+    raise AssertionError("every grant is stored in one place (wq_grant_store), which makes room first")
 require(access, "if (!ok && wq_error_is_refusal(copyError) && wq_grant(src) &&", "a failed copy is retried only after a refusal")
 require(access, "if (count.regular + count.other + folders >= limit) { limited = YES; break; }", "folders count toward the tree count limit")
 require(access, "if (fchflags(parent, parentStat.st_flags) != 0)", "a folder's lock flags are put back after a purge")
