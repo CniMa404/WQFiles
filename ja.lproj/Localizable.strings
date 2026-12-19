@@ -1428,3 +1428,7 @@
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOSがフォルダピッカーを開くことを拒否しました。WQ Filesをインストールしたツールがファイルの選択方法を変更しており、その変更はフォルダでは機能しません。そのファイル読み込みオプションなしでWQ Filesをインストールするか、LiveContainerで「Fix File Import」をオンにしてください。";
 "%@ was removed from the Cache Cleaner" = "%@ はキャッシュクリーナーから削除されました";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "読み取り専用：XMLでは日付が秒単位に丸められます。plistエディタで編集してください。";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "削除しませんでした：%1$@ には、SQLiteデータベース %2$@ にまだ反映されていない変更があります。代わりに %3$@ を削除してください。ファイルはまとめて削除され、まとめて復元されます。";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%1$@ は削除しましたが、同じSQLiteデータベースの %2$@ を削除できませんでした：%3$@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "読み込みませんでした：%1$@ は、すでにここにあるSQLiteデータベース %2$@ の一部になってしまいます。データベースと一緒に読み込んでください。";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "置き換えませんでした：%1$@ には、SQLiteデータベース %2$@ にまだ反映されていない変更があり、読み込んだファイルに適用されてしまいます。先に %3$@ を削除して（ファイルはまとめて削除されます）から読み込んでください。";

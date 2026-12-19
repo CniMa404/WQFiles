@@ -94,6 +94,17 @@ BOOL wq_write_from_file(NSString *path, NSString *source, NSString *_Nullable *_
 BOOL wq_write_from_file_if_unchanged(NSString *path, NSString *source,
                                      NSDictionary<NSString *, NSNumber *> *expected,
                                      NSString *_Nullable *_Nullable errorText);
+// As wq_write_from_file_if_unchanged (expected may be nil), also giving the
+// backup unit and the backed-up file itself, to write it back on a rollback.
+BOOL wq_write_from_file_keeping(NSString *path, NSString *source, NSDictionary *_Nullable expected,
+                                NSString *_Nullable *_Nullable backupUnit, NSString *_Nullable *_Nullable backupFile,
+                                NSString *_Nullable *_Nullable errorText);
+// Import into `dest` (review de650ed): refuses a database whose -wal or
+// -journal there holds rows (they would be applied to the incoming file)
+// unless the import brings that companion too, and a -wal/-journal beside a
+// database that is there but not part of the import. `incoming` holds the
+// lowercased names of every file in the import. nil when it may go ahead.
+NSString *_Nullable wq_sqlite_import_refusal(NSString *dest, NSSet<NSString *> *incoming);
 BOOL wq_write_from_file_with_backup(NSString *path, NSString *source, NSString *_Nullable *_Nullable backupUnit,
                                     NSString *_Nullable *_Nullable errorText);
 // Stores the local file `source` in Backups as the previous version of
@@ -216,6 +227,14 @@ NSUInteger wq_copy_batch(NSArray<NSString *> *sources, NSArray *_Nullable identi
 BOOL wq_delete(NSString *path, NSString *_Nullable *_Nullable errorText);
 BOOL wq_delete_expecting(NSString *path, NSDictionary<NSString *, NSNumber *> *_Nullable identity,
                          NSString *_Nullable *_Nullable errorText);
+// The file browser's Delete (one item, a selection, Shortcuts): as
+// wq_delete_expecting, but an SQLite database takes its -wal, -journal and
+// -shm along into the same backup unit, so it is restored whole; a -wal or
+// -journal holding rows not yet in its database is refused on its own
+// (wq_sqlite_delete_refusal). *alsoDeleted lists the companions that went.
+NSString *_Nullable wq_sqlite_delete_refusal(NSString *path);
+BOOL wq_delete_set_expecting(NSString *path, NSDictionary<NSString *, NSNumber *> *_Nullable identity,
+                             NSArray<NSString *> *_Nullable *_Nullable alsoDeleted, NSString *_Nullable *_Nullable errorText);
 // Deletes a file or a whole folder. Every regular file is backed up first, all
 // into one backup unit (*backupUnit), so Recently Deleted can restore them;
 // links and special files are removed without a backup. The folder is walked

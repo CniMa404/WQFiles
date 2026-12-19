@@ -1432,3 +1432,7 @@
 "iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS 拒绝打开文件夹选择器：安装 WQ Files 的工具改变了选择文件的方式，而这种改变不适用于文件夹。请在不启用该文件导入选项的情况下安装 WQ Files，或在 LiveContainer 中打开 Fix File Import。";
 "%@ was removed from the Cache Cleaner" = "%@ 已从缓存清理中移除";
 "Read only: XML would round its dates to the second. Edit it in the plist editor." = "只读：XML 会把日期舍入到秒。请在 plist 编辑器中编辑。";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "未删除：%@ 包含 SQLite 数据库 %@ 中尚未写入的更改。请改为删除 %@：其文件会一起删除、一起恢复。";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "已删除 %@，但无法删除同一 SQLite 数据库的 %@：%@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "未导入：%@ 会成为此处已有的 SQLite 数据库 %@ 的一部分。请将它与其数据库一起导入。";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "未替换：%@ 包含 SQLite 数据库 %@ 中尚未写入的更改，这些更改会应用到导入的文件。请先删除 %@（其文件会一起删除），然后再导入。";

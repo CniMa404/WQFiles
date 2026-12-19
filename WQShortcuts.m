@@ -326,7 +326,7 @@ WQShortcutResult *wq_shortcut_delete(NSString *pathText)
         NSString *error = nil;
         // Folders: container roots and the folders above them are refused,
         // and every file is backed up first (one unit in Recently Deleted).
-        BOOL ok = S_ISDIR(st.st_mode) ? wq_delete_tree(path, nil, nil, NULL, NULL, &error) : wq_delete(path, &error);
+        BOOL ok = S_ISDIR(st.st_mode) ? wq_delete_tree(path, nil, nil, NULL, NULL, &error) : wq_delete_set_expecting(path, nil, NULL, &error);
         return ok ? wq_shortcut_done(path) : wq_shortcut_failure(error);
     });
 }

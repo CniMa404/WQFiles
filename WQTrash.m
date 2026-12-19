@@ -133,8 +133,18 @@ NSArray<WQDeletedItem *> *wq_recently_deleted_checked(NSString **problem)
     }
     NSMutableDictionary *grantedParents = [NSMutableDictionary new];
     NSMutableArray<WQDeletedItem *> *deleted = [NSMutableArray new];
-    for (WQDeletedItem *item in newest.allValues)
+    for (WQDeletedItem *item in newest.allValues) {
+        // A -wal or -shm deleted together with its database (one unit) comes
+        // back with it: only the database is listed (review de650ed). A
+        // -journal stays listed, to be restored on its own.
+        NSString *name = item.originalPath.lastPathComponent;
+        if ([name hasSuffix:@"-wal"] || [name hasSuffix:@"-shm"]) {
+            NSString *database = [item.originalPath.stringByDeletingLastPathComponent
+                                  stringByAppendingPathComponent:wq_sqlite_family_base(name)];
+            if ([newest[database].unitPath isEqualToString:item.unitPath]) continue;
+        }
         if (wq_original_missing(item.originalPath, grantedParents)) [deleted addObject:item];
+    }
     [deleted sortUsingComparator:^NSComparisonResult(WQDeletedItem *a, WQDeletedItem *b) {
         NSComparisonResult byStamp = WQBackupStampCompare(b.unitPath.lastPathComponent, a.unitPath.lastPathComponent);
         return byStamp != NSOrderedSame ? byStamp : [a.originalPath compare:b.originalPath];
@@ -177,24 +187,10 @@ BOOL wq_restore_deleted(WQDeletedItem *item, NSString **errorText)
         [created addObject:folder];
         [identities addObject:identity];
     }
-    // All or nothing for a SQLite database: what can be known to fail is
-    // checked first, and a database already put back is taken out again when
-    // its -wal/-shm can't be reset (it would open with data that isn't its).
-    if (ok) ok = wq_sqlite_restore_sidecars_possible(item.originalPath, item.backupPath, errorText);
-    NSDictionary *published = nil;
-    if (ok) {
-        ok = wq_create_file_from(item.originalPath, item.backupPath, errorText);
-        if (ok) published = wq_item_identity(item.originalPath);
-    }
-    // A deleted SQLite database whose -wal/-shm stayed behind would reopen
-    // with them; they're kept in Backups and replaced or emptied.
-    if (ok && !wq_sqlite_restore_sidecars(item.originalPath, item.backupPath, nil, errorText)) {
-        ok = NO;
-        NSString *undoError = nil;
-        BOOL undone = published && wq_delete_expecting(item.originalPath, published, &undoError);
-        wq_log(@"recently deleted: %@ was taken out again after its -wal/-shm could not be reset: %@",
-               item.originalPath, undone ? @"OK (it is in Recently Deleted)" : (undoError ?: @"FAILED; the restored file is still there"));
-    }
+    // All or nothing for a SQLite database (wq_restore_file_set): what can
+    // be known to fail is checked first, and a database already put back is
+    // taken out again when its -wal/-shm can't be reset.
+    if (ok) ok = wq_restore_file_set(item.originalPath, item.backupPath, NO, [NSMutableArray new], errorText);
     if (!ok) {
         for (NSUInteger i = created.count; i-- > 0; ) {
             if (!wq_delete_expecting(created[i], identities[i], NULL)) break;   // not empty or not ours: stop there

@@ -2088,12 +2088,19 @@ static void wq_confirm_delete_selection(UIViewController *host, NSArray<NSString
             // Each SQLite database before its -wal/-shm, which are skipped
             // when the database itself was not deleted: the set stays whole.
             NSMutableDictionary<NSString *, NSString *> *failedSets = [NSMutableDictionary new];
+            // A database takes its companions along (one backup unit):
+            // those that were selected too are done already.
+            NSMutableSet<NSString *> *takenAlong = [NSMutableSet new];
             for (NSNumber *index in wq_sqlite_family_order(paths)) {
                 NSUInteger i = index.unsignedIntegerValue;
                 NSString *path = paths[i];
+                if ([takenAlong containsObject:path]) continue;
                 NSString *set = wq_sqlite_set_key(path);
                 NSString *e = failedSets[set] ? wq_sqlite_family_skipped_text(failedSets[set]) : nil;
-                if (e || !wq_delete_expecting(path, wq_identity_at(identities, i), &e)) {
+                NSArray<NSString *> *along = nil;
+                BOOL deleted = !e && wq_delete_set_expecting(path, wq_identity_at(identities, i), &along, &e);
+                [takenAlong addObjectsFromArray:along ?: @[]];
+                if (!deleted) {
                     failed++;
                     if (!failedSets[set]) failedSets[set] = path.lastPathComponent;
                     if (!first) first = [NSString stringWithFormat:@"%@: %@", path.lastPathComponent, e ?: WQLocalized(@"failed")];
@@ -5512,7 +5519,7 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     UIAlertController *alert = wq_alert_controller(WQVerbatim(WQLocalizedFormat(@"Delete \"%@\"?", item.name)), message, UIAlertControllerStyleAlert);
     [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
     [alert addAction:wq_alert_action(@"Delete", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
-        [self runIO:^BOOL(NSString **error) { return wq_delete_expecting(item.path, item.identity, error); } failure:WQLocalizedNullable(@"Cannot delete")];
+        [self runIO:^BOOL(NSString **error) { return wq_delete_set_expecting(item.path, item.identity, NULL, error); } failure:WQLocalizedNullable(@"Cannot delete")];
     })];
     [self presentViewController:alert animated:YES completion:nil];
 }
@@ -5526,17 +5533,10 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
     [alert addAction:wq_alert_action(@"Restore", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
         [self runIO:^BOOL(NSString **error) {
-            struct stat st;
             NSMutableArray<NSString *> *units = [NSMutableArray new];
-            if (!wq_stat(original, &st)) {
-                if (!wq_create_file_from(original, backup, error)) return NO;
-            } else {
-                NSString *unit = nil;
-                if (!wq_write_from_file_with_backup(original, backup, &unit, error)) return NO;
-                if (unit) [units addObject:unit];
-            }
-            // An SQLite database: its live -wal/-shm would reopen the newer data.
-            if (!wq_sqlite_restore_sidecars(original, backup, units, error)) return NO;
+            // An SQLite database: its live -wal/-shm would reopen the newer
+            // data. Checked first; on a failure nothing stays changed.
+            if (!wq_restore_file_set(original, backup, YES, units, error)) return NO;
             // Keep Data Before Restore off: drop the copies of what was replaced.
             if (!wq_keep_before_restore()) {
                 for (NSString *unit in units) {
@@ -5667,8 +5667,23 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
         NSMutableDictionary<NSString *, NSString *> *importedAs = [NSMutableDictionary new];
         // Files of a set this import created, to take back if one of its
         // companions fails: a database without its -wal lacks committed rows.
+        // Replaced files are listed too (with their backup), and written back.
         NSMutableDictionary<NSString *, NSMutableArray<NSArray *> *> *created = [NSMutableDictionary new];
         NSUInteger withdrawn = 0;
+        NSMutableSet<NSString *> *incoming = [NSMutableSet new];
+        for (NSString *source in sources) [incoming addObject:source.lastPathComponent.lowercaseString];
+        // Writes over a file, keeping what the rollback needs.
+        BOOL (^replace)(NSString *, NSString *, NSDictionary *, NSString *, NSString **) =
+            ^BOOL(NSString *path, NSString *source, NSDictionary *expected, NSString *set, NSString **e) {
+                NSString *backupFile = nil;
+                if (!wq_write_from_file_keeping(path, source, expected, NULL, &backupFile, e)) return NO;
+                NSDictionary *now = wq_file_version(path);
+                if (backupFile && now) {
+                    if (!created[set]) created[set] = [NSMutableArray new];
+                    [created[set] addObject:@[path, now, backupFile]];
+                }
+                return YES;
+            };
         for (NSNumber *index in wq_sqlite_family_order(sources)) {
             NSString *source = sources[index.unsignedIntegerValue];
             NSString *e = nil;
@@ -5683,7 +5698,7 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
                 NSString *target = WQSQLiteCompanionNameForMoved(name, set, importedAs[set]) ?: name;
                 if ([target isEqualToString:name] && expected && ![claimed containsObject:name.lowercaseString]) {
                     // The database was replaced under its own name, and so is this file.
-                    ok = wq_write_from_file_if_unchanged([dir stringByAppendingPathComponent:name], source, expected, &e);
+                    ok = replace([dir stringByAppendingPathComponent:name], source, expected, set, &e);
                     if (ok) replaced++;
                 } else {
                     struct stat taken;
@@ -5698,14 +5713,17 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
                 }
                 [claimed addObject:name.lowercaseString];
             } else if (expected && ![claimed containsObject:name.lowercaseString]) {
-                ok = wq_write_from_file_if_unchanged([dir stringByAppendingPathComponent:name], source, expected, &e);
+                NSString *path = [dir stringByAppendingPathComponent:name];
+                e = wq_sqlite_import_refusal(path, incoming);
+                ok = !e && replace(path, source, expected, set, &e);
                 [claimed addObject:name.lowercaseString];
                 if (ok) replaced++;
                 if (ok && !companion) importedAs[set] = name;
             } else {
                 name = companion ? wq_free_name_in(dir, source.lastPathComponent, claimed)
                                  : wq_free_family_name_in(dir, source.lastPathComponent, claimed);
-                ok = name && wq_create_file_from([dir stringByAppendingPathComponent:name], source, &e);
+                if (name && companion) e = wq_sqlite_import_refusal([dir stringByAppendingPathComponent:name], incoming);
+                ok = name && !e && wq_create_file_from([dir stringByAppendingPathComponent:name], source, &e);
                 isNew = ok;
                 if (ok && ![name isEqualToString:source.lastPathComponent]) renamed++;
                 if (ok && !companion) importedAs[set] = name;
@@ -5719,17 +5737,23 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
             if (ok) { done++; continue; }
             if (!failedSets[set]) failedSets[set] = name ?: source.lastPathComponent;
             if (!first) first = [NSString stringWithFormat:@"%@: %@", source.lastPathComponent, e ?: @"no free name"];
-            // A companion failed after its database went in as a new file:
-            // take the set's new files back rather than leave a database
-            // that looks complete but lacks the rows in this file.
+            // A companion failed after its database went in: take the set's
+            // new files back and write replaced ones back from their backups,
+            // rather than leave a database that looks complete but lacks the
+            // rows in this file (or reads another database's -wal).
             if (companion && created[set].count) {
                 for (NSArray *entry in created[set].reverseObjectEnumerator) {
-                    if (wq_withdraw_created(entry[0], [entry[1] count] ? entry[1] : nil)) { withdrawn++; done--; }
+                    if (entry.count == 3) {
+                        NSString *undoError = nil;
+                        BOOL back = wq_write_from_file_if_unchanged(entry[0], entry[2], entry[1], &undoError);
+                        wq_log(@"import: %@ written back from %@: %@", entry[0], entry[2], back ? @"OK" : undoError ?: @"failed");
+                        if (back) { withdrawn++; done--; replaced--; }
+                    } else if (wq_withdraw_created(entry[0], [entry[1] count] ? entry[1] : nil)) { withdrawn++; done--; }
                 }
                 [created removeObjectForKey:set];
             }
         }
-        if (withdrawn) wq_log(@"import: %lu files of incomplete SQLite sets taken back", (unsigned long)withdrawn);
+        if (withdrawn) wq_log(@"import: %lu files of incomplete SQLite sets taken back or written back", (unsigned long)withdrawn);
         wq_log(@"import: %lu of %lu files into %@ (%lu replaced, %lu renamed)", (unsigned long)done, (unsigned long)sources.count,
                dir, (unsigned long)replaced, (unsigned long)renamed);
         if (done < sources.count) {
@@ -5793,8 +5817,11 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
         // question is refused rather than overwritten (as for several files).
         NSDictionary *confirmed = exists ? wq_file_version(dest) : nil;
         dispatch_async(dispatch_get_main_queue(), ^{
+            NSSet<NSString *> *incoming = [NSSet setWithObject:source.lastPathComponent.lowercaseString];
             if (!exists) {
                 [self runIO:^BOOL(NSString **error) {
+                    NSString *refusal = wq_sqlite_import_refusal(dest, incoming);
+                    if (refusal) { if (error) *error = refusal; cleanup(); return NO; }
                     BOOL ok = wq_create_file_from(dest, source, error);
                     cleanup();
                     return ok;
@@ -5819,6 +5846,8 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
             [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, ^(UIAlertAction *__unused a) { cleanup(); })];
             [alert addAction:wq_alert_action(@"Replace", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
                 [self runIO:^BOOL(NSString **error) {
+                    NSString *refusal = wq_sqlite_import_refusal(dest, incoming);
+                    if (refusal) { if (error) *error = refusal; cleanup(); return NO; }
                     BOOL ok = wq_write_from_file_if_unchanged(dest, source, confirmed, error);
                     cleanup();
                     return ok;

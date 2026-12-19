@@ -300,3 +300,54 @@ BOOL wq_sqlite_restore_sidecars(NSString *original, NSString *backup, NSMutableA
         wq_log(@"restore %@: %@ could not be removed again (%s)", original.lastPathComponent, createdWal.lastPathComponent, strerror(errno));
     return ok;
 }
+
+// The backed-up copy of `path` inside a backup unit (Backups/<stamp>/<path>).
+static NSString *wq_unit_file(NSString *unit, NSString *path)
+{
+    return [unit stringByAppendingString:WQCanonicalVarPath(path)];
+}
+
+BOOL wq_restore_file_set(NSString *original, NSString *backup, BOOL mayReplace, NSMutableArray<NSString *> *units,
+                         NSString **error)
+{
+    if (!wq_sqlite_restore_sidecars_possible(original, backup, error)) return NO;
+    struct stat st;
+    // Not replacing: created only, and refused when something is there.
+    BOOL existed = mayReplace && wq_stat(original, &st);
+    NSString *mainUnit = nil, *mainBackup = nil;
+    if (existed) {
+        if (!wq_write_from_file_keeping(original, backup, nil, &mainUnit, &mainBackup, error)) return NO;
+        if (mainUnit) [units addObject:mainUnit];
+    } else if (!wq_create_file_from(original, backup, error)) {
+        return NO;
+    }
+    NSDictionary *published = existed ? wq_file_version(original) : wq_item_identity(original);
+    NSMutableArray<NSString *> *sideUnits = [NSMutableArray new];
+    if (wq_sqlite_restore_sidecars(original, backup, sideUnits, error)) {
+        [units addObjectsFromArray:sideUnits];
+        return YES;
+    }
+    // A failure after the first write: everything goes back as it was, so a
+    // failed restore never leaves the database beside -wal/-shm that aren't
+    // its own (review de650ed). The copies stay in Backups either way.
+    for (NSString *unit in sideUnits) {
+        for (NSString *suffix in @[@"-wal", @"-shm"]) {
+            NSString *live = wq_sqlite_side(original, suffix);
+            NSString *saved = wq_unit_file(unit, live);
+            struct stat ss;
+            if (!wq_stat(saved, &ss) || !S_ISREG(ss.st_mode)) continue;
+            NSString *undoError = nil;
+            BOOL back = wq_write_from_file(live, saved, &undoError);
+            wq_log(@"restore %@: %@ written back after the failure: %@", original.lastPathComponent, suffix,
+                   back ? @"OK" : undoError ?: @"failed");
+        }
+    }
+    NSString *undoError = nil;
+    BOOL undone = existed
+        ? (mainBackup && published && wq_write_from_file_if_unchanged(original, mainBackup, published, &undoError))
+        : (published && wq_delete_expecting(original, published, &undoError));
+    wq_log(@"restore %@: %@ after its -wal/-shm could not be reset: %@", original,
+           existed ? @"previous version written back" : @"taken out again",
+           undone ? @"OK" : (undoError ?: @"FAILED; the restored file is still there"));
+    return NO;
+}
