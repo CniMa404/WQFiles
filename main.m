@@ -2916,8 +2916,11 @@ static NSArray<WQItem *> *wq_outermost_items(NSArray<WQItem *> *items)
         return [item.path isEqualToString:path];
     }];
     if (index == NSNotFound) return;
+    // Also a row whose cell is prepared but not yet on screen (see the
+    // folder screen's thumbnailArrivedFor:); a no-op for a row without one.
     NSIndexPath *indexPath = [self indexPathForMatchIndex:index];
-    if ([self.tableView.indexPathsForVisibleRows containsObject:indexPath])
+    if (indexPath.section < self.tableView.numberOfSections &&
+        indexPath.row < [self.tableView numberOfRowsInSection:indexPath.section])
         [self.tableView reconfigureRowsAtIndexPaths:@[indexPath]];
 }
 
@@ -3519,14 +3522,33 @@ static NSString *const kWQSearchSubfoldersPref = @"WQSearchSubfolders";
     return image;
 }
 
+// Not only the rows on screen: the table prepares the cells of the next
+// rows before they scroll in (isPrefetchingEnabled), and a small picture is
+// often made before its row counts as visible. That row then scrolled in
+// without its picture, although it was cached (#118: the same ten or so
+// items below the first screen, every time). Reconfiguring is a no-op for a
+// row without a cell, so the window around the screen is simply asked.
 - (void)thumbnailArrivedFor:(NSString *)path
 {
-    NSIndexSet *visible = [self visibleItemIndexes];
-    __block NSUInteger found = NSNotFound;
-    [visible enumerateIndexesUsingBlock:^(NSUInteger index, BOOL *stop) {
-        if ([self->_items[index].path isEqualToString:path]) { found = index; *stop = YES; }
-    }];
-    if (found != NSNotFound) [self.tableView reconfigureRowsAtIndexPaths:@[[self indexPathForItemIndex:found]]];
+    NSArray<NSIndexPath *> *visible = self.tableView.indexPathsForVisibleRows;
+    if (!visible.count) return;
+    NSInteger rows = [self.tableView numberOfRowsInSection:0];
+    NSUInteger n = [self grid] ? MAX((NSUInteger)1, _gridColumns) : 1;
+    NSInteger firstRow = NSIntegerMax, lastRow = -1;
+    for (NSIndexPath *indexPath in visible) {
+        if (indexPath.section != 0) continue;
+        firstRow = MIN(firstRow, indexPath.row);
+        lastRow = MAX(lastRow, indexPath.row);
+    }
+    if (lastRow < 0) return;
+    const NSInteger kPrepared = 24;   // rows either side the table may have prepared
+    NSUInteger first = (NSUInteger)MAX((NSInteger)0, firstRow - kPrepared) * n;
+    NSUInteger end = MIN(_items.count, (NSUInteger)MIN(rows, lastRow + kPrepared + 1) * n);
+    for (NSUInteger i = first; i < end; i++) {
+        if (![_items[i].path isEqualToString:path]) continue;
+        [self.tableView reconfigureRowsAtIndexPaths:@[[self indexPathForItemIndex:i]]];
+        return;
+    }
 }
 
 - (void)configureTile:(WQGridTile *)tile item:(WQItem *)item
@@ -9715,6 +9737,15 @@ static NSString *wq_access_route_name(WQAccessRoute route)
          : WQLocalized(@"Automatic");
 }
 
+// Whether there is a route to choose. Where worse_query can't work (iOS
+// 15-18, patched iOS 27.3+, no App Group), Automatic and Prefer hotd0g both
+// mean hotd0g and worse_query only can't work: the row just says hotd0g and
+// offers no menu.
+static BOOL wq_access_route_choosable(void)
+{
+    return wq_worse_query_available();
+}
+
 static UIViewController *wq_top_view_controller(void);
 // On iOS 15/16/17/18 worse_query does not exist, so a persisted "worse_query only"
 // preference is shown (and treated) as Automatic: hotd0g is the only route.
@@ -9723,6 +9754,19 @@ static WQAccessRoute wq_effective_access_route(void)
     WQAccessRoute route = wq_access_route();
     if (!wq_worse_query_available() && route == WQAccessRouteWorseQueryOnly) return WQAccessRouteAuto;
     return route;
+}
+
+// The Troubleshooting row: the route in use, and whether it opens a menu.
+static void wq_configure_access_route_row(UITableViewCell *cell)
+{
+    UIListContentConfiguration *v = [UIListContentConfiguration valueCellConfiguration];
+    v.text = WQLocalized(@"Access Route");
+    v.image = [UIImage systemImageNamed:@"arrow.triangle.branch"];
+    BOOL choosable = wq_access_route_choosable();
+    v.secondaryText = choosable ? wq_access_route_name(wq_effective_access_route()) : WQVerbatim(@"hotd0g");
+    cell.contentConfiguration = v;
+    cell.accessoryType = choosable ? UITableViewCellAccessoryDisclosureIndicator : UITableViewCellAccessoryNone;
+    cell.selectionStyle = choosable ? UITableViewCellSelectionStyleDefault : UITableViewCellSelectionStyleNone;
 }
 
 static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void (^done)(void));
@@ -10086,12 +10130,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
         return cell;
     }
     if (indexPath.section == 2 && indexPath.row == 0) {
-        UIListContentConfiguration *v = [UIListContentConfiguration valueCellConfiguration];
-        v.text = WQLocalized(@"Access Route");
-        v.image = [UIImage systemImageNamed:@"arrow.triangle.branch"];
-        v.secondaryText = wq_access_route_name(wq_effective_access_route());
-        cell.contentConfiguration = v;
-        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+        wq_configure_access_route_row(cell);
         return cell;
     }
     if (indexPath.section == 2 && indexPath.row == 1) {
@@ -10133,6 +10172,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     if (indexPath.section == 2) {
         __weak typeof(self) weakSelf = self;
         if (indexPath.row == 0) {
+            if (!wq_access_route_choosable()) return;   // only hotd0g here: nothing to choose
             wq_choose_access_route(self, [tableView cellForRowAtIndexPath:indexPath],
                                    ^{ [weakSelf.tableView reloadRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationNone]; });
         } else if (indexPath.row == 1) {
@@ -10672,12 +10712,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     cell.accessoryView = nil;
     cell.selectionStyle = UITableViewCellSelectionStyleDefault;
     if (indexPath.section == 3 && indexPath.row == 0) {
-        UIListContentConfiguration *v = [UIListContentConfiguration valueCellConfiguration];
-        v.text = WQLocalized(@"Access Route");
-        v.image = [UIImage systemImageNamed:@"arrow.triangle.branch"];
-        v.secondaryText = wq_access_route_name(wq_effective_access_route());
-        cell.contentConfiguration = v;
-        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+        wq_configure_access_route_row(cell);
         return cell;
     }
     if (indexPath.section == 3 && indexPath.row == 1) {
@@ -10798,6 +10833,7 @@ static void wq_setup_hotdog_carrier(UIViewController *host, UIView *source, void
     if (indexPath.section == 3) {
         __weak typeof(self) weakSelf = self;
         if (indexPath.row == 0) {
+            if (!wq_access_route_choosable()) return;   // only hotd0g here: nothing to choose
             wq_choose_access_route(self, [tableView cellForRowAtIndexPath:indexPath],
                                    ^{ [weakSelf.tableView reloadRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationNone]; });
         } else if (indexPath.row == 1) {
