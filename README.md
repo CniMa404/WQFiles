@@ -1,15 +1,17 @@
 # Worse Query Files
 
 > [!NOTE]
-> **Backup fork (0.9.77, build 143):** this is CniMa404's backup-focused fork of WQ Files
+> **Backup fork (0.9.78, build 144):** this is CniMa404's backup-focused fork of WQ Files
 > by kolbicz. Add the AltStore/SideStore source URL:
 > `https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json`
 > The app keeps the original bundle ID (`cz.kolbi.wqfiles`), so it updates the installed
 > WQ Files in place. See [BACKUP_PATCH.md](BACKUP_PATCH.md) for diagnostics, the quiet
 > header, the paginated listing API, and the experimental background audio keepalive.
-> 0.9.77 adds a built-in WKWebView **HTML Preview** and merges upstream WQ Files
-> 0.9.74, 0.9.75 and the post-0.9.75 fixes (Search Limit, Show in Folder, subfolder
-> search, on-disk sizes, iOS 27.3 fixes, multiple windows, SQLite -wal handling and more).
+> 0.9.78 fixes stale update banners after switching between the fork and upstream,
+> and counts hard-linked files once in folder sizes. It keeps 0.9.77’s built-in
+> WKWebView **HTML Preview** and the merged upstream WQ Files 0.9.74, 0.9.75 and
+> post-0.9.75 fixes (Search Limit, Show in Folder, subfolder search, on-disk sizes,
+> iOS 27.3 fixes, multiple windows, SQLite -wal handling and more).
 > Original upstream project: https://github.com/kolbicz/WQFiles
 
 **WQ Files** is a file browser, app data manager and cache cleaner for iOS 15
@@ -443,10 +445,10 @@ Log in an issue if you want the cause looked at.
 | **Allow Shortcuts to Read Files** | Off | Lets shortcuts list folders and backups and get files from any app's data. Copy and Move need it too. See [Shortcuts](#shortcuts). |
 | **Allow Shortcuts to Change Files** | Off | Lets shortcuts copy, move, rename, save and delete files, clean caches, and back up and restore apps. See [Shortcuts](#shortcuts). |
 | **Show Item Counts** | Off | Folders show how many items they hold. Every subfolder is listed for this, which slows down folders with many subfolders. |
-| **Show Folder Sizes** | Off | Folders, App Data included, show their size, measured in the background with the rows on screen first. Kept for ten minutes; pull down to measure again. Sorting by size uses them once every folder is measured. |
+| **Show Folder Sizes** | Off | Folders, App Data included, show their space on disk (allocated blocks, not logical length) measured in the background with the rows on screen first. Hard-linked files are counted once; APFS clones can still be over-counted, and hidden/Trash contents are included. Kept for ten minutes; pull down to measure again. Sorting by size uses them once every folder is measured. |
 | **Keep Data Before Restore** | On | Restoring an app or file backup first backs up what's there now, so a failed restore can be undone. Off: that backup is deleted once the restore succeeded. |
 | **Reopen Last Folder** | Off (on for installations from before 0.9.72) | WQ Files starts in the folder you were in, once the startup check has passed. |
-| **Check for Updates** | On | At most twice a day, downloads the public `source.json` from this repository and shows a note on the start screen when a newer version is out. Tapping it opens the release page. On a TrollStore install it offers the release's `WQFiles-trollstore.tipa` instead: **Install with TrollStore** (needs URL Scheme turned on in TrollStore's settings, or iOS opens Magnifier) or **Download in Browser** (TrollStore Lite: always the download). This is the only connection WQ Files makes itself (Wi-Fi Sharing normally listens while its screen is open; this backup build adds an experimental background audio keepalive); nothing about the device or its data is sent. Off: WQ Files stays fully offline. |
+| **Check for Updates** | On | At most twice a day, downloads the public `source.json` from this repository and shows a note on the start screen when a newer version is out. The cached version is tied to this repository’s source URL and cleared when no longer newer, so a version cached by the other app using the same bundle id (upstream versus fork) is not shown. Tapping it opens the release page. On a TrollStore install it offers the release's `WQFiles-trollstore.tipa` instead: **Install with TrollStore** (needs URL Scheme turned on in TrollStore's settings, or iOS opens Magnifier) or **Download in Browser** (TrollStore Lite: always the download). This is the only connection WQ Files makes itself (Wi-Fi Sharing normally listens while its screen is open; this backup build adds an experimental background audio keepalive); nothing about the device or its data is sent. Off: WQ Files stays fully offline. |
 | **New Design** | On | The start screen with container cards and Home, Apps, Clean and Backups tabs; Settings opens from the gear. Off: the classic design, one list with Containers, Tools and Settings. Takes effect right away. |
 | **App Store Icons** | Off | Fetches app icons from Apple; see [App names and icons](#app-names-and-icons). |
 
@@ -790,7 +792,7 @@ and only change what you understand.
 &nbsp;
 </h3>
 
-*(FlekStore badge removed: its listing points to upstream 0.9.72, not this fork's current 0.9.77 build.)*
+*(FlekStore badge removed: its listing points to upstream 0.9.72, not this fork's current 0.9.78 build.)*
 
 Tap **Add AltSource** on your iPhone to add the source in AltStore, SideStore,
 LiveContainer and others (via [AltDirect](https://altdirect.app)), or add it by hand:
@@ -807,7 +809,7 @@ This backup fork's Release provides only `WQFiles.ipa`; upstream's `WQFiles-trol
 signers, Signulous, TrollStore) and covers every signing problem reported so
 far.
 
-**FlekStore** only lists the upstream WQ Files (0.9.72), not this fork's 0.9.77 release. Use the fork source or download link above for 0.9.77.
+**FlekStore** only lists the upstream WQ Files (0.9.72), not this fork's 0.9.78 release. Use the fork source or download link above for 0.9.78.
 
 ## Signing: the App Group
 

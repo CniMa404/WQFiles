@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static security/UX guards for the built-in WKWebView HTML Preview (0.9.77)."""
+"""Static security/UX guards for the built-in WKWebView HTML Preview (0.9.78 base)."""
 import plistlib
 import pathlib
 import unittest

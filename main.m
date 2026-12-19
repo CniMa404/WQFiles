@@ -112,6 +112,9 @@ static NSString *const kWQReopenOffPref = @"WQReopenLastFolderOff";
 static NSString *const kWQLastFolderPref = @"WQLastFolder";
 static NSString *const kWQUpdateCheckOffPref = @"WQUpdateCheckOff";
 static NSString *const kWQUpdateCheckedPref = @"WQUpdateCheckedAt";
+static NSString *const kWQUpdateAvailablePref = @"WQUpdateAvailable";
+static NSString *const kWQUpdateAvailableSourcePref = @"WQUpdateAvailableSource";
+static NSString *const kWQUpdateSourceURL = @"https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json";
 static BOOL wq_show_item_counts(void)
 {
     return [NSUserDefaults.standardUserDefaults boolForKey:kWQShowItemCountsPref];
@@ -8129,17 +8132,31 @@ static UIView *WQPrismSectionHeaderView(NSString *title, NSString *detail)
 // doesn't run it again or reopen the last folder.
 // Check for Updates, for both start screens: at most every 12 hours, one
 // request for the public source.json on GitHub (no data about the device is
-// sent). `show` runs on the main thread with a version newer than this one:
-// at once for one found earlier, and again when the request finds one.
+// sent). `show` runs on the main thread with a newer version, or nil when a
+// cached banner is stale and should be removed. The cache records the update
+// source URL too: another app with the same bundle id (upstream vs this fork)
+// must not reuse its cached version.
 static void wq_check_for_update(void (^show)(NSString *version))
 {
     NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
     if ([defaults boolForKey:kWQUpdateCheckOffPref]) return;
     NSDate *last = [defaults objectForKey:kWQUpdateCheckedPref];
-    NSString *known = [defaults stringForKey:@"WQUpdateAvailable"];
     NSString *mine = NSBundle.mainBundle.infoDictionary[@"CFBundleShortVersionString"] ?: @"0";
-    BOOL knownNewer = WQVersionIsNewer(known, mine);
+    NSString *known = [defaults stringForKey:kWQUpdateAvailablePref];
+    NSString *knownSource = [defaults stringForKey:kWQUpdateAvailableSourcePref];
+    BOOL sourceMatches = [knownSource isEqualToString:kWQUpdateSourceURL];
+    if (known.length && !sourceMatches) {
+        // A cache left by another app using the same bundle id (upstream vs
+        // this fork, or an older build that did not store a source) must not
+        // become a banner in this install.
+        [defaults removeObjectForKey:kWQUpdateAvailablePref];
+        [defaults removeObjectForKey:kWQUpdateAvailableSourcePref];
+        known = nil;
+        last = nil;   // ask this source now instead of waiting out its interval
+    }
+    BOOL knownNewer = known.length && sourceMatches && WQVersionIsNewer(known, mine);
     if (knownNewer) show(known);
+    else show(nil);   // also clears a banner whose version is no longer newer
     // The banner names a version. While it is up, ask again each time the
     // start screen loads (five minutes apart at most, which is how long
     // GitHub's own cache holds the file): a newer release may be out, and
@@ -8155,7 +8172,7 @@ static void wq_check_for_update(void (^show)(NSString *version))
     NSURLSessionConfiguration *config = NSURLSessionConfiguration.ephemeralSessionConfiguration;
     config.timeoutIntervalForRequest = 15;
     config.HTTPCookieStorage = nil;
-    NSURL *url = [NSURL URLWithString:@"https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json"];
+    NSURL *url = [NSURL URLWithString:kWQUpdateSourceURL];
     config.requestCachePolicy = NSURLRequestReloadIgnoringLocalCacheData;   // never an answer kept from before
     config.URLCache = nil;
     NSURLSession *session = [NSURLSession sessionWithConfiguration:config];
@@ -8169,10 +8186,19 @@ static void wq_check_for_update(void (^show)(NSString *version))
         if (!version) return;
         dispatch_async(dispatch_get_main_queue(), ^{
             [defaults setObject:NSDate.date forKey:kWQUpdateCheckedPref];
-            [defaults setObject:version forKey:@"WQUpdateAvailable"];
             BOOL newer = WQVersionIsNewer(version, mine);
+            if (newer) {
+                [defaults setObject:version forKey:kWQUpdateAvailablePref];
+                [defaults setObject:kWQUpdateSourceURL forKey:kWQUpdateAvailableSourcePref];
+                show(version);
+            } else {
+                // Never keep the previous name as "available" when this
+                // source now says it is current (or was withdrawn).
+                [defaults removeObjectForKey:kWQUpdateAvailablePref];
+                [defaults removeObjectForKey:kWQUpdateAvailableSourcePref];
+                show(nil);
+            }
             wq_log(@"update check: latest %@, this is %@%@", version, mine, newer ? @" (update available)" : @"");
-            if (newer) show(version);
         });
     }] resume];
     [session finishTasksAndInvalidate];   // or the session lives until the app quits
@@ -10007,6 +10033,15 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
 
 - (void)showUpdateBanner:(NSString *)version
 {
+    if (!version.length) {
+        _availableVersion = nil;
+        if (_updateBanner) {
+            [_contentStack removeArrangedSubview:_updateBanner];
+            [_updateBanner removeFromSuperview];
+            _updateBanner = nil;
+        }
+        return;
+    }
     if ([_availableVersion isEqualToString:version] && _updateBanner) return;
     _availableVersion = version;
     if (_updateBanner) {
@@ -11507,6 +11542,11 @@ UITabBarController *wq_windows_testing_tabs(BOOL atLaunch)
 
 - (void)showUpdateBanner:(NSString *)version
 {
+    if (!version.length) {
+        _availableVersion = nil;
+        self.tableView.tableHeaderView = nil;
+        return;
+    }
     if ([_availableVersion isEqualToString:version]) return;
     _availableVersion = version;
     UIButtonConfiguration *config = [UIButtonConfiguration tintedButtonConfiguration];

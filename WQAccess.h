@@ -13,9 +13,10 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-// The space a file takes on disk, which is what deleting it frees and what
-// iOS Settings counts. A sparse file (a disk image, #110) can be far smaller
-// on disk than its length (st_size); a tiny file still takes a whole block.
+// The blocks allocated to a file. A sparse file (a disk image, #110) can be
+// far smaller on disk than its length (st_size); a tiny file still takes a
+// whole block. Folder walks count a hard-linked inode once, but this per-file
+// figure cannot subtract blocks shared by an APFS clone.
 static inline unsigned long long wq_allocated_size(const struct stat *st)
 {
     return st->st_blocks > 0 ? (unsigned long long)st->st_blocks * 512ULL : 0;

@@ -1,4 +1,4 @@
-# Backup-patched build (based on upstream WQ Files 0.9.74–0.9.75 and later main fixes + backup fork; this build 0.9.77 / 143)
+# Backup-patched build (based on upstream WQ Files 0.9.74–0.9.75 and later main fixes + backup fork; this build 0.9.78 / 144)
 
 This is CniMa404's backup-focused fork for high-volume, read-only backups over Wi-Fi Sharing.
 
@@ -8,18 +8,34 @@ Add this AltStore source URL in AltStore / SideStore:
 
 `https://raw.githubusercontent.com/CniMa404/WQFiles/main/source.json`
 
-The source lists **WQ Files 0.9.77 (143)** with download URL
-`https://github.com/CniMa404/WQFiles/releases/download/v0.9.77/WQFiles.ipa`.
+The source lists **WQ Files 0.9.78 (144)** with download URL
+`https://github.com/CniMa404/WQFiles/releases/download/v0.9.78/WQFiles.ipa`.
 The app keeps bundle ID `cz.kolbi.wqfiles`, so it updates an existing WQ Files
 installation in place. Use the same Apple ID to keep the App Group entitlement.
 See `CHANGELOG.md` for the backup fork history. Official upstream 0.9.74/0.9.75 release notes are included as `RELEASE_NOTES_UPSTREAM_0.9.74.md` and `RELEASE_NOTES_UPSTREAM_0.9.75.md`; the fork’s own 0.9.74/0.9.75 notes stay for their history.
+
+## What changed in 0.9.78 (update-cache and hard-link fixes)
+
+- **Update banner cache is source-scoped.** The cached available version is saved
+  with the update source URL. A cache from the other app with bundle id
+  `cz.kolbi.wqfiles` (upstream vs fork) or from a pre-0.9.78 build is cleared; a
+  stale banner is removed when the source no longer reports a newer version.
+- **Hard-linked files count once in folder sizes.** The bulk and readdir readers
+  use `ATTR_CMN_DEVID`+`ATTR_CMN_FILEID` / `st_dev`+`st_ino` to count an inode once
+  across folders, and resumable checkpoints persist the seen set. This fixes a
+  confirmed cause of inflated Telegram-style media folders. Sparse files still
+  count their allocated blocks, not logical length.
+- **Known limits:** APFS clones share blocks that per-file stat data cannot
+  subtract; hidden/Trash contents count and sizes cache for ten minutes. A folder
+  can therefore still show more than a Files app view. The 0.9.77 base, including
+  HTML Preview, is retained. See `RELEASE_NOTES_0.9.78.md`; version 0.9.78 / 144.
 
 ## What changed in 0.9.77 (HTML Preview + upstream 0.9.74–0.9.75 merged)
 
 - **Built-in HTML Preview** with WKWebView: `.html`, `.htm` and `.xhtml` open in a
   read-only preview with JavaScript; relative scripts, styles and images in the
   same folder load. Reload/Share buttons, non-persistent website data store. The
-  read grant is the HTML file’s whole folder and subfolders (a top-level `/html`
+  read grant is the HTML file’s whole folder and subfolders (an HTML file at `/`
   grants only itself). HTML Preview is in the file viewer and folder long-press
   menus; to edit source after the preview, go back and long-press the file → Open
   As → Text / Image. Main-frame navigation is limited to files in that folder;

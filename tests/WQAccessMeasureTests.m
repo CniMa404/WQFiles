@@ -132,6 +132,33 @@ int main(void)
             }
             wq_test_measure_without_bulk = NO;
             check(unlink(image.fileSystemRepresentation) == 0, @"remove sparse fixture");
+            // A hard link is one inode under another name. Counting both
+            // overstates a folder tree; every reader and resumable walk must
+            // count its allocated blocks once.
+            NSString *hardDir = [base stringByAppendingPathComponent:@"hardlinks"];
+            mkdirs([hardDir stringByAppendingPathComponent:@"sub"]);
+            NSString *hardFile = [hardDir stringByAppendingPathComponent:@"a"];
+            NSString *hardAlias = [hardDir stringByAppendingPathComponent:@"sub/b"];
+            put(hardFile, [@"" stringByPaddingToLength:10000 withString:@"0123456789" startingAtIndex:0]);
+            check(link(hardFile.fileSystemRepresentation, hardAlias.fileSystemRepresentation) == 0, @"create hard link across folders");
+            struct stat hardStat;
+            check(lstat(hardFile.fileSystemRepresentation, &hardStat) == 0 && hardStat.st_nlink == 2, @"two names share one inode");
+            const unsigned long long hardOnce = wq_allocated_size(&hardStat);
+            for (int reader = 0; reader < 4; reader++) {
+                wq_test_measure_without_bulk = reader == 1;
+                wq_test_measure_bulk_failure = reader >= 2 ? reader - 1 : 0;
+                size = 0;
+                check(wq_measure_tree(hardDir, nil, &size) == WQMeasureResultKnown && size == hardOnce,
+                      [@[@"bulk reader", @"readdir reader", @"bulk call failing halfway", @"bulk entries failing"][reader]
+                       stringByAppendingString:@": hard-linked file counted once"]);
+                unsigned long long resumed = 0;
+                check(wq_measure_tree_resumable(hardDir, @"hardlink-test", NSUUID.UUID.UUIDString, nil, &resumed,
+                                                ^(void (^work)(void)) { work(); }) == WQMeasureResultKnown && resumed == hardOnce,
+                      [@[@"bulk reader", @"readdir reader", @"bulk call failing halfway", @"bulk entries failing"][reader]
+                       stringByAppendingString:@": resumable walk counts a hard link once"]);
+            }
+            wq_test_measure_without_bulk = NO;
+            wq_test_measure_bulk_failure = 0;
             // A folder link is never measured as a folder, also as the root.
             check(wq_measure_tree([many stringByAppendingPathComponent:@"link-to-folder"], nil, &size) == WQMeasureResultLimited,
                   @"a link as the root is not followed");

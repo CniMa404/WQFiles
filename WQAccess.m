@@ -4489,11 +4489,26 @@ static void wq_measure_note_bulk_failure(NSString *what, int err)
         wq_log(@"measure: bulk read failed for %@ (%@); read with stat instead", what, wq_errno(err));
 }
 
+// A hard link is another name for the same inode. Its blocks are one physical
+// allocation: counting each name overstates a folder (Telegram media cache).
+static NSString *wq_measure_link_key(dev_t device, uint64_t inode)
+{
+    return [NSString stringWithFormat:@"%llu:%llu", (unsigned long long)device, (unsigned long long)inode];
+}
+
+static BOOL wq_measure_first_hard_link(NSMutableSet<NSString *> *seen, dev_t device, uint64_t inode)
+{
+    NSString *key = wq_measure_link_key(device, inode);
+    if ([seen containsObject:key]) return NO;
+    [seen addObject:key];
+    return YES;
+}
+
 // One entry as readdir plus fstatat reads it: a regular file's size goes to
 // *total, a folder to `pending`, links and other types are left out.
 static void wq_measure_stat_entry(int fd, const char *name, NSString *path, unsigned long long *total,
                                   NSMutableArray<NSString *> *pending, NSUInteger *skipped,
-                                  void (^noteLimit)(NSString *what, int err))
+                                  void (^noteLimit)(NSString *what, int err), NSMutableSet<NSString *> *seenLinks)
 {
     struct stat st;
     if (fstatat(fd, name, &st, AT_SYMLINK_NOFOLLOW) != 0) {
@@ -4502,8 +4517,10 @@ static void wq_measure_stat_entry(int fd, const char *name, NSString *path, unsi
         else noteLimit([path stringByAppendingPathComponent:@(name)], err);
         return;
     }
-    if (S_ISREG(st.st_mode)) *total += wq_allocated_size(&st);
-    else if (S_ISDIR(st.st_mode)) {
+    if (S_ISREG(st.st_mode)) {
+        if (st.st_nlink > 1 && !wq_measure_first_hard_link(seenLinks, st.st_dev, (uint64_t)st.st_ino)) return;
+        *total += wq_allocated_size(&st);
+    } else if (S_ISDIR(st.st_mode)) {
         NSString *child = [NSFileManager.defaultManager stringWithFileSystemRepresentation:name length:strlen(name)];
         if (child) [pending addObject:[path stringByAppendingPathComponent:child]];
     }
@@ -4527,13 +4544,16 @@ static const size_t kWQMeasureBufferSize = 128 * 1024;
 
 static void wq_measure_directory(int fd, NSString *path, WQScanCancellation *cancellation, unsigned long long *total,
                                  NSMutableArray<NSString *> *pending, NSUInteger *skipped,
-                                 void (^noteLimit)(NSString *what, int err), NSMutableData *scratch)
+                                 void (^noteLimit)(NSString *what, int err), NSMutableData *scratch,
+                                 NSMutableSet<NSString *> *seenLinks)
 {
     struct attrlist wanted = {0};
     wanted.bitmapcount = ATTR_BIT_MAP_COUNT;
-    wanted.commonattr = ATTR_CMN_RETURNED_ATTRS | ATTR_CMN_NAME | ATTR_CMN_ERROR | ATTR_CMN_OBJTYPE;
+    wanted.commonattr = ATTR_CMN_RETURNED_ATTRS | ATTR_CMN_NAME | ATTR_CMN_ERROR | ATTR_CMN_OBJTYPE |
+                         ATTR_CMN_DEVID | ATTR_CMN_FILEID;
     // The space used on disk, not the length: sparse files count as stored (#110).
-    wanted.fileattr = ATTR_FILE_ALLOCSIZE;
+    // LINKCOUNT/FILEID/DEVID let the walk count a hard-linked inode once.
+    wanted.fileattr = ATTR_FILE_ALLOCSIZE | ATTR_FILE_LINKCOUNT;
     BOOL bulk = YES;
 #ifdef WQ_ACCESS_TESTING
     if (wq_test_measure_without_bulk) bulk = NO;
@@ -4584,11 +4604,37 @@ static void wq_measure_directory(int fd, NSString *path, WQScanCancellation *can
                 name = field + reference.attr_dataoffset;
                 field += sizeof(attrreference_t);
             }
+            dev_t device = 0;
+            BOOL hasDevice = (returned.commonattr & ATTR_CMN_DEVID) != 0;
+            if (hasDevice) {
+                memcpy(&device, field, sizeof(device));
+                field += sizeof(device);
+            }
             fsobj_type_t type = kWQObjectNone;
             BOOL typed = (returned.commonattr & ATTR_CMN_OBJTYPE) != 0;
             if (typed) {
                 memcpy(&type, field, sizeof(type));
                 field += sizeof(fsobj_type_t);
+            }
+            uint64_t fileID = 0;
+            BOOL hasFileID = (returned.commonattr & ATTR_CMN_FILEID) != 0;
+            if (hasFileID) {
+                memcpy(&fileID, field, sizeof(fileID));
+                field += sizeof(fileID);
+            }
+            // The documented getattrlist order puts the file attributes after
+            // the common attributes; both are in ascending bit order.
+            BOOL sized = (returned.fileattr & ATTR_FILE_ALLOCSIZE) != 0;
+            BOOL hasLinkCount = (returned.fileattr & ATTR_FILE_LINKCOUNT) != 0;
+            uint32_t linkCount = 0;
+            off_t allocated = 0;
+            if (hasLinkCount) {
+                memcpy(&linkCount, field, sizeof(linkCount));
+                field += sizeof(linkCount);
+            }
+            if (sized) {
+                memcpy(&allocated, field, sizeof(allocated));
+                field += sizeof(allocated);
             }
             entry += length;
 #ifdef WQ_ACCESS_TESTING
@@ -4596,18 +4642,17 @@ static void wq_measure_directory(int fd, NSString *path, WQScanCancellation *can
 #endif
             if (!name || !name[0]) { noteLimit(path, entryError ?: EIO); continue; }
             if (!strcmp(name, ".") || !strcmp(name, "..")) continue;
-            BOOL sized = (returned.fileattr & ATTR_FILE_ALLOCSIZE) != 0;
-            if (entryError || !typed || (type == kWQObjectRegular && !sized)) {
+            if (entryError || !typed ||
+                (type == kWQObjectRegular && (!sized || !hasLinkCount || !hasFileID || !hasDevice))) {
                 // Not answered in bulk: ask for this entry alone.
                 if (entryError && entryError != ENOENT)
                     wq_measure_note_bulk_failure([path stringByAppendingPathComponent:@(name)], (int)entryError);
-                wq_measure_stat_entry(fd, name, path, &bulkTotal, bulkFolders, &bulkSkipped, noteLimit);
+                wq_measure_stat_entry(fd, name, path, &bulkTotal, bulkFolders, &bulkSkipped, noteLimit, seenLinks);
                 continue;
             }
             if (type == kWQObjectRegular) {
-                off_t size;
-                memcpy(&size, field, sizeof(size));
-                bulkTotal += (unsigned long long)MAX((off_t)0, size);
+                if (linkCount <= 1 || wq_measure_first_hard_link(seenLinks, device, fileID))
+                    bulkTotal += (unsigned long long)MAX((off_t)0, allocated);
             } else if (type == kWQObjectDirectory) {
                 NSString *child = [NSFileManager.defaultManager stringWithFileSystemRepresentation:name length:strlen(name)];
                 if (child) [bulkFolders addObject:[path stringByAppendingPathComponent:child]];
@@ -4633,7 +4678,7 @@ static void wq_measure_directory(int fd, NSString *path, WQScanCancellation *can
         if (cancellation.isCancelled) break;
         if (!strcmp(entry->d_name, ".") || !strcmp(entry->d_name, "..")) continue;
         if (entry->d_type == DT_LNK) continue;
-        wq_measure_stat_entry(fd, entry->d_name, path, total, pending, skipped, noteLimit);
+        wq_measure_stat_entry(fd, entry->d_name, path, total, pending, skipped, noteLimit, seenLinks);
         errno = 0;
     }
     if (errno) noteLimit(path, errno);
@@ -4664,6 +4709,7 @@ WQMeasureResult wq_measure_tree(NSString *dir, WQScanCancellation *cancellation,
     NSUInteger grantTries = 0, skipped = 0;
     NSMutableArray<NSString *> *pending = [NSMutableArray arrayWithObject:dir];
     NSMutableData *scratch = [NSMutableData dataWithLength:kWQMeasureBufferSize];
+    NSMutableSet<NSString *> *seenLinks = [NSMutableSet new];
     while (pending.count) @autoreleasepool {
         if (cancellation.isCancelled) return WQMeasureResultCancelled;
         NSString *path = pending.lastObject;
@@ -4673,7 +4719,7 @@ WQMeasureResult wq_measure_tree(NSString *dir, WQScanCancellation *cancellation,
         // A subfolder removed since it was listed was simply not there.
         if (fd < 0 && !isRoot && (errno == ENOENT || errno == ENOTDIR)) continue;
         if (fd < 0) { noteLimit(path, errno); continue; }
-        wq_measure_directory(fd, path, cancellation, &total, pending, &skipped, noteLimit, scratch);
+        wq_measure_directory(fd, path, cancellation, &total, pending, &skipped, noteLimit, scratch, seenLinks);
     }
     if (cancellation.isCancelled) return WQMeasureResultCancelled;
     if (bytes) *bytes = total;
@@ -4720,10 +4766,14 @@ WQMeasureResult wq_measure_tree_resumable(NSString *dir, NSString *scope, NSStri
     NSArray *pendingSaved = saved[@"pending"];
     // Units of the saved subtotal: 2 is space on disk (#110). A checkpoint
     // from before counted file lengths; resuming it mixed both (review Dec 19).
+    // Links seen before a checkpoint are kept so a resume cannot count a
+    // hard-linked inode again. Checkpoints from 0.9.77 and earlier lack that
+    // set: measure them again rather than mixing two counting rules.
     BOOL valid = [saved[@"units"] isEqual:@(kWQMeasureUnits)] &&
         [saved[@"task"] isEqual:taskID] && [saved[@"identity"] isEqual:identity] &&
         [pendingSaved isKindOfClass:NSArray.class] && [saved[@"bytes"] isKindOfClass:NSNumber.class] &&
-        [saved[@"bytes"] longLongValue] >= 0 && [saved[@"limited"] isKindOfClass:NSNumber.class];
+        [saved[@"bytes"] longLongValue] >= 0 && [saved[@"limited"] isKindOfClass:NSNumber.class] &&
+        [saved[@"links"] isKindOfClass:NSArray.class];
     NSString *prefix = [dir stringByAppendingString:@"/"];
     for (id path in valid ? pendingSaved : @[]) {
         // Not stringByStandardizingPath: it strips "/private", so every
@@ -4734,6 +4784,9 @@ WQMeasureResult wq_measure_tree_resumable(NSString *dir, NSString *scope, NSStri
     }
     NSMutableArray *pending = valid ? [pendingSaved mutableCopy] : [NSMutableArray arrayWithObject:dir];
     NSMutableData *scratch = [NSMutableData dataWithLength:kWQMeasureBufferSize];
+    NSMutableSet<NSString *> *seenLinks = [NSMutableSet new];
+    if (valid) for (id item in saved[@"links"])
+        if ([item isKindOfClass:NSString.class]) [seenLinks addObject:item];
     __block unsigned long long total = valid ? [saved[@"bytes"] unsignedLongLongValue] : 0;
     __block BOOL limited = valid && [saved[@"limited"] boolValue];
     if (valid) wq_log(@"measure: resuming %@ (%lu directories remaining)", dir.lastPathComponent, (unsigned long)pending.count);
@@ -4763,14 +4816,15 @@ WQMeasureResult wq_measure_tree_resumable(NSString *dir, NSString *scope, NSStri
                 // caches change while they are measured) was simply not there.
                 if (fd < 0 && !isRoot && (errno == ENOENT || errno == ENOTDIR)) { skipped++; continue; }
                 if (fd < 0) { noteLimit(path, errno); continue; }
-                wq_measure_directory(fd, path, cancellation, &total, pending, &skipped, noteLimit, scratch);
+                wq_measure_directory(fd, path, cancellation, &total, pending, &skipped, noteLimit, scratch, seenLinks);
             } while (pending.count && CFAbsoluteTimeGetCurrent() - sliceStart < kWQMeasureSlice);
         });
         if (cancellation.isCancelled) return WQMeasureResultCancelled;
         NSTimeInterval now = NSDate.date.timeIntervalSinceReferenceDate;
         if (pending.count && now - lastSave >= kWQMeasureSaveInterval) {
             if (!WQScanJournalSave(key, @{@"task": taskID, @"identity": identity, @"pending": pending,
-                                         @"bytes": @(total), @"limited": @(limited), @"units": @(kWQMeasureUnits)}))
+                                         @"bytes": @(total), @"limited": @(limited), @"units": @(kWQMeasureUnits),
+                                         @"links": seenLinks.allObjects}))
                 wq_log(@"measure: cannot save progress for %@", dir.lastPathComponent);
             lastSave = now;
         }

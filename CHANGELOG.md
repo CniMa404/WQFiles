@@ -2,11 +2,30 @@
 
 This fork started from WQ Files 0.9.72 (138) by kolbicz; 0.9.76 merged upstream
 0.9.73 (139); 0.9.77 merged upstream 0.9.74, 0.9.75 and the post-0.9.75 main
-fixes. Official upstream release notes are included as
+fixes; 0.9.78 adds the update-cache and hard-link size fixes. Official upstream release notes are included as
 RELEASE_NOTES_UPSTREAM_0.9.74.md and .75.md; the fork’s own 0.9.74/0.9.75 notes
 remain for their history. This file records the backup-fork changes in addition
 to those files.
 
+
+## 0.9.78 — 144 (2026-12-20)
+
+- **Fixed update banner cache crossing sources:** `WQUpdateAvailable` is stored
+  with its update source URL (`WQUpdateAvailableSource`), an old or foreign cache
+  is removed, and a stale banner is cleared when the fetched version is no longer
+  newer. Both start-screen designs accept a nil/empty version to remove the
+  banner. This prevents a fork-era 0.9.76 cache from showing after installing
+  official 0.9.75 (the official source has never listed 0.9.76).
+- **Fixed hard-link double counting in on-disk sizes:** `wq_measure_tree` and the
+  resumable walk now pass a shared `seenLinks` set; `getattrlistbulk` requests
+  DEVID/FILEID/LINKCOUNT and parses them in documented order, while the stat
+  fallback uses `st_dev`/`st_ino`; a regular-file inode is counted once across
+  folders. Resumable checkpoints persist the set; pre-0.9.78 checkpoints are
+  measured again. Added hard-link fixtures for all readers and the resumable walk.
+- Clarified limits: APFS clone shared blocks, hidden/Trash contents and the
+  ten-minute folder-size cache still mean the displayed “On Disk” total can be
+  higher than a Files app view. 0.9.77 HTML Preview + upstream merge are retained.
+- Build record: PENDING-BUILD.
 
 ## 0.9.77 — 143 (2026-12-19)
 

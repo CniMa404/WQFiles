@@ -961,7 +961,7 @@ static NSString *WQWebRealPath(NSString *path)
         double uptime = started ? MAX(0.0, (double)(WQDiagNowMilliseconds() - started) / 1000.0) : 0.0;
         unsigned long long logBytes = [[NSFileManager.defaultManager attributesOfItemAtPath:WQDiagLogPath() error:nil][NSFileSize] unsignedLongLongValue];
         NSDictionary *health = @{
-            @"patched": @"backup-0.9.77",
+            @"patched": @"backup-0.9.78",
             @"version": [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"?",
             @"build": [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleVersion"] ?: @"?",
             @"uptimeSeconds": @(uptime),
